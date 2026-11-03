@@ -92,6 +92,25 @@
 {{ end -}}
 {{ end -}}
 
+### Store
+{{ if $data.store -}}
+{{ if $data.store.data -}}
+| App / Game | URL |
+|------------|-----|
+{{ range $data.store.data -}}
+{{- $url := .url -}}
+{{- if not (or (hasPrefix $url "http://") (hasPrefix $url "https://")) -}}
+  {{- if not (hasPrefix $url "/") -}}{{- $url = printf "/%s" $url -}}{{- end -}}
+  {{- $url = partial "home/ensure-trailing-slash.html" $url -}}
+  {{- $url = printf "%s%s" $.Site.BaseURL (strings.TrimPrefix "/" $url) -}}
+{{- else -}}
+  {{- $url = partial "home/ensure-trailing-slash.html" $url -}}
+{{- end -}}
+| {{ .name }} | {{ $url }} |
+{{ end -}}
+{{ end -}}
+{{ end -}}
+
 ## All Pages
 
 | Title | Path |

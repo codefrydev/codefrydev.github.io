@@ -1,4 +1,8 @@
 history:
+  - date: '2026-11-04'
+    title: Office Circus
+    description: "Lancement de Office Circus sur Google Play — esquivez les réunions de synergie, buvez du café et propulsez-vous au-delà du patron !"
+    link: "https://play.google.com/store/apps/details?id=com.codefrydev.officecircus"
   - date: '2026-10-25'
     title: FryCircuit
     description: "Lancement de FryCircuit Studio sur codefrydev.in/FryCircuit/ — simulation de circuits SPICE en temps réel et saisie de schémas avec résolution MNA interactive dans le navigateur ; ajouté aux Outils & Utilitaires sur la page d'accueil."

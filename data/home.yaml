@@ -651,6 +651,15 @@ categories:
         featured: true
         external: false
         aliases: [games hub, play games, arcade, puzzles]
+      - name: Office Circus
+        icon: cfd-officecircus
+        url: https://play.google.com/store/apps/details?id=com.codefrydev.officecircus
+        description: Dodge synergy meetings, chug coffee, and rocket-fart your way past the boss!
+        date: "2026-11-04"
+        phosphorIcon: game-controller
+        featured: true
+        external: true
+        aliases: [office circus, android game, arcade, casual, play store]
       - name: Overdose
         icon: cfd-overdose
         url: /Overdose/

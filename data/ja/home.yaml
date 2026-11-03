@@ -942,6 +942,20 @@ categories:
     - play games
     - arcade
     - puzzles
+  - name: Office Circus
+    icon: cfd-officecircus
+    url: https://play.google.com/store/apps/details?id=com.codefrydev.officecircus
+    description: シナジー会議を回避し、コーヒーをがぶ飲みして、ボスを突破しよう！
+    date: '2026-11-04'
+    phosphorIcon: game-controller
+    featured: true
+    external: true
+    aliases:
+    - office circus
+    - android game
+    - arcade
+    - casual
+    - play store
   - name: Overdose
     icon: cfd-overdose
     url: "/Overdose/"

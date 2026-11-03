@@ -1,4 +1,8 @@
 history:
+  - date: '2026-11-04'
+    title: Office Circus
+    description: "Google PlayでOffice Circusをリリース — シナジー会議を回避し、コーヒーをがぶ飲みして、ボスを突破しよう！"
+    link: "https://play.google.com/store/apps/details?id=com.codefrydev.officecircus"
   - date: '2026-10-25'
     title: FryCircuit
     description: "FryCircuit Studioをリリース — ブラウザ内でリアルタイムSPICE MNA解析と回路図キャプチャを提供する回路シミュレーションスタジオ。ホームページのツール＆ユーティリティに追加。"
