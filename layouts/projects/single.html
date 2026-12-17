@@ -1,0 +1,41 @@
+{{ partial "blog/shell-start.html" (dict "page" . "navActive" "projects" "brandTag" "Products" "brandHref" ("/projects/" | relLangURL) "extraCss" "/css/projects.css") }}
+
+{{- $projectSlug := .File.ContentBaseName -}}
+{{- if eq $projectSlug "index" -}}
+  {{- $projectSlug = path.Base .File.Dir -}}
+{{- end -}}
+
+{{- $blogSection := site.GetPage "section" "blog" -}}
+{{- $relatedPosts := slice -}}
+{{- if $blogSection -}}
+  {{- range $blogSection.RegularPages.ByDate.Reverse -}}
+    {{- if in (.Params.relatedProjects | default slice) $projectSlug -}}
+      {{- $relatedPosts = $relatedPosts | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $pType := .Params.projectType | default "mobile-app" -}}
+{{- $ctx := dict "page" . "slug" $projectSlug "relatedPosts" $relatedPosts -}}
+
+<nav class="b-breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ "/" | relLangURL }}">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ "/projects/" | relLangURL }}">Projects</a>
+  <span aria-hidden="true">/</span>
+  <span>{{ .Title }}</span>
+</nav>
+
+{{- if eq $pType "devtools" -}}
+  {{ partial "projects/variant-devtools.html" $ctx }}
+{{- else if eq $pType "game" -}}
+  {{ partial "projects/variant-game.html" $ctx }}
+{{- else if eq $pType "desktop-app" -}}
+  {{ partial "projects/variant-desktop.html" $ctx }}
+{{- else -}}
+  {{ partial "projects/variant-mobile.html" $ctx }}
+{{- end -}}
+
+{{ partial "projects/related-articles.html" $ctx }}
+
+{{ partial "blog/shell-end.html" (dict "page" .) }}

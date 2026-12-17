@@ -8,6 +8,10 @@
   translation: "Store"
 - id: nav_design
   translation: "Design"
+- id: nav_projects
+  translation: "Projects"
+- id: nav_blog
+  translation: "Blog"
 - id: nav_about
   translation: "About us"
 - id: nav_faq

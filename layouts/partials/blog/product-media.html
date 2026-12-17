@@ -1,0 +1,30 @@
+{{- $page := .page -}}
+{{- $slug := index ($page.Params.relatedProjects | default slice) 0 | default "" -}}
+{{- if $slug -}}
+  {{- $proj := site.GetPage (printf "/projects/%s" $slug) -}}
+  {{- $shots := slice -}}
+  {{- range (seq 1 3) -}}
+    {{- $rel := printf "images/projects/%s/screenshot-%d.webp" $slug . -}}
+    {{- if fileExists (printf "static/%s" $rel) -}}
+      {{- $shots = $shots | append (printf "/%s" $rel) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if gt (len $shots) 0 -}}
+    {{- $pType := "" -}}
+    {{- if $proj -}}{{- $pType = $proj.Params.projectType | default "" -}}{{- end -}}
+    {{- $isPortrait := or (eq $pType "mobile-app") (eq $pType "game") -}}
+    <section class="b-screenshots" aria-label="{{ if $proj }}{{ $proj.Title }} {{ end }}Screenshots">
+      <div class="b-screenshots__grid{{ if $isPortrait }} b-screenshots__grid--portrait{{ end }}">
+        {{- range $idx, $src := $shots -}}
+        <figure class="b-screenshots__item">
+          <img
+            src="{{ $src }}"
+            alt="{{ if $proj }}{{ $proj.Title }}{{ else }}{{ $page.Title }}{{ end }} preview {{ add $idx 1 }}"
+            decoding="async">
+        </figure>
+        {{- end -}}
+      </div>
+    </section>
+  {{- end -}}
+{{- end -}}

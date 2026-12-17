@@ -1,0 +1,38 @@
+{{ partial "blog/shell-start.html" (dict "page" . "navActive" (lower .Data.Plural)) }}
+
+<nav class="b-breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ "/" | relLangURL }}">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ "/blog/" | relLangURL }}">Blog</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ printf "/%s/" .Data.Plural | relLangURL }}">{{ .Data.Plural | title }}</a>
+  <span aria-hidden="true">/</span>
+  <span>{{ .Title }}</span>
+</nav>
+
+<header class="b-masthead">
+  <p class="b-masthead__eyebrow">{{ .Data.Singular | title }}</p>
+  <h1 class="b-masthead__title">{{ .Title }}</h1>
+  <p class="b-masthead__desc">{{ len .Pages }} item{{ if ne (len .Pages) 1 }}s{{ end }} tagged with {{ .Title }}.</p>
+</header>
+
+<div class="b-feed">
+  {{- range .Pages.ByDate.Reverse -}}
+  <article class="b-post-row">
+    <div class="b-post-row__body">
+      <div class="b-post-row__meta">
+        <span class="b-badge b-badge--{{ .Params.postType | default "engineering" }}">{{ .Section }}</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+        <span>·</span>
+        <span>{{ .ReadingTime }} min read</span>
+      </div>
+      <h2 class="b-post-row__title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </h2>
+      <p class="b-post-row__desc">{{ .Description | default (.Summary | plainify | truncate 160) }}</p>
+    </div>
+  </article>
+  {{- end -}}
+</div>
+
+{{ partial "blog/shell-end.html" (dict "page" .) }}

@@ -1,0 +1,66 @@
+{{- $page := .page -}}
+{{- $p := $page.Params -}}
+
+<!-- Mobile / Utility App Variant -->
+<header class="p-hero p-hero--mobile">
+  <div class="p-hero__row">
+    <div class="p-hero__identity">
+      <div class="p-hero__icon">
+        {{ partial "projects/icon.html" (dict "page" $page "slug" .slug) }}
+      </div>
+      <div>
+        <div class="p-hero__badges">
+          <span class="b-badge b-badge--tutorial">Mobile App</span>
+          {{- range first 2 ($p.platforms | default slice) -}}
+          <span class="b-chip">{{ . }}</span>
+          {{- end -}}
+        </div>
+        <h1 class="p-hero__title">{{ $page.Title }}</h1>
+        <p class="p-hero__desc">{{ $page.Description }}</p>
+      </div>
+    </div>
+
+    {{- with $p.storeUrl -}}
+    <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="p-cta p-cta--mobile">
+      <span>{{ $p.storeLabel | default "Get on Google Play" }}</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+    {{- end -}}
+  </div>
+</header>
+
+{{ partial "projects/screenshots.html" (dict "page" $page "slug" .slug) }}
+
+<div class="p-detail-grid">
+  <div class="p-panel">
+    <div class="b-prose">
+      {{ $page.Content }}
+    </div>
+  </div>
+
+  <aside class="p-side">
+    <div class="p-side-card">
+      <h2 class="p-side-card__title">App Details</h2>
+      {{- with $p.platforms -}}
+      <div class="p-meta-group">
+        <p class="p-meta-label">Platforms</p>
+        <div class="b-chip-group">
+          {{- range . -}}
+          <span class="b-chip">{{ . }}</span>
+          {{- end -}}
+        </div>
+      </div>
+      {{- end -}}
+      {{- with $p.techStack -}}
+      <div class="p-meta-group">
+        <p class="p-meta-label">Highlights</p>
+        <div class="b-chip-group">
+          {{- range . -}}
+          <span class="b-chip">{{ . }}</span>
+          {{- end -}}
+        </div>
+      </div>
+      {{- end -}}
+    </div>
+  </aside>
+</div>

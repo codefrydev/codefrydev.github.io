@@ -1,0 +1,28 @@
+{{- $page := .page -}}
+{{- $slug := .slug -}}
+{{- $pType := $page.Params.projectType | default "mobile-app" -}}
+{{- $isPortrait := or (eq $pType "mobile-app") (eq $pType "game") -}}
+{{- $shots := slice -}}
+
+{{- range (seq 1 3) -}}
+  {{- $rel := printf "images/projects/%s/screenshot-%d.webp" $slug . -}}
+  {{- if fileExists (printf "static/%s" $rel) -}}
+    {{- $shots = $shots | append (printf "/%s" $rel) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if gt (len $shots) 0 -}}
+<section class="b-screenshots" aria-labelledby="screenshots-heading">
+  <h2 id="screenshots-heading" class="b-related__title" style="margin-bottom: 1rem;">Preview</h2>
+  <div class="b-screenshots__grid{{ if $isPortrait }} b-screenshots__grid--portrait{{ end }}">
+    {{- range $idx, $src := $shots -}}
+    <figure class="b-screenshots__item">
+      <img
+        src="{{ $src }}"
+        alt="{{ $page.Title }} preview {{ add $idx 1 }}"
+        decoding="async">
+    </figure>
+    {{- end -}}
+  </div>
+</section>
+{{- end -}}

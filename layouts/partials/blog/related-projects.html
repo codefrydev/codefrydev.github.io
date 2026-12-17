@@ -1,0 +1,37 @@
+{{- $page := .page -}}
+{{- $relatedSlugs := $page.Params.relatedProjects | default slice -}}
+
+{{- if gt (len $relatedSlugs) 0 -}}
+<section class="b-related" aria-labelledby="related-projects-heading">
+  <div class="b-related__head">
+    <h2 id="related-projects-heading" class="b-related__title">Featured Product{{ if gt (len $relatedSlugs) 1 }}s{{ end }}</h2>
+    <a href="{{ "/projects/" | relLangURL }}" class="b-chip">All Projects →</a>
+  </div>
+
+  <div class="b-related__grid">
+    {{- range $relatedSlugs -}}
+      {{- $slug := . -}}
+      {{- $proj := site.GetPage (printf "/projects/%s" $slug) -}}
+      {{- if $proj -}}
+      <a href="{{ $proj.RelPermalink }}" class="b-product-card">
+        <div class="b-product-card__icon">
+          {{- if fileExists (printf "static/images/projects/%s/icon.webp" $slug) -}}
+            <img src="/images/projects/{{ $slug }}/icon.webp" alt="{{ $proj.Title }} icon" width="56" height="56" decoding="async">
+          {{- else if and $proj.Params.icon (fileExists (printf "static/images/games/%s.svg" $proj.Params.icon)) -}}
+            <img src="/images/games/{{ $proj.Params.icon }}.svg" alt="{{ $proj.Title }} icon" width="44" height="44" decoding="async">
+          {{- else if and $proj.Params.icon (fileExists (printf "static/images/store/%s.svg" $proj.Params.icon)) -}}
+            <img src="/images/store/{{ $proj.Params.icon }}.svg" alt="{{ $proj.Title }} icon" width="44" height="44" decoding="async">
+          {{- else -}}
+            <span aria-hidden="true">📦</span>
+          {{- end -}}
+        </div>
+        <div>
+          <h3 class="b-product-card__name">{{ $proj.Title }}</h3>
+          <p class="b-product-card__desc">{{ $proj.Description }}</p>
+        </div>
+      </a>
+      {{- end -}}
+    {{- end -}}
+  </div>
+</section>
+{{- end -}}

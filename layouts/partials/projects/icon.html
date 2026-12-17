@@ -1,0 +1,15 @@
+{{- $page := .page -}}
+{{- $slug := .slug -}}
+{{- $size := .size | default "" -}}
+{{- $webpRel := printf "images/projects/%s/icon.webp" $slug -}}
+{{- $webpStatic := printf "static/%s" $webpRel -}}
+
+{{- if fileExists $webpStatic -}}
+  <img src="/{{ $webpRel }}" alt="{{ $page.Title }} icon" width="76" height="76" class="{{ $size }}" decoding="async">
+{{- else if and $page.Params.icon (fileExists (printf "static/images/games/%s.svg" $page.Params.icon)) -}}
+  <img src="/images/games/{{ $page.Params.icon }}.svg" alt="{{ $page.Title }} icon" width="64" height="64" class="{{ $size }}" decoding="async">
+{{- else if and $page.Params.icon (fileExists (printf "static/images/store/%s.svg" $page.Params.icon)) -}}
+  <img src="/images/store/{{ $page.Params.icon }}.svg" alt="{{ $page.Title }} icon" width="64" height="64" class="{{ $size }}" decoding="async">
+{{- else -}}
+  <span aria-hidden="true">📦</span>
+{{- end -}}

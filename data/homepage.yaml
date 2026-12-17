@@ -18,6 +18,12 @@ nav:
       - label: "Store"
         url: "/store/"
         icon: "shopping-bag"
+      - label: "Projects"
+        url: "/projects/"
+        icon: "squares-four"
+      - label: "Blog"
+        url: "/blog/"
+        icon: "article"
 
 why:
   title: "Why Choose CodeFryDev?"
@@ -174,6 +180,22 @@ pageBanners:
         imageTitle: "CFDDC"
         title: "CodeFryDev Developer Conference"
         description: "Year-by-year announcements from our project timeline. Pick an edition to explore."
+  projects:
+    autoplayMs: 6000
+    slides:
+      - image: "/images/hero/browse/browse-index-1.webp"
+        imageAlt: "CodeFryDev software products, apps, and games"
+        imageTitle: "CodeFryDev Projects"
+        title: "Projects & Products"
+        description: "Dedicated pages for our developer tools, desktop apps, mobile utilities, and games."
+  blog:
+    autoplayMs: 6000
+    slides:
+      - image: "/images/hero/page/press-1.webp"
+        imageAlt: "CodeFryDev engineering blog and product devlogs"
+        imageTitle: "CodeFryDev Blog"
+        title: "Engineering Blog & Devlogs"
+        description: "Architecture deep-dives, game devlogs, tutorials, and product release updates."
 
 browseIndex:
   autoplayMs: 6000

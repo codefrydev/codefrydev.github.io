@@ -1,0 +1,45 @@
+{{- $page := .page -}}
+
+<!-- Engineering Deep-Dive Variant -->
+<header class="b-article-header">
+  <div class="b-article-header__meta">
+    <span class="b-badge b-badge--engineering">Engineering</span>
+    <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "02 Jan 2006" }}</time>
+    <span>·</span>
+    <span>{{ $page.ReadingTime }} min read</span>
+  </div>
+
+  <h1 class="b-article-header__title">{{ $page.Title }}</h1>
+  {{- with $page.Description -}}
+  <p class="b-article-header__desc">{{ . }}</p>
+  {{- end -}}
+
+  {{- if or ($page.GetTerms "categories") ($page.GetTerms "tags") -}}
+  <div class="b-chip-group">
+    {{- range $page.GetTerms "categories" -}}
+    <a href="{{ .RelPermalink }}" class="b-chip">{{ .LinkTitle }}</a>
+    {{- end -}}
+    {{- range $page.GetTerms "tags" -}}
+    <a href="{{ .RelPermalink }}" class="b-chip">#{{ .LinkTitle }}</a>
+    {{- end -}}
+  </div>
+  {{- end -}}
+
+  {{ partial "blog/byline.html" (dict "page" $page) }}
+</header>
+
+<div class="b-article-grid">
+  <div>
+    {{ partial "blog/product-media.html" (dict "page" $page) }}
+    <div class="b-prose">
+      {{ $page.Content }}
+    </div>
+  </div>
+
+  {{- if $page.TableOfContents -}}
+  <aside class="b-toc" aria-label="Table of contents">
+    <h2 class="b-toc__title">On This Page</h2>
+    {{ $page.TableOfContents }}
+  </aside>
+  {{- end -}}
+</div>

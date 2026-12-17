@@ -55,12 +55,12 @@ categories:
         icon: cfd-blog
         iconAlt: "CFD blog icon"
         iconTitle: "CFD blog"
-        url: https://codefrydev.in/blog/
+        url: /blog/
         description: Updates, open-source projects, and engineering notes from CodeFryDev.
         date: "2026-06-18"
         phosphorIcon: article
         featured: true
-        external: true
+        external: false
         aliases: [blog, articles, updates, engineering, open source posts, seo, site audit]
       - name: SVG Engine
         icon: cfd-svgengine
@@ -851,12 +851,12 @@ categories:
         icon: cfd-blog
         iconAlt: "CFD blog icon"
         iconTitle: "CFD blog"
-        url: https://codefrydev.in/blog/
+        url: /blog/
         description: Updates, open-source projects, and engineering notes from CodeFryDev.
         date: "2026-06-18"
         phosphorIcon: article
         featured: true
-        external: true
+        external: false
         aliases: [blog, articles, updates, engineering, open source posts]
       - name: CFDDC
         icon: cfd-games
