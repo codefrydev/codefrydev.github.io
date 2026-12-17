@@ -267,16 +267,16 @@
   font-weight: 700;
   text-decoration: none;
   color: #ffffff;
-  background: #0284c7;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+  background: #0369a1;
+  box-shadow: 0 4px 14px rgba(3, 105, 161, 0.28);
   transition: transform 0.15s ease, opacity 0.15s ease;
   white-space: nowrap;
 }
 
 .p-cta:hover { transform: translateY(-1px); opacity: 0.95; }
 .p-cta--devtools { background: #4f46e5; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35); }
-.p-cta--game     { background: #d97706; box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3); }
-.p-cta--mobile   { background: #059669; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3); }
+.p-cta--game     { background: #b45309; box-shadow: 0 4px 14px rgba(180, 83, 9, 0.32); }
+.p-cta--mobile   { background: #047857; box-shadow: 0 4px 14px rgba(4, 120, 87, 0.32); }
 
 /* ---------- Sub-strips inside Heroes ---------- */
 .p-langs {
