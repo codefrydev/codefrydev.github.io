@@ -86,8 +86,38 @@
       h.appendChild(a);
     });
 
-    // 4. TOC Scrollspy
+    // 4. Mobile collapsible TOC + TOC Scrollspy
+    var tocBox = document.querySelector('.b-toc');
+    var tocToggle = document.querySelector('.b-toc__toggle');
+    if (tocBox && tocToggle) {
+      tocToggle.addEventListener('click', function () {
+        var open = tocBox.classList.toggle('is-open');
+        tocToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    // 5. Wrap wide Markdown tables for accessible horizontal scrolling on mobile
+    document.querySelectorAll('.b-prose table').forEach(function (table) {
+      if (table.parentElement && table.parentElement.classList.contains('b-table-wrap')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'b-table-wrap';
+      wrap.setAttribute('tabindex', '0');
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-label', 'Data table');
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+
     var tocLinks = [...document.querySelectorAll('.b-toc nav a')];
+    tocLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (tocBox && tocToggle && window.matchMedia('(max-width: 960px)').matches) {
+          tocBox.classList.remove('is-open');
+          tocToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
     var headings = tocLinks.map(function (l) {
       var id = decodeURIComponent((l.getAttribute('href') || '').replace(/^#/, ''));
       return { link: l, el: document.getElementById(id) };

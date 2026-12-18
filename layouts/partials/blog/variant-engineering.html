@@ -29,17 +29,23 @@
 </header>
 
 <div class="b-article-grid">
-  <div>
+  {{- if $page.TableOfContents -}}
+  <aside class="b-toc" aria-label="Table of contents">
+    <button type="button" class="b-toc__toggle" aria-expanded="false" aria-controls="b-toc-nav">
+      <span class="b-toc__title">On This Page</span>
+      <svg class="b-toc__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <h2 class="b-toc__title b-toc__heading">On This Page</h2>
+    <div id="b-toc-nav" class="b-toc__body">
+      {{ $page.TableOfContents }}
+    </div>
+  </aside>
+  {{- end -}}
+
+  <div class="b-article-main">
     {{ partial "blog/product-media.html" (dict "page" $page) }}
     <div class="b-prose">
       {{ $page.Content }}
     </div>
   </div>
-
-  {{- if $page.TableOfContents -}}
-  <aside class="b-toc" aria-label="Table of contents">
-    <h2 class="b-toc__title">On This Page</h2>
-    {{ $page.TableOfContents }}
-  </aside>
-  {{- end -}}
 </div>

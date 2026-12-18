@@ -29,11 +29,13 @@
       </a>
 
       <nav class="b-nav" aria-label="Blog navigation">
-        <a href="{{ "/blog/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "blog" }} is-active{{ end }}">Articles</a>
-        <a href="{{ "/projects/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "projects" }} is-active{{ end }}">Projects</a>
-        <a href="{{ "/categories/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "categories" }} is-active{{ end }}">Categories</a>
-        <a href="{{ "/tags/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "tags" }} is-active{{ end }}">Tags</a>
-        <a href="{{ "/" | relLangURL }}" class="b-nav__link">Main Site ↗</a>
+        <ul id="b-nav-menu" class="b-nav__list">
+          <li><a href="{{ "/blog/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "blog" }} is-active{{ end }}"{{ if eq $navActive "blog" }} aria-current="page"{{ end }}>Articles</a></li>
+          <li><a href="{{ "/projects/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "projects" }} is-active{{ end }}"{{ if eq $navActive "projects" }} aria-current="page"{{ end }}>Projects</a></li>
+          <li><a href="{{ "/categories/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "categories" }} is-active{{ end }}"{{ if eq $navActive "categories" }} aria-current="page"{{ end }}>Categories</a></li>
+          <li><a href="{{ "/tags/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "tags" }} is-active{{ end }}"{{ if eq $navActive "tags" }} aria-current="page"{{ end }}>Tags</a></li>
+          <li><a href="{{ "/" | relLangURL }}" class="b-nav__link">Main Site ↗</a></li>
+        </ul>
       </nav>
 
       <div class="b-header__actions">
@@ -42,6 +44,17 @@
         </button>
         <button type="button" id="blog-theme-toggle" class="b-icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button
+          type="button"
+          id="blog-nav-toggle"
+          class="b-icon-btn b-nav-toggle"
+          popovertarget="b-nav-menu"
+          popovertargetaction="toggle"
+          aria-controls="b-nav-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
     </div>
