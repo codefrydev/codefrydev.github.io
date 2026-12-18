@@ -26,11 +26,11 @@
             type="button"
             id="footer-random-theme-btn"
             class="footer-random-theme-btn inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 shadow-sm transition-colors hover:border-slate-400 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
-            aria-label="Random Theme"
-            title="Random Theme"
+            aria-label="Generate Random Palette"
+            title="Generate Random Palette"
           >
-            <span class="text-sm leading-none" aria-hidden="true">🎲</span>
-            <span>Random Theme</span>
+            {{ partial "icon.html" (dict "name" "palette" "weight" "duotone" "class" "w-3.5 h-3.5 text-sky-600 dark:text-sky-400") }}
+            <span>Random Palette</span>
           </button>
         </div>
       </div>
@@ -44,9 +44,9 @@
         </summary>
         <ul class="site-footer__links">
           <li><a href="{{ "/games/" | relLangURL }}">{{ i18n "footer_games" }}</a></li>
-          <li><a href="{{ "/ai/" | relLangURL }}">{{ i18n "footer_ai" }}</a></li>
           <li><a href="{{ "/designlab/" | relLangURL }}">{{ i18n "footer_design" }}</a></li>
           <li><a href="{{ "/store/" | relLangURL }}">{{ i18n "footer_store" }}</a></li>
+          <li><a href="{{ "/projects/" | relLangURL }}">{{ i18n "nav_projects" | default "Projects" }}</a></li>
           <li><a href="{{ "/browse/" | relLangURL }}">{{ i18n "footer_all_categories" }}</a></li>
         </ul>
       </details>
@@ -109,9 +109,9 @@
       if (loading) return;
       loading = true;
       var origHTML = btn.innerHTML;
-      btn.innerHTML = '<span class="text-sm leading-none inline-block animate-spin" aria-hidden="true">🎲</span><span>Loading...</span>';
+      btn.innerHTML = '<span class="inline-block w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" aria-hidden="true"></span><span>Loading...</span>';
       var script = document.createElement('script');
-      script.src = '/js/random-theme.min.js';
+      script.src = '{{ partialCached "asset-url.html" "/js/random-theme.min.js" "/js/random-theme.min.js" }}';
       script.async = true;
       script.onload = function () {
         loading = false;

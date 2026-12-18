@@ -15,7 +15,7 @@
 {{- end -}}
 {{- $autoplay := $browseIndex.autoplayMs | default 6000 -}}
 {{- $searchPlaceholder := $browseIndex.searchPlaceholder | default "Search tools, games, AI apps…" -}}
-{{- $page.Scratch.Set "breadcrumbLabel" ($page.Title | default "Browse") -}}
+{{- $page.Scratch.Set "breadcrumbsAtTop" true -}}
 {{- $page.Scratch.Set "loadHeroCarousel" true -}}
 
 {{ partial "home/hero-carousel.html" (dict
@@ -29,33 +29,28 @@
   "searchSize" "md"
 ) }}
 
-<section class="browse-index pt-8 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full" aria-labelledby="browse-index-heading">
+<section class="browse-index pt-6 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full" aria-labelledby="browse-index-heading">
+  <div class="mb-6">
+    {{ partial "home/breadcrumbs.html" (dict "page" $page "label" ($page.Title | default "Browse")) }}
+  </div>
+
   <!-- Interactive View Controls Toolbar -->
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 pb-4 border-b border-gray-200/80 dark:border-slate-800">
     <div class="flex flex-wrap items-center gap-3">
       <div class="browse-view-switch" role="tablist" aria-label="Browse view mode">
         <button type="button" class="browse-view-btn is-active" data-browse-view="cats" role="tab" aria-selected="true">
-          <span>📂</span>
+          {{ partial "icon.html" (dict "name" "squares-four" "weight" "duotone" "class" "w-3.5 h-3.5") }}
           <span>Categories</span>
         </button>
         <button type="button" class="browse-view-btn" data-browse-view="all" role="tab" aria-selected="false">
-          <span>⚡</span>
+          {{ partial "icon.html" (dict "name" "list-numbers" "weight" "fill" "class" "w-3.5 h-3.5") }}
           <span>All Tools Directory</span>
         </button>
       </div>
-      <button type="button" data-cfd-lucky-btn class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-sky-800 dark:text-sky-200 bg-white/90 dark:bg-slate-800/90 border border-sky-200/90 dark:border-slate-700 shadow-sm hover:shadow hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer" title="Discover a random tool or game">
-        <span aria-hidden="true">🎲</span>
-        <span>Surprise Me</span>
-      </button>
     </div>
-    <div class="browse-index__meta flex flex-wrap items-center gap-2 m-0">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 shadow-sm">
-        <span aria-hidden="true">⊞</span> {{ $catCount }} categories
-      </span>
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 shadow-sm">
-        <span aria-hidden="true">🖥️</span> {{ $totalTools }}+ tools & apps
-      </span>
-    </div>
+    <p class="text-xs font-medium text-slate-500 dark:text-slate-400 m-0">
+      {{ $catCount }} categories · {{ $totalTools }}+ tools &amp; apps
+    </p>
   </div>
 
   <!-- PANEL 1: Categories & Hubs View (Default) -->
@@ -73,25 +68,31 @@
         <a href="{{ "/games/" | relLangURL }}" class="browse-hub-feature-card group">
           <div class="browse-hub-feature-card__img-wrap">
             <img src="/images/hero/browse/games-fun-1.webp" alt="Games on CodeFryDev" width="400" height="225" class="browse-hub-feature-card__img" loading="lazy">
-            <span class="browse-hub-feature-card__badge">🎮 Arcade & Play</span>
+            <span class="browse-hub-feature-card__badge">
+              {{ partial "icon.html" (dict "name" "game-controller" "weight" "duotone" "class" "w-3.5 h-3.5 text-sky-600 dark:text-sky-400") }}
+              <span>Arcade &amp; Play</span>
+            </span>
           </div>
           <div class="browse-hub-feature-card__body">
             <h3 class="browse-hub-feature-card__title">Games Hub</h3>
-            <p class="browse-hub-feature-card__desc">Wordle, Snake, Chain Reaction Online & Chess—play instantly in your browser.</p>
+            <p class="browse-hub-feature-card__desc">Wordle, Snake, Chain Reaction Online &amp; Chess—play instantly in your browser.</p>
             <span class="browse-hub-feature-card__cta">Play games <span>→</span></span>
           </div>
         </a>
 
-        <!-- Hub 2: AI Tools -->
-        <a href="{{ "/ai/" | relLangURL }}" class="browse-hub-feature-card group">
+        <!-- Hub 2: Projects -->
+        <a href="{{ "/projects/" | relLangURL }}" class="browse-hub-feature-card group">
           <div class="browse-hub-feature-card__img-wrap">
-            <img src="/images/hero/hub/ai-hub-1.webp" alt="AI Tools on CodeFryDev" width="400" height="225" class="browse-hub-feature-card__img" loading="lazy">
-            <span class="browse-hub-feature-card__badge">🤖 AI Utilities</span>
+            <img src="/images/hero/slide-2.webp" alt="CodeFryDev Projects Showcase" width="400" height="225" class="browse-hub-feature-card__img" loading="lazy">
+            <span class="browse-hub-feature-card__badge">
+              {{ partial "icon.html" (dict "name" "squares-four" "weight" "duotone" "class" "w-3.5 h-3.5 text-sky-600 dark:text-sky-400") }}
+              <span>Products &amp; Builds</span>
+            </span>
           </div>
           <div class="browse-hub-feature-card__body">
-            <h3 class="browse-hub-feature-card__title">AI Tools Hub</h3>
-            <p class="browse-hub-feature-card__desc">Meme generators, site summarizers, and AI helpers with zero signup required.</p>
-            <span class="browse-hub-feature-card__cta">Explore AI tools <span>→</span></span>
+            <h3 class="browse-hub-feature-card__title">Projects</h3>
+            <p class="browse-hub-feature-card__desc">Desktop workspaces, open-source packages, and released Android &amp; Windows apps.</p>
+            <span class="browse-hub-feature-card__cta">View projects <span>→</span></span>
           </div>
         </a>
 
@@ -99,7 +100,10 @@
         <a href="{{ "/designlab/" | relLangURL }}" class="browse-hub-feature-card group">
           <div class="browse-hub-feature-card__img-wrap">
             <img src="/images/hero/hub/designlab-hub-1.webp" alt="Design Lab on CodeFryDev" width="400" height="225" class="browse-hub-feature-card__img" loading="lazy">
-            <span class="browse-hub-feature-card__badge">🎨 Creative Lab</span>
+            <span class="browse-hub-feature-card__badge">
+              {{ partial "icon.html" (dict "name" "palette" "weight" "duotone" "class" "w-3.5 h-3.5 text-sky-600 dark:text-sky-400") }}
+              <span>Creative Lab</span>
+            </span>
           </div>
           <div class="browse-hub-feature-card__body">
             <h3 class="browse-hub-feature-card__title">Design Lab</h3>
@@ -111,13 +115,16 @@
         <!-- Hub 4: Store -->
         <a href="{{ "/store/" | relLangURL }}" class="browse-hub-feature-card group">
           <div class="browse-hub-feature-card__img-wrap">
-            <img src="/images/hero/hub/store-hub-1.webp" alt="Mobile Store on CodeFryDev" width="400" height="225" class="browse-hub-feature-card__img" loading="lazy">
-            <span class="browse-hub-feature-card__badge">🛍️ Google Play</span>
+            <img src="/images/hero/hub/store-hub-1.webp" alt="Mobile & Desktop Store on CodeFryDev" width="400" height="225" class="browse-hub-feature-card__img" loading="lazy">
+            <span class="browse-hub-feature-card__badge">
+              {{ partial "icon.html" (dict "name" "shopping-bag" "weight" "duotone" "class" "w-3.5 h-3.5 text-sky-600 dark:text-sky-400") }}
+              <span>App Store</span>
+            </span>
           </div>
           <div class="browse-hub-feature-card__body">
             <h3 class="browse-hub-feature-card__title">App Store</h3>
-            <p class="browse-hub-feature-card__desc">Free Android mobile apps for productivity, games, and everyday utilities.</p>
-            <span class="browse-hub-feature-card__cta">View mobile apps <span>→</span></span>
+            <p class="browse-hub-feature-card__desc">Free Android and Windows apps for productivity, games, and utilities.</p>
+            <span class="browse-hub-feature-card__cta">View apps <span>→</span></span>
           </div>
         </a>
       </div>
@@ -147,15 +154,13 @@
             {{- end -}}
           {{- end -}}
         {{- end -}}
-        {{- $catEmoji := index $iconEmoji (.phosphorIcon | default "squares-four") | default "•" -}}
+        {{- $catIcon := .phosphorIcon | default "squares-four" -}}
         <li role="listitem">
           <a href="{{ $url | relLangURL }}" class="browse-category-card group no-underline" data-cfd-cta="browse_card_{{ $slug }}">
-            {{- with $cardImage -}}
-            <span class="browse-category-card__accent" style="background-image: url('{{ . }}');" aria-hidden="true"></span>
-            {{- end -}}
+            <span class="browse-category-card__accent" aria-hidden="true"></span>
             <span class="browse-category-card__body">
               <span class="browse-category-card__top">
-                <span class="browse-category-card__icon" aria-hidden="true">{{ $catEmoji }}</span>
+                <span class="browse-category-card__icon" aria-hidden="true">{{ partial "icon.html" (dict "name" $catIcon "weight" "duotone" "class" "w-6 h-6") }}</span>
                 <span class="browse-category-card__heading">
                   <span class="browse-category-card__name">{{ .name }}</span>
                   <span class="browse-category-card__subtitle">{{ .subtitle }}</span>
@@ -174,7 +179,7 @@
               <!-- Highlights preview chips -->
               <span class="flex flex-wrap items-center gap-1.5 pt-1" aria-hidden="true">
                 {{- range $topItems -}}
-                <span class="inline-flex items-center text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/60 px-2 py-0.5 rounded-md">
+                <span class="browse-category-card__chip inline-flex items-center text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/60 px-2 py-0.5 rounded-md">
                   {{ .name }}
                 </span>
                 {{- end -}}
@@ -201,26 +206,26 @@
     <div class="bg-white dark:bg-slate-800/90 rounded-2xl border border-gray-200/90 dark:border-slate-700 p-4 sm:p-5 mb-8 shadow-sm">
       <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         <div class="relative flex-1 max-w-md">
-          <svg class="absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 z-10 h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           <input
             type="search"
             id="browse-live-search"
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-600 text-sm bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-600 text-base sm:text-sm bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand"
             placeholder="Type tool name, alias or keyword..."
             autocomplete="off"
             aria-label="Filter all tools"
           >
         </div>
-        <div class="flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center justify-between gap-3 shrink-0 flex-wrap">
           <div class="cfd-filters flex flex-wrap items-center gap-1.5" data-cfd-filters data-cfd-target="#browse-all-tools-grid" data-cfd-count="#browse-all-tools-count">
             <button type="button" class="cfd-filter-pill is-active" data-cfd-filter="all">All</button>
-            <button type="button" class="cfd-filter-pill" data-cfd-filter="favorites">⭐ Saved</button>
+            <button type="button" class="cfd-filter-pill" data-cfd-filter="favorites">Saved</button>
             <button type="button" class="cfd-filter-pill" data-cfd-filter="game">Games</button>
             <button type="button" class="cfd-filter-pill" data-cfd-filter="ai">AI</button>
             <button type="button" class="cfd-filter-pill" data-cfd-filter="svg">Design</button>
             <button type="button" class="cfd-filter-pill" data-cfd-filter="online">Online</button>
           </div>
-          <span id="browse-all-tools-count" class="text-xs font-semibold text-slate-500 bg-slate-100 dark:bg-slate-700 px-3 py-1 rounded-full whitespace-nowrap">
+          <span id="browse-all-tools-count" class="text-xs font-semibold text-slate-500 whitespace-nowrap">
             {{ $totalTools }} tools
           </span>
         </div>
@@ -229,7 +234,7 @@
 
     <!-- Empty State for Live Search -->
     <div id="browse-empty-state" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-800/60 rounded-2xl border border-gray-200/80 dark:border-slate-700/80 my-6" hidden>
-      <div class="text-4xl mb-3">🔍</div>
+      <div class="flex justify-center mb-3" aria-hidden="true">{{ partial "icon.html" (dict "name" "magnifying-glass" "weight" "duotone" "class" "w-10 h-10 text-slate-300") }}</div>
       <h3 class="text-base font-bold text-slate-800 dark:text-white mb-1">No matching tools found</h3>
       <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-4">Try checking your spelling or clearing the current filter.</p>
       <button type="button" id="browse-clear-search-btn" class="px-4 py-2 text-xs font-semibold text-brand bg-brand/10 hover:bg-brand/20 rounded-xl transition-colors cursor-pointer">

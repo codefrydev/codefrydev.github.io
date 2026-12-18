@@ -217,7 +217,7 @@ categories:
     url: "/QrCode/"
     description: ब्राउज़र में QR कोड उत्पन्न करें और स्कैन करें।
     date: '2026-07-18'
-    phosphorIcon: qr-code
+    phosphorIcon: grid-four
     featured: false
     external: false
     aliases:
@@ -413,7 +413,7 @@ categories:
     url: /littlesvg/
     description: इन-ब्राउज़र SVG से इमेज स्टूडियो और बैच कन्वर्टर — 100% प्राइवेसी के साथ वेक्टर SVG को हाई-रिज़ॉल्यूशन PNG, JPEG और WebP में बदलें।
     date: '2026-10-04'
-    phosphorIcon: file-svg
+    phosphorIcon: pen-nib
     featured: true
     external: false
     aliases:
@@ -491,7 +491,7 @@ categories:
     url: /DontQuit/
     description: एक सरल प्रेरक साइट जो आपको कभी हार न मानने की याद दिलाती है।
     date: '2026-08-08'
-    phosphorIcon: fire
+    phosphorIcon: sparkle
     featured: true
     external: false
     aliases: [motivation, dont quit, inspire, never give up]
@@ -500,7 +500,7 @@ categories:
     url: /NirmaanAdvert/
     description: मजदूरों, सामग्रियों और वित्त को ट्रैक करने के लिए एक व्यापक निर्माण और साइट प्रबंधन एप्लिकेशन।
     date: '2026-08-09'
-    phosphorIcon: building
+    phosphorIcon: wrench
     featured: true
     external: false
     aliases: [construction, management, builder, site, contractors]
@@ -509,7 +509,7 @@ categories:
     url: /BetterUnderstandClients/
     description: एआई चैट, लाइव स्पीच-टू-टेक्स्ट और नोट्स के लिए एक छोटा डेस्कटॉप ओवरले।
     date: '2026-08-08'
-    phosphorIcon: picture-in-picture
+    phosphorIcon: monitor
     featured: true
     external: false
     aliases: [ai chat, desktop overlay, speech to text, notes]
@@ -562,7 +562,7 @@ categories:
     url: "/SEO/"
     description: सेल्फ-होस्टेड तकनीकी SEO क्रॉल और ऑडिट — Lighthouse, एक्सेसिबिलिटी जाँच, और डेवलपर के लिए actionable रिपोर्ट।
     date: '2026-06-21'
-    phosphorIcon: magnifying-glass
+    phosphorIcon: gauge
     featured: true
     external: false
     aliases:
@@ -603,7 +603,7 @@ categories:
     url: "/ColoringImageUsingCss/"
     description: img टैग से लोड SVG आइकन को रंग बदलने के लिए CSS फ़िल्टर मान जनरेट करें।
     date: '2026-05-29'
-    phosphorIcon: drop-half-bottom
+    phosphorIcon: palette
     featured: true
     external: false
     aliases:
@@ -1079,7 +1079,7 @@ categories:
     url: "/Snake/"
     description: क्लासिक Snake गेम — खाएँ, बढ़ें और दीवारों से बचें।
     date: '2024-06-08'
-    phosphorIcon: snake
+    phosphorIcon: game-controller
     featured: false
     external: false
     aliases:

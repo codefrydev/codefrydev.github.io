@@ -66,9 +66,27 @@
       </div>
     </div>
 
-    <div class="b-featured__media">
-      {{- if and $fProjSlug (fileExists (printf "static/images/projects/%s/screenshot-1.webp" $fProjSlug)) -}}
-        <img src="/images/projects/{{ $fProjSlug }}/screenshot-1.webp" alt="{{ .Title }}" class="is-shot" loading="eager" decoding="async">
+    {{- $fIsPortrait := false -}}
+    {{- if $fProj -}}
+      {{- $fpType := $fProj.Params.projectType | default "" -}}
+      {{- $fIsPortrait = or (eq $fpType "mobile-app") (eq $fpType "game") -}}
+    {{- end -}}
+    {{- $fShots := slice -}}
+    {{- if $fProjSlug -}}
+      {{- range (seq 1 3) -}}
+        {{- $rel := printf "images/projects/%s/screenshot-%d.webp" $fProjSlug . -}}
+        {{- if fileExists (printf "static/%s" $rel) -}}
+          {{- $fShots = $fShots | append (printf "/%s" $rel) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    <div class="b-featured__media{{ if and $fIsPortrait (gt (len $fShots) 1) }} b-featured__media--gallery{{ end }}">
+      {{- if and $fIsPortrait (gt (len $fShots) 1) -}}
+        {{- range $idx, $src := $fShots -}}
+        <img src="{{ $src }}" alt="{{ $.Title }} preview {{ add $idx 1 }}" class="is-portrait-shot" loading="eager" decoding="async">
+        {{- end -}}
+      {{- else if gt (len $fShots) 0 -}}
+        <img src="{{ index $fShots 0 }}" alt="{{ .Title }}" class="is-shot" loading="eager" decoding="async">
       {{- else if and $fProjSlug (fileExists (printf "static/images/projects/%s/icon.webp" $fProjSlug)) -}}
         <img src="/images/projects/{{ $fProjSlug }}/icon.webp" alt="{{ .Title }}" class="is-icon" loading="eager" decoding="async">
       {{- else if and $fProj $fProj.Params.icon (fileExists (printf "static/images/games/%s.svg" $fProj.Params.icon)) -}}

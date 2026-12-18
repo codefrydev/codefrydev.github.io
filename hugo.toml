@@ -38,8 +38,8 @@ enableMissingTranslationPlaceholders = false
   name = "CodeFryDev"
 
 [params]
-  description = "This is a platform where we learn, work on experimental projects, play games, come up with innovative ideas, and build many more..."
-  footer_tagline = "This is a platform where we learn, work on experimental projects, play games, come up with innovative ideas, and build many more..."
+  description = "Free browser tools, developer utilities, classic games, design generators, and AI apps with no signup required."
+  footer_tagline = "Free browser utilities, developer playgrounds, indie games, and design tools built to open fast."
   logo = "favicon-32x32.png"
   copyright = "codefrydev.in"
   paginate = 10
@@ -78,8 +78,8 @@ enableMissingTranslationPlaceholders = false
     weight = 1
     contentDir = "content"
     [languages.en.params]
-      description = "This is a platform where we learn, work on experimental projects, play games, come up with innovative ideas, and build many more..."
-      footer_tagline = "This is a platform where we learn, work on experimental projects, play games, come up with innovative ideas, and build many more..."
+      description = "Free browser tools, developer utilities, classic games, design generators, and AI apps with no signup required."
+      footer_tagline = "Free browser utilities, developer playgrounds, indie games, and design tools built to open fast."
 
   [languages.ja]
     locale = "ja-JP"

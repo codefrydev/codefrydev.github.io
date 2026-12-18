@@ -46,7 +46,7 @@
     var autoplayMs = prefersReducedMotion
       ? 0
       : Number(heroSection.getAttribute('data-hero-autoplay')) || 6000;
-    var fadeMs = prefersReducedMotion ? 0 : 500;
+    var fadeMs = prefersReducedMotion ? 0 : 120;
 
     function slideImageAlt(slide) {
       return (slide && (slide.imageAlt || slide.title)) || '';
@@ -56,7 +56,9 @@
       if (!layerEl || !slide || !slide.image) return;
       var img = layerEl.querySelector('img');
       if (img) {
-        img.src = slide.image;
+        if (img.getAttribute('src') !== slide.image) {
+          img.setAttribute('src', slide.image);
+        }
         img.alt = slideImageAlt(slide);
         if (slide.imageTitle) {
           img.title = slide.imageTitle;

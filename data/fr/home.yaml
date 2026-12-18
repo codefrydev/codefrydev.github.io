@@ -217,7 +217,7 @@ categories:
     url: "/QrCode/"
     description: Générez et scannez des codes QR pour un accès rapide aux informations.
     date: '2026-07-18'
-    phosphorIcon: qr-code
+    phosphorIcon: grid-four
     featured: false
     external: false
     aliases:
@@ -413,7 +413,7 @@ categories:
     url: /littlesvg/
     description: Studio et convertisseur par lots SVG vers image dans le navigateur — convertissez, stylisez et exportez des SVG vectoriels en PNG, JPEG et WebP avec une confidentialité totale.
     date: '2026-10-04'
-    phosphorIcon: file-svg
+    phosphorIcon: pen-nib
     featured: true
     external: false
     aliases:
@@ -491,7 +491,7 @@ categories:
     url: /DontQuit/
     description: Un site de motivation simple qui vous rappelle de ne jamais abandonner.
     date: '2026-08-08'
-    phosphorIcon: fire
+    phosphorIcon: sparkle
     featured: true
     external: false
     aliases: [motivation, dont quit, inspire, never give up]
@@ -500,7 +500,7 @@ categories:
     url: /NirmaanAdvert/
     description: Une application complète de gestion de construction et de chantier pour suivre les travailleurs, les matériaux et les finances.
     date: '2026-08-09'
-    phosphorIcon: building
+    phosphorIcon: wrench
     featured: true
     external: false
     aliases: [construction, management, builder, site, contractors]
@@ -509,7 +509,7 @@ categories:
     url: /BetterUnderstandClients/
     description: Petite superposition de bureau pour chat IA, synthèse vocale et notes.
     date: '2026-08-08'
-    phosphorIcon: picture-in-picture
+    phosphorIcon: monitor
     featured: true
     external: false
     aliases: [ai chat, desktop overlay, speech to text, notes]
@@ -562,7 +562,7 @@ categories:
     url: "/SEO/"
     description: Crawl et audit SEO technique auto-hébergé — Lighthouse, accessibilité et rapports actionnables pour les développeurs.
     date: '2026-06-21'
-    phosphorIcon: magnifying-glass
+    phosphorIcon: gauge
     featured: true
     external: false
     aliases:
@@ -603,7 +603,7 @@ categories:
     url: "/ColoringImageUsingCss/"
     description: Générez des valeurs de filtre CSS pour recolorer des icônes SVG chargées via des balises img.
     date: '2026-05-29'
-    phosphorIcon: drop-half-bottom
+    phosphorIcon: palette
     featured: true
     external: false
     aliases:
@@ -1080,7 +1080,7 @@ categories:
     url: "/Snake/"
     description: Jeu Snake classique — mangez, grandissez et évitez les murs.
     date: '2024-06-08'
-    phosphorIcon: snake
+    phosphorIcon: game-controller
     featured: false
     external: false
     aliases:

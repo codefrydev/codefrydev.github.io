@@ -2,12 +2,13 @@
 {{ partial "home/hub-page.html" (dict
   "page" .
   "title" "Store"
-  "subtitle" "Mobile apps on Google Play"
+  "subtitle" "Free Android & Windows apps on Google Play and Microsoft Store"
   "items" $data.store.data
   "iconDir" "store"
   "defaultPhosphorIcon" "device-mobile"
   "searchID" "store"
-  "searchPlaceholder" "Search mobile apps and downloads..."
+  "searchPlaceholder" "Search mobile & desktop apps..."
+  "countLabel" "apps"
   "navActive" "store"
   "banner" (index $data.homepage.hubBanners "store" | default dict)
 ) }}

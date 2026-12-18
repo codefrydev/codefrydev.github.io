@@ -8,4 +8,4 @@ keywords: ["free AI tools", "AI meme generator", "website summarizer", "AI gener
 
 Use our free AI-powered tools for memes, summaries, social content, visual notes, and more—no signup required.
 
-Our free AI tools include an AI meme generator, website summarizer, and social media helpers. All run in your browser with no account needed. Pick a tool below to get started.
+Our free AI tools include an AI meme generator, website summarizer, and social media helpers. All run in your browser with no account needed.

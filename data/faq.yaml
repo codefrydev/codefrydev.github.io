@@ -1,20 +1,16 @@
 categories:
   - id: getting-started
     label: Getting started
-    icon: "🚀"
   - id: using-tools
     label: Using our tools
-    icon: "🛠️"
   - id: privacy-support
     label: Privacy & support
-    icon: "🔒"
   - id: community
     label: Community & learning
-    icon: "🤝"
 
 faqs:
   - question: "What is CodeFryDev?"
-    answer: "This is a platform where we learn, work on experimental projects, play games, come up with innovative ideas, and build many more... We offer free tools, games, and AI apps in your browser—no signup required."
+    answer: "CodeFryDev is an independent collection of free browser utilities, developer playgrounds, classic games, design generators, and AI helpers with no signup required."
     category: getting-started
 
   - question: "What types of tools does CodeFryDev offer?"

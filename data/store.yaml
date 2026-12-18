@@ -1,75 +1,83 @@
 data:
   - name: Office Circus
-    icon: cfd-officecircus
+    icon: /images/projects/office-circus/icon.webp
+    imageRounded: true
     url: https://play.google.com/store/apps/details?id=com.codefrydev.officecircus
-    description: Dodge synergy meetings, chug coffee, and rocket-fart your way past the boss! Android game on Google Play.
+    description: Dodge synergy meetings, chug coffee, and rocket-fart your way past the boss. Android game on Google Play.
     date: "2026-11-04"
     phosphorIcon: game-controller
     featured: true
     external: true
-    aliases: [office circus, arcade, casual game, android game, google play, boss]
+    aliases: [office circus, arcade, casual game, android, android game, google play, boss]
   - name: FrySharp
-    icon: cfd-frysharp
+    icon: /images/projects/frysharp/icon.webp
+    imageRounded: true
     url: https://apps.microsoft.com/detail/9mx55lk7c843?hl=en-US&gl=IN
-    description: Modern C# development workspace and interactive notebooks, similar to Jupyter and LINQPad, with multi-language support (C#, Python, C++, Rust, Go, JS, Java, SQL). Available on Microsoft Store.
+    description: Modern C# development workspace and interactive notebooks with multi-language support (C#, Python, C++, Rust, Go, JS, Java, SQL) on Microsoft Store.
     date: "2026-09-21"
     phosphorIcon: code
     featured: true
     external: true
-    aliases: [frysharp, csharp, c#, notebook, jupyter, linqpad, code studio, roslyn, script automation, python, rust, go, javascript, java, sql, microsoft store, windows app, desktop app]
+    aliases: [frysharp, csharp, c#, notebook, jupyter, linqpad, code studio, roslyn, script automation, python, rust, go, javascript, java, sql, microsoft store, windows, windows app, desktop app]
   - name: Water Reminder
-    icon: cfd-waterreminder
+    icon: /images/projects/water-reminder/icon.webp
+    imageRounded: true
     url: https://play.google.com/store/apps/details?id=com.codefrydev.waterreminder
-    description: Stay hydrated—Android app on Google Play.
+    description: Stay hydrated with scheduled drink reminders on Google Play.
     date: "2025-01-01"
     phosphorIcon: drop
     featured: true
     external: true
-    aliases: [hydration, android app, drink water, reminder]
-  - name: abintudyog
-    icon: cfd-abint
+    aliases: [hydration, android, android app, drink water, reminder]
+  - name: AbintUdyog
+    icon: /images/projects/abintudyog/icon.webp
+    imageRounded: true
     url: https://play.google.com/store/apps/details?id=com.priyadarshi.abhijeet.abintudyog
-    description: Educational Android app on Google Play.
+    description: Educational Android learning app on Google Play.
     date: "2025-02-02"
     phosphorIcon: student
     featured: true
     external: true
-    aliases: [education app, learning, android, study]
-  - name: Tiny fish
-    icon: cfd-tinyfish
+    aliases: [education app, learning, android, android app, study]
+  - name: Tiny Fish
+    icon: /images/projects/tiny-fish/icon.webp
+    imageRounded: true
     url: https://play.google.com/store/apps/details?id=in.codefrydev.developer.abhijeet.tinyfish
-    description: Casual fish game—Android app on Google Play.
+    description: Casual fish arcade game on Google Play.
     date: "2025-03-03"
     phosphorIcon: fish
     featured: true
     external: true
-    aliases: [fish game, casual game, android, aquarium]
-  - name: Galactic gunner
-    icon: cfd-galacticgunner
+    aliases: [fish game, casual game, android, android app, aquarium]
+  - name: Galactic Gunner
+    icon: /images/projects/galactic-gunner/icon.webp
+    imageRounded: true
     url: https://play.google.com/store/apps/details?id=org.codefrydev.developer.abhijeet.galacticgunner
-    description: Space shooter—Android app on Google Play.
+    description: Arcade space shooter on Google Play.
     date: "2025-04-04"
     phosphorIcon: rocket
     featured: true
     external: true
-    aliases: [space shooter, arcade, android game, galactic]
+    aliases: [space shooter, arcade, android, android game, galactic]
   - name: NirmaanAdvert
-    icon: cfd-nirmaan
+    icon: /images/projects/nirmaan-advert/icon.webp
+    imageRounded: true
     url: https://apps.microsoft.com/detail/9nzr99j6hxz7
-    description: Construction and site management app—available on Microsoft Store.
+    description: Construction and site management app on Microsoft Store.
     date: "2026-08-11"
-    phosphorIcon: toolbox
+    phosphorIcon: wrench
     featured: true
     external: true
-    aliases: [construction, management, microsoft store, windows app]
+    aliases: [construction, management, microsoft store, windows, windows app]
   - name: FryPDF
-    icon: cfd-frypdf
+    icon: /images/projects/frypdf/icon.webp
+    imageRounded: true
     url: https://apps.microsoft.com/store/detail/9P5GW2Q81B33?cid=DevShareMCLPCS
-    description: Desktop PDF creator and editor studio—available on Microsoft Store (early development stage).
+    description: Desktop PDF creator and editor studio on Microsoft Store (early preview).
     date: "2026-08-31"
     phosphorIcon: files
     featured: true
     external: true
-    aliases: [pdf editor, pdf studio, microsoft store, windows app, desktop app, avalonia]
+    aliases: [pdf editor, pdf studio, microsoft store, windows, windows app, desktop app, avalonia]
 
 

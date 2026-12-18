@@ -136,13 +136,13 @@
 - id: search_close
   translation: "close"
 - id: search_chip_games
-  translation: "🎮 Games"
+  translation: "Games"
 - id: search_chip_ai
-  translation: "🤖 AI Tools"
+  translation: "AI Tools"
 - id: search_chip_design
-  translation: "🎨 Design Lab"
+  translation: "Design Lab"
 - id: search_chip_browse
-  translation: "⊞ Browse"
+  translation: "Browse"
 - id: search_remote_blog
   translation: "CFD blog"
 - id: search_remote_updates

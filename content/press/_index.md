@@ -9,7 +9,7 @@ keywords: ["CodeFryDev press", "media kit", "press kit", "logo", "contact"]
 
 ## Boilerplate
 
-**CodeFryDev** — *This is a platform where we learn, work on experimental projects, play games, come up with innovative ideas, and build many more...*
+**CodeFryDev** — *An independent lab building free browser utilities, indie games, design resources, and AI tools.*
 
 We offer free online tools, games, and AI apps—no signup required. CodeFryDev has been building and shipping in the browser since 2024, with a growing collection of utilities, games, AI helpers, and design lab resources.
 

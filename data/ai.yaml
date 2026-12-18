@@ -26,7 +26,7 @@ data:
     featured: true
     external: true
     aliases: [visual notes, idea board, notes ai, brainstorming]
-  - name: Aqua tracker AI
+  - name: Aqua Tracker AI
     icon: cfd-water
     url: https://aquatrack.codefrydev.in/
     description: Track water intake with AI reminders and insights.
@@ -45,7 +45,6 @@ data:
     external: true
     aliases: [summarize, tldr, article, webpage]
   - name: Profile AI
-    icon: cfd-chat
     url: /ProfiledAi/
     description: Build and refine professional profiles with AI.
     date: "2025-06-21"

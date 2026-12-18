@@ -25,10 +25,21 @@
   --p-mobile-border: rgba(52, 211, 153, 0.28);
 }
 
+[data-theme="glass"] {
+  --p-devtools-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  --p-devtools-border: rgba(79, 70, 229, 0.45);
+  --p-game-bg: rgba(255, 251, 235, 0.68);
+  --p-game-border: rgba(253, 230, 138, 0.85);
+  --p-desktop-bg: rgba(240, 249, 255, 0.68);
+  --p-desktop-border: rgba(186, 230, 253, 0.85);
+  --p-mobile-bg: rgba(236, 253, 245, 0.68);
+  --p-mobile-border: rgba(167, 243, 208, 0.85);
+}
+
 /* ---------- Directory Grid (/projects/) ---------- */
 .p-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 1.35rem;
 }
 
@@ -92,31 +103,35 @@
 }
 
 .p-card__icon-wrap {
-  width: 44px;
-  height: 44px;
-  border-radius: 0.75rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 0.85rem;
   background: var(--b-surface-2);
-  border: 1px solid var(--b-border);
+  border: 1px solid rgba(15, 23, 42, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 0.25rem;
+  padding: 0;
   flex-shrink: 0;
 }
 
+[data-theme="dark"] .p-card__icon-wrap {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
 .p-card__icon-wrap--lg {
-  width: 60px;
-  height: 60px;
+  width: 56px;
+  height: 56px;
   border-radius: 0.95rem;
-  padding: 0.3rem;
+  padding: 0;
 }
 
 .p-card__icon-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 0.5rem;
+  border-radius: inherit;
 }
 
 .p-card__title {

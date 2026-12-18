@@ -4,16 +4,18 @@
 {{- $sf := $data.contact.smartform -}}
 {{- $v := $data.contact.validation -}}
 
-{{ partial "home/subpage-hero.html" (dict "page" . "bannerKey" "contact-us" "heroContext" "page_contact_us") }}
+{{ partial "home/subpage-hero.html" (dict "page" . "bannerKey" "contact-us" "heroContext" "page_contact_us" "showDiscoveryActions" false) }}
 
-<section class="browse-index pt-8 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-  {{- .Scratch.Set "breadcrumbLabel" .Title -}}
-
-  <div class="browse-index__section max-w-3xl mx-auto w-full">
-    <section class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm sm:p-8 md:p-10" aria-labelledby="contact-form-heading">
-      <div class="mb-7 border-b border-slate-100 pb-6">
-        <h2 id="contact-form-heading" class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl m-0">Send us a message</h2>
-        <p class="mt-2 text-sm leading-relaxed text-slate-500 sm:text-[15px] m-0">Support, feedback, partnerships, or press—we read every note.</p>
+<section class="browse-index pt-6 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+  {{- .Scratch.Set "breadcrumbsAtTop" true -}}
+  <div class="mb-5">
+    {{ partial "home/breadcrumbs.html" (dict "page" . "label" .Title) }}
+  </div>
+  <div class="contact-layout">
+    <section class="contact-form-card" aria-labelledby="contact-form-heading">
+      <div class="contact-form-card__head">
+        <h2 id="contact-form-heading" class="contact-form-card__title m-0">Send us a message</h2>
+        <p class="contact-form-card__lead m-0">We usually reply within 2–3 business days.</p>
       </div>
 
       <form
@@ -65,23 +67,48 @@
 
         <div class="contact-form__actions">
           <p class="contact-form__note m-0">Your message is sent securely with spam protection.</p>
-          <button type="submit" class="contact-submit inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold border border-transparent bg-brand text-white shadow-sm hover:bg-brand/90 hover:shadow-md">
-            Send message
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <button type="submit" class="contact-submit inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold border border-transparent bg-slate-900 text-white shadow-sm hover:bg-slate-800 hover:shadow-md cursor-pointer">
+            <span>Send message</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </button>
         </div>
       </form>
     </section>
-  </div>
 
-  <div class="browse-index__section browse-index__section--hubs mt-10">
-    <h2 class="browse-index__section-title">Elsewhere on the site</h2>
-    <p class="browse-index__section-desc m-0">You might find what you need without waiting for a reply.</p>
-    <div class="browse-category__grid mt-2">
-      {{ partial "home/tool-card.html" (dict "item" (dict "name" "Press & media" "url" ("/press/" | relLangURL) "description" "Boilerplate, logo, and media kit") "phosphorIcon" "article" "phosphorWeight" "fill" "categoryName" "Contact" "headingLevel" 2 "source" "contact_links") }}
-      {{ partial "home/tool-card.html" (dict "item" (dict "name" "FAQ" "url" ("/faq/" | relLangURL) "description" "Common questions about our tools") "phosphorIcon" "chat-circle" "phosphorWeight" "fill" "categoryName" "Contact" "headingLevel" 2 "source" "contact_links") }}
-      {{ partial "home/tool-card.html" (dict "item" (dict "name" "About us" "url" ("/about-us/" | relLangURL) "description" "Team, mission, and platform story") "phosphorIcon" "users" "phosphorWeight" "fill" "categoryName" "Contact" "headingLevel" 2 "source" "contact_links") }}
-    </div>
+    <aside class="contact-aside" aria-label="Quick help links">
+      <div class="contact-info-card">
+        <p class="contact-info-card__eyebrow m-0">Before you write</p>
+        <h2 class="contact-info-card__title m-0">Quick resources</h2>
+        <p class="contact-info-card__text m-0">Find answers about browser privacy, accounts, and brand assets without waiting for a reply.</p>
+      </div>
+
+      <div class="contact-links">
+        <a href="{{ "/faq/" | relLangURL }}" class="contact-link group no-underline">
+          <span class="contact-link__icon" aria-hidden="true">{{ partial "icon.html" (dict "name" "chat-circle" "weight" "fill" "class" "w-5 h-5 text-sky-600 dark:text-sky-400") }}</span>
+          <span class="contact-link__body">
+            <span class="contact-link__title">FAQ</span>
+            <span class="contact-link__desc">Common questions about our tools</span>
+          </span>
+          <span class="contact-link__arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="{{ "/press/" | relLangURL }}" class="contact-link group no-underline">
+          <span class="contact-link__icon" aria-hidden="true">{{ partial "icon.html" (dict "name" "article" "weight" "fill" "class" "w-5 h-5 text-sky-600 dark:text-sky-400") }}</span>
+          <span class="contact-link__body">
+            <span class="contact-link__title">Press &amp; media</span>
+            <span class="contact-link__desc">Logos, overview, and brand kit</span>
+          </span>
+          <span class="contact-link__arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="{{ "/about-us/" | relLangURL }}" class="contact-link group no-underline">
+          <span class="contact-link__icon" aria-hidden="true">{{ partial "icon.html" (dict "name" "users" "weight" "fill" "class" "w-5 h-5 text-sky-600 dark:text-sky-400") }}</span>
+          <span class="contact-link__body">
+            <span class="contact-link__title">About us</span>
+            <span class="contact-link__desc">Studio overview and contributors</span>
+          </span>
+          <span class="contact-link__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </aside>
   </div>
 </section>
 

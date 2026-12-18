@@ -44,7 +44,7 @@ data:
     featured: true
     external: false
     aliases: [design library, components, patterns, ui kit]
-  - name: JUICY HAPTIC
+  - name: Juicy Haptic
     icon: cfd-juicy
     url: https://juicyhapticdesign.codefrydev.in/
     description: Haptic feedback design patterns and demos.

@@ -150,7 +150,7 @@ categories:
         url: /QrCode/
         description: Generate and scan QR codes for quick access to information.
         date: "2026-07-18"
-        phosphorIcon: qr-code
+        phosphorIcon: grid-four
         featured: false
         external: false
         aliases: [qr code, scan, generate]
@@ -292,7 +292,7 @@ categories:
         url: /littlesvg/
         description: In-browser SVG to image studio & batch converter—convert, style, and render vector SVGs into high-res PNG, JPEG, and WebP with 100% privacy.
         date: "2026-10-04"
-        phosphorIcon: file-svg
+        phosphorIcon: pen-nib
         featured: true
         external: false
         aliases: [little svg, svg converter, svg to png, svg to jpeg, svg to webp, batch svg converter, svg studio, vector converter, vector to image, browser svg converter]
@@ -328,7 +328,7 @@ categories:
         url: /NirmaanAdvert/
         description: A comprehensive construction and site management application to track workers, materials, and finances.
         date: "2026-08-09"
-        phosphorIcon: building
+        phosphorIcon: wrench
         featured: true
         external: false
         aliases: [construction, management, builder, site, contractors]
@@ -337,7 +337,7 @@ categories:
         url: /BetterUnderstandClients/
         description: A small always-on-top desktop overlay for AI chat, live speech-to-text, and notes.
         date: "2026-08-08"
-        phosphorIcon: picture-in-picture
+        phosphorIcon: monitor
         featured: true
         external: false
         aliases: [ai chat, desktop overlay, speech to text, notes]
@@ -382,7 +382,7 @@ categories:
         url: /SEO/
         description: Self-hosted technical SEO crawl and audit—Lighthouse, accessibility checks, and actionable reports for developers.
         date: "2026-06-21"
-        phosphorIcon: magnifying-glass
+        phosphorIcon: gauge
         featured: true
         external: false
         aliases: [site audit, seo crawl, technical seo, lighthouse audit, seo audit tool]
@@ -409,7 +409,7 @@ categories:
         url: /ColoringImageUsingCss/
         description: Generate CSS filter values to recolor SVG icons loaded via img tags.
         date: "2026-05-29"
-        phosphorIcon: drop-half-bottom
+        phosphorIcon: palette
         featured: true
         external: false
         aliases: [svg color, css filter, recolor svg, img tag, coloring image, css color filter]
@@ -496,7 +496,7 @@ categories:
         url: /DontQuit/
         description: A simple motivational site that reminds you to never give up.
         date: "2026-08-08"
-        phosphorIcon: fire
+        phosphorIcon: sparkle
         featured: false
         external: false
         aliases: [motivation, dont quit, inspire, never give up]
@@ -642,15 +642,15 @@ categories:
     previewCount: 12
     phosphorIcon: game-controller
     items:
-      - name: Game
+      - name: Games Hub
         icon: cfd-games
         url: /games/
-        description: Full games hub—puzzles, classics, and arcade favorites.
+        description: Full games hub with puzzles, board games, and arcade classics.
         date: "2024-06-08"
         phosphorIcon: game-controller
-        featured: true
+        featured: false
         external: false
-        aliases: [games hub, play games, arcade, puzzles]
+        aliases: [game, games hub, play games, arcade, puzzles]
       - name: Office Circus
         icon: cfd-officecircus
         url: https://play.google.com/store/apps/details?id=com.codefrydev.officecircus
@@ -746,7 +746,7 @@ categories:
         url: /Snake/
         description: Classic snake game—eat, grow, and avoid the walls.
         date: "2024-06-08"
-        phosphorIcon: snake
+        phosphorIcon: game-controller
         featured: false
         external: false
         aliases: [snake game, classic, arcade, retro]

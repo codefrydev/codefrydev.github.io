@@ -17,16 +17,30 @@
   </footer>
 
   {{ partial "home/search-palette.html" $page }}
-  <script src="/js/search-palette.min.js" defer></script>
+  <script src="{{ partialCached "asset-url.html" "/js/search-palette.min.js" "/js/search-palette.min.js" }}" defer></script>
   <script>
     (function () {
       var btn = document.getElementById('blog-theme-toggle');
+      var themeOrder = ['light', 'glass', 'dark'];
+      var themeColors = { light: '#f4f6fa', glass: '#e8eef6', dark: '#0b1120' };
+      function syncThemeBtn(theme) {
+        if (!btn) return;
+        var next = themeOrder[(themeOrder.indexOf(theme) + 1) % themeOrder.length];
+        var label = 'Switch to ' + next + ' theme';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      }
       if (btn) {
+        syncThemeBtn(document.documentElement.getAttribute('data-theme') || 'dark');
         btn.addEventListener('click', function () {
           var cur = document.documentElement.getAttribute('data-theme') || 'dark';
-          var next = cur === 'dark' ? 'light' : 'dark';
+          var idx = themeOrder.indexOf(cur);
+          var next = themeOrder[(idx + 1) % themeOrder.length];
           document.documentElement.setAttribute('data-theme', next);
           localStorage.setItem('theme-preference', next);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', themeColors[next] || themeColors.dark);
+          syncThemeBtn(next);
         });
       }
 

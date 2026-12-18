@@ -174,6 +174,41 @@
   ) !important;
 }
 
+[data-theme="light"] body .cfd-lucky-btn {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+  box-shadow: var(--light-shadow-sm) !important;
+}
+
+[data-theme="light"] body .cfd-lucky-btn:hover {
+  background-color: #f8fafc !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] body .browse-hub-feature-card__cta,
+[data-theme="light"] body .browse-category-card__cta,
+[data-theme="light"] body .about-link-arrow {
+  color: #0369a1 !important;
+}
+
+[data-theme="light"] body .site-cta-support,
+[data-theme="light"] body .contact-submit {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] body .site-cta-support:hover,
+[data-theme="light"] body .contact-submit:hover {
+  background-color: #1e293b !important;
+}
+
+[data-theme="light"] body #cfd-cat-rail-wrap {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: #e2e8f0 !important;
+}
+
 [data-theme="light"] body .home-hero #hero-desc,
 [data-theme="light"] body .home-hero .text-slate-500 {
   color: #475569 !important;
@@ -257,6 +292,7 @@
 [data-theme="light"] body .contact-link,
 [data-theme="light"] body .faq-main-card,
 [data-theme="light"] body .about-pillar,
+[data-theme="light"] body .site-support-card,
 [data-theme="light"] body .home-why__card,
 [data-theme="light"] body .home-why__perk,
 [data-theme="light"] body .home-testimonial-card,

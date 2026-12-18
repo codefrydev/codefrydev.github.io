@@ -4,16 +4,18 @@
 
 [data-theme="glass"] {
   color-scheme: light;
-  --glass-chrome-bg: rgba(255, 255, 255, 0.38);
-  --glass-card-bg: rgba(255, 255, 255, 0.52);
-  --glass-control-bg: rgba(255, 255, 255, 0.82);
-  --glass-blur-chrome: 48px;
-  --glass-blur-card: 36px;
+  --glass-chrome-bg: rgba(255, 255, 255, 0.55);
+  --glass-bar-bg: rgba(248, 250, 252, 0.94);
+  --glass-card-bg: rgba(255, 255, 255, 0.62);
+  --glass-control-bg: rgba(255, 255, 255, 0.86);
+  --glass-blur-chrome: 40px;
+  --glass-blur-bar: 28px;
+  --glass-blur-card: 32px;
   --glass-blur-control: 20px;
-  --glass-saturate: 210%;
-  --glass-highlight: rgba(255, 255, 255, 0.88);
-  --glass-border: rgba(255, 255, 255, 0.58);
-  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.1), 0 1px 0 rgba(15, 23, 42, 0.06);
+  --glass-saturate: 195%;
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(15, 23, 42, 0.05);
 }
 
 /* ── Body wallpaper (must show through transparent sections for blur to read as glass) ── */
@@ -230,6 +232,7 @@
 [data-theme="glass"] body .contact-link,
 [data-theme="glass"] body .faq-main-card,
 [data-theme="glass"] body .about-pillar,
+[data-theme="glass"] body .site-support-card,
 [data-theme="glass"] body .home-why__card,
 [data-theme="glass"] body .home-why__perk,
 [data-theme="glass"] body .search-explore-card,
@@ -312,10 +315,39 @@
   /* Stronger wash behind headline block — keeps slides visible at top */
   background: linear-gradient(
     to bottom,
-    rgba(232, 238, 246, 0.06),
-    rgba(238, 242, 248, 0.52) 42%,
+    rgba(232, 238, 246, 0.08),
+    rgba(238, 242, 248, 0.50) 42%,
     rgba(241, 245, 249, 0.78) 100%
   ) !important;
+}
+
+[data-theme="glass"] body .cfd-lucky-btn {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(148, 163, 184, 0.5) !important;
+  color: #0f172a !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+[data-theme="glass"] body .cfd-lucky-btn:hover {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+}
+
+[data-theme="glass"] body .site-cta-support,
+[data-theme="glass"] body .contact-submit {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+[data-theme="glass"] body .site-cta-support:hover,
+[data-theme="glass"] body .contact-submit:hover {
+  background-color: #1e293b !important;
+}
+
+[data-theme="glass"] body .browse-hub-feature-card__cta,
+[data-theme="glass"] body .browse-category-card__cta,
+[data-theme="glass"] body .about-link-arrow {
+  color: #0369a1 !important;
 }
 
 [data-theme="glass"] body .home-hero__nav-btn {
@@ -937,6 +969,29 @@
 [data-theme="glass"] body .cfd-cat-rail-pill.is-active {
   background-color: #0284c7 !important;
   color: #ffffff !important;
+}
+
+[data-theme="glass"] body #faq-search-input {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(148, 163, 184, 0.42) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-theme="glass"] body .faq-item {
+  border-color: rgba(148, 163, 184, 0.35) !important;
+}
+
+[data-theme="glass"] body .desert-stage {
+  background-color: rgba(255, 255, 255, 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur-card)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur-card)) saturate(var(--glass-saturate));
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  --desert-hole: #edf3f9;
+  --desert-ground: #78716c;
 }
 
 /* ── Reduced transparency (user pref) ── */

@@ -115,7 +115,7 @@ data:
   url: "/Snake/"
   description: Jeu Snake classique — mangez, grandissez et évitez les murs.
   date: '2024-06-08'
-  phosphorIcon: snake
+  phosphorIcon: game-controller
   featured: true
   external: false
   aliases:

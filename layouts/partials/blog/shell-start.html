@@ -7,19 +7,21 @@
 <html lang="{{ $page.Site.Language.Lang | default "en" }}" data-theme="dark">
 <head>
   {{ partial "header.html" $page }}
-  <link rel="stylesheet" href="/css/blog.css">
+  <link rel="stylesheet" href="{{ partialCached "asset-url.html" "/css/blog.css" "/css/blog.css" }}">
   {{- with $extraCss }}
-  <link rel="stylesheet" href="{{ . }}">
+  <link rel="stylesheet" href="{{ partialCached "asset-url.html" . . }}">
   {{- end }}
-  <link rel="stylesheet" href="/css/search.css">
+  <link rel="stylesheet" href="{{ partialCached "asset-url.html" "/css/search.css" "/css/search.css" }}">
   <script>
     (function(){
       var t = localStorage.getItem('theme-preference') || 'dark';
-      document.documentElement.setAttribute('data-theme', t === 'glass' ? 'light' : t);
+      if (['light', 'glass', 'dark'].indexOf(t) === -1) t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
 </head>
 <body class="cfd-blog-page">
+  {{ partial "icons-sprite.html" $page }}
   <header class="b-header">
     <div class="b-container b-header__inner">
       <a href="{{ $brandHref }}" class="b-brand" aria-label="CodeFryDev {{ $brandTag }} Home">
@@ -42,8 +44,10 @@
         <button type="button" class="b-icon-btn" data-search-open aria-label="Search">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
-        <button type="button" id="blog-theme-toggle" class="b-icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <button type="button" id="blog-theme-toggle" class="b-icon-btn" aria-label="Switch theme" title="Switch theme">
+          <svg class="b-theme-ico b-theme-ico--light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="b-theme-ico b-theme-ico--glass" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <svg class="b-theme-ico b-theme-ico--dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
         <button
           type="button"

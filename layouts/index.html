@@ -41,9 +41,9 @@
   {{ partial "ladybug.html" . }}
   {{ partial "cookie-consent.html" . }}
   {{ partial "home/search-palette.html" . }}
-  <script src="/js/site.min.js" defer></script>
+  <script src="{{ partialCached "asset-url.html" "/js/site.min.js" "/js/site.min.js" }}" defer></script>
   {{ partial "tawk-to.html" . }}
-  <script src="/js/home.min.js" defer></script>
+  <script src="{{ partialCached "asset-url.html" "/js/home.min.js" "/js/home.min.js" }}" defer></script>
   <script>
   (function () {
     if (!document.getElementById('ladybug-container')) return;
@@ -53,10 +53,10 @@
       fired = true;
       var link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = '/css/ladybug.css';
+      link.href = '{{ partialCached "asset-url.html" "/css/ladybug.css" "/css/ladybug.css" }}';
       document.head.appendChild(link);
       var s = document.createElement('script');
-      s.src = '/js/ladybug.min.js';
+      s.src = '{{ partialCached "asset-url.html" "/js/ladybug.min.js" "/js/ladybug.min.js" }}';
       s.defer = true;
       document.body.appendChild(s);
     }

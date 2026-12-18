@@ -8,7 +8,7 @@ cards:
   - accent_color: "#fa709a"
     title: "Contact us"
     content: "Support, feedback, partnerships, and press inquiries."
-    phosphorIcon: envelope
+    phosphorIcon: chat-circle
     url: "/contact-us/"
 
   - accent_color: "#f093fb"

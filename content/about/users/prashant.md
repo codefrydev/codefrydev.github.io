@@ -3,7 +3,7 @@ translationKey: "about-users-prashant"
 title: "Prashant Priyadarshi"
 profile_image: "prashant.jpg"
 listProfile_image: "/about/users/prashant/prashant.jpg"
-subtitle: "Coding Painting Gaming"
+subtitle: "Coding · Painting · Gaming"
 layout: "users/single"
 weight: 1
 

@@ -1,22 +1,210 @@
 {{- .Scratch.Set "navActive" "" -}}
-{{- .Scratch.Set "breadcrumbItems" (slice (dict "name" "Home" "url" "/") (dict "name" "Page not found" "current" true)) -}}
+{{- .Scratch.Set "breadcrumbsAtTop" true -}}
 {{ partial "home/modern-page-start.html" (dict "page" . "headExtra" `<meta name="robots" content="noindex, follow">`) }}
-    <section class="pt-8 pb-16 max-w-2xl mx-auto px-4 w-full">
-      <div class="text-center min-h-[50vh] flex flex-col items-center justify-center">
-        <p class="text-6xl font-bold text-slate-200 m-0 mb-4" aria-hidden="true">404</p>
-        <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4 m-0">Page not found</h1>
-        <p class="text-lg text-slate-500 mb-10 m-0 max-w-md">Nothing to cook here. The page may have moved or the link might be wrong.</p>
-        <div class="flex flex-wrap items-center justify-center gap-4">
-          <a href="/" class="inline-flex items-center justify-center px-6 py-3 bg-slate-900 text-white rounded-xl font-medium hover:bg-slate-800 transition-colors no-underline">
-            Go to homepage
-          </a>
-          <button type="button" data-search-open class="inline-flex items-center justify-center px-6 py-3 bg-white border border-gray-200 text-slate-700 rounded-xl font-medium hover:text-blue-600 transition-colors cursor-pointer">
-            Search tools
+
+{{- $data := partial "get-data.html" . -}}
+{{- $pickNames := slice "Chain Reaction" "JSON Playground" "Little SVG" "Little PDF" -}}
+{{- $picks := slice -}}
+{{- range $name := $pickNames -}}
+  {{- $found := false -}}
+  {{- range $cat := $data.home.categories -}}
+    {{- if not $found -}}
+      {{- range $cat.items -}}
+        {{- if and (not $found) (eq .name $name) -}}
+          {{- $picks = $picks | append (dict "item" . "category" $cat.name "defaultIcon" ($cat.phosphorIcon | default "app-window")) -}}
+          {{- $found = true -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+    <section class="pt-6 pb-20 max-w-5xl mx-auto px-4 sm:px-6 w-full">
+      <div class="mb-5">
+        {{ partial "home/breadcrumbs.html" (dict "page" . "items" (slice (dict "name" "Home" "url" "/") (dict "name" "Page not found" "current" true))) }}
+      </div>
+
+      <div id="cfd-desert-404" class="desert-stage rounded-2xl border border-[#E7D8C4] dark:border-slate-700/80 p-5 sm:p-8 shadow-sm mb-10 select-none">
+        <div class="flex items-center justify-between gap-3 mb-2 text-xs font-medium">
+          <div class="inline-flex items-center gap-2 text-slate-600 dark:text-slate-300">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0" aria-hidden="true"></span>
+            <span class="tracking-widest uppercase font-mono text-[11px]">Error 404 &middot; Lost in the Desert</span>
+          </div>
+          <button type="button" data-desert-sound-btn aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-800/90 border border-stone-300/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-700 text-xs font-medium transition-colors cursor-pointer">
+            <svg data-desert-sound-off xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <svg data-desert-sound-on xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" hidden aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span data-desert-sound-label>Sound Off</span>
           </button>
-          <a href="/games/" class="inline-flex items-center justify-center px-6 py-3 bg-white border border-gray-200 text-slate-700 rounded-xl font-medium hover:text-blue-600 transition-colors no-underline">
-            Play games
-          </a>
+        </div>
+
+        <div class="max-w-2xl mx-auto pt-10 sm:pt-12 text-center">
+          <div class="relative w-full">
+            <div class="relative sm:absolute sm:-top-8 sm:left-1/2 sm:-translate-x-1/2 mb-2 sm:mb-0 flex justify-center z-20 pointer-events-none w-full sm:w-auto px-2 sm:px-0">
+              <div data-desert-speech-bubble class="desert-speech relative inline-flex items-center gap-2 bg-slate-800 dark:bg-slate-950 text-slate-100 border border-slate-700/80 px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium shadow-lg max-w-full">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" class="shrink-0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span data-desert-speech-text>"I've scanned every dune — that page isn't out here!"</span>
+                <span class="hidden sm:block absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-x-8 border-x-transparent border-t-8 border-t-slate-800 dark:border-t-slate-950" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <svg viewBox="0 0 920 400" class="w-full h-auto drop-shadow-sm select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="404 illustration showing two saguaro cacti forming 4s around an explorer on a lifebuoy with a spyglass">
+              <defs>
+                <linearGradient id="cfdCactusGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#88A882"/>
+                  <stop offset="50%" stop-color="#73946D"/>
+                  <stop offset="100%" stop-color="#5E7E58"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Ground baseline -->
+              <g stroke="var(--desert-ground, #8A7563)" stroke-width="2.5" stroke-linecap="round">
+                <line x1="30" y1="365" x2="48" y2="365"/>
+                <line x1="62" y1="365" x2="275" y2="365"/>
+                <line x1="288" y1="365" x2="295" y2="365"/>
+                <line x1="340" y1="365" x2="590" y2="365"/>
+                <line x1="615" y1="365" x2="622" y2="365"/>
+                <line x1="634" y1="365" x2="845" y2="365"/>
+                <line x1="858" y1="365" x2="876" y2="365"/>
+                <line x1="890" y1="365" x2="897" y2="365"/>
+              </g>
+
+              <ellipse cx="112" cy="358" rx="24" ry="14" fill="#B39F8A"/>
+              <ellipse cx="692" cy="358" rx="24" ry="14" fill="#B39F8A"/>
+
+              <g fill="#5F7E59">
+                <path d="M165 365 L170 332 L176 365 Z"/>
+                <path d="M173 365 L183 336 L187 365 Z"/>
+                <path d="M161 365 L154 342 L167 365 Z"/>
+                <path d="M740 365 L746 330 L753 365 Z"/>
+                <path d="M749 365 L761 337 L764 365 Z"/>
+                <path d="M736 365 L730 340 L742 365 Z"/>
+              </g>
+
+              <!-- Left '4' cactus -->
+              <g data-desert-cactus-left role="button" tabindex="0" aria-label="Left 4 cactus" class="cursor-pointer transition-transform origin-bottom">
+                <path d="M 215 152 C 215 130, 185 130, 185 152 L 185 240 L 125 240 C 105 240, 105 265, 125 265 L 185 265 L 185 352 C 185 368, 215 368, 215 352 L 215 265 L 255 265 C 275 265, 275 240, 255 240 L 215 240 Z" fill="url(#cfdCactusGrad)" stroke="#4A6544" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M 190 150 L 115 244 C 100 262, 122 270, 138 254 L 194 180 Z" fill="#73946D" stroke="#4A6544" stroke-width="3"/>
+                <g stroke="#394E34" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="130" y1="210" x2="114" y2="198"/>
+                  <line x1="155" y1="180" x2="140" y2="168"/>
+                  <line x1="180" y1="145" x2="168" y2="132"/>
+                  <line x1="200" y1="130" x2="200" y2="115"/>
+                  <line x1="220" y1="145" x2="232" y2="132"/>
+                  <line x1="220" y1="180" x2="238" y2="180"/>
+                  <line x1="220" y1="215" x2="238" y2="215"/>
+                  <line x1="260" y1="252" x2="276" y2="252"/>
+                  <line x1="220" y1="290" x2="238" y2="290"/>
+                  <line x1="220" y1="325" x2="238" y2="325"/>
+                  <line x1="180" y1="290" x2="162" y2="290"/>
+                  <line x1="180" y1="325" x2="162" y2="325"/>
+                  <line x1="110" y1="252" x2="94" y2="252"/>
+                </g>
+              </g>
+
+              <!-- Center '0' lifebuoy + explorer -->
+              <g>
+                <g data-desert-lifebuoy role="button" tabindex="0" aria-label="Lifebuoy explorer" transform="translate(465, 275)" class="cursor-pointer">
+                  <circle cx="0" cy="0" r="92" fill="#FAF6EE" stroke="#A3907F" stroke-width="3.5"/>
+                  <path d="M -65 -65 A 92 92 0 0 1 65 -65 L 40 -40 A 56 56 0 0 0 -40 -40 Z" fill="#E86A45"/>
+                  <path d="M -65 65 A 92 92 0 0 0 65 65 L 40 40 A 56 56 0 0 1 -40 40 Z" fill="#E86A45"/>
+                  <path d="M -92 0 A 92 92 0 0 1 -65 -65 L -40 -40 A 56 56 0 0 0 -56 0 Z" fill="#D65835" opacity="0.15"/>
+                  <path d="M 92 0 A 92 92 0 0 0 65 -65 L 40 -40 A 56 56 0 0 1 56 0 Z" fill="#D65835" opacity="0.15"/>
+                  <circle cx="0" cy="0" r="56" fill="var(--desert-hole, #FAF4EB)" stroke="#A3907F" stroke-width="3.5"/>
+                  <circle cx="0" cy="0" r="88" fill="none" stroke="#D3C3B1" stroke-width="2" stroke-dasharray="16 20"/>
+                </g>
+
+                <g data-desert-explorer role="button" tabindex="0" aria-label="Ask the explorer" class="cursor-pointer">
+                  <path d="M 425 212 C 435 200, 505 198, 515 212 L 522 250 L 490 252 L 472 238 L 448 252 L 425 246 Z" fill="#386898" stroke="#26486C" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M 495 240 C 525 242, 542 260, 538 290 C 535 315, 545 330, 550 348 C 552 355, 540 360, 532 358 C 522 355, 520 340, 518 322 C 515 298, 500 285, 482 278 Z" fill="#E2A17B" stroke="#B37352" stroke-width="2" stroke-linejoin="round"/>
+                  <ellipse cx="548" cy="354" rx="3.5" ry="2.5" fill="#C98864"/>
+                  <ellipse cx="543" cy="356" rx="3" ry="2" fill="#C98864"/>
+                  <path d="M 432 215 C 418 185, 422 135, 475 125 C 505 120, 515 138, 510 165 C 506 185, 515 198, 510 215 Z" fill="#E2A17B" stroke="#B37352" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M 440 205 C 430 178, 436 142, 470 132" fill="none" stroke="#C98864" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M 492 165 C 505 188, 520 208, 528 238 C 524 246, 512 248, 508 240 C 498 218, 488 195, 480 178 Z" fill="#D6946F" stroke="#B37352" stroke-width="1.8"/>
+                  <ellipse cx="502" cy="125" rx="15" ry="12" fill="#243342"/>
+                  <path d="M 495 124 L 522 124 L 525 136 C 524 145, 515 150, 502 148 Z" fill="#E2A17B"/>
+                  <path d="M 522 126 L 528 132 L 522 136" fill="none" stroke="#B37352" stroke-width="2"/>
+                  <g>
+                    <path d="M 480 120 C 482 98, 532 96, 538 120 Z" fill="#E7D8C4" stroke="#B8A590" stroke-width="2"/>
+                    <path d="M 478 118 C 495 114, 525 114, 540 118" fill="none" stroke="#8C7965" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 458 126 C 492 115, 542 115, 568 126 C 542 120, 492 120, 458 126 Z" fill="#DDD0BD" stroke="#B8A590" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 505 125 C 504 148, 508 160, 506 172" fill="none" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M 515 125 C 516 148, 518 162, 516 178" fill="none" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+                  </g>
+                  <path d="M 495 152 C 520 148, 548 142, 568 142 L 565 154 C 540 156, 515 162, 498 165 Z" fill="#E2A17B" stroke="#B37352" stroke-width="2"/>
+                  <circle cx="566" cy="146" r="6" fill="#E2A17B" stroke="#B37352" stroke-width="1.5"/>
+                  <g data-desert-telescope transform="translate(562, 142)">
+                    <rect x="-24" y="-5" width="26" height="10" rx="2" fill="#243342" stroke="#17222C" stroke-width="1.5"/>
+                    <path d="M 0 -7 L 78 -11 L 78 11 L 0 7 Z" fill="#2C3E50" stroke="#17222C" stroke-width="1.5"/>
+                    <line x1="26" y1="-8" x2="26" y2="8" stroke="#D4AF37" stroke-width="2.5"/>
+                    <line x1="56" y1="-9.5" x2="56" y2="9.5" stroke="#D4AF37" stroke-width="2.5"/>
+                    <ellipse cx="78" cy="0" rx="4" ry="11" fill="#E2E8F0" stroke="#17222C" stroke-width="1.5"/>
+                    <ellipse cx="78" cy="0" rx="2" ry="8" fill="#60A5FA" opacity="0.75"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Right '4' cactus -->
+              <g data-desert-cactus-right role="button" tabindex="0" aria-label="Right 4 cactus" transform="translate(535, 0)" class="cursor-pointer transition-transform origin-bottom">
+                <path d="M 215 152 C 215 130, 185 130, 185 152 L 185 240 L 125 240 C 105 240, 105 265, 125 265 L 185 265 L 185 352 C 185 368, 215 368, 215 352 L 215 265 L 255 265 C 275 265, 275 240, 255 240 L 215 240 Z" fill="url(#cfdCactusGrad)" stroke="#4A6544" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M 190 150 L 115 244 C 100 262, 122 270, 138 254 L 194 180 Z" fill="#73946D" stroke="#4A6544" stroke-width="3"/>
+                <g stroke="#394E34" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="130" y1="210" x2="114" y2="198"/>
+                  <line x1="155" y1="180" x2="140" y2="168"/>
+                  <line x1="180" y1="145" x2="168" y2="132"/>
+                  <line x1="200" y1="130" x2="200" y2="115"/>
+                  <line x1="220" y1="145" x2="232" y2="132"/>
+                  <line x1="220" y1="180" x2="238" y2="180"/>
+                  <line x1="220" y1="215" x2="238" y2="215"/>
+                  <line x1="260" y1="252" x2="276" y2="252"/>
+                  <line x1="220" y1="290" x2="238" y2="290"/>
+                  <line x1="220" y1="325" x2="238" y2="325"/>
+                  <line x1="180" y1="290" x2="162" y2="290"/>
+                  <line x1="180" y1="325" x2="162" y2="325"/>
+                  <line x1="110" y1="252" x2="94" y2="252"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight m-0 mt-2 mb-2.5">404 — Dunes of the Lost</h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-6 m-0 max-w-lg mx-auto">Our explorer scanned the horizon, but that link has vanished into thin air. Jump home or open one of our tools below.</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a href="{{ "/" | relLangURL }}" class="cfd-primary-btn inline-flex items-center justify-center px-5 py-2.5 bg-slate-900 text-white rounded-full text-sm font-semibold hover:bg-slate-800 transition-colors no-underline">
+              Go to homepage
+            </a>
+            <button type="button" data-desert-ask-btn class="desert-ask-btn inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#c2410c] hover:bg-[#9a3412] text-white transition-colors cursor-pointer border-0">
+              <span>Ask the Explorer</span>
+            </button>
+            <button type="button" data-search-open class="inline-flex items-center justify-center px-5 py-2.5 bg-white dark:bg-slate-800 border border-stone-300/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-full text-sm font-medium hover:text-brand transition-colors cursor-pointer">
+              Search tools
+            </button>
+          </div>
+
+          <p class="mt-5 mb-0 text-xs text-slate-500 dark:text-slate-400">Tip: Move your cursor or tap the cacti and explorer to steer the telescope.</p>
         </div>
       </div>
+
+      {{- if gt (len $picks) 0 -}}
+      <div>
+        <div class="flex items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white m-0">Popular tools &amp; games to try</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 m-0 mt-0.5">Open directly in your browser with no signup required</p>
+          </div>
+          <a href="{{ "/browse/" | relLangURL }}" class="text-sm font-semibold text-sky-700 dark:text-sky-400 hover:underline no-underline shrink-0">Browse all →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-stretch">
+          {{- range $picks -}}
+          <div class="min-h-0 h-full">
+            {{ partial "home/tool-card.html" (dict "item" .item "defaultPhosphorIcon" .defaultIcon "categoryName" .category "headingLevel" 3 "source" "404_picks") }}
+          </div>
+          {{- end -}}
+        </div>
+      </div>
+      {{- end -}}
     </section>
+
+    <script src="{{ partialCached "asset-url.html" "/js/desert-404.js" "/js/desert-404.js" }}" defer></script>
 {{ partial "home/modern-page-end.html" (dict "page" .) }}

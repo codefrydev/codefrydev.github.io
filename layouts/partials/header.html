@@ -129,7 +129,7 @@
   if (meta) meta.setAttribute('content', colors[theme] || colors.light);
 })();
 </script>
-<link rel="stylesheet" href="/css/site.min.css">
+<link rel="stylesheet" href="{{ partialCached "asset-url.html" "/css/site.min.css" "/css/site.min.css" }}">
 
 {{- /* Structured data */ -}}
 {{ partial "site_schema.html" . }}

@@ -98,7 +98,7 @@ data:
   url: https://apps.microsoft.com/detail/9nzr99j6hxz7
   description: Application de gestion de chantier — disponible sur le Microsoft Store.
   date: '2026-08-11'
-  phosphorIcon: toolbox
+  phosphorIcon: wrench
   featured: true
   external: true
   aliases:

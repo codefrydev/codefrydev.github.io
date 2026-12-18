@@ -1,4 +1,3 @@
-{{- if not (.Scratch.Get "searchPaletteLoaded") -}}
 {{- $data := partial "get-data.html" . -}}
 <div id="search-palette" class="search-palette" hidden inert>
   <div class="search-palette__backdrop" data-search-close></div>
@@ -22,7 +21,7 @@
     </div>
     <div class="search-palette__body" id="search-palette-body">
       <div id="search-palette-empty" class="search-palette__empty" hidden>
-        <span class="search-palette__empty-icon" aria-hidden="true">🔍</span>
+        <span class="search-palette__empty-icon flex justify-center" aria-hidden="true">{{ partial "icon.html" (dict "name" "magnifying-glass" "weight" "duotone" "class" "w-10 h-10 text-slate-300") }}</span>
         <p class="search-palette__empty-title">{{ i18n "search_no_matches" }}</p>
         <p class="search-palette__empty-hint">{{ i18n "search_empty_hint" }}</p>
         <p id="search-palette-suggest" class="search-palette__empty-suggest" hidden>
@@ -32,10 +31,22 @@
       <div id="search-palette-default" class="search-palette__default">
         <p class="search-palette__section-label">{{ i18n "search_quick_open" }}</p>
         <div class="search-palette__chips" role="list">
-          <a href="{{ "/games/" | relLangURL }}" class="search-palette__chip" role="listitem">{{ i18n "search_chip_games" }}</a>
-          <a href="{{ "/ai/" | relLangURL }}" class="search-palette__chip" role="listitem">{{ i18n "search_chip_ai" }}</a>
-          <a href="{{ "/designlab/" | relLangURL }}" class="search-palette__chip" role="listitem">{{ i18n "search_chip_design" }}</a>
-          <a href="{{ "/browse/" | relLangURL }}" class="search-palette__chip" role="listitem">{{ i18n "search_chip_browse" }}</a>
+          <a href="{{ "/games/" | relLangURL }}" class="search-palette__chip" role="listitem">
+            {{ partial "icon.html" (dict "name" "game-controller" "weight" "duotone" "class" "w-3.5 h-3.5 text-sky-600 dark:text-sky-400") }}
+            <span>{{ i18n "footer_games" }}</span>
+          </a>
+          <a href="{{ "/designlab/" | relLangURL }}" class="search-palette__chip" role="listitem">
+            {{ partial "icon.html" (dict "name" "palette" "weight" "duotone" "class" "w-3.5 h-3.5 text-sky-600 dark:text-sky-400") }}
+            <span>{{ i18n "footer_design" }}</span>
+          </a>
+          <a href="{{ "/store/" | relLangURL }}" class="search-palette__chip" role="listitem">
+            {{ partial "icon.html" (dict "name" "shopping-bag" "weight" "duotone" "class" "w-3.5 h-3.5 text-sky-600 dark:text-sky-400") }}
+            <span>{{ i18n "nav_store" }}</span>
+          </a>
+          <a href="{{ "/browse/" | relLangURL }}" class="search-palette__chip" role="listitem">
+            {{ partial "icon.html" (dict "name" "squares-four" "weight" "duotone" "class" "w-3.5 h-3.5 text-sky-600 dark:text-sky-400") }}
+            <span>{{ i18n "nav_browse" }}</span>
+          </a>
         </div>
         <div id="search-palette-recent" class="search-palette__recent" hidden>
           <p class="search-palette__section-label">{{ i18n "search_recent" }}</p>
@@ -78,7 +89,7 @@
                     {{- with .item.description -}}
                     <span class="search-palette__result-desc">{{ . }}</span>
                     {{- end -}}
-                    <span class="search-palette__result-meta">{{ .category }}</span>
+                    <span class="search-palette__result-meta"><span class="search-palette__badge">{{ .category }}</span></span>
                   </span>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" class="search-palette__result-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
                 </a>
@@ -109,10 +120,7 @@ window.CFD_SEARCH = {{- dict
   )
   "remoteSources" (slice
     (dict "id" "blog" "url" "/blog/index.json" "category" (i18n "search_remote_blog") "type" "blog" "icon" "article")
-    (dict "id" "updates" "url" "/Updates/index.json" "category" (i18n "search_remote_updates") "type" "updates" "icon" "code")
   )
 | jsonify | safeJS -}};
 </script>
-<script src="/js/search-palette.min.js" defer></script>
-{{- .Scratch.Set "searchPaletteLoaded" true -}}
-{{- end -}}
+<script src="{{ partialCached "asset-url.html" "/js/search-palette.min.js" "/js/search-palette.min.js" }}" defer></script>

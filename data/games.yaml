@@ -76,19 +76,20 @@ data:
     url: /Snake/
     description: Classic snake game—eat, grow, and avoid the walls.
     date: "2024-06-08"
-    phosphorIcon: snake
-    featured: true
-    external: false
-    aliases: [snake game, classic, arcade, retro]
-  - name: Game
-    icon: cfd-games
-    url: https://play.google.com/store/apps/details?id=org.codefrydev.developer.abhijeet.galacticgunner
-    description: Full games hub—puzzles, classics, and arcade favorites.
-    date: "2024-06-08"
     phosphorIcon: game-controller
     featured: true
     external: false
-    aliases: [galactic gunner, android game, space shooter, play store]
+    aliases: [snake game, classic, arcade, retro]
+  - name: Galactic Gunner
+    icon: /images/projects/galactic-gunner/icon.webp
+    imageRounded: true
+    url: https://play.google.com/store/apps/details?id=org.codefrydev.developer.abhijeet.galacticgunner
+    description: Arcade space shooter for Android on Google Play.
+    date: "2024-06-08"
+    phosphorIcon: rocket
+    featured: true
+    external: true
+    aliases: [galactic gunner, android game, space shooter, arcade, play store]
   - name: Ludo
     icon: cfd-ludo
     url: /Ludo/

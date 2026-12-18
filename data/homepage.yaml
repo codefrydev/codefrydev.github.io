@@ -1,4 +1,4 @@
-quote: "This is a platform where we learn, work on experimental projects, play games, come up with innovative ideas, and build many more..."
+quote: "Small, fast browser tools, games, and creative utilities built without accounts or clutter."
 
 nav:
   megaMenu:
@@ -9,9 +9,6 @@ nav:
       - label: "Games"
         url: "/games/"
         icon: "game-controller"
-      - label: "AI Tools"
-        url: "/ai/"
-        icon: "robot"
       - label: "Design Lab"
         url: "/designlab/"
         icon: "palette"
@@ -27,12 +24,12 @@ nav:
 
 why:
   title: "Why Choose CodeFryDev?"
-  intro: "This is a platform where we learn, work on experimental projects, play games, come up with innovative ideas, and build many more..."
+  intro: "Fast browser utilities, indie games, and AI experiments built cleanly without login walls or bloat."
   bullets:
-    - "100% free — most tools need no signup"
-    - "Runs in your browser — no install required"
-    - "Regular updates with new tools and games"
-    - "Privacy-focused — your work stays on your device"
+    - "100% free with no account required"
+    - "Runs directly in your browser with zero install"
+    - "Regular updates with new tools, apps, and games"
+    - "Privacy-minded by default so files stay on your device"
   highlights:
     - title: "Creative & Assets"
       icon: "🎨"
@@ -43,9 +40,9 @@ why:
     - title: "Games & Fun"
       icon: "🎮"
       text: "Wordle, Snake, Chain Reaction, and arcade classics—play instantly in your browser."
-    - title: "AI & Design Lab"
-      icon: "🤖"
-      text: "AI-powered apps plus design utilities, visualizers, and creative workflows in one place."
+    - title: "Design Lab & Apps"
+      icon: "sparkles"
+      text: "Vector SVG studios, color tools, typography generators, plus our desktop and Android releases."
 
 hubBanners:
   games:
@@ -107,19 +104,19 @@ hubBanners:
     title: "Store"
     imageAlt: "CodeFryDev mobile apps on Google Play"
     imageTitle: "Store"
-    description: "Free mobile apps for productivity, games, and utilities—download on Google Play."
+    description: "Free Android and Windows apps for productivity, development, and games on Google Play and Microsoft Store."
     autoplayMs: 6000
     slides:
       - image: "/images/hero/hub/store-hub-1.webp"
         imageAlt: "Cartoon character browsing mobile apps with phone and app icons"
         imageTitle: "Store"
         title: "Store"
-        description: "Mobile apps on Google Play—productivity, games, and utilities from CodeFryDev."
+        description: "Android and Windows apps for coding, PDFs, utilities, and arcade games."
       - image: "/images/hero/hub/store-hub-2.webp"
         imageAlt: "Cartoon person downloading free Android apps on a smartphone"
-        imageTitle: "Free on Google Play"
-        title: "Free on Google Play"
-        description: "Download Android apps for productivity, games, and utilities—no signup required."
+        imageTitle: "Google Play & Microsoft Store"
+        title: "Google Play & Microsoft Store"
+        description: "Download our Android and Windows releases directly from official app stores."
 
 pageBanners:
   about-us:
@@ -305,7 +302,7 @@ categoryBanners:
         description: "Docker images and npm modules maintained by the CodeFryDev team."
 
 hero:
-  badge: "Free tools — no signup"
+  badge: "Free browser toolkit"
   searchPlaceholder: "Search tools, games, AI apps..."
   autoplayMs: 6000
   slides:
@@ -313,12 +310,12 @@ hero:
       imageAlt: "Cartoon makers around a browser window with tools, games, and AI icons"
       imageTitle: "Tools, games & AI in your browser"
       title: "Tools, games & AI in your browser"
-      description: "This is a platform where we learn, work on experimental projects, play games, come up with innovative ideas, and build many more..."
+      description: "Fast utilities, indie games, design generators, and AI helpers ready right in your browser."
     - image: "/images/hero/slide-2.webp"
       imageAlt: "Cartoon developer building faster with JSON and design lab tools in the browser"
       imageTitle: "Build faster with CodeFryDev"
       title: "Build faster with CodeFryDev"
-      description: "From JSON playgrounds to design lab resources—everything runs in your browser."
+      description: "From JSON playgrounds to design lab resources, everything runs in your browser."
     - image: "/images/hero/slide-3.webp"
       imageAlt: "Cartoon browser tab opening instant tools, games, and AI apps with no install"
       imageTitle: "No install. Just open and use."
@@ -349,20 +346,19 @@ testimonials:
   - quote: "CodeFryDev is my go-to when I need a quick JSON formatter or a JSON playground in general to work on JSON."
     author: "Shubham P"
     handle: "@shubham.p"
-  - quote: "I came here just for Chain Reaction—no ads and no annoying extras."
+  - quote: "I came here just for Chain Reaction. Zero ads and no annoying extras."
     author: "Umang Kumar"
     handle: "@umangKum"
-  - quote: "I came here looking for OCR tools. I love this website—thank you so much, guys."
+  - quote: "I came here looking for OCR tools. I love this website, thank you so much guys."
     author: "Avinash Kumar"
     handle: "@Avibaoss"
-    avatar: "https://i.pravatar.cc/150?img=33"
-  - quote: "Our team uses the SEO and meta tag tools weekly. Simple UI, no clutter—no subscription, no ads, everything free, and it runs locally. It helps a lot of developers."
+  - quote: "Our team uses the SEO and meta tag tools weekly. Clean UI, no clutter, no subscription, and everything runs locally."
     author: "Fredrick"
     handle: "@sriLankanFredrick"
-  - quote: "I do not know which tool to pick first—every tool here is great. Please keep it free."
+  - quote: "I do not know which tool to pick first. Every tool here is genuinely useful and free."
     author: "Vivek Bhuj"
     handle: "@bhujOnly"
-  - quote: "Wordle and Snake are perfect for a five-minute break. No install, no account—just open and play."
+  - quote: "Wordle and Snake are great for a five-minute break. No install, no account, just open and play."
     author: "Sam D."
     handle: "@dawsontechtips"
   - quote: "The AI tools keep growing—summarizers and generators without signing up for another SaaS."

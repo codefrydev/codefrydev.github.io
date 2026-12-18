@@ -1,0 +1,9 @@
+{{- $p := . -}}
+{{- $clean := strings.TrimPrefix "/" $p -}}
+{{- $fsPath := printf "static/%s" $clean -}}
+{{- if fileExists $fsPath -}}
+{{- $hash := strings.Substr (md5 (readFile $fsPath)) 0 8 -}}
+{{- printf "%s?v=%s" $p $hash -}}
+{{- else -}}
+{{- $p -}}
+{{- end -}}

@@ -51,15 +51,18 @@
       ) }}
     {{- end -}}
 
-    <section class="browse-category pt-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      {{- $page.Scratch.Set "breadcrumbLabel" $title -}}
+    <section class="browse-category pt-6 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      {{- $page.Scratch.Set "breadcrumbsAtTop" true -}}
+      <div class="mb-5">
+        {{ partial "home/breadcrumbs.html" (dict "page" $page "label" $title) }}
+      </div>
 
       {{- if gt (len $items) 0 -}}
       <div class="browse-category__header flex flex-wrap items-center justify-between gap-4 mb-6 pb-2 border-b border-gray-100">
         <p class="browse-category__count m-0 text-slate-500 font-medium">{{ len $items }} {{ $countLabel }}</p>
         <div class="cfd-filters flex flex-wrap items-center gap-1.5" data-cfd-filters data-cfd-target=".browse-category__grid" data-cfd-count=".browse-category__count" role="tablist" aria-label="Filter tools">
           <button type="button" class="cfd-filter-pill is-active" data-cfd-filter="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="cfd-filter-pill" data-cfd-filter="favorites" role="tab" aria-selected="false">⭐ Saved</button>
+          <button type="button" class="cfd-filter-pill" data-cfd-filter="favorites" role="tab" aria-selected="false">Saved</button>
           {{- if eq $hubSlug "games" -}}
           <button type="button" class="cfd-filter-pill" data-cfd-filter="multiplayer" role="tab" aria-selected="false">Multiplayer</button>
           <button type="button" class="cfd-filter-pill" data-cfd-filter="strategy" role="tab" aria-selected="false">Strategy</button>
@@ -73,6 +76,9 @@
           <button type="button" class="cfd-filter-pill" data-cfd-filter="svg" role="tab" aria-selected="false">SVG & Vector</button>
           <button type="button" class="cfd-filter-pill" data-cfd-filter="font" role="tab" aria-selected="false">Typography</button>
           <button type="button" class="cfd-filter-pill" data-cfd-filter="color" role="tab" aria-selected="false">Colors</button>
+          {{- else if eq $hubSlug "store" -}}
+          <button type="button" class="cfd-filter-pill" data-cfd-filter="android" role="tab" aria-selected="false">Android</button>
+          <button type="button" class="cfd-filter-pill" data-cfd-filter="windows" role="tab" aria-selected="false">Windows</button>
           {{- end -}}
         </div>
       </div>
@@ -89,12 +95,6 @@
           {{- end -}}
           {{ partial "home/tool-card.html" (dict "item" $item "defaultPhosphorIcon" $defaultIcon "iconDir" $iconDir "categoryName" $title "headingLevel" 2 "source" (printf "hub_%s" ($homeCategorySlug | default "hub"))) }}
         {{- end -}}
-      </div>
-      {{- end -}}
-
-      {{- if $page.Content -}}
-      <div class="prose prose-slate max-w-none mt-10 text-slate-600">
-        {{ $page.Content }}
       </div>
       {{- end -}}
     </section>

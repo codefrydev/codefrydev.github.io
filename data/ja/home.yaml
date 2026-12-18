@@ -217,7 +217,7 @@ categories:
     url: "/QrCode/"
     description: 情報へのクイックアクセスのためのQRコードを生成・スキャン。
     date: '2026-07-18'
-    phosphorIcon: qr-code
+    phosphorIcon: grid-four
     featured: false
     external: false
     aliases:
@@ -417,7 +417,7 @@ categories:
     url: /littlesvg/
     description: ブラウザ内SVG画像変換スタジオ＆一括コンバーター — 100%ローカル実行でベクターSVGを高画質PNG、JPEG、WebP画像に変換・レンダリング。
     date: '2026-10-04'
-    phosphorIcon: file-svg
+    phosphorIcon: pen-nib
     featured: true
     external: false
     aliases:
@@ -495,7 +495,7 @@ categories:
     url: /DontQuit/
     description: 決して諦めないことを思い出させてくれるシンプルなモチベーションサイト。
     date: '2026-08-08'
-    phosphorIcon: fire
+    phosphorIcon: sparkle
     featured: true
     external: false
     aliases: [motivation, dont quit, inspire, never give up]
@@ -504,7 +504,7 @@ categories:
     url: /NirmaanAdvert/
     description: 労働者、資材、財務を追跡するための包括的な建設・現場管理アプリケーション。
     date: '2026-08-09'
-    phosphorIcon: building
+    phosphorIcon: wrench
     featured: true
     external: false
     aliases: [construction, management, builder, site, contractors]
@@ -513,7 +513,7 @@ categories:
     url: /BetterUnderstandClients/
     description: AIチャット、音声テキスト変換、メモ用の小さなデスクトップオーバーレイ。
     date: '2026-08-08'
-    phosphorIcon: picture-in-picture
+    phosphorIcon: monitor
     featured: true
     external: false
     aliases: [ai chat, desktop overlay, speech to text, notes]
@@ -566,7 +566,7 @@ categories:
     url: "/SEO/"
     description: セルフホスト型のテクニカルSEOクロールと監査 — Lighthouse、アクセシビリティチェック、開発者向けレポート。
     date: '2026-06-21'
-    phosphorIcon: magnifying-glass
+    phosphorIcon: gauge
     featured: true
     external: false
     aliases:
@@ -607,7 +607,7 @@ categories:
     url: "/ColoringImageUsingCss/"
     description: imgタグ経由のSVGアイコンを再着色するCSSフィルター値を生成。
     date: '2026-05-29'
-    phosphorIcon: drop-half-bottom
+    phosphorIcon: palette
     featured: true
     external: false
     aliases:
@@ -1083,7 +1083,7 @@ categories:
     url: "/Snake/"
     description: クラシックSnakeゲーム — 食べて成長し、壁を避ける。
     date: '2024-06-08'
-    phosphorIcon: snake
+    phosphorIcon: game-controller
     featured: false
     external: false
     aliases:

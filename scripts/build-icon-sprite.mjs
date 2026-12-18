@@ -89,6 +89,7 @@ const ICONS = {
     'instagram-logo',
     'link',
     'list-numbers',
+    'magnifying-glass',
     'monitor',
     'music-notes',
     'note',

@@ -7,7 +7,7 @@ cards:
 - accent_color: "#fa709a"
   title: Contactez-nous
   content: Support, retours, partenariats et demandes presse.
-  phosphorIcon: envelope
+  phosphorIcon: chat-circle
   url: "/contact-us/"
 - accent_color: "#f093fb"
   title: Hugo

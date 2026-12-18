@@ -1,7 +1,7 @@
 {{- $page := .page -}}
 {{- $includeSearch := .includeSearch | default false -}}
 
-    {{- if not $page.IsHome -}}
+    {{- if and (not $page.IsHome) (not ($page.Scratch.Get "breadcrumbsAtTop")) -}}
     {{- $bc := dict "page" $page -}}
     {{- with $page.Scratch.Get "breadcrumbItems" -}}
       {{- $bc = merge $bc (dict "items" .) -}}
@@ -9,7 +9,7 @@
     {{- with $page.Scratch.Get "breadcrumbLabel" -}}
       {{- $bc = merge $bc (dict "label" .) -}}
     {{- end -}}
-    <div class="max-w-7xl mx-auto px-4 w-full py-8 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 w-full py-8 border-t border-gray-200 dark:border-slate-800">
       {{ partial "home/breadcrumbs.html" $bc }}
     </div>
     {{- end -}}
@@ -17,12 +17,10 @@
   {{ partial "home/footer.html" $page }}
   {{ partial "home/mobile-dock.html" $page }}
   {{ partial "cookie-consent.html" $page }}
-  {{- if not ($page.Scratch.Get "searchPaletteLoaded") -}}
   {{ partial "home/search-palette.html" $page }}
-  {{- end -}}
-  <script src="/js/site.min.js" defer></script>
+  <script src="{{ partialCached "asset-url.html" "/js/site.min.js" "/js/site.min.js" }}" defer></script>
   {{- if $page.Scratch.Get "loadHeroCarousel" -}}
-  <script src="/js/hero-carousel.min.js" defer></script>
+  <script src="{{ partialCached "asset-url.html" "/js/hero-carousel.min.js" "/js/hero-carousel.min.js" }}" defer></script>
   {{- end -}}
   {{ partial "tawk-to.html" $page }}
 </body>

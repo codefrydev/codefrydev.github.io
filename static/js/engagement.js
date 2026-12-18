@@ -28,7 +28,16 @@
       toast.setAttribute('aria-live', 'polite');
       document.body.appendChild(toast);
     }
-    toast.innerHTML = '<span class="cfd-toast__icon">' + icon + '</span><span class="cfd-toast__msg">' + message + '</span>';
+    toast.textContent = '';
+    var iconSpan = document.createElement('span');
+    iconSpan.className = 'cfd-toast__icon';
+    iconSpan.setAttribute('aria-hidden', 'true');
+    iconSpan.textContent = icon;
+    var msgSpan = document.createElement('span');
+    msgSpan.className = 'cfd-toast__msg';
+    msgSpan.textContent = message;
+    toast.appendChild(iconSpan);
+    toast.appendChild(msgSpan);
     toast.classList.add('cfd-toast--visible');
 
     if (toastTimeout) clearTimeout(toastTimeout);
@@ -74,7 +83,7 @@
     } else {
       favs.push(toolName);
       added = true;
-      showToast('Saved to your tools!', '⭐');
+      showToast('Saved to your tools', '✓');
     }
     setFavorites(favs);
     return added;
@@ -113,20 +122,40 @@
   /* -------------------------------------------------------------------------
    * Recently Used Tools Tracking
    * ------------------------------------------------------------------------- */
+  var NON_TOOL_CATEGORIES = {
+    'about team': true,
+    'about connect': true,
+    'about': true,
+    'contact': true
+  };
+
+  function isValidRecentTool(item) {
+    if (!item || !item.name || !item.url) return false;
+    var cat = (item.category || '').toLowerCase();
+    if (NON_TOOL_CATEGORIES[cat]) return false;
+    var u = item.url.toLowerCase();
+    if (u.indexOf('/about/') !== -1 || u.indexOf('/about-us/') !== -1 ||
+        u.indexOf('/contact-us/') !== -1 || u.indexOf('/faq/') !== -1 ||
+        u.indexOf('/press/') !== -1 || u.indexOf('/history/') !== -1) {
+      return false;
+    }
+    return true;
+  }
+
   function getRecents() {
     try {
       var raw = localStorage.getItem(RECENTS_KEY);
-      return raw ? JSON.parse(raw) : [];
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter(isValidRecentTool) : [];
     } catch (e) {
       return [];
     }
   }
 
   function recordRecentTool(tool) {
-    if (!tool || !tool.name || !tool.url) return;
+    if (!isValidRecentTool(tool)) return;
     try {
       var list = getRecents();
-      // Remove duplicate if already present
       list = list.filter(function (item) {
         return item.name !== tool.name && item.url !== tool.url;
       });
@@ -297,7 +326,7 @@
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareUrl).then(function () {
-        showToast('Link copied to clipboard!', '🔗');
+        showToast('Link copied to clipboard', '✓');
       }).catch(function () {
         promptShareFallback(shareUrl);
       });
@@ -328,7 +357,7 @@
     chosen.scrollIntoView({ behavior: 'smooth', block: 'center' });
     chosen.classList.add('cfd-card--highlight');
 
-    showToast('Discovered: ' + toolName + '!', '🎲');
+    showToast('Found: ' + toolName, '→');
 
     setTimeout(function () {
       chosen.classList.remove('cfd-card--highlight');
@@ -375,7 +404,7 @@
         var currentFavs = getFavorites();
         if (currentFavs.length === 0) {
           e.preventDefault();
-          showToast('No saved tools yet. Tap the bookmark star on any tool!', '⭐');
+          showToast('No saved tools yet. Bookmark any tool card to save it here.', 'i');
           return;
         }
       }
@@ -528,6 +557,13 @@
     if (!rail) return;
     var pills = rail.querySelectorAll('[data-cfd-rail-target]');
     if (pills.length === 0) return;
+    var navEl = document.querySelector('body.home-page > header');
+
+    function getNavHeight() {
+      var h = navEl ? Math.round(navEl.getBoundingClientRect().height) : 74;
+      document.documentElement.style.setProperty('--home-nav-height', h + 'px');
+      return h;
+    }
 
     pills.forEach(function (pill) {
       pill.addEventListener('click', function (e) {
@@ -535,7 +571,9 @@
         var targetEl = document.getElementById(targetId);
         if (targetEl) {
           e.preventDefault();
-          var headerOffset = 135;
+          var navH = getNavHeight();
+          var railH = rail.offsetHeight || 48;
+          var headerOffset = navH + railH + 8;
           var elementPosition = targetEl.getBoundingClientRect().top;
           var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
           window.scrollTo({
@@ -548,33 +586,82 @@
       });
     });
 
-    if ('IntersectionObserver' in window) {
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            var id = entry.target.id;
-            pills.forEach(function (p) {
-              if (p.getAttribute('data-cfd-rail-target') === id) {
-                p.classList.add('is-active');
-                if (p.scrollIntoView) {
-                  p.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-                }
-              } else {
-                p.classList.remove('is-active');
-              }
-            });
+    var targets = [];
+    pills.forEach(function (p) {
+      var id = p.getAttribute('data-cfd-rail-target');
+      var el = document.getElementById(id);
+      if (el) targets.push({ id: id, el: el, pill: p });
+    });
+
+    if (targets.length === 0) return;
+
+    var prevActiveId = null;
+
+    function updateRailState() {
+      var navH = getNavHeight();
+      var railH = rail.offsetHeight || 48;
+      var activeOffset = navH + railH + 28;
+      var firstRect = targets[0].el.getBoundingClientRect();
+      var lastRect = targets[targets.length - 1].el.getBoundingClientRect();
+      var inCatalogRange = firstRect.top <= navH + 36 && lastRect.bottom > navH + railH + 24;
+
+      rail.classList.toggle('is-visible', inCatalogRange);
+      if (inCatalogRange) {
+        rail.removeAttribute('inert');
+        rail.setAttribute('aria-hidden', 'false');
+      } else {
+        rail.setAttribute('inert', '');
+        rail.setAttribute('aria-hidden', 'true');
+      }
+
+      var active = null;
+      if (inCatalogRange) {
+        for (var i = 0; i < targets.length; i++) {
+          var rect = targets[i].el.getBoundingClientRect();
+          if (rect.top <= activeOffset && rect.bottom > activeOffset) {
+            active = targets[i];
           }
-        });
-      }, {
-        rootMargin: '-20% 0px -60% 0px'
+        }
+        if (!active) {
+          active = targets[0];
+        }
+      }
+      pills.forEach(function (p) {
+        var isMatch = active && p === active.pill;
+        p.classList.toggle('is-active', !!isMatch);
       });
 
-      pills.forEach(function (p) {
-        var id = p.getAttribute('data-cfd-rail-target');
-        var el = document.getElementById(id);
-        if (el) observer.observe(el);
-      });
+      var nextActiveId = active ? active.id : null;
+      if (nextActiveId && nextActiveId !== prevActiveId && inCatalogRange) {
+        var scroller = rail.querySelector('.cfd-cat-rail-scroll');
+        if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+          var pillRect = active.pill.getBoundingClientRect();
+          var scrollerRect = scroller.getBoundingClientRect();
+          if (pillRect.left < scrollerRect.left + 8 || pillRect.right > scrollerRect.right - 24) {
+            scroller.scrollTo({
+              left: active.pill.offsetLeft - scroller.offsetLeft - 16,
+              behavior: 'smooth'
+            });
+          }
+        }
+      }
+      prevActiveId = nextActiveId;
     }
+
+    var ticking = false;
+    function scheduleUpdate() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          updateRailState();
+          ticking = false;
+        });
+      }
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    updateRailState();
   }
 
   /* -------------------------------------------------------------------------

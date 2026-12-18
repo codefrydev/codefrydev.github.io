@@ -50,17 +50,17 @@
   </div>
   <div class="home-hero__overlay" aria-hidden="true"></div>
 
-  <div data-hero-content class="relative z-10 transition-opacity duration-500 ease-in-out opacity-100" aria-live="polite">
+  <div data-hero-content class="relative z-10 transition-opacity duration-150 ease-out opacity-100" aria-live="polite">
     {{- if .ladybugH1 -}}
-    <h1 id="ladybug-h1-bite-target" class="max-w-4xl mx-auto text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B162C] mb-3 sm:mb-6 m-0">
+    <h1 id="ladybug-h1-bite-target" class="max-w-4xl mx-auto text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B162C] mb-3 sm:mb-5 m-0">
       <span data-hero-title class="hero-slide-title block">{{ $firstSlide.title }}</span>
     </h1>
     {{- else -}}
-    <h1 class="max-w-4xl mx-auto text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B162C] mb-3 sm:mb-6 m-0">
+    <h1 class="max-w-4xl mx-auto text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B162C] mb-3 sm:mb-5 m-0">
       <span data-hero-title class="hero-slide-title block">{{ $firstSlide.title }}</span>
     </h1>
     {{- end -}}
-    <p data-hero-desc class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-slate-600 mb-6 sm:mb-10 leading-relaxed font-medium m-0">
+    <p data-hero-desc class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-slate-600 mb-6 sm:mb-8 leading-relaxed font-medium m-0">
       {{ $firstSlide.description }}
     </p>
   </div>
@@ -69,16 +69,24 @@
   {{ partial "home/search-trigger.html" (dict "placeholder" . "size" ($.searchSize | default "lg") "class" ($.searchClass | default "") "category" ($.searchCategory | default "") "categorySlug" ($.searchCategorySlug | default "")) }}
   {{- end -}}
 
-  <div class="relative z-10 flex flex-wrap items-center justify-center gap-2 mt-3.5 max-w-xl mx-auto">
-    <button type="button" data-cfd-lucky-btn class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-sky-800 dark:text-sky-200 bg-white/90 dark:bg-slate-800/90 border border-sky-200/90 dark:border-slate-700 shadow-sm hover:shadow hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer" title="Discover a random tool or game">
-      <span aria-hidden="true">🎲</span>
-      <span>Surprise Me</span>
+  {{- $showDiscoveryActions := true -}}
+  {{- if isset . "showDiscoveryActions" -}}
+    {{- $showDiscoveryActions = .showDiscoveryActions -}}
+  {{- end -}}
+  {{- if $showDiscoveryActions -}}
+  <div class="relative z-10 flex flex-wrap items-center justify-center gap-2.5 mt-3.5 max-w-xl mx-auto">
+    {{- if ne (.hideLucky | default false) true -}}
+    <button type="button" data-cfd-lucky-btn class="cfd-lucky-btn" title="Jump to a random tool or game">
+      {{ partial "icon.html" (dict "name" "shuffle" "weight" "fill" "class" "w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0") }}
+      <span>Random tool</span>
     </button>
+    {{- end -}}
     <div id="cfd-recents-tray" class="hidden sm:inline-flex items-center gap-1.5" hidden>
       <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Recent:</span>
       <div id="cfd-recents-chips" class="inline-flex items-center gap-1.5"></div>
     </div>
   </div>
+  {{- end -}}
 
   {{- if gt (len $slides) 1 -}}
   <button type="button" data-hero-prev class="home-hero__nav-btn home-hero__nav-btn--side home-hero__nav-btn--prev max-md:hidden md:flex" aria-label="Previous slide">
@@ -93,7 +101,7 @@
   {{- end -}}
 
   {{- if .showScrollHint -}}
-  <p class="absolute bottom-24 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-slate-500 text-xs font-medium pointer-events-none m-0 home-scroll-hint" aria-hidden="true">
+  <p class="absolute bottom-20 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700/80 backdrop-blur-sm text-slate-700 dark:text-slate-200 text-xs font-medium pointer-events-none m-0 home-scroll-hint shadow-sm" aria-hidden="true">
     <span>Scroll to explore</span>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" class="animate-bounce"><polyline points="6 9 12 15 18 9"/></svg>
   </p>

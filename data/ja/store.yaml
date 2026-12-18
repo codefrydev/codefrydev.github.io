@@ -98,7 +98,7 @@ data:
   url: https://apps.microsoft.com/detail/9nzr99j6hxz7
   description: 建設・現場管理アプリ — Microsoft Storeで利用可能。
   date: '2026-08-11'
-  phosphorIcon: toolbox
+  phosphorIcon: wrench
   featured: true
   external: true
   aliases:

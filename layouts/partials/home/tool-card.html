@@ -17,31 +17,58 @@
 {{- else -}}
   {{- $isExternal = or (hasPrefix $href "http://") (hasPrefix $href "https://") -}}
 {{- end -}}
-{{- $titleClass := "text-base sm:text-lg xl:text-xl font-semibold text-slate-900 tracking-tight leading-snug truncate m-0 min-w-0" -}}
-{{- $linkClass := "tool-card__link text-inherit no-underline hover:text-brand after:absolute after:inset-0 after:rounded-2xl after:z-10 after:content-['']" -}}
+{{- $titleClass := "text-[15px] sm:text-base font-semibold text-slate-900 tracking-tight leading-snug truncate m-0 min-w-0 flex items-center gap-1" -}}
+{{- $linkClass := "tool-card__link text-inherit no-underline hover:text-brand inline-flex items-center gap-1 min-w-0 after:absolute after:inset-0 after:rounded-2xl after:z-10 after:content-['']" -}}
 {{- $iconAlt := $item.iconAlt | default (printf "%s icon" $item.name) -}}
 {{- $imageSrc := $item.imageUrl | default "" -}}
 {{- if and (not $imageSrc) $item.icon -}}
-  {{- $imageSrc = printf "/images/%s/%s.svg" $iconDir $item.icon -}}
+  {{- if strings.HasPrefix $item.icon "/" -}}
+    {{- $imageSrc = $item.icon -}}
+  {{- else -}}
+    {{- $imageSrc = printf "/images/%s/%s.svg" $iconDir $item.icon -}}
+  {{- end -}}
 {{- end -}}
 {{- $imageRounded := $item.imageRounded | default false -}}
 {{- $iconEmoji := $item.iconEmoji | default "" -}}
 
 <article
-  class="tool-card relative bg-white border border-gray-100 p-3 sm:p-3.5 rounded-2xl flex items-center gap-2.5 sm:gap-3 hover:-translate-y-1 hover:shadow-md active:scale-[0.99] transition-all group"
+  class="tool-card h-full w-full relative bg-white border border-gray-200/80 p-3.5 sm:p-4 rounded-2xl flex items-stretch gap-3.5 sm:gap-4 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300/80 active:scale-[0.99] transition-all group"
   data-cfd-tool="{{ $item.name }}"
   data-cfd-category="{{ $categoryName }}"
   data-cfd-source="{{ $source }}"
   data-cfd-external="{{ $isExternal }}"
   data-cfd-tags="{{ delimit ($item.aliases | default slice) "," | lower }}"
   data-cfd-url="{{ $href }}">
-  <div class="tool-card__body flex-1 flex flex-col min-w-0 min-h-0 self-stretch justify-between">
-    <div class="shrink-0">
+  <div class="tool-card__icon-box{{ if $imageRounded }} tool-card__icon-box--rounded{{ end }}">
+    {{- if $phosphorIcon -}}
+      {{ partial "icon.html" (dict "name" $phosphorIcon "weight" $phosphorWeight "class" "h-8 w-8 sm:h-10 sm:w-10 text-sky-600 dark:text-sky-400 opacity-90 group-hover:opacity-100 transition-opacity") }}
+    {{- else if $iconEmoji -}}
+      <span class="text-xl sm:text-2xl leading-none" aria-hidden="true">{{ $iconEmoji }}</span>
+    {{- else if $imageSrc -}}
+      <img
+        src="{{ $imageSrc }}"
+        alt="{{ $iconAlt }}"
+        class="{{ if $imageRounded }}h-full w-full object-cover{{ else }}w-full h-full object-contain{{ end }}"
+        loading="lazy"
+        width="48"
+        height="48"
+        {{- with $item.iconTitle }} title="{{ . }}"{{ end -}}
+      >
+    {{- else -}}
+      {{- $fallbackIcon := $item.phosphorIcon | default $defaultIcon -}}
+      {{ partial "icon.html" (dict "name" $fallbackIcon "weight" $phosphorWeight "class" "h-8 w-8 sm:h-10 sm:w-10 text-sky-600 dark:text-sky-400 opacity-90 group-hover:opacity-100 transition-opacity") }}
+    {{- end -}}
+  </div>
+
+  <div class="tool-card__body flex-1 flex flex-col min-w-0 min-h-0">
+    <div class="flex items-start justify-between gap-2">
+      <div class="min-w-0 flex-1">
         {{- if eq $headingLevel 2 -}}
         <h2 class="{{ $titleClass }}">
           <a href="{{ $href }}" class="{{ $linkClass }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
-            {{ $item.name }}
+            <span class="truncate">{{ $item.name }}</span>
             {{- if $isExternal -}}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" class="shrink-0 opacity-45 group-hover:opacity-90" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             <span class="sr-only"> {{ i18n "tool_opens_new_tab" }}</span>
             {{- end -}}
           </a>
@@ -49,31 +76,20 @@
         {{- else -}}
         <h3 class="{{ $titleClass }}">
           <a href="{{ $href }}" class="{{ $linkClass }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
-            {{ $item.name }}
+            <span class="truncate">{{ $item.name }}</span>
             {{- if $isExternal -}}
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12" class="shrink-0 opacity-45 group-hover:opacity-90" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             <span class="sr-only"> {{ i18n "tool_opens_new_tab" }}</span>
             {{- end -}}
           </a>
         </h3>
         {{- end -}}
-    </div>
-    {{- if $desc -}}
-    <p class="tool-card__desc m-0 mt-1 sm:mt-2 text-xs leading-snug text-slate-500 line-clamp-2">{{ $desc }}</p>
-    {{- end -}}
-    <div class="tool-card__meta flex items-center justify-between mt-auto pt-1">
-      <div class="tool-card__meta-date">
-        {{- with $item.dateLabel -}}
-        <span class="inline-block bg-gray-50 px-2 py-0.5 rounded-md text-[10px] xl:text-[11px] font-medium text-slate-500 border border-gray-100">{{ . }}</span>
-        {{- else -}}
-        {{- with $item.date -}}
-        <span class="inline-block bg-gray-50 px-2 py-0.5 rounded-md text-[10px] xl:text-[11px] font-medium text-slate-500 border border-gray-100">{{ . | time.Format "02 Jan 2006" }}</span>
-        {{- end -}}
-        {{- end -}}
       </div>
-      <div class="tool-card__actions flex items-center gap-1 sm:gap-1.5 relative z-20">
+
+      <div class="tool-card__actions flex items-center gap-0.5 relative z-20 shrink-0 -mt-0.5 -mr-1">
         <button
           type="button"
-          class="tool-card__fav-btn h-8 w-8 sm:h-7 sm:w-7 p-1 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer border-0 bg-transparent flex items-center justify-center touch-manipulation"
+          class="tool-card__fav-btn h-8 w-8 p-1 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer border-0 bg-transparent flex items-center justify-center touch-manipulation"
           data-cfd-fav-btn="{{ $item.name }}"
           aria-label="Save {{ $item.name }} to favorites"
           title="Save to favorites">
@@ -81,7 +97,7 @@
         </button>
         <button
           type="button"
-          class="tool-card__share-btn h-8 w-8 sm:h-7 sm:w-7 p-1 rounded-lg text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer border-0 bg-transparent flex items-center justify-center touch-manipulation"
+          class="tool-card__share-btn h-8 w-8 p-1 rounded-lg text-slate-400 hover:text-sky-600 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer border-0 bg-transparent flex items-center justify-center touch-manipulation"
           data-cfd-share-btn
           data-tool-url="{{ $href }}"
           data-tool-name="{{ $item.name }}"
@@ -91,25 +107,9 @@
         </button>
       </div>
     </div>
-  </div>
-  <div class="w-16 h-16 sm:w-20 sm:h-20 xl:w-[104px] xl:h-[104px] bg-gray-50/80 rounded-xl shrink-0 flex items-center justify-center p-2 border border-gray-50 group-hover:border-gray-100 transition-colors relative z-0{{ if $imageRounded }} overflow-hidden{{ end }}">
-    {{- if $phosphorIcon -}}
-      {{ partial "icon.html" (dict "name" $phosphorIcon "weight" $phosphorWeight "class" "h-8 w-8 sm:h-10 sm:w-10 xl:h-12 xl:w-12 text-sky-600 opacity-80 group-hover:opacity-100 transition-opacity") }}
-    {{- else if $iconEmoji -}}
-      <span class="text-2xl sm:text-3xl xl:text-4xl leading-none opacity-80 group-hover:opacity-100 transition-opacity" aria-hidden="true">{{ $iconEmoji }}</span>
-    {{- else if $imageSrc -}}
-      <img
-        src="{{ $imageSrc }}"
-        alt="{{ $iconAlt }}"
-        class="{{ if $imageRounded }}h-full w-full object-cover{{ else }}w-full h-full object-contain opacity-80 group-hover:opacity-100 transition-opacity{{ end }}"
-        loading="lazy"
-        width="80"
-        height="80"
-        {{- with $item.iconTitle }} title="{{ . }}"{{ end -}}
-      >
-    {{- end -}}
-    {{- if $isExternal -}}
-    <span class="absolute top-1 right-1 text-[9px] text-slate-400" aria-hidden="true">↗</span>
+
+    {{- if $desc -}}
+    <p class="tool-card__desc">{{ $desc }}</p>
     {{- end -}}
   </div>
 </article>
