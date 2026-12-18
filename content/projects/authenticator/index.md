@@ -20,7 +20,9 @@ tags:
   - TOTP
   - 2FA
   - Security
+  - Offline-First
   - Android
+  - Google Play
 ---
 
 ## Overview

@@ -9,7 +9,16 @@
 {{- /* Page-specific description */ -}}
 {{- $description := .Description -}}
 {{- if not $description -}}
-  {{- if .IsPage -}}
+  {{- if eq .Kind "taxonomy" -}}
+    {{- $description = printf "Browse all %s across CodeFryDev blog articles and product pages." (lower .Title) -}}
+  {{- else if eq .Kind "term" -}}
+    {{- $plural := lower .Data.Plural -}}
+    {{- if eq $plural "categories" -}}
+      {{- $description = printf "%d items in the %s category across CodeFryDev blog articles and product pages." (len .Pages) .Title -}}
+    {{- else -}}
+      {{- $description = printf "%d items tagged with %s across CodeFryDev blog articles and product pages." (len .Pages) .Title -}}
+    {{- end -}}
+  {{- else if .IsPage -}}
     {{- $description = .Summary | plainify | truncate 160 -}}
   {{- else -}}
     {{- $description = .Site.Params.description -}}

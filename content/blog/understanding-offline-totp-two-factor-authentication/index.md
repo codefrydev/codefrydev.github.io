@@ -8,9 +8,11 @@ categories:
   - Engineering
   - Security
 tags:
+  - Authenticator
   - TOTP
   - 2FA
   - Security
+  - Offline-First
   - Android
 params:
   relatedProjects:

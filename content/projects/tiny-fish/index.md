@@ -17,6 +17,7 @@ categories:
 tags:
   - Casual Game
   - Android
+  - Google Play
 ---
 
 ## Overview

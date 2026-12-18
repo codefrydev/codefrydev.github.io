@@ -1,0 +1,216 @@
+{{ partial "blog/shell-start.html" (dict "page" . "navActive" (lower .Data.Plural)) }}
+
+{{- $plural := lower .Data.Plural -}}
+{{- $singular := .Data.Singular | title -}}
+{{- $pluralTitle := .Data.Plural | title -}}
+{{- $indexHref := printf "/%s/" $plural | relLangURL -}}
+{{- $pages := .Pages.ByDate.Reverse -}}
+{{- $blogCount := len (where $pages "Section" "blog") -}}
+{{- $projCount := len (where $pages "Section" "projects") -}}
+{{- $hasBoth := and (gt $blogCount 0) (gt $projCount 0) -}}
+{{- $currentSlug := .Data.Term | urlize -}}
+
+<nav class="b-breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ "/" | relLangURL }}">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ "/blog/" | relLangURL }}">Blog</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ $indexHref }}">{{ $pluralTitle }}</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+
+<header class="b-masthead">
+  <p class="b-masthead__eyebrow">
+    {{- $singular -}}
+    {{- if gt $blogCount 0 }} · {{ $blogCount }} {{ cond (eq $blogCount 1) "article" "articles" }}{{- end -}}
+    {{- if gt $projCount 0 }} · {{ $projCount }} {{ cond (eq $projCount 1) "product" "products" }}{{- end -}}
+  </p>
+  <h1 class="b-masthead__title">{{ .Title }}</h1>
+  <p class="b-masthead__desc">
+    {{- if eq $plural "categories" -}}
+      {{ len $pages }} {{ cond (eq (len $pages) 1) "item" "items" }} filed under the {{ .Title }} category across CodeFryDev articles and product pages.
+    {{- else -}}
+      {{ len $pages }} {{ cond (eq (len $pages) 1) "item" "items" }} tagged with {{ .Title }} across CodeFryDev articles and product pages.
+    {{- end -}}
+  </p>
+
+  <div class="b-filters b-filters--index">
+    {{- if $hasBoth }}
+    <div class="b-filter-tabs" role="tablist" aria-label="Filter items by content type">
+      <button type="button" class="b-filter-tab is-active" data-term-filter="all" role="tab" aria-selected="true">All ({{ len $pages }})</button>
+      <button type="button" class="b-filter-tab" data-term-filter="blog" role="tab" aria-selected="false">Articles ({{ $blogCount }})</button>
+      <button type="button" class="b-filter-tab" data-term-filter="projects" role="tab" aria-selected="false">Products ({{ $projCount }})</button>
+    </div>
+    {{- end }}
+    <a href="{{ $indexHref }}" class="b-chip b-chip--nav">← All {{ $pluralTitle }}</a>
+  </div>
+</header>
+
+{{- if gt (len $pages) 0 }}
+<div class="b-layout">
+  <div class="b-feed" id="term-feed">
+    {{- range $pages -}}
+      {{- $isProject := eq .Section "projects" -}}
+      {{- $badgeMod := .Params.postType | default "engineering" -}}
+      {{- $badgeText := $badgeMod | title -}}
+      {{- $slug := "" -}}
+      {{- $projObj := "" -}}
+
+      {{- if $isProject -}}
+        {{- $slug = .File.ContentBaseName -}}
+        {{- if eq $slug "index" -}}
+          {{- $slug = path.Base .File.Dir -}}
+        {{- end -}}
+        {{- $pType := .Params.projectType | default "mobile-app" -}}
+        {{- $badgeText = "Product · Mobile App" -}}
+        {{- $badgeMod = "tutorial" -}}
+        {{- if eq $pType "devtools" -}}
+          {{- $badgeText = "Product · Developer Tool" -}}
+          {{- $badgeMod = "engineering" -}}
+        {{- else if eq $pType "game" -}}
+          {{- $badgeText = "Product · Game" -}}
+          {{- $badgeMod = "devlog" -}}
+        {{- else if eq $pType "desktop-app" -}}
+          {{- $badgeText = "Product · Desktop App" -}}
+          {{- $badgeMod = "announcement" -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $slug = index (.Params.relatedProjects | default slice) 0 | default "" -}}
+        {{- if $slug -}}
+          {{- $projObj = site.GetPage (printf "/projects/%s" $slug) -}}
+        {{- end -}}
+      {{- end -}}
+
+      <article class="b-post-row" data-item-kind="{{ .Section }}">
+        <div class="b-post-row__body">
+          <div class="b-post-row__meta">
+            <span class="b-badge b-badge--{{ $badgeMod }}">{{ $badgeText }}</span>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+            <span>·</span>
+            {{- if $isProject -}}
+              <span>{{ delimit (.Params.platforms | default (slice "Product page")) " · " }}</span>
+            {{- else -}}
+              <span>{{ .ReadingTime }} min read</span>
+            {{- end -}}
+          </div>
+
+          <h2 class="b-post-row__title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h2>
+          <p class="b-post-row__desc">{{ .Description | default (.Summary | plainify | truncate 160) }}</p>
+
+          <div class="b-post-row__footer">
+            <div class="b-chip-group">
+              {{- if not $isProject -}}
+                {{- range first 2 (.Params.relatedProjects | default slice) -}}
+                  {{- $p := site.GetPage (printf "/projects/%s" .) -}}
+                  {{- if $p -}}
+                  <a href="{{ $p.RelPermalink }}" class="b-chip">{{ $p.Title }}</a>
+                  {{- end -}}
+                {{- end -}}
+              {{- end -}}
+              {{- $shownTags := 0 -}}
+              {{- range (.GetTerms "tags") -}}
+                {{- if and (lt $shownTags 3) (ne (.Data.Term | urlize) $currentSlug) -}}
+                  <a href="{{ .RelPermalink }}" class="b-chip">#{{ .LinkTitle }}</a>
+                  {{- $shownTags = add $shownTags 1 -}}
+                {{- end -}}
+              {{- end -}}
+              {{- if and (eq $shownTags 0) (not $isProject) -}}
+                {{- range first 2 (.GetTerms "categories") -}}
+                  {{- if ne (.Data.Term | urlize) $currentSlug -}}
+                  <a href="{{ .RelPermalink }}" class="b-chip">{{ .LinkTitle }}</a>
+                  {{- end -}}
+                {{- end -}}
+              {{- end -}}
+            </div>
+            <span class="b-read-more">{{ if $isProject }}View product →{{ else }}Read →{{ end }}</span>
+          </div>
+        </div>
+
+        {{- if $isProject -}}
+        <div class="b-post-row__thumb" aria-hidden="true">
+          {{ partial "projects/icon.html" (dict "page" . "slug" $slug "size" "") }}
+        </div>
+        {{- else if $slug -}}
+        <div class="b-post-row__thumb" aria-hidden="true">
+          {{- if fileExists (printf "static/images/projects/%s/icon.webp" $slug) -}}
+            <img src="/images/projects/{{ $slug }}/icon.webp" alt="" width="64" height="64" decoding="async">
+          {{- else if and $projObj $projObj.Params.icon (fileExists (printf "static/images/games/%s.svg" $projObj.Params.icon)) -}}
+            <img src="/images/games/{{ $projObj.Params.icon }}.svg" alt="" width="48" height="48" decoding="async">
+          {{- else if and $projObj $projObj.Params.icon (fileExists (printf "static/images/store/%s.svg" $projObj.Params.icon)) -}}
+            <img src="/images/store/{{ $projObj.Params.icon }}.svg" alt="" width="48" height="48" decoding="async">
+          {{- else -}}
+            {{ partial "projects/icon.html" (dict "page" $projObj "slug" $slug "size" "") }}
+          {{- end -}}
+        </div>
+        {{- end -}}
+      </article>
+    {{- end -}}
+  </div>
+
+  <aside class="b-sidebar" aria-label="Browse related topics">
+    {{- with site.Taxonomies.categories -}}
+    <section class="b-widget">
+      <h2 class="b-widget__title">Categories</h2>
+      <div class="b-chip-group">
+        {{- range .Alphabetical -}}
+        {{- $isCur := and (eq $plural "categories") (eq (.Page.RelPermalink) $.RelPermalink) -}}
+        <a href="{{ .Page.RelPermalink }}" class="b-chip{{ if $isCur }} is-current{{ end }}"{{ if $isCur }} aria-current="page"{{ end }}>
+          <span>{{ .Page.Title }}</span>
+          <span class="b-count-pill">{{ .Count }}</span>
+        </a>
+        {{- end -}}
+      </div>
+    </section>
+    {{- end -}}
+
+    {{- with site.Taxonomies.tags -}}
+    <section class="b-widget">
+      <h2 class="b-widget__title">Popular Tags</h2>
+      <div class="b-chip-group">
+        {{- range first 16 .ByCount -}}
+        {{- $isCur := and (eq $plural "tags") (eq (.Page.RelPermalink) $.RelPermalink) -}}
+        <a href="{{ .Page.RelPermalink }}" class="b-chip{{ if $isCur }} is-current{{ end }}"{{ if $isCur }} aria-current="page"{{ end }}>
+          <span>#{{ .Page.Title }}</span>
+          <span class="b-count-pill">{{ .Count }}</span>
+        </a>
+        {{- end -}}
+        <a href="{{ "/tags/" | relLangURL }}" class="b-chip b-chip--nav">All tags ({{ len . }}) →</a>
+      </div>
+    </section>
+    {{- end -}}
+  </aside>
+</div>
+
+{{- if $hasBoth }}
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('[data-term-filter]');
+    var rows = document.querySelectorAll('#term-feed [data-item-kind]');
+    if (!tabs.length || !rows.length) return;
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var kind = tab.getAttribute('data-term-filter');
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        rows.forEach(function (row) {
+          var match = kind === 'all' || row.getAttribute('data-item-kind') === kind;
+          row.hidden = !match;
+        });
+      });
+    });
+  })();
+</script>
+{{- end }}
+{{- else }}
+<div class="b-empty is-visible" role="status">
+  No articles or product pages found under {{ .Title }} yet.
+</div>
+{{- end }}
+
+{{ partial "blog/shell-end.html" (dict "page" .) }}

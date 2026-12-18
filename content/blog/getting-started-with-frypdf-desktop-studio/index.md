@@ -11,6 +11,7 @@ tags:
   - FryPDF
   - PDF
   - Avalonia
+  - Desktop App
   - Windows
 prerequisites:
   - "Windows 10 or Windows 11"

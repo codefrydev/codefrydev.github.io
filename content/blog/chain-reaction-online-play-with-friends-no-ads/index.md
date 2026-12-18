@@ -11,6 +11,7 @@ tags:
   - Chain Reaction
   - Multiplayer
   - Browser Games
+  - Online Game
 params:
   relatedProjects:
     - chain-reaction-online

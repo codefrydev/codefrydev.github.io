@@ -1,0 +1,123 @@
+{{ partial "blog/shell-start.html" (dict "page" . "navActive" (lower .Data.Plural)) }}
+
+{{- $plural := lower .Data.Plural -}}
+{{- $altPlural := cond (eq $plural "tags") "categories" "tags" -}}
+{{- $altLabel := cond (eq $plural "tags") "Browse Categories" "Browse All Tags" -}}
+{{- $altHref := printf "/%s/" $altPlural | relLangURL -}}
+{{- $terms := .Data.Terms.Alphabetical -}}
+
+<nav class="b-breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ "/" | relLangURL }}">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ "/blog/" | relLangURL }}">Blog</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ .Title }}</span>
+</nav>
+
+<header class="b-masthead">
+  <p class="b-masthead__eyebrow">Topic Index · {{ len $terms }} {{ lower .Title }}</p>
+  <h1 class="b-masthead__title">{{ .Title }}</h1>
+  <p class="b-masthead__desc">Browse all {{ lower .Title }} across CodeFryDev blog articles and product pages.</p>
+
+  <div class="b-filters b-filters--index">
+    {{- if gt (len $terms) 12 }}
+    <div class="b-filters__tools">
+      <label class="b-search-inline">
+        <svg class="b-search-inline__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="topic-filter-input" class="b-search-inline__input" placeholder="Filter {{ lower .Title }}..." aria-label="Filter {{ lower .Title }} by name">
+      </label>
+      <span class="b-count-pill" id="topic-visible-count">{{ len $terms }} {{ lower .Title }}</span>
+    </div>
+    {{- end }}
+
+    <div class="b-filters__tools">
+      {{- if and (eq $plural "tags") (gt (len $terms) 1) }}
+      <div class="b-filter-tabs" role="group" aria-label="Sort tags">
+        <button type="button" class="b-filter-tab is-active" data-topic-sort="alpha" aria-pressed="true">A–Z</button>
+        <button type="button" class="b-filter-tab" data-topic-sort="popular" aria-pressed="false">Most Used</button>
+      </div>
+      {{- end }}
+      <a href="{{ $altHref }}" class="b-chip b-chip--nav">{{ $altLabel }} →</a>
+    </div>
+  </div>
+</header>
+
+{{- if gt (len $terms) 0 }}
+<ul class="b-chip-group b-chip-group--index" id="topic-index-list" role="list">
+  {{- range $idx, $t := $terms -}}
+  <li data-topic-item data-topic-name="{{ $t.Page.Title | lower }}" data-topic-count="{{ $t.Count }}" data-topic-order="{{ $idx }}">
+    <a href="{{ $t.Page.RelPermalink }}" class="b-chip b-chip--index">
+      <span>{{ $t.Page.Title }}</span>
+      <span class="b-count-pill">{{ $t.Count }}</span>
+    </a>
+  </li>
+  {{- end -}}
+</ul>
+<div class="b-empty" id="topic-empty-state" role="status" aria-live="polite">
+  No matching {{ lower .Title }} found. Try clearing your filter.
+</div>
+
+{{- if gt (len $terms) 12 }}
+<script>
+  (function () {
+    var list = document.getElementById('topic-index-list');
+    var input = document.getElementById('topic-filter-input');
+    var countEl = document.getElementById('topic-visible-count');
+    var emptyEl = document.getElementById('topic-empty-state');
+    var sortBtns = document.querySelectorAll('[data-topic-sort]');
+    if (!list) return;
+
+    var items = Array.prototype.slice.call(list.querySelectorAll('[data-topic-item]'));
+    var totalLabel = {{ (lower .Title) | jsonify }};
+
+    function applyFilter() {
+      var q = input ? input.value.trim().toLowerCase() : '';
+      var visible = 0;
+      items.forEach(function (li) {
+        var name = li.getAttribute('data-topic-name') || '';
+        var match = !q || name.indexOf(q) !== -1;
+        li.hidden = !match;
+        if (match) visible++;
+      });
+      if (countEl) {
+        countEl.textContent = visible + ' ' + (visible === 1 ? totalLabel.replace(/ies$/, 'y').replace(/s$/, '') : totalLabel);
+      }
+      if (emptyEl) {
+        emptyEl.classList.toggle('is-visible', visible === 0);
+      }
+    }
+
+    if (input) {
+      input.addEventListener('input', applyFilter);
+    }
+
+    sortBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-topic-sort');
+        sortBtns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        items.sort(function (a, b) {
+          if (mode === 'popular') {
+            var diff = Number(b.getAttribute('data-topic-count')) - Number(a.getAttribute('data-topic-count'));
+            if (diff !== 0) return diff;
+          }
+          return Number(a.getAttribute('data-topic-order')) - Number(b.getAttribute('data-topic-order'));
+        });
+        var frag = document.createDocumentFragment();
+        items.forEach(function (li) { frag.appendChild(li); });
+        list.appendChild(frag);
+      });
+    });
+  })();
+</script>
+{{- end }}
+{{- else }}
+<div class="b-empty is-visible" role="status">
+  No {{ lower .Title }} published in this language yet. <a href="{{ "/blog/" | relLangURL }}">Browse articles</a>
+</div>
+{{- end }}
+
+{{ partial "blog/shell-end.html" (dict "page" .) }}

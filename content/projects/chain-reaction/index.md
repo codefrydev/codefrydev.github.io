@@ -19,6 +19,8 @@ tags:
   - Chain Reaction
   - Strategy
   - Board Game
+  - Browser Games
+  - JavaScript
 highlights:
   - title: "Instant Browser Play"
     detail: "No install, no signup, and no ads—open codefrydev.in/ChainReaction/ and play immediately."

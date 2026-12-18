@@ -38,7 +38,7 @@ enableMissingTranslationPlaceholders = false
   name = "CodeFryDev"
 
 [params]
-  description = "Free browser tools, developer utilities, classic games, design generators, and AI apps with no signup required."
+  description = "Free browser tools, developer utilities, classic games, and design generators with no signup required."
   footer_tagline = "Free browser utilities, developer playgrounds, indie games, and design tools built to open fast."
   logo = "favicon-32x32.png"
   copyright = "codefrydev.in"
@@ -78,7 +78,7 @@ enableMissingTranslationPlaceholders = false
     weight = 1
     contentDir = "content"
     [languages.en.params]
-      description = "Free browser tools, developer utilities, classic games, design generators, and AI apps with no signup required."
+      description = "Free browser tools, developer utilities, classic games, and design generators with no signup required."
       footer_tagline = "Free browser utilities, developer playgrounds, indie games, and design tools built to open fast."
 
   [languages.ja]

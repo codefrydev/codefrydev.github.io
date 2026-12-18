@@ -9,6 +9,7 @@ categories:
   - Announcements
 tags:
   - Vehicle Manager
+  - Tracking
   - Android
 params:
   relatedProjects:

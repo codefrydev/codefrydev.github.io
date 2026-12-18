@@ -16,6 +16,7 @@ techStack:
 categories:
   - Applications
 tags:
+  - FryPDF
   - PDF
   - Avalonia
   - Desktop App

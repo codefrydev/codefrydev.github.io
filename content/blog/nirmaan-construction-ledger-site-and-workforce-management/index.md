@@ -12,6 +12,7 @@ tags:
   - Management
   - Offline-First
   - Android
+  - Windows
 prerequisites:
   - "Android phone or tablet (or Windows via Microsoft Store)"
   - "Nirmaan - Construction Ledger installed from Google Play"

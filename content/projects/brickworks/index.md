@@ -19,6 +19,7 @@ tags:
   - Ledger
   - Offline-First
   - Android
+  - Google Play
 ---
 
 ## Overview

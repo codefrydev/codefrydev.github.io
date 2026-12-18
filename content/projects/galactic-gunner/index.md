@@ -18,6 +18,7 @@ tags:
   - Arcade
   - Space Shooter
   - Android
+  - Google Play
 ---
 
 ## Overview

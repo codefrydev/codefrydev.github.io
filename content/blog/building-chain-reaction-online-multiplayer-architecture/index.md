@@ -11,6 +11,7 @@ tags:
   - Chain Reaction
   - Algorithms
   - Multiplayer
+  - Online Game
   - JavaScript
 params:
   relatedProjects:

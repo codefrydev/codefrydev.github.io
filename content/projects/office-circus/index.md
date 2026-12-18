@@ -15,9 +15,11 @@ techStack:
 categories:
   - Games
 tags:
+  - Office Circus
   - Android
   - Arcade
   - Casual Game
+  - Google Play
 highlights:
   - title: "Fast Arcade Action"
     detail: "Dodge synergy meetings and keep your momentum going."

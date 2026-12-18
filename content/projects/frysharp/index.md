@@ -28,6 +28,7 @@ tags:
   - C#
   - Notebooks
   - Roslyn
+  - Desktop App
   - Windows
 releases:
   - version: "Store Release"

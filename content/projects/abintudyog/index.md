@@ -17,6 +17,7 @@ tags:
   - Education
   - Learning
   - Android
+  - Google Play
 ---
 
 ## Overview

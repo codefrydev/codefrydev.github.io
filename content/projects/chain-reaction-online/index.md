@@ -19,6 +19,7 @@ tags:
   - Chain Reaction
   - Multiplayer
   - Strategy
+  - Browser Games
   - Online Game
 highlights:
   - title: "Play With Friends Online"

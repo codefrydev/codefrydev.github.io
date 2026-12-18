@@ -11,6 +11,8 @@ tags:
   - C#
   - Roslyn
   - Notebooks
+  - Desktop App
+  - Windows
 params:
   relatedProjects:
     - frysharp

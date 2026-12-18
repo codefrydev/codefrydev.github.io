@@ -18,7 +18,9 @@ categories:
 tags:
   - Construction
   - Management
+  - Offline-First
   - Android
+  - Windows
   - Google Play
 ---
 
