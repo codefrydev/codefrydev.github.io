@@ -108,7 +108,7 @@
 - id: search_title
   translation: "CodeFryDev を検索"
 - id: search_placeholder
-  translation: "ツール、ゲーム、AIアプリを検索…"
+  translation: "ツール、ゲーム、記事、アップデートを検索…"
 - id: search_no_matches
   translation: "一致する結果がありません"
 - id: search_empty_hint
@@ -141,8 +141,14 @@
   translation: "⊞ 閲覧"
 - id: search_remote_blog
   translation: "CFDブログ"
+- id: search_remote_projects
+  translation: "製品"
 - id: search_remote_updates
   translation: "Updates"
+- id: search_remote_reinforcement
+  translation: "強化学習"
+- id: search_remote_math
+  translation: "数学"
 
 - id: hub_search_designlab
   translation: "デザインツールとクリエイティブリソースを検索…"

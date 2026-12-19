@@ -819,8 +819,33 @@
 }
 
 [data-theme="glass"] body .search-palette__badge {
-  color: #475569 !important;
-  background-color: rgba(241, 245, 249, 0.9) !important;
+  color: #334155 !important;
+  background-color: rgba(241, 245, 249, 0.92) !important;
+}
+
+[data-theme="glass"] body .search-palette__badge--blog {
+  background-color: rgba(224, 231, 255, 0.9) !important;
+  color: #3730a3 !important;
+}
+
+[data-theme="glass"] body .search-palette__badge--projects {
+  background-color: rgba(207, 250, 254, 0.9) !important;
+  color: #155e75 !important;
+}
+
+[data-theme="glass"] body .search-palette__badge--updates {
+  background-color: rgba(255, 228, 230, 0.9) !important;
+  color: #9f1239 !important;
+}
+
+[data-theme="glass"] body .search-palette__badge--reinforcement {
+  background-color: rgba(204, 251, 241, 0.9) !important;
+  color: #115e59 !important;
+}
+
+[data-theme="glass"] body .search-palette__badge--math {
+  background-color: rgba(254, 243, 199, 0.9) !important;
+  color: #92400e !important;
 }
 
 /* Footer */

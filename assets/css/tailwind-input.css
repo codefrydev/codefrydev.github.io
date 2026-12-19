@@ -353,8 +353,20 @@
     @apply bg-indigo-100 text-indigo-700;
   }
 
+  .search-palette__badge--projects {
+    @apply bg-cyan-100 text-cyan-800;
+  }
+
   .search-palette__badge--updates {
     @apply bg-rose-100 text-rose-700;
+  }
+
+  .search-palette__badge--reinforcement {
+    @apply bg-teal-100 text-teal-800;
+  }
+
+  .search-palette__badge--math {
+    @apply bg-amber-100 text-amber-800;
   }
 
   .search-palette__result-arrow {

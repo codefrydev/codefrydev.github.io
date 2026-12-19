@@ -108,7 +108,7 @@
 - id: search_title
   translation: "Rechercher sur CodeFryDev"
 - id: search_placeholder
-  translation: "Rechercher outils, jeux, apps IA…"
+  translation: "Rechercher outils, jeux, articles et mises à jour…"
 - id: search_no_matches
   translation: "Aucun résultat"
 - id: search_empty_hint
@@ -141,8 +141,14 @@
   translation: "⊞ Parcourir"
 - id: search_remote_blog
   translation: "Blog CFD"
+- id: search_remote_projects
+  translation: "Produits"
 - id: search_remote_updates
   translation: "Mises à jour"
+- id: search_remote_reinforcement
+  translation: "Reinforcement Learning"
+- id: search_remote_math
+  translation: "Maths"
 
 - id: hub_search_designlab
   translation: "Rechercher des outils design et ressources créatives…"

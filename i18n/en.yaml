@@ -112,7 +112,7 @@
 - id: search_title
   translation: "Search CodeFryDev"
 - id: search_placeholder
-  translation: "Search tools, games, AI apps…"
+  translation: "Search tools, games, articles, and updates…"
 - id: search_no_matches
   translation: "No matches"
 - id: search_empty_hint
@@ -145,8 +145,14 @@
   translation: "Browse"
 - id: search_remote_blog
   translation: "CFD blog"
+- id: search_remote_projects
+  translation: "Products"
 - id: search_remote_updates
   translation: "Updates"
+- id: search_remote_reinforcement
+  translation: "Reinforcement Learning"
+- id: search_remote_math
+  translation: "Math"
 
 - id: hub_search_designlab
   translation: "Search design tools and creative resources..."

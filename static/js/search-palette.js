@@ -19,8 +19,8 @@ import Fuse from 'fuse.js';
   var RECENT_KEY = 'cfd_recent_searches';
   var RECENT_MAX = 5;
   var SUGGEST_SCORE_THRESHOLD = 0.35;
-  var REMOTE_CACHE_KEY = 'cfd_remote_search_v1';
-  var REMOTE_CACHE_VERSION = 1;
+  var REMOTE_CACHE_KEY = 'cfd_remote_search_v2';
+  var REMOTE_CACHE_VERSION = 2;
   var REMOTE_CACHE_TTL_MS = 30 * 60 * 1000;
   var REMOTE_DESCRIPTION_MAX = 200;
   var REMOTE_CONTENT_EXCERPT = 300;
@@ -217,18 +217,51 @@ import Fuse from 'fuse.js';
       .trim();
   }
 
+  function resolveRemotePermalink(permalink, source) {
+    var raw = String(permalink || '').trim();
+    if (!raw) return '';
+    var base = source && source.baseURL ? source.baseURL : '';
+    if (base && /^https?:\/\/localhost(?::\d+)?\//i.test(raw)) {
+      try {
+        var parsedLocal = new URL(raw);
+        var baseUrl = new URL(base);
+        var basePath = baseUrl.pathname.replace(/\/+$/, '');
+        var relPath = parsedLocal.pathname.indexOf(basePath + '/') === 0
+          ? parsedLocal.pathname.slice(basePath.length + 1)
+          : parsedLocal.pathname.replace(/^\/+/, '');
+        return baseUrl.origin + basePath + '/' + relPath + parsedLocal.search + parsedLocal.hash;
+      } catch (e) {
+        /* fallback */
+      }
+    }
+    if (base && raw.charAt(0) === '/') {
+      try {
+        return new URL(raw, base).toString();
+      } catch (e) {
+        /* fallback */
+      }
+    }
+    return raw;
+  }
+
   function mapRemotePost(post, source) {
     if (!post || !post.title || !post.permalink) return null;
     var summary = stripHtml(post.summary || '');
     var excerpt = summary || stripHtml(post.content || '').slice(0, REMOTE_CONTENT_EXCERPT);
     var description = excerpt.slice(0, REMOTE_DESCRIPTION_MAX);
+    var resolvedUrl = resolveRemotePermalink(post.permalink, source);
+    var extraTerms = []
+      .concat(Array.isArray(post.tags) ? post.tags : [])
+      .concat(Array.isArray(post.categories) ? post.categories : [])
+      .concat(Array.isArray(post.platforms) ? post.platforms : []);
     return mapItem(
       {
         name: post.title,
-        url: post.permalink,
+        url: resolvedUrl,
         description: description,
+        aliases: extraTerms,
         phosphorIcon: source.icon || 'article',
-        external: false,
+        external: !!source.external || /^https?:\/\/(?!codefrydev\.in)/i.test(resolvedUrl),
       },
       source.category,
       source.type
@@ -243,7 +276,7 @@ import Fuse from 'fuse.js';
       type: raw.type,
       description: raw.description || '',
       phosphorIcon: raw.phosphorIcon || 'article',
-      external: false,
+      external: !!raw.external,
       aliases: raw.aliases || [],
       searchText: raw.searchText || '',
     };
@@ -259,6 +292,7 @@ import Fuse from 'fuse.js';
       type: item.type,
       description: item.description,
       phosphorIcon: item.phosphorIcon,
+      external: !!item.external,
       aliases: item.aliases,
       searchText: item.searchText,
     };
@@ -411,10 +445,27 @@ import Fuse from 'fuse.js';
     return ensureTrailingSlash(resolved);
   }
 
+  function escapeHtml(text) {
+    return String(text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function highlight(text, q) {
-    if (!text || !q) return text || '';
-    var esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return text.replace(new RegExp('(' + esc + ')', 'gi'), '<mark>$1</mark>');
+    var raw = String(text || '');
+    if (!raw || !q) return escapeHtml(raw);
+    var escRe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('(' + escRe + ')', 'gi');
+    var parts = raw.split(re);
+    var out = '';
+    for (var i = 0; i < parts.length; i++) {
+      if (i % 2 === 1) out += '<mark>' + escapeHtml(parts[i]) + '</mark>';
+      else out += escapeHtml(parts[i]);
+    }
+    return out;
   }
 
   function slugify(value) {
@@ -639,9 +690,9 @@ import Fuse from 'fuse.js';
         '</span>' +
         '<span class="search-palette__result-meta">' +
         '<span class="search-palette__badge search-palette__badge--' +
-        item.type +
+        escapeHtml(item.type) +
         '">' +
-        item.category +
+        escapeHtml(item.category) +
         '</span></span></span>' +
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" class="search-palette__result-arrow" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
       li.appendChild(a);

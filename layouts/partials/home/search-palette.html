@@ -120,6 +120,10 @@ window.CFD_SEARCH = {{- dict
   )
   "remoteSources" (slice
     (dict "id" "blog" "url" "/blog/index.json" "category" (i18n "search_remote_blog") "type" "blog" "icon" "article")
+    (dict "id" "projects" "url" "/projects/index.json" "category" (i18n "search_remote_projects") "type" "projects" "icon" "package")
+    (dict "id" "updates" "url" "/Updates/index.json" "category" (i18n "search_remote_updates") "type" "updates" "icon" "code")
+    (dict "id" "reinforcement" "url" "/Reinforcement/index.json" "category" (i18n "search_remote_reinforcement") "type" "reinforcement" "icon" "brain")
+    (dict "id" "math" "url" "https://prashant.codefrydev.in/Math/index.json" "baseURL" "https://prashant.codefrydev.in/Math/" "external" true "category" (i18n "search_remote_math") "type" "math" "icon" "pi")
   )
 | jsonify | safeJS -}};
 </script>

@@ -108,7 +108,7 @@
 - id: search_title
   translation: "CodeFryDev खोजें"
 - id: search_placeholder
-  translation: "टूल, गेम, AI ऐप खोजें…"
+  translation: "टूल, गेम, लेख और अपडेट खोजें…"
 - id: search_no_matches
   translation: "कोई परिणाम नहीं"
 - id: search_empty_hint
@@ -141,8 +141,14 @@
   translation: "⊞ ब्राउज़"
 - id: search_remote_blog
   translation: "CFD ब्लॉग"
+- id: search_remote_projects
+  translation: "प्रोडक्ट्स"
 - id: search_remote_updates
   translation: "अपडेट"
+- id: search_remote_reinforcement
+  translation: "रीइन्फोर्समेंट लर्निंग"
+- id: search_remote_math
+  translation: "गणित"
 
 - id: hub_search_designlab
   translation: "डिज़ाइन टूल और क्रिएटिव संसाधन खोजें…"

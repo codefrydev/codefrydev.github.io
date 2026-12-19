@@ -5,6 +5,8 @@
     "title": {{ $p.Title | jsonify }},
     "permalink": {{ $p.RelPermalink | jsonify }},
     "summary": {{ ($p.Description | default ($p.Summary | plainify | truncate 140)) | jsonify }},
+    "tags": {{ ($p.Params.tags | default slice) | jsonify }},
+    "categories": {{ ($p.Params.categories | default slice) | jsonify }},
     "date": {{ $p.Date.Format "2006-01-02" | jsonify }},
     "section": "blog"
   }
