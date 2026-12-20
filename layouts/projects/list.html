@@ -11,6 +11,7 @@
   <div class="b-filters">
     <div class="b-filter-tabs" role="tablist" aria-label="Filter products by category">
       <button type="button" class="b-filter-tab is-active" data-project-filter="all" role="tab" aria-selected="true">All ({{ len $projects }})</button>
+      <button type="button" class="b-filter-tab" data-project-filter="web-app" role="tab" aria-selected="false">Web Apps</button>
       <button type="button" class="b-filter-tab" data-project-filter="devtools" role="tab" aria-selected="false">Developer Tools</button>
       <button type="button" class="b-filter-tab" data-project-filter="game" role="tab" aria-selected="false">Games</button>
       <button type="button" class="b-filter-tab" data-project-filter="desktop-app" role="tab" aria-selected="false">Desktop Apps</button>
@@ -37,6 +38,9 @@
       {{- $badgeMod = "devlog" -}}
     {{- else if eq $pType "desktop-app" -}}
       {{- $typeLabel = "Desktop App" -}}
+      {{- $badgeMod = "announcement" -}}
+    {{- else if eq $pType "web-app" -}}
+      {{- $typeLabel = "Web App" -}}
       {{- $badgeMod = "announcement" -}}
     {{- end -}}
 

@@ -475,6 +475,23 @@ categories:
     - javascript
     - java
     - sql
+  - name: House
+    icon: cfd-house
+    url: https://codefrydev.in/House/
+    description: 38′ × 59′10″区画向けのインタラクティブ3D住宅ウォークスルー、2D SVG図面、設備調整・16段階施工タイムライン、概算見積もり、STL/OBJ/GLBエクスポートスタジオ。
+    date: '2026-12-20'
+    phosphorIcon: cube
+    featured: true
+    external: true
+    aliases:
+    - house
+    - house 3d
+    - 3d house
+    - floor plan
+    - architecture
+    - three.js
+    - stl export
+    - cost estimator
   - name: FryPDF
     icon: cfd-frypdf
     url: /frypdfs/

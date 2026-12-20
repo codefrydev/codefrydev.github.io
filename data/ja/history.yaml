@@ -1,4 +1,8 @@
 history:
+  - date: '2026-12-20'
+    title: House
+    description: "codefrydev.in/House/ で House を公開 — Three.js ベースの3D住宅ウォークスルー、16段階施工タイムライン、2D SVG建築図面、INR/USD概算見積もり、STL/OBJ/GLBエクスポート機能を搭載。ホームページのツール＆ユーティリティに追加。"
+    link: "https://codefrydev.in/House/"
   - date: '2026-11-04'
     title: Office Circus
     description: "Google PlayでOffice Circusをリリース — シナジー会議を回避し、コーヒーをがぶ飲みして、ボスを突破しよう！"

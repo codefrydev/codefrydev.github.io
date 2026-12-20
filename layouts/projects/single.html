@@ -32,6 +32,8 @@
   {{ partial "projects/variant-game.html" $ctx }}
 {{- else if eq $pType "desktop-app" -}}
   {{ partial "projects/variant-desktop.html" $ctx }}
+{{- else if eq $pType "web-app" -}}
+  {{ partial "projects/variant-webapp.html" $ctx }}
 {{- else -}}
   {{ partial "projects/variant-mobile.html" $ctx }}
 {{- end -}}

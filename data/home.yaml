@@ -314,6 +314,15 @@ categories:
         featured: true
         external: true
         aliases: [frysharp, csharp, c#, notebook, jupyter, linqpad, csharp playground, code studio, roslyn, script automation, python, rust, go, javascript, java, sql]
+      - name: House
+        icon: cfd-house
+        url: https://codefrydev.in/House/
+        description: Interactive 3D residential walkthrough, 2D SVG engineering floor plans, MEP layer coordination, cost estimator, and 3D-print (STL/OBJ/GLB) studio for a 38' × 59'10" plot.
+        date: "2026-12-20"
+        phosphorIcon: cube
+        featured: true
+        external: true
+        aliases: [house, house 3d, 3d house, floor plan, architecture, three.js, stl export, cad drawing, boq, cost estimator, walkthrough]
       - name: FryPDF
         icon: cfd-frypdf
         url: /frypdfs/

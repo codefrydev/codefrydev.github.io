@@ -471,6 +471,23 @@ categories:
     - javascript
     - java
     - sql
+  - name: House
+    icon: cfd-house
+    url: https://codefrydev.in/House/
+    description: Visite 3D résidentielle interactive, plans techniques SVG 2D, coordination MEP, suivi de chantier en 16 étapes, estimateur BOQ et export STL/OBJ/GLB dans le navigateur.
+    date: '2026-12-20'
+    phosphorIcon: cube
+    featured: true
+    external: true
+    aliases:
+    - house
+    - house 3d
+    - 3d house
+    - floor plan
+    - architecture
+    - three.js
+    - stl export
+    - cost estimator
   - name: FryPDF
     icon: cfd-frypdf
     url: /frypdfs/

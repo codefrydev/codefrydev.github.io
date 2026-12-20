@@ -1,4 +1,8 @@
 history:
+  - date: '2026-12-20'
+    title: House
+    description: "codefrydev.in/House/ पर House लॉन्च किया गया — Three.js आधारित इंटरएक्टिव 3D होम वॉकथ्रू, 16-चरण निर्माण टाइमलाइन, 2D SVG फ्लोर प्लान, लागत अनुमानक और STL/OBJ/GLB एक्सपोर्ट स्टूडियो; होम पेज पर टूल & यूटिलिटी में जोड़ा गया।"
+    link: "https://codefrydev.in/House/"
   - date: '2026-11-04'
     title: Office Circus
     description: "Google Play पर Office Circus लॉन्च किया गया — सिनर्जी मीटिंग्स से बचें, कॉफ़ी पिएं और बॉस को चकमा देकर आगे बढ़ें!"

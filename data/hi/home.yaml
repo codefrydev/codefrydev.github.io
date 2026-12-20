@@ -471,6 +471,23 @@ categories:
     - javascript
     - java
     - sql
+  - name: House
+    icon: cfd-house
+    url: https://codefrydev.in/House/
+    description: 38′ × 59′10″ प्लॉट के लिए इंटरएक्टिव 3D होम वॉकथ्रू, 2D SVG इंजीनियरिंग फ्लोर प्लान, 16-चरण निर्माण प्लेबैक, लागत अनुमानक और STL/OBJ/GLB एक्सपोर्ट स्टूडियो।
+    date: '2026-12-20'
+    phosphorIcon: cube
+    featured: true
+    external: true
+    aliases:
+    - house
+    - house 3d
+    - 3d house
+    - floor plan
+    - architecture
+    - three.js
+    - stl export
+    - cost estimator
   - name: FryPDF
     icon: cfd-frypdf
     url: /frypdfs/

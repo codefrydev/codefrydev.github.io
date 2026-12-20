@@ -74,6 +74,9 @@
         {{- else if eq $pType "desktop-app" -}}
           {{- $badgeText = "Product · Desktop App" -}}
           {{- $badgeMod = "announcement" -}}
+        {{- else if eq $pType "web-app" -}}
+          {{- $badgeText = "Product · Web App" -}}
+          {{- $badgeMod = "announcement" -}}
         {{- end -}}
       {{- else -}}
         {{- $slug = index (.Params.relatedProjects | default slice) 0 | default "" -}}

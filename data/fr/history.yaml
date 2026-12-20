@@ -1,4 +1,8 @@
 history:
+  - date: '2026-12-20'
+    title: House
+    description: "Lancement de House sur codefrydev.in/House/ — visite 3D Three.js interactive, chronologie de chantier en 16 étapes, plans SVG 2D, estimateur BOQ et export STL/OBJ/GLB ; ajouté aux Outils & Utilitaires sur la page d'accueil."
+    link: "https://codefrydev.in/House/"
   - date: '2026-11-04'
     title: Office Circus
     description: "Lancement de Office Circus sur Google Play — esquivez les réunions de synergie, buvez du café et propulsez-vous au-delà du patron !"
