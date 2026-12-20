@@ -1,5 +1,9 @@
 history:
   - date: "20 December 2026"
+    title: "Online3D Converter"
+    description: "Launched Online3D Converter at codefrydev.in/Online3DConverter/—an offline-capable, 100% client-side 3D CAD (STEP, IGES, BREP) and mesh (STL, OBJ, PLY, GLB, glTF, 3MF, OFF, DXF) viewer and batch converter powered by OpenCascade WASM and Three.js; added to Tools & Utilities on the home page."
+    link: "https://codefrydev.in/Online3DConverter/"
+  - date: "20 December 2026"
     title: "House"
     description: "Launched House at codefrydev.in/House/—an interactive Three.js 3D residential walkthrough, 16-stage construction timeline, 2D SVG floor plan generator, INR/USD cost estimator, and 3D-print (STL/OBJ/GLB) studio; added to Tools & Utilities on the home page."
     link: "https://codefrydev.in/House/"

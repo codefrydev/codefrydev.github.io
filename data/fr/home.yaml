@@ -488,6 +488,23 @@ categories:
     - three.js
     - stl export
     - cost estimator
+  - name: Online3D Converter
+    icon: cfd-online3dconverter
+    url: https://codefrydev.in/Online3DConverter/
+    description: Visionneuse et convertisseur par lots 3D CAO (STEP, IGES, BREP) et maillages (STL, OBJ, PLY, GLB, glTF, 3MF, OFF, DXF) hors ligne, 100 % côté client sans envoi serveur.
+    date: '2026-12-20'
+    phosphorIcon: cube
+    featured: true
+    external: true
+    aliases:
+    - online3d converter
+    - 3d converter
+    - step to stl
+    - cad converter
+    - stl
+    - obj
+    - glb
+    - 3mf
   - name: FryPDF
     icon: cfd-frypdf
     url: /frypdfs/

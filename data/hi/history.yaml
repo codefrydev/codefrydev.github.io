@@ -1,5 +1,9 @@
 history:
   - date: '2026-12-20'
+    title: Online3D Converter
+    description: "codefrydev.in/Online3DConverter/ पर Online3D Converter लॉन्च किया गया — OpenCascade WASM और Three.js द्वारा संचालित ऑफ़लाइन-सक्षम, 100% क्लाइंट-साइड 3D CAD (STEP, IGES, BREP) और मेश (STL, OBJ, PLY, GLB, glTF, 3MF, OFF, DXF) व्यूअर और बैच कन्वर्टर; होम पेज पर टूल & यूटिलिटी में जोड़ा गया।"
+    link: "https://codefrydev.in/Online3DConverter/"
+  - date: '2026-12-20'
     title: House
     description: "codefrydev.in/House/ पर House लॉन्च किया गया — Three.js आधारित इंटरएक्टिव 3D होम वॉकथ्रू, 16-चरण निर्माण टाइमलाइन, 2D SVG फ्लोर प्लान, लागत अनुमानक और STL/OBJ/GLB एक्सपोर्ट स्टूडियो; होम पेज पर टूल & यूटिलिटी में जोड़ा गया।"
     link: "https://codefrydev.in/House/"

@@ -1,5 +1,9 @@
 history:
   - date: '2026-12-20'
+    title: Online3D Converter
+    description: "codefrydev.in/Online3DConverter/ で Online3D Converter を公開 — OpenCascade WASM と Three.js を活用し、STEP・IGES・BREP の3D CADや STL・OBJ・PLY・GLB・glTF・3MF・OFF・DXF メッシュをオフラインかつ完全クライアントサイドで表示・一括変換できるツール。ホームページのツール＆ユーティリティに追加。"
+    link: "https://codefrydev.in/Online3DConverter/"
+  - date: '2026-12-20'
     title: House
     description: "codefrydev.in/House/ で House を公開 — Three.js ベースの3D住宅ウォークスルー、16段階施工タイムライン、2D SVG建築図面、INR/USD概算見積もり、STL/OBJ/GLBエクスポート機能を搭載。ホームページのツール＆ユーティリティに追加。"
     link: "https://codefrydev.in/House/"

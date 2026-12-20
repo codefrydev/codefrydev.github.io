@@ -1,5 +1,9 @@
 history:
   - date: '2026-12-20'
+    title: Online3D Converter
+    description: "Lancement de Online3D Converter sur codefrydev.in/Online3DConverter/ — visionneuse et convertisseur par lots 3D CAO (STEP, IGES, BREP) et maillages (STL, OBJ, PLY, GLB, glTF, 3MF, OFF, DXF) hors ligne et 100 % côté client avec OpenCascade WASM et Three.js ; ajouté aux Outils & Utilitaires sur la page d'accueil."
+    link: "https://codefrydev.in/Online3DConverter/"
+  - date: '2026-12-20'
     title: House
     description: "Lancement de House sur codefrydev.in/House/ — visite 3D Three.js interactive, chronologie de chantier en 16 étapes, plans SVG 2D, estimateur BOQ et export STL/OBJ/GLB ; ajouté aux Outils & Utilitaires sur la page d'accueil."
     link: "https://codefrydev.in/House/"
