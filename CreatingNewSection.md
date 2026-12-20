@@ -1,61 +1,21 @@
-# Steps to create new Section for this Website
+# Creating a New Section
 
-> Let say we are going to add new section called **store**
+Example for a new section named `store`:
 
-## Step I
+1. **Content**: Create `content/store/_index.md`:
+   ```yaml
+   ---
+   title: "Store"
+   date: 2025-07-07T00:00:00Z
+   ---
+   ```
 
-> Create Folder Inside Content Folder store.
+2. **Data**: Create `data/store.yaml`:
+   ```yaml
+   data:
+     - name: "Water Reminder"
+       icon: "cfd-waterreminder"
+       url: "https://play.google.com/"
+   ```
 
-> And Inside created folder create _index.md File
-
-
-Example .
-
-```sh
-Content
-=> store
-    => _index.md
-```
-
-## Step II
-
-> Inside _index.md fill below data
-
-```sh
----
-title: "Store"
-date: 2025-07-07T00:00:00Z
----
-```
-
-## Step III
-
-> create store.yaml file inside data folder
-
-```sh
-Data
-=> stole.yml
-```
-
-## Step IV
-
-> Data inside stole will something look like this.
-
-```sh
-data:
-  - name: "Water Reminder"
-    icon: "cfd-waterreminder"
-    url: "https://play.google.com/"
-```
-
-## Step V
-
-> Inside layout create store folder and in that folder create store.html file
-
-```sh
-layouts
-=> store
-    => store.html
-```
-
-> indside store html put you desired html code
+3. **Layout**: Create `layouts/store/store.html` with your section HTML.
