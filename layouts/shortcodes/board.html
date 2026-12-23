@@ -9,6 +9,7 @@
   answer = correct cells, with right="" and wrong="" messages.
 */ -}}
 {{- .Page.Store.Set "demos" true -}}
+{{- .Page.Store.Set "demosJs" true -}}
 {{- $p := .Params -}}
 {{- $rows := slice -}}
 {{- range split (strings.TrimSpace .Inner) "/" -}}

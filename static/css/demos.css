@@ -788,3 +788,38 @@
 @media (max-width: 560px) {
   .b-diagram text { font-size: 23px; }
 }
+
+/* ---------- Dated events ---------- */
+.b-timeline {
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.b-timeline li {
+  position: relative;
+  display: grid;
+  gap: 0.1rem 1.25rem;
+  margin: 0;
+  padding: 0 0 1.1rem 1.4rem;
+  border-left: 2px solid var(--b-border-strong);
+}
+
+.b-timeline li:last-child { padding-bottom: 0; }
+
+.b-timeline li::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--d-orange);
+}
+
+.b-timeline b { color: var(--b-text); font-variant-numeric: tabular-nums; }
+
+@media (min-width: 640px) {
+  .b-timeline li { grid-template-columns: 11rem minmax(0, 1fr); }
+}

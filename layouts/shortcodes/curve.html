@@ -1,0 +1,49 @@
+{{- /*
+  A line over a number scale, with the numbers in a table underneath.
+    [[< curve title="..." sub="..." x="Total on the board" y="Share lost" ymax="20" xticks="0 512 1024" yticks="0 10 20"
+        marks="1024:the 1024 is due" read="At {x}: {y}%" >]]
+    32|0.0 96|0.1
+    [[< /curve >]]
+*/ -}}
+{{- .Page.Store.Set "demos" true -}}
+{{- .Page.Store.Set "demos2048" true -}}
+{{- $w := 640.0 -}}{{- $h := 280.0 -}}
+{{- $pts := slice -}}
+{{- range split (strings.TrimSpace (replaceRE `\s+` " " .Inner)) " " -}}{{- $f := split . "|" -}}{{- $pts = $pts | append (dict "x" (float (index $f 0)) "y" (float (index $f 1))) -}}{{- end -}}
+{{- $x0 := float (.Get "xmin" | default 0) -}}
+{{- $x1 := float (.Get "xmax" | default (index (last 1 $pts) 0).x) -}}
+{{- $y1 := float (.Get "ymax") -}}
+{{- $line := slice -}}
+{{- range $pts -}}{{- $line = $line | append (printf "%.1f %.1f" (mul (div (sub .x $x0) (sub $x1 $x0)) $w) (sub $h (mul (div .y $y1) $h))) -}}{{- end -}}
+{{- $first := index $line 0 -}}{{- $lastp := index (last 1 $line) 0 -}}
+<figure class="b-chart b-curve" data-demo="t48-curve" data-read="{{ .Get "read" }}">
+  <figcaption>
+    <strong>{{ .Get "title" }}</strong>
+    {{- with .Get "sub" }}<span>{{ . | markdownify }}</span>{{ end }}
+  </figcaption>
+  <p class="b-curve__read" role="status">{{ .Get "rest" }}</p>
+  <svg viewBox="-46 -34 {{ add $w 62 }} {{ add $h 84 }}" role="img" aria-label="{{ .Get "alt" }}" data-scale='{"x0":{{ $x0 }},"x1":{{ $x1 }},"y1":{{ $y1 }},"w":{{ $w }},"h":{{ $h }}}'>
+    {{- range split (.Get "yticks") " " }}{{ $y := sub $h (mul (div (float .) $y1) $h) }}
+    <line class="grid" x1="0" x2="{{ $w }}" y1="{{ $y }}" y2="{{ $y }}"/><text x="-8" y="{{ add $y 5 }}" text-anchor="end">{{ . }}{{ $.Get "unit" }}</text>
+    {{- end }}
+    {{- range split (.Get "xticks") " " }}{{ $x := mul (div (sub (float .) $x0) (sub $x1 $x0)) $w }}
+    <text x="{{ $x }}" y="{{ add $h 22 }}" text-anchor="middle">{{ lang.FormatNumber 0 (float .) }}</text>
+    {{- end }}
+    <text class="name" x="{{ div $w 2 }}" y="{{ add $h 46 }}" text-anchor="middle">{{ .Get "x" }}</text>
+    {{- with .Get "marks" }}{{ range split . "|" }}{{ $m := split . ":" }}{{ $x := mul (div (sub (float (index $m 0)) $x0) (sub $x1 $x0)) $w }}
+    <line class="mark" x1="{{ $x }}" x2="{{ $x }}" y1="-8" y2="{{ $h }}"/><text class="mark-text" x="{{ sub $x 6 }}" y="-14" text-anchor="end">{{ index $m 1 }}</text>
+    {{- end }}{{ end }}
+    <path class="area" d="M{{ index (split $first " ") 0 }} {{ $h }}L{{ delimit $line "L" }}L{{ index (split $lastp " ") 0 }} {{ $h }}Z"/>
+    <path class="line" d="M{{ delimit $line "L" }}"/>
+    <line class="cursor" y1="0" y2="{{ $h }}"/><circle class="dot" r="5"/>
+  </svg>
+  {{- with .Get "note" }}<p class="b-chart__note">{{ . | markdownify }}</p>{{ end }}
+  <details class="b-curve__table">
+    <summary>Show the numbers</summary>
+    <table>
+      <thead><tr><th scope="col">{{ .Get "x" }}</th><th scope="col">{{ .Get "y" }}</th></tr></thead>
+      <tbody>{{ range $pts }}<tr><td data-v="{{ .x }}">{{ lang.FormatNumber 0 .x }}</td><td data-v="{{ .y }}">{{ lang.FormatNumber 1 .y }}{{ $.Get "unit" }}</td></tr>{{ end }}</tbody>
+    </table>
+  </details>
+</figure>
+<span data-demo-end hidden></span>

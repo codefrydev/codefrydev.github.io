@@ -1,13 +1,14 @@
 {{- /*
   An interactive demo. Usage:
     [[< demo kind="totp" title="A live code" >]]Optional caption.[[< /demo >]]
-  Extra parameters become data attributes (mode, size, moves, start).
-  Kinds live in static/js/demos/index.js.
+  Extra parameters become data attributes (mode, size, moves, start, after).
+  Kinds live in static/js/demos/index.js, and in 2048.js for the ones that start with "t48-".
 */ -}}
 {{- .Page.Store.Set "demos" true -}}
+{{- .Page.Store.Set (cond (hasPrefix (.Get "kind") "t48-") "demos2048" "demosJs") true -}}
 {{- $p := .Params -}}
 <figure class="b-demo b-demo--{{ .Get "kind" }}" data-demo="{{ .Get "kind" }}"
-  {{- range $k := slice "mode" "size" "moves" "start" }}{{ with index $p $k }} data-{{ $k }}="{{ . }}"{{ end }}{{ end }}>
+  {{- range $k := slice "mode" "size" "moves" "start" "after" }}{{ with index $p $k }} data-{{ $k }}="{{ . }}"{{ end }}{{ end }}>
   <figcaption class="b-demo__head">
     <strong>{{ .Get "title" }}</strong>
     {{- with .Inner | strings.TrimSpace }}<span>{{ . | markdownify }}</span>{{ end }}

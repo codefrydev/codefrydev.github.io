@@ -1,6 +1,6 @@
 {{- /*
   Horizontal bars, drawn as a real table so the numbers are readable without the picture.
-    [[< bars title="..." unit="%" max="100" ref="50" reflabel="Even match" note="..." >]]
+    [[< bars title="..." unit="%" max="100" ref="50" reflabel="Even match" note="..." decimals="1" >]]
     Label | 12.5 | *
     [[< /bars >]]
   A trailing "*" picks out the row the text is about; when any row has one, the rest go grey.
@@ -31,7 +31,7 @@
       {{- range $rows }}
       <tr{{ if .hot }} class="is-hot"{{ end }}>
         <th scope="row">{{ .label | markdownify }}</th>
-        <td><span class="b-chart__track"><span class="b-chart__bar" style="width:{{ mul 100 (div .v $max) }}%"></span><span class="b-chart__value">{{ lang.FormatNumberCustom (cond (eq (math.Floor .v) .v) 0 1) .v }}{{ $unit }}</span></span></td>
+        <td><span class="b-chart__track"><span class="b-chart__bar" style="width:{{ mul 100 (div .v $max) }}%"></span><span class="b-chart__value">{{ lang.FormatNumberCustom (int ($.Get "decimals" | default (cond (eq (math.Floor .v) .v) 0 1))) .v }}{{ $unit }}</span></span></td>
       </tr>
       {{- end }}
     </tbody>

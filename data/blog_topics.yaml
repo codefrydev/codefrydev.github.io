@@ -1,10 +1,19 @@
 # Topics on /blog/. Each post names one in its front matter: `topic: <key>`.
 # Posts in an ordered topic also set `part: 1, 2, 3...` and get previous/next links.
+# `shelf: true` gives the topic its own list on the blog's front page.
 - key: chain-reaction
   name: "Chain Reaction lab"
   short: "Chain Reaction"
   ordered: true
+  shelf: true
   blurb: "One small orb game, taken apart. We ran tens of thousands of matches on the game's own rules to find out which advice holds up."
+
+- key: "2048"
+  name: "2048, taken apart"
+  short: "2048"
+  ordered: true
+  shelf: true
+  blurb: "Sixteen squares and four keys. We played tens of millions of test games to see which advice holds up, and read the change log to find out where the game came from."
 
 - key: 3d
   name: "3D files and models"

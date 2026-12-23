@@ -1,0 +1,26 @@
+{{- /*
+  Rows of 2048 tiles to predict, then push. One per line: tiles | key | what happened
+    [[< slides title="..." caption="..." >]]
+    2 2 2 . | left | You get a 4 and a 2.
+    [[< /slides >]]
+*/ -}}
+{{- .Page.Store.Set "demos" true -}}
+{{- .Page.Store.Set "demos2048" true -}}
+<figure class="b-demo" data-demo="t48-slides">
+  <figcaption class="b-demo__head">
+    <strong>{{ .Get "title" }}</strong>
+    {{- with .Get "caption" }}<span>{{ . | markdownify }}</span>{{ end }}
+  </figcaption>
+  <ol class="tb-quiz">
+    {{- range split (strings.TrimSpace .Inner) "\n" }}
+    {{- $f := split . "|" }}
+    {{- $row := strings.TrimSpace (index $f 0) }}
+    {{- $key := strings.TrimSpace (index $f 1) }}
+    <li data-row="{{ $row }}" data-key="{{ $key }}">
+      {{ partial "blog/tile-board.html" $row }}
+      <div><p class="tb-quiz__answer"><b>Pushed {{ $key }}:</b> {{ strings.TrimSpace (index $f 2) | markdownify }}</p></div>
+    </li>
+    {{- end }}
+  </ol>
+</figure>
+<span data-demo-end hidden></span>

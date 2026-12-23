@@ -1,14 +1,27 @@
+{{- /* Product pages (front matter `relatedProjects`) and browser games without one (`relatedGames`, names from data/games.yaml). */ -}}
 {{- $page := .page -}}
 {{- $relatedSlugs := $page.Params.relatedProjects | default slice -}}
+{{- $games := $page.Params.relatedGames | default slice -}}
 
-{{- if gt (len $relatedSlugs) 0 -}}
+{{- if or $relatedSlugs $games -}}
 <section class="b-related" aria-labelledby="related-projects-heading">
   <div class="b-related__head">
     <h2 id="related-projects-heading" class="b-related__title">In this article</h2>
-    <a href="/projects/" class="b-chip">All projects</a>
+    {{ if $relatedSlugs }}<a href="/projects/" class="b-chip">All projects</a>{{ else }}<a href="/games/" class="b-chip">All games</a>{{ end }}
   </div>
 
   <div class="b-related__grid">
+    {{- range $games }}
+    {{- range where hugo.Data.games.data "name" . }}
+      <a href="{{ .url }}" class="b-product-card">
+        <div class="b-product-card__icon"><img src="/images/games/{{ .icon }}.svg" alt="" width="44" height="44" decoding="async"></div>
+        <div>
+          <h3 class="b-product-card__name">Play {{ .name }}</h3>
+          <p class="b-product-card__desc">{{ .description }}</p>
+        </div>
+      </a>
+    {{- end }}
+    {{- end }}
     {{- range $relatedSlugs -}}
       {{- $slug := . -}}
       {{- $proj := site.GetPage (printf "/projects/%s" $slug) -}}

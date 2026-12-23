@@ -21,8 +21,11 @@
   {{ partial "home/search-palette.html" $page }}
   {{ partial "cookie-consent.html" $page }}
   <script src="{{ partialCached "asset-url.html" "/js/blog.min.js" "/js/blog.min.js" }}" defer></script>
-  {{- if $page.Store.Get "demos" }}
+  {{- if $page.Store.Get "demosJs" }}
   <script src="{{ partialCached "asset-url.html" "/js/demos.min.js" "/js/demos.min.js" }}" defer></script>
+  {{- end }}
+  {{- if $page.Store.Get "demos2048" }}
+  <script src="{{ partialCached "asset-url.html" "/js/demos-2048.min.js" "/js/demos-2048.min.js" }}" defer></script>
   {{- end }}
 </body>
 </html>

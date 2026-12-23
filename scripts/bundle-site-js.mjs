@@ -9,6 +9,7 @@
  *   cfddc.min.js          — CFDDC year pages only
  *   blog.min.js           — blog, project and tag pages (consent, analytics, article helpers)
  *   demos.min.js          — interactive demos inside articles (only on posts that use one)
+ *   demos-2048.min.js     — boards, bots and checkers for the 2048 articles
  *
  * Run: npm run build:js
  */
@@ -66,6 +67,11 @@ const BUNDLES = [
   {
     out: 'demos.min.js',
     files: ['demos/index.js'],
+    modules: true,
+  },
+  {
+    out: 'demos-2048.min.js',
+    files: ['demos/2048.js'],
     modules: true,
   },
 ];

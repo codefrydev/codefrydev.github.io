@@ -1,0 +1,22 @@
+{{- /*
+  A 2048 position. Drawn here, playable once the script loads.
+    [[< tiles title="..." answer="up" odds="up:100 right:0" right="..." wrong="..." static="..." >]]
+    8 4 2 . /
+    16 32 16 4
+    [[< /tiles >]]
+  Rows end with "/", "." is empty. Without an answer it is a board to try.
+  press = the only key that works first. deal = "square:power" of the first new tile. after = said once it has moved.
+*/ -}}
+{{- .Page.Store.Set "demos" true -}}
+{{- .Page.Store.Set "demos2048" true -}}
+{{- $p := .Params -}}
+<figure class="b-demo b-demo--board" data-demo="t48-tiles" data-board="{{ .Inner | strings.TrimSpace }}"
+  {{- range $k := slice "answer" "odds" "right" "wrong" "press" "deal" "after" "prompt" }}{{ with index $p $k }} data-{{ $k }}="{{ . }}"{{ end }}{{ end }}>
+  <figcaption class="b-demo__head">
+    <strong>{{ .Get "title" }}</strong>
+    {{- with .Get "caption" }}<span>{{ . | markdownify }}</span>{{ end }}
+  </figcaption>
+  <div class="d-stage">{{ partial "blog/tile-board.html" .Inner }}</div>
+  <div class="d-controls"><p class="d-status">{{ .Get "static" }}</p></div>
+</figure>
+<span data-demo-end hidden></span>

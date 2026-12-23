@@ -1,0 +1,13 @@
+{{- /*
+  Dated events, one per line: date | what happened
+    [[< timeline >]]
+    5 March | He starts drawing it.
+    [[< /timeline >]]
+*/ -}}
+{{- .Page.Store.Set "demos" true -}}
+<ol class="b-timeline">
+  {{- range split (strings.TrimSpace .Inner) "\n" }}
+  {{- $f := split . "|" }}
+  <li><b>{{ strings.TrimSpace (index $f 0) }}</b><span>{{ strings.TrimSpace (index $f 1) | markdownify }}</span></li>
+  {{- end }}
+</ol>

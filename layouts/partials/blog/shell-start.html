@@ -13,6 +13,9 @@
   {{- if $page.Store.Get "demos" }}
   <link rel="stylesheet" href="{{ partialCached "asset-url.html" "/css/demos.css" "/css/demos.css" }}">
   {{- end }}
+  {{- if $page.Store.Get "demos2048" }}
+  <link rel="stylesheet" href="{{ partialCached "asset-url.html" "/css/demos-2048.css" "/css/demos-2048.css" }}">
+  {{- end }}
   {{- with $extraCss }}
   <link rel="stylesheet" href="{{ partialCached "asset-url.html" . . }}">
   {{- end }}

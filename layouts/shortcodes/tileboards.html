@@ -1,0 +1,21 @@
+{{- /*
+  Finished 2048 boards side by side. One per line: label | arrows (stairs, snake or none) | board
+    [[< tileboards caption="..." >]]
+    Staircase | stairs | 8 4 2 . / 64 32 8 2 / ...
+    [[< /tileboards >]]
+*/ -}}
+{{- .Page.Store.Set "demos" true -}}
+{{- .Page.Store.Set "demos2048" true -}}
+<figure class="b-diagram tb-pair">
+  <div class="tb-pair__row">
+    {{- range split (strings.TrimSpace .Inner) "\n" }}
+    {{- $f := split . "|" }}
+    {{- $path := strings.TrimSpace (index $f 1) }}
+    <div>
+      <p class="tb-pair__label">{{ strings.TrimSpace (index $f 0) | markdownify }}</p>
+      {{ partial "blog/tile-board.html" (dict "board" (index $f 2) "path" (cond (eq $path "none") "" $path)) }}
+    </div>
+    {{- end }}
+  </div>
+  {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

@@ -21,10 +21,10 @@
 </section>
 
 {{- range hugo.Data.blog_topics -}}
-  {{- if .ordered -}}
+  {{- if .shelf -}}
     {{- $topic := . -}}
     {{- $parts := sort (where $posts "Params.topic" .key) "Params.part" -}}
-    {{- if ge (len $parts) 6 }}
+    {{- if $parts }}
 <section class="b-shelf" aria-labelledby="shelf-{{ .key }}">
   <div class="b-shelf__intro">
     <h2 id="shelf-{{ .key }}">{{ .name }}</h2>

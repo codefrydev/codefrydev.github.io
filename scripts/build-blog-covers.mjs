@@ -73,6 +73,16 @@ function read(t) {
 const frontMatter = (slug) => readFileSync(resolve(root, `content/blog/${slug}/index.md`), 'utf8');
 const polygon = (cx, cy, r, n, turn = -Math.PI / 2) => Array.from({ length: n }, (_, i) => `${(cx + r * Math.cos((i / n) * 2 * Math.PI + turn)).toFixed(1)},${(cy + r * Math.sin((i / n) * 2 * Math.PI + turn)).toFixed(1)}`).join(' ');
 
+/** 2048 tiles in the colours of the articles. */
+const FRYING = { page: '#2b211a', slot: '#3d3027', ink: '#2f251d', cream: '#f6ecdd' };
+const TILES = ['', '#eee4da', '#ecdcbf', '#f3b27a', '#f4975f', '#f57f5f', '#f1664a', '#f1dc93', '#efd274', '#ecc752', '#e6b82e', '#dca50c'];
+const slot = (x, y, s) => rect(x, y, s, s, FRYING.slot, s * 0.09);
+function tile(x, y, s, n, { fill = TILES[Math.log2(n)], ...o } = {}) {
+  const size = s * [0, 0.5, 0.46, 0.38, 0.32][String(n).length];
+  return g(rect(x, y, s, s, fill, s * 0.09) + text(String(n), x + s / 2, y + s / 2 + size * 0.36, size, FRYING.ink, { textAnchor: 'middle' }), o);
+}
+const tiles = (text48, x, y, s, gap) => text48.split('/').map((row, r) => row.trim().split(/\s+/).map((v, c) => { const at = [x + c * (s + gap), y + r * (s + gap), s]; return v === '.' ? slot(...at) : tile(...at, +v); }).join('')).join('');
+
 /* ---------- drawings ---------- */
 const covers = {
   'how-to-play-chain-reaction-rules-and-critical-mass'() {
@@ -289,6 +299,35 @@ const covers = {
     const alien = (x, y, s, c) => g(path('M0 -30C44 -30 60 6 60 24L30 14L0 32L-30 14L-60 24C-60 6 -44 -30 0 -30Z', { fill: c }) + disc(-17, -4, 8, '#140a2e') + disc(17, -4, 8, '#140a2e'), { transform: `translate(${x} ${y}) scale(${s})` });
     const ship = path('M600 498L632 580L690 622L630 612L600 640L570 612L510 622L568 580Z', { fill: '#eaf0ff' }) + path('M600 540l14 42h-28z', { fill: '#4fb8ee' });
     return page('#1a0f3d', stars + disc(1010, 150, 210, '#5b2f9c') + disc(1010, 150, 210, 'none', { stroke: '#8a55d6', strokeWidth: 6 }) + path('M740 206C880 268 1180 238 1300 118', { stroke: '#ff9ecb', strokeWidth: 12, opacity: 0.75 }) + shots + alien(300, 150, 1.35, '#ef6f9f') + alien(470, 270, 1, '#f28c33') + alien(190, 330, 0.95, '#a58cf5') + ship);
+  },
+  'how-to-play-2048-rules-merging-and-new-tiles'() {
+    // The moment before a win: one 1024 sliding into another.
+    const s = 268; const gap = 20; const y = (H - s) / 2; const x = (c) => 34 + c * (s + gap);
+    const rows = [-1, 0, 1].map((r) => [0, 1, 2, 3].map((c) => slot(x(c), y + r * (s + gap), s)).join('')).join('');
+    const ghosts = [0, 1, 2, 3].map((i) => rect(x(0) - 60 + i * 62, y, s, s, TILES[10], s * 0.09, { opacity: 0.1 + i * 0.09 })).join('');
+    return page(FRYING.page, rows + tile(x(3), y - s - gap, s, 8) + tile(x(0), y - s - gap, s, 2) + tile(x(1), y + s + gap, s, 64) + tile(x(3), y + s + gap, s, 4) + ghosts + tile(x(0) + 190, y, s, 1024) + tile(x(2), y, s, 1024));
+  },
+  '2048-strategy-corner-snake-and-the-forbidden-key'() {
+    // The staircase: half as much with every step away from the corner.
+    const s = 158; const gap = 12;
+    return page(FRYING.page, Array.from({ length: 28 }, (_, i) => { const c = i % 7; const r = Math.floor(i / 7); return tile(12 + c * (s + gap), H - 12 - s - r * (s + gap), s, 2 ** (11 - c - r)); }).join(''));
+  },
+  '2048-maths-highest-tile-best-score-and-fake-screenshots'() {
+    // The staged board from the official page, with its impossible score.
+    const s = 176; const gap = 14; const x = 60; const y = -46;
+    const at = [x + 1.5 * s + gap, y + 2.5 * s + 2 * gap];
+    const lens = 164;
+    return page(FRYING.page, tiles('32 8 4 8 / 2 4 32 4 / 16 2048 16 2 / 2 4 2 4', x, y, s, gap)
+      + line(at[0] + lens * 0.74, at[1] + lens * 0.74, at[0] + lens * 1.75, at[1] + lens * 1.75, FRYING.cream, 44)
+      + disc(...at, lens + 22, FRYING.cream) + `<clipPath id="lens"><circle cx="${at[0]}" cy="${at[1]}" r="${lens}"/></clipPath>`
+      + g(rect(at[0] - lens, at[1] - lens, lens * 2, lens * 2, '#dca50c') + text('2048', at[0], at[1] + 44, 124, FRYING.ink, { textAnchor: 'middle' }), { clipPath: 'url(#lens)' })
+      + rect(842, 246, 318, 184, FRYING.slot, 22) + text('12328', 1001, 374, 100, FRYING.cream, { textAnchor: 'middle' }) + line(866, 396, 1136, 282, '#f1664a', 18));
+  },
+  'who-made-2048-history-threes-1024-and-a-weekend'() {
+    // A copy of a copy: each one bigger and brighter than the last.
+    const lift = (x, y, s, n, fill) => rect(x + 14, y + 18, s, s, '#000000', s * 0.09, { opacity: 0.28 }) + tile(x, y, s, n, { fill });
+    return page(FRYING.page, Array.from({ length: 5 }, (_, r) => Array.from({ length: 8 }, (_, c) => slot(8 + c * 150, -30 + r * 150, 136)).join('')).join('')
+      + lift(54, 330, 218, 3, '#d9d2c8') + lift(226, 200, 340, 1024, '#e9cf86') + lift(574, 58, 556, 2048, '#ecb91f'));
   },
   default() {
     const steam = (x, h) => path(`M${x} 262q-26 -34 0 -68t0 -${h}`, { stroke: INK.cream, strokeWidth: 14, strokeLinecap: 'round' });

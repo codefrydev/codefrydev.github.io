@@ -23,13 +23,20 @@ guide: true   # shows the text below under the list
 
 No. The games open in a tab, on a phone or a computer. Two are different: [Office Circus](/projects/office-circus/) and [Galactic Gunner](/projects/galactic-gunner/) are Android apps from Google Play.
 
-## Getting better at one of them
+## Getting better at two of them
 
-Chain Reaction looks simple and isn't. We played more than 100,000 test matches to find out what wins, and wrote it down:
+**Chain Reaction** looks simple and isn't. We played more than 100,000 test matches to find out what wins, and wrote it down:
 
 1. [Learn the rules](/blog/how-to-play-chain-reaction-rules-and-critical-mass/) on a board you can press.
 2. [See which advice holds up](/blog/chain-reaction-winning-strategies-corners-edges-and-cascades/). Taking the corners mostly doesn't.
 3. [Try five puzzles](/blog/chain-reaction-puzzle-challenges-and-opening-drills/) with answers.
+
+**2048** can be won nearly every time, and hardly anybody does. We gave the usual advice to bots and kept score:
+
+1. [Learn the rules](/blog/how-to-play-2048-rules-merging-and-new-tiles/), including three the game never explains.
+2. [See which strategy works](/blog/2048-strategy-corner-snake-and-the-forbidden-key/). Keeping your biggest tile in a corner isn't enough.
+3. [Check a friend's screenshot](/blog/2048-maths-highest-tile-best-score-and-fake-screenshots/). The score gives a fake away.
+4. [Read how it was made](/blog/who-made-2048-history-threes-1024-and-a-weekend/), in days, as a copy of a copy.
 
 ## Two on this list aren't games
 
