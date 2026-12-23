@@ -66,10 +66,10 @@ enableMissingTranslationPlaceholders = false
     wordsBetween = 350      # least amount of reading between two ads inside an article
     maxInArticle = 3
     [params.ads.slots]
-      article = ""          # In-article ad: between sections of a post
-      rail = ""             # Display ad, vertical: beside the post, wide screens only
-      end = ""              # Display ad, horizontal: after the post
-      feed = ""             # Display ad, horizontal: between cards on /blog/
+      article = "4934923908"      # In-article ad: between sections of a post
+      rail = "3832082454"         # Display ad, vertical: beside the post, wide screens only
+      end = "4159385515"          # Display ad, horizontal: after the post
+      feed = "1758930371"         # Display ad, horizontal: between cards on /blog/
   
   [assets]
     favicon = "favicon.ico"
