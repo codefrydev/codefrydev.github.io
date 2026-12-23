@@ -329,6 +329,19 @@ const covers = {
     return page(FRYING.page, Array.from({ length: 5 }, (_, r) => Array.from({ length: 8 }, (_, c) => slot(8 + c * 150, -30 + r * 150, 136)).join('')).join('')
       + lift(54, 330, 218, 3, '#d9d2c8') + lift(226, 200, 340, 1024, '#e9cf86') + lift(574, 58, 556, 2048, '#ecb91f'));
   },
+  'how-to-add-ads-to-your-website-with-google-adsense'() {
+    // A page with a game on it, an ad, and the gap that belongs between them.
+    const ink = '#123b46'; const grey = '#c9d6d8';
+    const bar = (x, y, w, h = 15) => rect(x, y, w, h, grey, h / 2);
+    const cells = Array.from({ length: 12 }, (_, i) => rect(330 + (i % 6) * 92, 34 + Math.floor(i / 6) * 92, 80, 80, [1, 7, 8].includes(i) ? '#2b9fb3' : '#dfe9ea', 14)).join('');
+    const top = 226; const ad = 408;
+    const arrow = (y, d) => path(`M600 ${y}l-15 ${d * 22}h30z`, { fill: '#e4572e' });
+    return page('#0e3a44', rect(250, -40, 700, 800, '#ffffff', 26) + cells
+      + line(600, top + 16, 600, ad - 16, '#e4572e', 7) + arrow(top, 1) + arrow(ad, -1)
+      + rect(500, 286, 200, 62, '#ffffff', 10) + text('150 px', 600, 334, 52, '#e4572e', { textAnchor: 'middle' })
+      + rect(306, ad, 588, 168, '#ffd166', 16) + text('Ad', 600, ad + 112, 84, ink, { textAnchor: 'middle' })
+      + bar(306, 612, 588) + bar(306, 644, 420));
+  },
   default() {
     const steam = (x, h) => path(`M${x} 262q-26 -34 0 -68t0 -${h}`, { stroke: INK.cream, strokeWidth: 14, strokeLinecap: 'round' });
     return page(INK.navy, steam(540, 62) + steam(604, 92) + steam(668, 62) + el('path', { d: 'M386 330H814C814 470 728 548 600 548S386 470 386 330Z', fill: INK.cream }) + rect(520, 560, 160, 26, INK.cream, 13));

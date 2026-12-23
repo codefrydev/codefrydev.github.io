@@ -823,3 +823,57 @@
 @media (min-width: 640px) {
   .b-timeline li { grid-template-columns: 11rem minmax(0, 1fr); }
 }
+
+/* ---------- Ad code and ad placement ---------- */
+.ad-hint { margin: 0.35rem 0 0; font-size: 0.85rem; color: var(--b-muted); }
+.ad-hint.is-wrong { color: var(--d-bad); }
+
+.ad-code { display: grid; gap: 1.1rem; }
+.ad-code section { min-width: 0; }
+
+.ad-code__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.ad-code__head strong { font-size: 0.95rem; color: var(--b-text); }
+.ad-code .d-btn { flex: none; min-height: 36px; padding: 0.25rem 0.8rem; font-size: 0.875rem; }
+.b-demo .ad-code pre { margin: 0; padding: 0.9rem 1rem; font-size: 0.8rem; line-height: 1.55; }
+
+.ad-quiz { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+
+.ad-quiz li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+  margin: 0;
+}
+
+.ad-quiz p { margin: 0; }
+.ad-quiz .ad-quiz__case { margin-bottom: 0.6rem; font-weight: 600; color: var(--b-text); }
+.ad-quiz__why[data-tone="good"] b { color: var(--d-good); }
+.ad-quiz__why[data-tone="bad"] b { color: var(--d-bad); }
+.ad-quiz__tally { margin: 1.25rem 0 0; font-weight: 600; color: var(--b-text); }
+.ad-quiz__tally:empty { display: none; }
+
+.ad-page { display: block; width: 100%; height: auto; }
+.ad-page .paper { fill: var(--b-bg); stroke: var(--b-border-strong); stroke-width: 1.5; }
+.ad-page .t { fill: var(--b-text); }
+.ad-page .l { fill: var(--d-grey); }
+.ad-page .g { fill: var(--d-cell-hover); }
+.ad-page .g.on { fill: var(--d-blue); }
+.ad-page .p { fill: var(--b-text); }
+.ad-page .ad { fill: #ffd166; }
+.ad-page text { text-anchor: middle; font-size: 10px; fill: var(--b-text-body); }
+.ad-page .s { font-size: 9px; fill: var(--b-muted); }
+.ad-page .b { font-weight: 700; }
+.ad-page .a { font-size: 14px; font-weight: 700; fill: #2f251d; }
+.ad-page .pt { font-weight: 700; fill: var(--b-inverse-fg); }
+
+@media (min-width: 640px) {
+  .ad-quiz li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.5rem; }
+}

@@ -1,0 +1,27 @@
+{{- /*
+  "Would this pass?" One page per line: sketch | fine or problem | what the page does | why
+  The sketch words are explained in layouts/partials/blog/ad-page.html.
+*/ -}}
+{{- .Page.Store.Set "demos" true -}}
+{{- .Page.Store.Set "demosJs" true -}}
+<figure class="b-demo" data-demo="adquiz">
+  <figcaption class="b-demo__head">
+    <strong>{{ .Get "title" }}</strong>
+    {{- with .Get "caption" }}<span>{{ . | markdownify }}</span>{{ end }}
+  </figcaption>
+  <ol class="ad-quiz">
+    {{- range split (strings.TrimSpace .Inner) "\n" }}
+    {{- $f := split . "|" }}
+    {{- $fine := eq (strings.TrimSpace (index $f 1)) "fine" }}
+    <li data-verdict="{{ cond $fine "fine" "problem" }}">
+      {{ partial "blog/ad-page.html" (strings.TrimSpace (index $f 0)) }}
+      <div>
+        <p class="ad-quiz__case">{{ strings.TrimSpace (index $f 2) | markdownify }}</p>
+        <p class="ad-quiz__why"><b>{{ cond $fine "This is fine." "This is a problem." }}</b> {{ strings.TrimSpace (index $f 3) | markdownify }}</p>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+  <p class="ad-quiz__tally"></p>
+</figure>
+<span data-demo-end hidden></span>

@@ -1,0 +1,29 @@
+{{- /*
+  A small sketch of a web page with an ad on it, for the ad placement quiz.
+  Takes words separated by spaces, drawn from top to bottom: title text gap ad board label:Words say:Words button:Word
+  Underscores stand for spaces.
+*/ -}}
+{{- $y := 14 -}}
+{{- $out := slice -}}
+{{- range split . " " -}}
+  {{- $f := split . ":" -}}
+  {{- $kind := index $f 0 -}}
+  {{- $words := "" -}}{{- if gt (len $f) 1 -}}{{- $words = replace (index $f 1) "_" " " -}}{{- end -}}
+  {{- if eq $kind "title" -}}
+    {{- $out = $out | append (printf `<rect class="t" x="14" y="%d" width="112" height="10" rx="2"/>` $y) -}}{{- $y = add $y 21 -}}
+  {{- else if eq $kind "text" -}}
+    {{- $out = $out | append (printf `<rect class="l" x="14" y="%d" width="152" height="4" rx="2"/><rect class="l" x="14" y="%d" width="152" height="4" rx="2"/><rect class="l" x="14" y="%d" width="96" height="4" rx="2"/>` $y (add $y 9) (add $y 18)) -}}{{- $y = add $y 32 -}}
+  {{- else if eq $kind "gap" -}}{{- $y = add $y 14 -}}
+  {{- else if eq $kind "label" -}}
+    {{- $out = $out | append (printf `<text class="s" x="90" y="%d">%s</text>` (add $y 7) $words) -}}{{- $y = add $y 12 -}}
+  {{- else if eq $kind "say" -}}
+    {{- $out = $out | append (printf `<text class="b" x="90" y="%d">%s</text>` (add $y 8) $words) -}}{{- $y = add $y 14 -}}
+  {{- else if eq $kind "ad" -}}
+    {{- $out = $out | append (printf `<rect class="ad" x="14" y="%d" width="152" height="46" rx="3"/><text class="a" x="90" y="%d">Ad</text>` $y (add $y 29)) -}}{{- $y = add $y 54 -}}
+  {{- else if eq $kind "button" -}}
+    {{- $out = $out | append (printf `<rect class="p" x="46" y="%d" width="88" height="22" rx="6"/><text class="pt" x="90" y="%d">%s</text>` $y (add $y 15) $words) -}}{{- $y = add $y 26 -}}
+  {{- else if eq $kind "board" -}}
+    {{- range $r := seq 0 2 -}}{{- range $c := seq 0 2 -}}{{- $out = $out | append (printf `<rect class="%s" x="%d" y="%d" width="17" height="17" rx="3"/>` (cond (in (slice 0 4 5) (add (mul 3 $r) $c)) "g on" "g") (add 61 (mul 20 $c)) (add $y (mul 20 $r))) -}}{{- end -}}{{- end -}}{{- $y = add $y 62 -}}
+  {{- end -}}
+{{- end -}}
+<svg class="ad-page" viewBox="0 0 180 {{ add $y 8 }}" aria-hidden="true"><rect class="paper" x="1" y="1" width="178" height="{{ add $y 6 }}" rx="8"/>{{ delimit $out "" | safeHTML }}</svg>

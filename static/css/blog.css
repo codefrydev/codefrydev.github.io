@@ -1624,6 +1624,9 @@ body.cfd-blog-page {
   display: none;
 }
 
+/* Next to Previous/Next links, and below any board that ends a post: Google asks for 150px from games. */
+.b-ad--end { margin-block: 5rem; }
+
 .b-ad--feed {
   grid-column: 1 / -1;
   margin: 0;
