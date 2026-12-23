@@ -5,7 +5,7 @@ date: 2026-07-15T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "The books of a brick kiln on one phone: stock by grade, piece wages, sales, coal and cash. Works without a signal, in English, Hindi and Hinglish."
-kind: "Android app"
+productType: "Android app"
 projectType: "mobile-app"
 storeUrl: "https://play.google.com/store/apps/details?id=in.codefrydev.brickworks"
 storeLabel: "Get it on Google Play"

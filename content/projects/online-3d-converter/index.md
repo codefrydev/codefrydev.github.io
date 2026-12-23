@@ -5,7 +5,7 @@ date: 2026-12-20T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "Open STEP, IGES, STL, GLB and 3MF files in your browser. Look inside, measure, and save them in another format. Nothing is uploaded."
-kind: "Browser tool"
+productType: "Browser tool"
 projectType: "web-app"
 icon: "cfd-online3dconverter"
 storeUrl: "https://codefrydev.in/Online3DConverter/"

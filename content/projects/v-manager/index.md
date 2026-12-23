@@ -5,7 +5,7 @@ date: 2026-07-20T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "Vehicles, drivers, fuel and repairs in one Android app. It is an early demo: good for a look, not yet for your real records."
-kind: "Android app, early demo"
+productType: "Android app, early demo"
 projectType: "mobile-app"
 storeUrl: "https://play.google.com/store/apps/details?id=in.codefrydev.vehiclemanager"
 storeLabel: "Get it on Google Play"

@@ -11,7 +11,7 @@ categories:
 
 faqs:
   - question: "C'est vraiment gratuit ?"
-    answer: "Oui. Les outils et les jeux web ne coûtent rien : ni période d'essai, ni carte bancaire. Les publicités du blog et de l'un de nos jeux aident à payer les factures, l'un de nos jeux Android est payant, et certaines personnes nous offrent un café."
+    answer: "Oui. Les outils et les jeux web ne coûtent rien : ni période d'essai, ni carte bancaire. Les publicités de quelques pages et de l'un de nos jeux aident à payer les factures, l'un de nos jeux Android est payant, et certaines personnes nous offrent un café."
     category: getting-started
     home: true
 
@@ -61,7 +61,7 @@ faqs:
     category: using-tools
 
   - question: "À quoi servent vos cookies ?"
-    answer: "Nous demandons d'abord. Si vous acceptez, nous comptons les visites et les publicités du blog peuvent tenir compte de vos centres d'intérêt. Si vous refusez, votre visite n'est pas comptée et les publicités ne sont pas personnalisées. Vos outils enregistrés et votre thème restent dans votre navigateur dans les deux cas."
+    answer: "Sur les pages principales et le blog, nous demandons avant de compter votre visite. Si vous refusez, elle n'est pas comptée et les publicités qui s'y affichent ne sont pas personnalisées. Certains outils et d'autres pages utilisent Google Analytics et Microsoft Clarity dès leur ouverture. La politique de confidentialité (en anglais), en bas de chaque page, en donne la liste et explique comment les désactiver. Vos outils enregistrés et votre thème restent dans votre navigateur dans les deux cas."
     category: privacy-support
 
   - question: "Où trouver les conditions et la politique de confidentialité ?"

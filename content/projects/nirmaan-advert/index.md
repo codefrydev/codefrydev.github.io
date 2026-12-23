@@ -5,7 +5,7 @@ date: 2026-08-11T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "Attendance, deliveries, contractor payments and the running cost of a building site, on one Android phone. In five languages."
-kind: "Android app"
+productType: "Android app"
 projectType: "mobile-app"
 icon: "cfd-nirmaan"
 storeUrl: "https://play.google.com/store/apps/details?id=in.codefrydev.nirman"

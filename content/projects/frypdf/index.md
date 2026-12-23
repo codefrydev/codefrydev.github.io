@@ -5,7 +5,7 @@ date: 2026-08-31T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "Merge, split, convert, fill and redact PDFs on your own computer, without uploading them to a website. Free and open source."
-kind: "Program for Windows and Mac"
+productType: "Program for Windows and Mac"
 projectType: "desktop-app"
 icon: "cfd-frypdf"
 storeUrl: "https://apps.microsoft.com/store/detail/9P5GW2Q81B33?cid=DevShareMCLPCS"

@@ -5,7 +5,7 @@ date: 2024-05-06T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "The board game of exploding orbs, free in your browser. Beat the bots, climb 30 levels, play the daily board, or share a screen with friends."
-kind: "Browser game"
+productType: "Browser game"
 projectType: "game"
 icon: "cfd-chainreaction"
 storeUrl: "https://codefrydev.in/ChainReaction/"

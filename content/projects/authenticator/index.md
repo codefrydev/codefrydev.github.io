@@ -5,7 +5,7 @@ date: 2026-07-10T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "Two-factor login codes made on your own phone. No account, no internet permission, and backups locked with a passphrase you choose."
-kind: "Android app"
+productType: "Android app"
 projectType: "mobile-app"
 storeUrl: "https://play.google.com/store/apps/details?id=in.codefrydev.auth"
 storeLabel: "Get it on Google Play"

@@ -5,7 +5,7 @@ date: 2025-02-02T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "The customer app of a red-brick factory in Bihar. Compare eight grades of brick, work out how many you need, and message the factory."
-kind: "Android app"
+productType: "Android app"
 projectType: "mobile-app"
 icon: "cfd-abint"
 storeUrl: "https://play.google.com/store/apps/details?id=com.priyadarshi.abhijeet.abintudyog"

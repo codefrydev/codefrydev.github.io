@@ -22,7 +22,7 @@
       {{ partial "projects/icon.html" (dict "page" . "slug" $slug) }}
     </div>
     <div class="p-hero__text">
-      <p class="p-hero__kind">{{ $p.kind }}</p>
+      <p class="p-hero__kind">{{ $p.productType }}</p>
       <h1 class="p-hero__title">{{ .Title }}</h1>
       <p class="p-hero__desc">{{ .Description }}</p>
       <div class="p-hero__links">

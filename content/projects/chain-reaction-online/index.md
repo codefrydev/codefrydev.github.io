@@ -5,7 +5,7 @@ date: 2026-05-24T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "Chain Reaction for two to eight people, each on their own phone or computer. Make a room, send the link, play. No account and no ads."
-kind: "Browser game"
+productType: "Browser game"
 projectType: "game"
 icon: "cfd-chainreaction-online"
 storeUrl: "https://chainreaction.codefrydev.in/"

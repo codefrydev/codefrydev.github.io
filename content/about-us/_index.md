@@ -23,7 +23,7 @@ It started with a dinner. The first entry in [our timeline](/history/), on 1 Mar
 
 ## What pays for it
 
-The web tools and games are free. Ads on the blog and in one of our games, one paid Android game, and [the odd coffee](/donate/) help with the cost.
+The web tools and games are free. Ads on a few of our pages and in one of our games, one paid Android game, and [the odd coffee](/donate/) help with the cost.
 
 ## Say hello
 

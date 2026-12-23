@@ -5,7 +5,7 @@ date: 2026-09-21T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "Write some C#, run it, see the answer underneath, then change it and run it again. Notebooks for C#, with eight other languages alongside."
-kind: "Program for Windows and Mac"
+productType: "Program for Windows and Mac"
 projectType: "devtools"
 icon: "cfd-frysharp"
 storeUrl: "https://apps.microsoft.com/detail/9mx55lk7c843?hl=en-US&gl=IN"

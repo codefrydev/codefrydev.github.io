@@ -5,7 +5,7 @@ date: 2025-01-01T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "Drink reminders at the times you choose. Log water, tea and coffee, and see the week as a chart. A small Android app with no account."
-kind: "Android app"
+productType: "Android app"
 projectType: "mobile-app"
 icon: "cfd-waterreminder"
 storeUrl: "https://play.google.com/store/apps/details?id=com.codefrydev.waterreminder"

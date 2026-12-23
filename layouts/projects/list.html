@@ -37,7 +37,7 @@
       <p class="b-card__desc">{{ .Description }}</p>
       {{- $price := "" }}
       {{- range .Params.facts }}{{ if eq .name "Price" }}{{ $price = index (split (index (split .value ",") 0) ":") 0 }}{{ end }}{{ end }}
-      <p class="b-card__meta">{{ index (split .Params.kind ",") 0 }}{{ with $price }}, {{ lower . }}{{ end }}</p>
+      <p class="b-card__meta">{{ index (split .Params.productType ",") 0 }}{{ with $price }}, {{ lower . }}{{ end }}</p>
     </div>
   </article>
   {{- end }}

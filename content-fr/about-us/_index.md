@@ -23,7 +23,7 @@ Tout a commencé par un dîner. La première ligne de [notre historique](/fr/his
 
 ## Ce qui paie tout ça
 
-Les outils et les jeux web sont gratuits. Les publicités du blog et de l'un de nos jeux, un jeu Android payant et [quelques cafés](/donate/) aident à couvrir les frais.
+Les outils et les jeux web sont gratuits. Les publicités de quelques pages et de l'un de nos jeux, un jeu Android payant et [quelques cafés](/donate/) aident à couvrir les frais.
 
 ## Parlons-nous
 

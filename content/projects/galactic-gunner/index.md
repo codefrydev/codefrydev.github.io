@@ -5,7 +5,7 @@ date: 2025-04-04T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "A small space shooter for Android with one job: stay alive. One ship, plenty of aliens, a health bar and a Retry button."
-kind: "Android game"
+productType: "Android game"
 projectType: "game"
 icon: "cfd-galacticgunner"
 storeUrl: "https://play.google.com/store/apps/details?id=org.codefrydev.developer.abhijeet.galacticgunner"

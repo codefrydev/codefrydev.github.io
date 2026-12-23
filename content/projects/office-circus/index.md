@@ -5,7 +5,7 @@ date: 2026-11-04T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "An endless runner set in an office. Jump the desks, slide under the banners, fuel a jetpack with lunch, and get away from the boss."
-kind: "Android game"
+productType: "Android game"
 projectType: "game"
 icon: "cfd-officecircus"
 storeUrl: "https://play.google.com/store/apps/details?id=com.codefrydev.officecircus"

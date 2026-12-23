@@ -5,7 +5,7 @@ date: 2025-03-03T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "A quiet game about steering a small fish past fishing hooks. Dark water, one colour at a time, and nobody hurrying you."
-kind: "Android game"
+productType: "Android game"
 projectType: "game"
 icon: "cfd-tinyfish"
 storeUrl: "https://play.google.com/store/apps/details?id=in.codefrydev.developer.abhijeet.tinyfish"

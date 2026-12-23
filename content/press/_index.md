@@ -23,7 +23,7 @@ You are welcome to use either as it stands.
 - **People:** [Prashant Priyadarshi](/about/users/prashant/) and [Abhijeet](/about/users/abhijeet/)
 - **Languages:** English, Japanese, French and Hindi
 - **Open source:** [Chain Reaction](https://github.com/codefrydev/ChainReaction), [FryPDF](https://github.com/codefrydev/frypdf) and [FrySharp](https://github.com/PrashantUnity/CSharpPlayground), under the MIT licence
-- **What pays for it:** ads on the blog and in one game, one paid Android game, and donations
+- **What pays for it:** ads on a few pages and in one game, one paid Android game, and donations
 
 ## Good stories to start from
 

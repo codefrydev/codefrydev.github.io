@@ -11,7 +11,7 @@ categories:
 
 faqs:
   - question: "Is it really free?"
-    answer: "Yes. The web tools and games cost nothing, with no trial and no card. Ads on our blog and in one of our games help with the bills, one of our Android games is paid, and some people buy us a coffee."
+    answer: "Yes. The web tools and games cost nothing, with no trial and no card. Ads on a few of our pages and in one of our games help with the bills, one of our Android games is paid, and some people buy us a coffee."
     category: getting-started
     home: true
 
@@ -61,7 +61,7 @@ faqs:
     category: using-tools
 
   - question: "What do you use cookies for?"
-    answer: "We ask first. If you accept, we count visits, and the ads on our blog may be based on your interests. If you decline, your visit isn't counted and any ads you see aren't personalised. Your saved tools and theme stay in your browser either way."
+    answer: "On the main pages and the blog, we ask before counting your visit. If you decline, you aren't counted, and any ads you see there aren't personalised. Some of our tools and other pages use Google Analytics and Microsoft Clarity as soon as they open. The privacy policy, at the bottom of every page, lists them and says how to switch them off. Your saved tools and theme stay in your browser either way."
     category: privacy-support
 
   - question: "Where are your terms and privacy policy?"

@@ -5,7 +5,7 @@ date: 2026-12-20T00:00:00Z
 lastmod: 2026-12-23
 draft: false
 description: "Walk through a two-floor house in your browser, take it apart in 16 building stages, and download the plans, the costs and a 3D-print model."
-kind: "Browser tool"
+productType: "Browser tool"
 projectType: "web-app"
 icon: "cfd-house"
 storeUrl: "https://codefrydev.in/House/"
