@@ -10,6 +10,8 @@ enableMissingTranslationPlaceholders = false
   tag = "tags"
 
 [markup]
+  [markup.highlight]
+    noClasses = false       # code colours live in static/css/blog.css
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 3
@@ -48,11 +50,26 @@ enableMissingTranslationPlaceholders = false
   microsoft_clarity_id = "mxr4hxioh4"
   tawk_property_id = "65e349c48d261e1b5f67a15f"
   tawk_widget_id = "1hnvtgaht"
-  # Add static/images/og-default.png (1200×630) for better social sharing; omit or leave empty to use logo
+  # Uses static/images/og-default.jpg (1200×630) for better social sharing; omit or leave empty to use logo
   default_og_image = "images/og-default.jpg"
   
   [params.social]
     twitter = "codefrydev"
+    github = "codefrydev"
+
+  # Blog ads (AdSense). Create each unit in AdSense > Ads > By ad unit, then paste its
+  # data-ad-slot number here. A position with no ID renders nothing on the live site.
+  # Run `npm run dev` to see where each position sits.
+  [params.ads]
+    enabled = true
+    client = "ca-pub-7757666112779873"
+    wordsBetween = 350      # least amount of reading between two ads inside an article
+    maxInArticle = 3
+    [params.ads.slots]
+      article = ""          # In-article ad: between sections of a post
+      rail = ""             # Display ad, vertical: beside the post, wide screens only
+      end = ""              # Display ad, horizontal: after the post
+      feed = ""             # Display ad, horizontal: between cards on /blog/
   
   [assets]
     favicon = "favicon.ico"

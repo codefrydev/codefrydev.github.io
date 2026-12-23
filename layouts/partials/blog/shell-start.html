@@ -1,13 +1,18 @@
 {{- $page := .page -}}
 {{- $navActive := .navActive | default "blog" -}}
 {{- $brandTag := .brandTag | default "Blog" -}}
-{{- $brandHref := .brandHref | default ("/blog/" | relLangURL) -}}
+{{- $brandHref := .brandHref | default "/blog/" -}}
 {{- $extraCss := .extraCss | default "" -}}
+{{- /* Render the body first, so shortcodes can flag which demos this page needs. */ -}}
+{{- $noop := $page.Content -}}
 <!DOCTYPE html>
 <html lang="{{ $page.Site.Language.Lang | default "en" }}" data-theme="dark">
 <head>
   {{ partial "header.html" $page }}
   <link rel="stylesheet" href="{{ partialCached "asset-url.html" "/css/blog.css" "/css/blog.css" }}">
+  {{- if $page.Store.Get "demos" }}
+  <link rel="stylesheet" href="{{ partialCached "asset-url.html" "/css/demos.css" "/css/demos.css" }}">
+  {{- end }}
   {{- with $extraCss }}
   <link rel="stylesheet" href="{{ partialCached "asset-url.html" . . }}">
   {{- end }}
@@ -33,8 +38,8 @@
 
       <nav class="b-nav" aria-label="Blog navigation">
         <ul id="b-nav-menu" class="b-nav__list">
-          <li><a href="{{ "/blog/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "blog" }} is-active{{ end }}"{{ if eq $navActive "blog" }} aria-current="page"{{ end }}>Articles</a></li>
-          <li><a href="{{ "/projects/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "projects" }} is-active{{ end }}"{{ if eq $navActive "projects" }} aria-current="page"{{ end }}>Projects</a></li>
+          <li><a href="/blog/" class="b-nav__link{{ if eq $navActive "blog" }} is-active{{ end }}"{{ if eq $navActive "blog" }} aria-current="page"{{ end }}>Articles</a></li>
+          <li><a href="/projects/" class="b-nav__link{{ if eq $navActive "projects" }} is-active{{ end }}"{{ if eq $navActive "projects" }} aria-current="page"{{ end }}>Projects</a></li>
           <li><a href="{{ "/categories/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "categories" }} is-active{{ end }}"{{ if eq $navActive "categories" }} aria-current="page"{{ end }}>Categories</a></li>
           <li><a href="{{ "/tags/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "tags" }} is-active{{ end }}"{{ if eq $navActive "tags" }} aria-current="page"{{ end }}>Tags</a></li>
           <li><a href="{{ "/" | relLangURL }}" class="b-nav__link">Main Site ↗</a></li>

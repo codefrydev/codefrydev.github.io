@@ -1,0 +1,6 @@
+{{- /* A drawing from layouts/partials/blog/diagrams/<name>.html, with an optional caption. */ -}}
+{{- .Page.Store.Set "demos" true -}}
+<figure class="b-diagram">
+  {{ partial (printf "blog/diagrams/%s.html" (.Get "name")) . }}
+  {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

@@ -1,18 +1,18 @@
-/* Focus ring tokens (complement theme-tokens.css) */
+/* Link colour per theme; the focus ring follows it, whatever palette is on. */
+body.home-page {
+  --focus-ring: var(--link-color);
+}
+
+[data-theme="dark"] body.home-page {
+  --link-color: #38bdf8;
+}
+
 [data-theme="light"] body.home-page {
   --link-color: #2563eb;
-  --focus-ring: #2563eb;
 }
 
 [data-theme="glass"] body.home-page {
-  --link-color: #0284c7;
-  --focus-ring: #0284c7;
-}
-
-:root body.home-page,
-[data-theme="dark"] body.home-page {
-  --link-color: #38bdf8;
-  --focus-ring: #38bdf8;
+  --link-color: #0369a1;
 }
 
 /* Skip to main content link */
@@ -126,29 +126,7 @@ summary:focus:not(:focus-visible) {
   content: "";
 }
 
-/* Footer accordion summaries */
-.site-footer__summary {
-  list-style: none;
-}
-
-.site-footer__summary > span {
-  color: inherit;
-}
-
 /* Section labels (Product / Company / Help) — must win over Tailwind md utilities */
-@media (min-width: 768px) {
-  .site-footer__summary > span {
-    color: #334155;
-  }
-
-  [data-theme="dark"] body .site-footer__summary > span {
-    color: #94a3b8 !important;
-  }
-}
-
-.site-footer__summary::-webkit-details-marker {
-  display: none;
-}
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
@@ -174,7 +152,7 @@ body.mobile-menu-open {
 
 /* WCAG AA: improve contrast for Tailwind slate utility text on light surfaces */
 body.home-page .text-slate-400 {
-  color: #64748b;
+  color: #5b6b82;
 }
 
 body.home-page .text-slate-500 {
@@ -186,7 +164,6 @@ body.home-page .text-slate-500 {
   gap: 0.375rem;
 }
 
-.nav-shell .site-footer__back-top,
 .cookie-consent-button {
   min-height: 44px;
   min-width: 44px;

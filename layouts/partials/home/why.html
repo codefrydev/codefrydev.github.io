@@ -1,64 +1,76 @@
-{{- $data := partial "get-data.html" . -}}
-{{- $why := $data.homepage.why -}}
-{{- if $why -}}
-{{- $hubLinks := slice "/browse/creative-assets/" "/browse/tools-utilities/" "/games/" "/designlab/" -}}
-{{- $hubIcons := slice "palette" "wrench" "game-controller" "squares-four" -}}
-{{- $perkIcons := slice "check-circle" "app-window" "clock" "shield-check" -}}
-<section id="why" data-section-label="Why us" class="home-why py-10 md:py-12 border-b border-gray-100 dark:border-slate-800/80" aria-labelledby="why-heading">
-  <div class="max-w-7xl mx-auto px-4 w-full">
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6 pb-3 border-b border-gray-200 dark:border-slate-800">
-      <div>
-        <h2 id="why-heading" class="home-why__title m-0">{{ $why.title | default "Why Choose CodeFryDev?" }}</h2>
-        {{- with $why.intro -}}
-        <p class="home-why__intro m-0">{{ . }}</p>
-        {{- end -}}
-      </div>
-      <a href="{{ "/browse/" | relLangURL }}" class="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-sky-700 dark:text-sky-400 hover:underline no-underline shrink-0">
-        <span>Browse all tools</span>
-        <span aria-hidden="true">→</span>
-      </a>
-    </div>
+{{- /* "Why us", shown rather than claimed: a photo tool that runs in the page, what is new, and who makes it. */ -}}
+{{- $why := (partial "get-data.html" .).homepage.why -}}
+{{- $tools := partialCached "home/web-tools.html" . .Site.Language.Lang -}}
+{{- $sample := slice (dict "hex" "#f4b740" "share" 0.53 "light" true) (dict "hex" "#343a49" "share" 0.2) (dict "hex" "#fff4dd" "share" 0.12 "light" true) (dict "hex" "#d4382a" "share" 0.12) (dict "hex" "#2f6fa8" "share" 0.12) (dict "hex" "#3f9d4d" "share" 0.12 "light" true) -}}
+<section id="why" data-section-label="Why us" class="hs" aria-labelledby="why-heading">
+  <div class="hs__inner">
+    <header class="hs__head">
+      <h2 id="why-heading">{{ $why.title }}</h2>
+      <p>{{ replace $why.intro "{n}" (len $tools) }}</p>
+    </header>
 
-    {{- with $why.highlights -}}
-    <div
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5"
-      role="list"
-      aria-label="What we offer">
-      {{- range $i, $item := . -}}
-      {{- $href := index $hubLinks $i | default "/browse/" -}}
-      {{- $icon := index $hubIcons $i | default "squares-four" -}}
-      <div class="min-h-0 h-full" role="listitem">
-        <a href="{{ $href | relLangURL }}" class="home-why__card h-full flex flex-col justify-between group no-underline">
-          <div>
-            <div class="flex items-center justify-between gap-3 mb-3">
-              <span class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-900/35 text-sky-600 dark:text-sky-400 border border-sky-100 dark:border-sky-800/50 flex items-center justify-center shrink-0" aria-hidden="true">
-                {{ partial "icon.html" (dict "name" $icon "weight" "duotone" "class" "w-5 h-5") }}
-              </span>
-              <span class="text-xs font-semibold text-slate-400 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors" aria-hidden="true">Open →</span>
-            </div>
-            <h3 class="home-why__card-title m-0">{{ $item.title }}</h3>
-            <p class="home-why__card-text m-0">{{ $item.text | markdownify }}</p>
-          </div>
-        </a>
+    <div class="hs-why">
+      {{- with $why.try }}
+      <div class="hs-card hs-try" data-try data-clarity-mask="true"
+        data-done="{{ .done }}" data-copied="{{ .copied }}" data-copy="{{ .copy }}" data-error="{{ .error }}">
+        <div class="hs-try__text">
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+        </div>
+        <label class="hs-try__photo">
+          <img src="/images/home/try-sample.svg" alt="{{ .alt }}" width="960" height="600" loading="lazy" decoding="async" data-try-image>
+          <input type="file" accept="image/*" class="sr-only" aria-label="{{ .button }}">
+          <span class="hs-try__button" aria-hidden="true">
+            {{ partial "icon.html" (dict "name" "image" "weight" "fill" "class" "w-4 h-4") }}
+            {{ .button }}
+          </span>
+          <span class="hs-try__drop" aria-hidden="true">{{ .drop }}</span>
+        </label>
+        <ul class="hs-try__colours" data-try-colours>
+          {{- $copy := .copy }}
+          {{- range $sample }}
+          <li style="--share:{{ .share }}"><button type="button" class="hs-swatch{{ if .light }} is-light{{ end }}" style="--c:{{ .hex | safeCSS }}" data-hex="{{ .hex }}" aria-label="{{ replace $copy "{hex}" .hex }}">{{ .hex }}</button></li>
+          {{- end }}
+        </ul>
+        <p class="hs-try__status" role="status" data-try-status>{{ .start }}</p>
       </div>
-      {{- end -}}
-    </div>
-    {{- end -}}
+      {{- end }}
 
-    {{- with $why.bullets -}}
-    <div
-      class="home-why__perks"
-      role="list"
-      aria-label="Platform benefits">
-      {{- range $i, $bullet := . -}}
-      {{- $pIcon := index $perkIcons $i | default "check-circle" -}}
-      <div class="home-why__perk" role="listitem">
-        <span class="home-why__perk-icon inline-flex items-center justify-center" aria-hidden="true">{{ partial "icon.html" (dict "name" $pIcon "weight" "fill" "class" "w-4 h-4") }}</span>
-        <p class="home-why__perk-text m-0">{{ $bullet }}</p>
+      {{- with $why.new }}
+      <div class="hs-card hs-new">
+        <h3>{{ .title }}</h3>
+        <ul>
+          {{- range first 4 (sort (where $tools "item.date" "!=" nil) "item.date" "desc") }}
+          {{- $href := partial "home/ensure-trailing-slash.html" .item.url }}
+          {{- $out := hasPrefix $href "http" }}
+          <li>
+            <img src="/images/{{ .iconDir }}/{{ .item.icon }}.svg" alt="" width="36" height="36" loading="lazy">
+            <a href="{{ $href }}"{{ if $out }} target="_blank" rel="noopener noreferrer"{{ end }} data-cfd-cta="home_new_tool">{{ .item.name }}</a>
+            <time datetime="{{ .item.date }}">{{ .item.date | time.Format ":date_medium" }}</time>
+          </li>
+          {{- end }}
+        </ul>
+        <a href="/Updates/" class="hs-more">{{ .link }}</a>
       </div>
-      {{- end -}}
+      {{- end }}
+
+      {{- with $why.people }}
+      <div class="hs-card hs-people">
+        <div class="hs-people__faces" aria-hidden="true">
+          {{- range (slice "/about/users/prashant" "/about/users/abhijeet") }}
+          {{- with site.GetPage . }}
+          <span>{{ substr .Title 0 1 }}<img src="{{ .Params.listProfile_image }}" alt="" width="56" height="56" loading="lazy" onerror="this.remove()"></span>
+          {{- end }}
+          {{- end }}
+        </div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <p class="hs-people__links">
+          <a href="{{ "/contact-us/" | relLangURL }}" class="hs-more">{{ .contact }}</a>
+          <a href="https://github.com/codefrydev" class="hs-more" target="_blank" rel="noopener noreferrer">{{ .code }}</a>
+        </p>
+      </div>
+      {{- end }}
     </div>
-    {{- end -}}
   </div>
 </section>
-{{- end -}}

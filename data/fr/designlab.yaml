@@ -2,7 +2,7 @@ data:
 - name: Design
   icon: cfd-design
   url: "/design/"
-  description: Hub d'outils design pour projets créatifs.
+  description: "Une étude de cas : refaire les écrans d'une application pour le téléphone (en anglais)."
   date: '2024-07-26'
   phosphorIcon: paint-brush
   featured: true
@@ -15,7 +15,7 @@ data:
 - name: 3D Musilizer
   icon: cfd-musilizer
   url: "/3DMUSILIZER/"
-  description: Visualisez la musique en 3D avec des graphismes réactifs au son.
+  description: "Chargez un modèle 3D et un morceau : l'un réagit à l'autre."
   date: '2025-02-02'
   phosphorIcon: music-notes
   featured: true
@@ -41,7 +41,7 @@ data:
 - name: DSGN.LIB
   icon: cfd-dsgn
   url: "/dsgnlib/"
-  description: Bibliothèque de composants et de motifs design.
+  description: "Des travaux d'écoles de design en archive. Vous pouvez proposer les vôtres."
   date: '2025-06-18'
   phosphorIcon: books
   featured: true
@@ -54,7 +54,7 @@ data:
 - name: JUICY HAPTIC
   icon: cfd-juicy
   url: https://juicyhapticdesign.codefrydev.in/
-  description: Motifs de design et démos de retour haptique.
+  description: "Plus de 100 vibrations à sentir sur votre téléphone."
   date: '2025-07-12'
   phosphorIcon: device-mobile
   featured: true
@@ -67,7 +67,7 @@ data:
 - name: DataViz
   icon: cfd-datavis
   url: https://dataviz.codefrydev.in/
-  description: Graphiques et visualisation de données dans le navigateur.
+  description: "Une galerie de graphiques, avec le bon usage de chacun."
   date: '2025-07-14'
   phosphorIcon: chart-bar
   featured: true
@@ -80,7 +80,7 @@ data:
 - name: Neural Music Player
   icon: cfd-music
   url: https://neuralmusicplayer.codefrydev.in
-  description: Lecteur de musique piloté par l'IA avec visuels neuronaux.
+  description: "Vos morceaux, joués dans un décor 3D animé."
   date: '2025-07-14'
   phosphorIcon: music-notes
   featured: false

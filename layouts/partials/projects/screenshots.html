@@ -1,28 +1,19 @@
-{{- $page := .page -}}
+{{- /* screenshot-1..3.webp from static/images/projects/<slug>/. Describe each one in the page's `screenshots` list. */ -}}
 {{- $slug := .slug -}}
-{{- $pType := $page.Params.projectType | default "mobile-app" -}}
-{{- $isPortrait := or (eq $pType "mobile-app") (eq $pType "game") -}}
+{{- $alts := .page.Params.screenshots | default slice -}}
 {{- $shots := slice -}}
-
-{{- range (seq 1 3) -}}
-  {{- $rel := printf "images/projects/%s/screenshot-%d.webp" $slug . -}}
-  {{- if fileExists (printf "static/%s" $rel) -}}
-    {{- $shots = $shots | append (printf "/%s" $rel) -}}
+{{- range $i := seq 1 3 -}}
+  {{- $src := printf "images/projects/%s/screenshot-%d.webp" $slug $i -}}
+  {{- if fileExists (printf "static/%s" $src) -}}
+    {{- $size := images.Config (printf "/static/%s" $src) -}}
+    {{- $shots = $shots | append (dict "src" $src "w" $size.Width "h" $size.Height "alt" (index $alts (sub $i 1) | default "")) -}}
   {{- end -}}
 {{- end -}}
-
-{{- if gt (len $shots) 0 -}}
-<section class="b-screenshots" aria-labelledby="screenshots-heading">
-  <h2 id="screenshots-heading" class="b-related__title" style="margin-bottom: 1rem;">Preview</h2>
-  <div class="b-screenshots__grid{{ if $isPortrait }} b-screenshots__grid--portrait{{ end }}">
-    {{- range $idx, $src := $shots -}}
-    <figure class="b-screenshots__item">
-      <img
-        src="{{ $src }}"
-        alt="{{ $page.Title }} preview {{ add $idx 1 }}"
-        decoding="async">
-    </figure>
-    {{- end -}}
-  </div>
-</section>
-{{- end -}}
+{{- with $shots }}
+{{- $tall := gt (index . 0).h (index . 0).w }}
+<div class="p-shots{{ if $tall }} p-shots--tall{{ end }}">
+  {{- range . }}
+  <a href="/{{ .src }}"><img src="/{{ .src }}" alt="{{ .alt }}" width="{{ .w }}" height="{{ .h }}" decoding="async"></a>
+  {{- end }}
+</div>
+{{- end }}

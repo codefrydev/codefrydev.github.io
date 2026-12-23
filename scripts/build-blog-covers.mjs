@@ -1,0 +1,331 @@
+/**
+ * Draws the cover for every blog post from the data the post is about.
+ *
+ * Outputs, per post, in static/images/blog/:
+ *   <slug>.webp      1200 x 675  article cover, Google Discover
+ *   <slug>-640.webp   640 x 360  cards
+ *   <slug>-og.jpg    1200 x 630  link previews, with the title set on it
+ *
+ * Run: npm run build:covers            (all posts)
+ *      npm run build:covers -- slug    (posts whose folder name contains "slug")
+ * A post without a drawing here uses default.webp.
+ */
+import { readFileSync, readdirSync, existsSync, mkdirSync } from 'fs';
+import { resolve, dirname } from 'path';
+import { fileURLToPath } from 'url';
+import sharp from 'sharp';
+import { Match, chooseMove, createBoard } from '../static/js/demos/chain-reaction-engine.js';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const outDir = resolve(root, 'static/images/blog');
+const W = 1200;
+const H = 675;
+
+/* ---------- helpers ---------- */
+const attrs = (o) => Object.entries(o).map(([k, v]) => ` ${k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase())}="${v}"`).join('');
+const el = (t, o = {}, inner = '') => `<${t}${attrs(o)}>${inner}</${t}>`;
+const rect = (x, y, w, h, fill, r = 0, o = {}) => el('rect', { x, y, width: w, height: h, rx: r, fill, ...o });
+const disc = (x, y, r, fill, o = {}) => el('circle', { cx: x, cy: y, r, fill, ...o });
+const ring = (x, y, r, stroke, w = r * 0.42) => el('circle', { cx: x, cy: y, r: r - w / 2, fill: 'none', stroke, strokeWidth: w });
+const path = (d, o = {}) => el('path', { d, fill: 'none', ...o });
+const line = (x1, y1, x2, y2, stroke, w = 2, o = {}) => el('line', { x1, y1, x2, y2, stroke, strokeWidth: w, strokeLinecap: 'round', ...o });
+const g = (inner, o = {}) => el('g', o, inner);
+const text = (s, x, y, size, fill, o = {}) => el('text', { x, y, fontSize: size, fill, fontFamily: 'Helvetica Neue, Helvetica, Arial, sans-serif', fontWeight: 700, ...o }, s);
+const seeded = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const page = (bg, inner) => rect(0, 0, W, H, bg) + inner;
+
+const INK = { navy: '#151b3d', cell: '#242c58', cell2: '#1d2450', orange: '#f28c33', blue: '#4fb8ee', cream: '#f7f0e2', dim: '#5c679c' };
+const EIGHT = ['#f28c33', '#4fb8ee', '#38c792', '#f4c542', '#a58cf5', '#ef6f9f', '#b5d94c', '#ef5b5b'];
+
+/** Orbs in a cell, laid out like the game. Odd players are discs, even players rings. */
+function orbs(n, x, y, s, color, hollow) {
+  const r = s * 0.17;
+  const at = [[], [[0, 0]], [[-0.2, 0], [0.2, 0]], [[0, -0.19], [-0.2, 0.16], [0.2, 0.16]]][Math.min(3, n)];
+  return at.map(([dx, dy]) => (hollow ? ring(x + dx * s, y + dy * s, r, color) : disc(x + dx * s, y + dy * s, r, color))).join('');
+}
+function board(b, x, y, s, { gap = s * 0.07, colors = [INK.orange, INK.blue], cell = INK.cell, prime = true } = {}) {
+  const { cols, capacity } = b.l;
+  let out = '';
+  for (let i = 0; i < b.l.size; i++) {
+    const cx = x + (i % cols) * s;
+    const cy = y + Math.floor(i / cols) * s;
+    const n = b.orbs[i];
+    const c = colors[b.owner[i]];
+    const primed = prime && n > 0 && n === capacity[i];
+    out += rect(cx + gap / 2, cy + gap / 2, s - gap, s - gap, cell, s * 0.13, primed ? { stroke: c, strokeWidth: s * 0.035 } : {});
+    if (n) out += orbs(n, cx + s / 2, cy + s / 2, s, c, colors.length === 2 && b.owner[i] === 1);
+  }
+  return out;
+}
+/** A real position from a bot match, stopped after `turns`. */
+function position(rows, cols, players, seed, turns) {
+  const r = seeded(seed);
+  const m = new Match(rows, cols, players);
+  while (!m.isOver && m.moves < turns) m.play(chooseMove(m.board, m.current, 'medium', r));
+  return m.board;
+}
+function read(t) {
+  const rows = t.split('/').map((r) => r.trim().split(/\s+/));
+  const b = createBoard(rows.length, rows[0].length);
+  rows.flat().forEach((c, i) => { if (c !== '.') { b.owner[i] = 'ob'.indexOf(c[0]); b.orbs[i] = +c.slice(1); } });
+  return b;
+}
+const frontMatter = (slug) => readFileSync(resolve(root, `content/blog/${slug}/index.md`), 'utf8');
+const polygon = (cx, cy, r, n, turn = -Math.PI / 2) => Array.from({ length: n }, (_, i) => `${(cx + r * Math.cos((i / n) * 2 * Math.PI + turn)).toFixed(1)},${(cy + r * Math.sin((i / n) * 2 * Math.PI + turn)).toFixed(1)}`).join(' ');
+
+/* ---------- drawings ---------- */
+const covers = {
+  'how-to-play-chain-reaction-rules-and-critical-mass'() {
+    const s = 212;
+    const b = read('o1 b1 . b1 . . / b1 . b2 . . o1 / . . . b1 . . / . . o1 . . .');
+    b.orbs[0] = 0; b.owner[0] = -1;
+    const x = 64;
+    const y = 56;
+    const c = [x + s / 2, y + s / 2];
+    const fly = (dx, dy) => [0.24, 0.42, 0.6].map((t, i) => disc(c[0] + dx * s * t, c[1] + dy * s * t, s * (0.07 + i * 0.045), INK.orange, { opacity: 0.35 + i * 0.32 })).join('');
+    return page(INK.navy, board(b, x, y, s) + rect(x + 7, y + 7, s - 14, s - 14, 'none', 28, { stroke: INK.orange, strokeWidth: 9 }) + disc(...c, s * 0.12, INK.orange, { opacity: 0.28 }) + fly(1, 0) + fly(0, 1));
+  },
+  'chain-reaction-winning-strategies-corners-edges-and-cascades'() {
+    const row = (y, share, color, r) => Array.from({ length: 20 }, (_, i) => (i < Math.round(share * 20) ? disc(92 + i * 53.5, y, r, color) : disc(92 + i * 53.5, y, 5, INK.dim))).join('');
+    return page(INK.navy, row(170, 0.97, INK.orange, 24) + row(338, 0.56, INK.blue, 24) + row(506, 0.55, INK.blue, 24) + line(600, 70, 600, 606, INK.cream, 3, { strokeDasharray: '4 14' }));
+  },
+  'chain-reaction-common-blunders-and-how-to-spot-traps'() {
+    const s = 236;
+    const b = read('b1 o2 . b1 . o1 / . . o1 . . . / . . . . b1 .');
+    return page(INK.navy, board(b, 70, 82, s) + rect(70 + 8, 82 + 8, s - 16, s - 16, 'none', 31, { stroke: INK.blue, strokeWidth: 12 }) + path(`M${70 + s * 0.76} ${82 + s * 0.5}h${s * 0.27}`, { stroke: INK.cream, strokeWidth: 8, strokeLinecap: 'round' }) + path(`M${70 + s * 0.95} ${82 + s * 0.42}l${s * 0.09} ${s * 0.08}l${-s * 0.09} ${s * 0.08}`, { stroke: INK.cream, strokeWidth: 8, strokeLinecap: 'round', strokeLinejoin: 'round' }));
+  },
+  'chain-reaction-puzzle-challenges-and-opening-drills'() {
+    const P = [['b1 b2 . b1 / b2 . b2 o2 / b2 b3 o2 o2 / . b2 o2 .', 14], ['. b1 b1 b1 / b1 b2 o3 b2 / b2 o3 b2 . / . b3 b1 b1 / b1 b2 b2 b1', 0], ['b1 . b1 b1 / b2 b2 b2 b1 / b2 b2 b2 b1 / . o2 o2 o1', 1]];
+    const s = 82;
+    return page(INK.navy, P.map(([p, mark], i) => {
+      const b = read(p);
+      const x = 64 + i * 372;
+      const y = (H - b.l.rows * s) / 2;
+      return board(b, x, y, s, { prime: false }) + rect(x + (mark % 4) * s, y + Math.floor(mark / 4) * s, s, s, 'none', 14, { stroke: INK.cream, strokeWidth: 7 });
+    }).join(''));
+  },
+  'chain-reaction-board-sizes-small-grid-vs-large-grid-tactics'() {
+    const sizes = [[6, 4, 34, 3], [9, 6, 84, 5], [12, 8, 160, 8]];
+    const s = 46;
+    let x = 74;
+    return page(INK.navy, sizes.map(([r, c, t, seed]) => { const out = board(position(r, c, 2, seed, t), x, 618 - r * s, s, { prime: false }); x += c * s + 70; return out; }).join(''));
+  },
+  'chain-reaction-multiplayer-party-guide-3-to-8-players'() {
+    return page(INK.navy, board(position(6, 10, 8, 12, 74), 60, 14, 108, { colors: EIGHT, prime: false }));
+  },
+  'chain-reaction-endgame-comebacks-and-board-control'() {
+    const moves = frontMatter('chain-reaction-endgame-comebacks-and-board-control').match(/moves="([^"]+)"/)[1].split(' ').map(Number);
+    const m = new Match(9, 6, 2);
+    const share = moves.map((c) => { m.play(c); let a = 0; let t = 0; m.board.orbs.forEach((n, i) => { t += n; if (m.board.owner[i] === 0) a += n; }); return a / t; });
+    const x = (i) => 60 + (i / (share.length - 1)) * 1080;
+    const y = (v) => 600 - v * 520;
+    const pts = share.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`);
+    const low = share.indexOf(Math.min(...share.slice(20)));
+    return page(INK.navy, path(`M60 600L${pts.join('L')}L1140 600Z`, { fill: INK.orange, opacity: 0.2 }) + line(60, y(0.5), 1140, y(0.5), INK.dim, 4, { strokeDasharray: '2 16' }) + path(`M${pts.join('L')}`, { stroke: INK.orange, strokeWidth: 9, strokeLinejoin: 'round', strokeLinecap: 'round' }) + disc(x(low), y(share[low]), 20, INK.navy, { stroke: INK.blue, strokeWidth: 9 }) + disc(1140, y(1), 24, INK.orange));
+  },
+  'chain-reaction-facts-math-and-graph-theory-behind-the-game'() {
+    return { raster: sandpile() };
+  },
+  'building-chain-reaction-online-multiplayer-architecture'() {
+    const spots = [[60, 60], [60, 445], [330, 500], [330, -20], [830, -20], [830, 500], [1010, 60], [1010, 445]];
+    const s = 46;
+    const c = [600, 338];
+    return page(INK.navy, spots.map(([x, y]) => line(x + 69, y + 92, ...c, INK.dim, 4)).join('')
+      + spots.map(([x, y], i) => disc(x + 69 + (c[0] - x - 69) * 0.45, y + 92 + (c[1] - y - 92) * 0.45, 9, i % 2 ? INK.blue : INK.orange)).join('')
+      + spots.map(([x, y], i) => rect(x - 8, y - 8, 154, 200, INK.cell2, 18) + board(position(4, 3, 2, 20 + i, 12), x, y, s, { prime: false })).join('')
+      + rect(452, 168, 296, 340, INK.cream, 30) + board(position(4, 3, 2, 21, 13), 468, 162, 88, { cell: '#e7dcc6', prime: false }));
+  },
+  'why-chain-reaction-is-the-ultimate-2-minute-break-game'() {
+    const c = [600, 337];
+    return page(INK.navy, Array.from({ length: 38 }, (_, i) => {
+      const a = (i / 38) * 2 * Math.PI - Math.PI / 2;
+      const p = [c[0] + 262 * Math.cos(a), c[1] + 262 * Math.sin(a)];
+      return i % 2 ? ring(...p, 17, INK.blue) : disc(...p, 17, INK.orange);
+    }).join('') + line(...c, 600, 168, INK.cream, 14) + line(...c, 716, 398, INK.cream, 14) + disc(...c, 16, INK.cream));
+  },
+  'chain-reaction-online-play-with-friends-no-ads'() {
+    const phone = (x, y, seed, turn) => g(rect(x, y, 270, 520, INK.cream, 40) + rect(x + 16, y + 16, 238, 488, INK.cell2, 28) + board(position(6, 4, 2, seed, 24), x + 25, y + 92, 55, { prime: false }), { transform: `rotate(${turn} ${x + 135} ${y + 260})` });
+    const arc = Array.from({ length: 9 }, (_, i) => { const t = (i + 1) / 10; const x = 385 + t * 430; const y = 360 - Math.sin(t * Math.PI) * 200; return i % 2 ? ring(x, y, 15, INK.blue) : disc(x, y, 15, INK.orange); }).join('');
+    return page(INK.navy, phone(110, 100, 31, -8) + phone(820, 100, 31, 8) + arc);
+  },
+
+  'converting-step-iges-cad-files-to-stl-3mf-in-browser'() {
+    const shape = (cx, n, fill) => disc(cx, 338, 222, 'none', { stroke: '#8fd8c8', strokeWidth: 3, strokeDasharray: '3 11', strokeLinecap: 'round' }) + el('polygon', { points: polygon(cx, 338, 222, n), fill, stroke: '#eafff8', strokeWidth: 7, strokeLinejoin: 'round' });
+    return page('#0d3f45', shape(1010, 44, '#1b6d70') + shape(600, 12, '#175f64') + shape(190, 6, '#ffb454') );
+  },
+  'inspecting-3d-models-with-section-planes-and-surface-measurement'() {
+    // A hollow box in isometric view, cut open by a level plane.
+    const iso = (x, y, z) => [600 + (x - y) * 0.866, 400 + (x + y) * 0.5 - z];
+    const pts = (list) => list.map((p) => iso(...p).map((v) => v.toFixed(1)).join(',')).join(' ');
+    const face = (list, fill) => el('polygon', { points: pts(list), fill, stroke: '#0d3f45', strokeWidth: 3, strokeLinejoin: 'round' });
+    const a = 255; const i = 212; const h = 150; const d = 26;
+    const opening = [[-i, -i, h], [i, -i, h], [i, i, h], [-i, i, h]];
+    const plane = (o) => el('polygon', { points: pts([[-345, -345, h], [345, -345, h], [345, 345, h], [-345, 345, h]]), fill: 'none', ...o });
+    return page('#0d3f45', plane({ fill: '#ffb454', opacity: 0.2 }) + plane({ stroke: '#ffb454', strokeWidth: 5 })
+      + face([[-a, a, 0], [a, a, 0], [a, a, h], [-a, a, h]], '#3aa79f') + face([[a, -a, 0], [a, a, 0], [a, a, h], [a, -a, h]], '#1f7a7a')
+      + face([[-a, -a, h], [a, -a, h], [a, a, h], [-a, a, h]], '#c5f5e8')
+      + `<clipPath id="open"><polygon points="${pts(opening)}"/></clipPath>`
+      + g(face(opening, '#0a2f34') + face([[-i, -i, d], [i, -i, d], [i, i, d], [-i, i, d]], '#124e53') + face([[-i, -i, d], [i, -i, d], [i, -i, h], [-i, -i, h]], '#0f4348') + face([[-i, -i, d], [-i, i, d], [-i, i, h], [-i, -i, h]], '#0a3338')
+        + face([[-i, -30, d], [70, -30, d], [70, -30, 104], [-i, -30, 104]], '#2b8f8c') + face([[70, -72, d], [70, -30, d], [70, -30, 104], [70, -72, 104]], '#1b6d70') + face([[-i, -72, 104], [70, -72, 104], [70, -30, 104], [-i, -30, 104]], '#9fe6d6'), { clipPath: 'url(#open)' })
+      + el('polygon', { points: pts(opening), fill: 'none', stroke: '#0d3f45', strokeWidth: 3 }));
+  },
+  'batch-converting-3d-meshes-to-glb-gltf-obj-offline'() {
+    const kb = [70, 74, 91, 120, 164, 164, 168, 180, 995, 1051];
+    return page('#0d3f45', kb.map((v, i) => { const h = (v / 1051) * 585; const x = 60 + i * 110; return rect(x, 630 - h, 84, h, i < 3 ? '#ffb454' : i > 7 ? '#9fe6d6' : '#2b8f8c', 8); }).join('') + line(40, 632, 1160, 632, '#eafff8', 5));
+  },
+  'house-3d-architectural-planner-and-walkthrough-guide'() {
+    const wall = (d) => path(d, { stroke: '#f3f8ff', strokeWidth: 15, strokeLinecap: 'square', strokeLinejoin: 'miter' });
+    const thin = (d) => path(d, { stroke: '#8fb8ff', strokeWidth: 4 });
+    const door = (x, y, r, a) => path(`M${x} ${y}h${a * r}a${r} ${r} 0 0 ${a > 0 ? 1 : 0} ${-a * r} ${r}z`, { stroke: '#ffb454', strokeWidth: 4 });
+    let grid = '';
+    for (let x = 0; x <= W; x += 40) grid += line(x, 0, x, H, '#1c54b5', 1);
+    for (let y = 0; y <= H; y += 40) grid += line(0, y, W, y, '#1c54b5', 1);
+    return page('#164aa3', grid + wall('M150 90H1050V590H150ZM470 90V250M150 250H300M390 250H470M730 90V250M730 250H820M910 250H1050M600 90V210M150 420H330M420 420H470V590M730 590V420H790M880 420H1050M880 250V420M150 330H250')
+      + door(300, 250, 90, 1) + door(910, 250, 90, -1) + door(330, 420, 90, 1) + door(880, 420, 90, -1)
+      + thin('M190 120h120v90h-120zM890 120h120v90h-120zM190 460h110v90h-110zM900 460h110v90h-110zM540 300h130v70h-130zM500 590v-20h200v20M560 390h90')
+      + line(150, 50, 1050, 50, '#8fb8ff', 3) + line(150, 38, 150, 62, '#8fb8ff', 3) + line(1050, 38, 1050, 62, '#8fb8ff', 3));
+  },
+  'inside-house-38-threejs-coordination-audit-and-stl-pipeline'() {
+    const iso = (x, y, z) => `${(600 + (x - y) * 0.9).toFixed(1)} ${(470 + (x + y) * 0.42 - z).toFixed(1)}`;
+    const seg = (a, b, o) => path(`M${iso(...a)}L${iso(...b)}`, { stroke: '#8fb8ff', strokeWidth: 3, strokeLinecap: 'round', ...o });
+    let f = '';
+    const X = [-270, -90, 90, 270]; const Y = [-230, -77, 77, 230]; const Z = [0, 180, 360];
+    for (const x of X) for (const y of Y) f += seg([x, y, 0], [x, y, 360], { strokeWidth: 6, stroke: '#dbe8ff' });
+    for (const z of Z) { for (const x of X) f += seg([x, -230, z], [x, 230, z]); for (const y of Y) f += seg([-270, y, z], [270, y, z]); }
+    const pipes = [[[-270, 77, 60], [270, 77, 60]], [[90, -230, 240], [90, 230, 240]], [[-90, -230, 120], [-90, 230, 120]], [[-270, -77, 300], [270, -77, 300]]];
+    f += pipes.map(([a, b]) => seg(a, b, { stroke: '#ffb454', strokeWidth: 5, strokeDasharray: '1 13' })).join('');
+    const hits = [[-90, 77, 60], [90, 77, 60], [90, -77, 240], [90, 77, 240], [-90, -77, 120], [-90, 77, 120], [270, 77, 60], [-270, -77, 300], [90, -77, 300], [-90, -77, 300]];
+    f += hits.map((h) => { const [x, y] = iso(...h).split(' '); return disc(x, y, 15, '#ff8a3d') + disc(x, y, 25, 'none', { stroke: '#ff8a3d', strokeWidth: 3, opacity: 0.6 }); }).join('');
+    return page('#164aa3', f);
+  },
+
+  'offline-first-brick-kiln-and-factory-ledger-brickworks'() {
+    // A trench kiln from above: chambers in a loop, with the fire moving round it.
+    const c = 34; let out = '';
+    for (let i = 0; i < c; i++) {
+      const p = (t, o) => { const L = 520; const R = 150 + o; const P = 2 * L + 2 * Math.PI * 150; let d = ((t / c) * P + P) % P; if (d < L) return [340 + d, 338 - R]; d -= L; if (d < Math.PI * 150) { const a = d / 150 - Math.PI / 2; return [860 + R * Math.cos(a), 338 + R * Math.sin(a)]; } d -= Math.PI * 150; if (d < L) return [860 - d, 338 + R]; d -= L; const a = d / 150 + Math.PI / 2; return [340 + R * Math.cos(a), 338 + R * Math.sin(a)]; };
+      const hot = Math.max(0, 1 - Math.min(Math.abs(i - 8), Math.abs(i - 8 - c)) / 6);
+      const mix = (a, b) => Math.round(a + (b - a) * hot);
+      out += el('polygon', { points: [[i + 0.07, -78], [i + 0.93, -78], [i + 0.93, 112], [i + 0.07, 112]].map(([t, o]) => p(t, o).map((v) => v.toFixed(1)).join(',')).join(' '), fill: `rgb(${mix(172, 255)},${mix(82, 201)},${mix(52, 92)})`, stroke: '#7a2e1a', strokeWidth: 3, strokeLinejoin: 'round' });
+    }
+    return page('#7a2e1a', out + rect(520, 306, 160, 64, '#f7e3cf', 12) + rect(584, 286, 32, 104, '#f7e3cf', 8));
+  },
+  'nirmaan-construction-ledger-site-and-workforce-management'() {
+    const r = seeded(9); let out = '';
+    for (let y = 0; y < 6; y++) for (let x = 0; x < 12; x++) {
+      const px = 66 + x * 91; const py = 66 + y * 93; const v = r();
+      out += rect(px, py, 72, 72, '#a14a22', 14);
+      if (v < 0.72) out += rect(px, py, 72, 72, '#ffd9a0', 14);
+      else if (v < 0.87) out += el('path', { d: `M${px} ${py + 72}V${py + 14}a14 14 0 0 1 14 -14H${px + 72}Z`, fill: '#ffd9a0' });
+    }
+    return page('#7a2e1a', out);
+  },
+  'tracking-vehicle-maintenance-and-expenses-with-v-manager'() {
+    const parts = [6.79, 6, 4.67, 1.67, 0.6, 0.53]; const cols = ['#f7e3cf', '#ffd08a', '#f4a259', '#e07a3f', '#c25a34', '#a14a22'];
+    let y = 300; const k = 375 / 20.26; let out = '';
+    [...parts].forEach((p, i) => { out += rect(0, y, W, p * k + 1, cols[i]); y += p * k; });
+    const dash = Array.from({ length: 9 }, (_, i) => rect(40 + i * 140, 356, 74, 10, '#7a2e1a', 5)).join('');
+    const van = g(path('M0 120V20a20 20 0 0 1 20-20H190a20 20 0 0 1 20 20V120Z', { fill: '#ffffff' }) + path('M210 40h58l44 46v34H210Z', { fill: '#4fb8ee' }) + path('M226 54h36l28 30h-64z', { fill: '#eaf7ff' }) + disc(62, 122, 28, '#2a120b') + disc(62, 122, 12, '#f7e3cf') + disc(250, 122, 28, '#2a120b') + disc(250, 122, 12, '#f7e3cf'), { transform: 'translate(640 150)' });
+    return page('#7a2e1a', disc(230, 150, 62, '#f4a259') + out + dash + van);
+  },
+  'how-many-bricks-do-i-need-for-a-wall'() {
+    const bw = 236; const bh = 92; const gap = 13; const r = seeded(4); let out = '';
+    for (let y = 0; y < 7; y++) for (let x = -1; x < 6; x++) {
+      const px = x * (bw + gap) + (y % 2 ? (bw + gap) / 2 : 0) - 40; const py = y * (bh + gap) - 22; const lit = y === 3 && x === 2;
+      const v = Math.round(r() * 26);
+      out += rect(px, py, bw, bh, lit ? '#ffd08a' : `rgb(${176 + v},${82 + v},${54 + v * 0.6})`, 7) + (lit ? rect(px + 48, py + 25, bw - 96, bh - 50, '#f4a259', 20) : '');
+    }
+    return page('#e9d6c3', out);
+  },
+
+  'understanding-offline-totp-two-factor-authentication'() {
+    // RFC 6238 test secret at 59 seconds: HMAC bytes and the code they give.
+    const bytes = '75 a4 8a 19 d4 cb e1 00 64 4e 8a c1 39 7e ea 74 7a 2d 33 ab'.split(' ');
+    const cell = (b, i) => { const x = 70 + (i % 10) * 106; const y = 430 + Math.floor(i / 10) * 98; const on = i >= 11 && i <= 14; return rect(x, y, 94, 84, on ? '#7ff0b4' : i === 19 ? '#2f5a48' : '#17372c', 14) + text(b, x + 47, y + 56, 38, on ? '#07261b' : '#8fc9b0', { textAnchor: 'middle', fontFamily: 'Menlo, monospace', fontWeight: 600 }); };
+    return page('#0b2a20', text('287 082', 600, 316, 282, '#eafff4', { textAnchor: 'middle', letterSpacing: '-6' }) + bytes.map(cell).join(''));
+  },
+  'getting-started-with-frypdf-desktop-studio'() {
+    const rows = [[0, 0.92], [1, 0.8], [2, 0.96], [3, 0.7], [4, 0.9], [5, 0.84], [6, 0.94], [7, 0.55]];
+    const base = rows.map(([i, w]) => rect(330, 92 + i * 72, 540 * w, 20, '#cdbfae', 10)).join('');
+    const bars = [[330, 154, 300], [330, 442, 230], [520, 514, 270]].map(([x, y, w]) => rect(x, y, w, 40, '#14110f', 4)).join('');
+    const lifted = g(rect(-346, 0, 346, 46, '#14110f', 4), { transform: 'translate(812 340) rotate(15)' });
+    return page('#c8442f', rect(262, 30, 676, 720, '#fffaf2', 14) + base + bars + text('4471 0098 2216', 474, 394, 34, '#c8442f', { fontFamily: 'Menlo, monospace', fontWeight: 700 }) + lifted);
+  },
+  'introducing-frysharp-interactive-csharp-notebooks'() {
+    const code = (x, y, spec) => spec.map((ws, r) => { let cx = x; return ws.map(([w, c]) => { const o = rect(cx, y + r * 34, w, 16, c, 8); cx += w + 14; return o; }).join(''); }).join('');
+    const A = '#b49cff'; const B = '#7dd3fc'; const C = '#8f86b8'; const D = '#ffd08a';
+    const cells = [[0, 0, 'S'], [1, 0], [2, 0], [2, 1], [2, 2], [3, 2], [4, 2], [4, 3], [5, 3]];
+    let grid = '';
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 10; x++) { const on = cells.findIndex(([a, b]) => a === x && b === y); const wall = [[1, 1], [3, 1], [4, 1], [1, 2], [6, 2], [7, 0], [3, 3], [8, 2]].some(([a, b]) => a === x && b === y); grid += rect(152 + x * 91, 296 + y * 84, 82, 75, wall ? '#1c1533' : on >= 0 ? '#5b46b8' : '#3a2d66', 12); }
+    const way = path('M' + cells.map(([x, y]) => `${152 + x * 91 + 41} ${296 + y * 84 + 37}`).join('L'), { stroke: '#ffd08a', strokeWidth: 9, strokeLinejoin: 'round', strokeLinecap: 'round' });
+    return page('#2a2050', rect(90, 40, 1020, 88, '#382b63', 18) + code(126, 62, [[[90, A], [150, C], [260, B]], [[120, C], [210, D]]]) + rect(90, 146, 1020, 88, '#382b63', 18) + code(126, 168, [[[130, B], [90, A], [180, C], [140, D]], [[210, C], [120, B]]]) + rect(90, 252, 1020, 460, '#382b63', 18) + grid + way + disc(193, 333, 20, '#7ff0b4') + disc(152 + 5 * 91 + 41, 296 + 3 * 84 + 37, 20, '#ff8a9a'));
+  },
+  'building-daily-hydration-habits-with-water-reminder'() {
+    const v = [0.62, 0.84, 0.55, 0.95, 0.74, 0.4, 0.88];
+    const cols = v.map((p, i) => { const x = 92 + i * 150; const h = p * 520; return rect(x, 86, 112, 520, '#0f5f96', 30) + `<clipPath id="c${i}">${rect(x, 86, 112, 520, '#000', 30)}</clipPath>` + g(path(`M${x} ${606 - h}q28 -22 56 0t56 0V606H${x}Z`, { fill: '#8fe0ff' }), { clipPath: `url(#c${i})` }); }).join('');
+    return page('#0a4672', cols + line(62, 216, 1138, 216, '#ffffff', 5, { strokeDasharray: '3 17' }));
+  },
+
+  'building-office-circus-android-arcade-game'() {
+    const vp = [600, 210]; const at = (lane, d) => { const k = 1 / d; return [vp[0] + lane * 520 * k, vp[1] + 470 * k, k]; };
+    const quad = (l1, l2, d1, d2, fill) => { const a = at(l1, d1); const b = at(l2, d1); const c = at(l2, d2); const e = at(l1, d2); return el('polygon', { points: [a, b, c, e].map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '), fill }); };
+    const block = (lane, d, h, fill, top) => { const [x, y, k] = at(lane, d); const w = 300 * k; return rect(x - w / 2, y - h * k, w, h * k, fill, 6 * k) + rect(x - w / 2, y - h * k, w, 26 * k, top, 6 * k); };
+    const coin = (lane, d) => { const [x, y, k] = at(lane, d); return disc(x, y - 90 * k, 44 * k, '#ffc93c') + disc(x, y - 90 * k, 26 * k, '#ffe08a'); };
+    return page('#e8eef0', rect(0, 0, W, 212, '#f8fbfb') + quad(-3.4, -1.1, 30, 0.8, '#b7cbc6') + quad(1.1, 3.4, 30, 0.8, '#b7cbc6') + quad(-1.1, 1.1, 30, 0.8, '#7fb2cc') + quad(-0.38, -0.35, 30, 0.8, '#f4fbff') + quad(0.35, 0.38, 30, 0.8, '#f4fbff')
+      + block(-0.72, 3.2, 300, '#5a6b8c', '#7b8db0') + coin(0.72, 3.1) + block(0, 3.2, 240, '#c25a34', '#e07a3f') + coin(0, 1.9) + block(0.72, 1.55, 330, '#5a6b8c', '#7b8db0') + block(-0.72, 1.55, 210, '#c25a34', '#e07a3f') + coin(0, 1.42) + coin(0, 1.1));
+  },
+  'tiny-fish-casual-aquarium-arcade-game-on-android'() {
+    const wave = (y, a, f, p, fill) => { let d = `M0 ${H}V${y}`; for (let x = 0; x <= W; x += 20) d += `L${x} ${(y + Math.sin(x / f + p) * a + Math.sin(x / (f * 0.43) + p * 2) * a * 0.35).toFixed(1)}`; return path(`${d}V${H}Z`, { fill }); };
+    const r = seeded(21);
+    const bubbles = Array.from({ length: 22 }, () => disc(r() * W, r() * 430 + 20, 5 + r() * 24, '#7fc4c4', { opacity: (0.08 + r() * 0.2).toFixed(2) })).join('');
+    const fish = g(path('M0 0L-78 -58V58ZM-30 0C-10 -88 120 -92 172 -8C140 78 -6 82 -30 0Z', { fill: '#ffffff' }) + disc(104, -20, 25, '#041618') + disc(111, -26, 8, '#ffffff'), { transform: 'translate(520 270) rotate(-7)' });
+    const hook = path('M890 -10V250a44 44 0 0 1 -88 0v-22', { stroke: '#7fc4c4', strokeWidth: 8, strokeLinecap: 'round' }) + path('M802 228l-20 30M802 228l22 26', { stroke: '#7fc4c4', strokeWidth: 8, strokeLinecap: 'round' });
+    return page('#041618', bubbles + hook + fish + wave(505, 34, 150, 0.4, '#0d3338') + wave(552, 28, 120, 2.1, '#1b535a') + wave(600, 24, 170, 4, '#3a7f86') + wave(640, 16, 110, 1, '#6fb3b6'));
+  },
+  'galactic-gunner-classic-arcade-space-shooter-android'() {
+    const r = seeded(8);
+    const stars = Array.from({ length: 130 }, () => disc((r() * W).toFixed(0), (r() * H).toFixed(0), (r() * 2.4 + 0.6).toFixed(1), '#cdbcff', { opacity: (0.3 + r() * 0.7).toFixed(2) })).join('');
+    const shots = Array.from({ length: 26 }, (_, i) => { const t = i / 25; return disc(600 + Math.sin(t * 4.4) * 190 * t, 500 - t * 480, 11 - t * 5, '#ffe08a'); }).join('');
+    const alien = (x, y, s, c) => g(path('M0 -30C44 -30 60 6 60 24L30 14L0 32L-30 14L-60 24C-60 6 -44 -30 0 -30Z', { fill: c }) + disc(-17, -4, 8, '#140a2e') + disc(17, -4, 8, '#140a2e'), { transform: `translate(${x} ${y}) scale(${s})` });
+    const ship = path('M600 498L632 580L690 622L630 612L600 640L570 612L510 622L568 580Z', { fill: '#eaf0ff' }) + path('M600 540l14 42h-28z', { fill: '#4fb8ee' });
+    return page('#1a0f3d', stars + disc(1010, 150, 210, '#5b2f9c') + disc(1010, 150, 210, 'none', { stroke: '#8a55d6', strokeWidth: 6 }) + path('M740 206C880 268 1180 238 1300 118', { stroke: '#ff9ecb', strokeWidth: 12, opacity: 0.75 }) + shots + alien(300, 150, 1.35, '#ef6f9f') + alien(470, 270, 1, '#f28c33') + alien(190, 330, 0.95, '#a58cf5') + ship);
+  },
+  default() {
+    const steam = (x, h) => path(`M${x} 262q-26 -34 0 -68t0 -${h}`, { stroke: INK.cream, strokeWidth: 14, strokeLinecap: 'round' });
+    return page(INK.navy, steam(540, 62) + steam(604, 92) + steam(668, 62) + el('path', { d: 'M386 330H814C814 470 728 548 600 548S386 470 386 330Z', fill: INK.cream }) + rect(520, 560, 160, 26, INK.cream, 13));
+  },
+};
+
+/** A large pile of sand dropped on one square and left to settle: an exact picture, not an illustration. */
+function sandpile() {
+  const n = 401; const mid = (n - 1) / 2; const a = new Int32Array(n * n); a[mid * n + mid] = 210000;
+  for (let moved = true; moved;) { moved = false; for (let y = 1; y < n - 1; y++) for (let x = 1; x < n - 1; x++) { const i = y * n + x; if (a[i] > 3) { const k = a[i] >> 2; a[i] -= k * 4; a[i - 1] += k; a[i + 1] += k; a[i - n] += k; a[i + n] += k; moved = true; } } }
+  const pal = [[21, 27, 61], [79, 184, 238], [242, 140, 51], [247, 240, 226]]; const w = 300; const h = 169; const px = Buffer.alloc(w * h * 3);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = pal[a[(mid - 84 + y) * n + mid - 150 + x]]; px.set(c, (y * w + x) * 3); }
+  return sharp(px, { raw: { width: w, height: h, channels: 3 } }).resize(W, H, { kernel: 'nearest', fit: 'fill' }).png().toBuffer();
+}
+
+/* ---------- output ---------- */
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function wrap(title, max) {
+  const lines = ['']; for (const w of title.split(' ')) { if ((lines.at(-1) + ' ' + w).trim().length > max) lines.push(''); lines[lines.length - 1] = (lines.at(-1) + ' ' + w).trim(); } return lines;
+}
+async function render(slug) {
+  const art = covers[slug]();
+  const base = art.raster ? await art.raster : await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${art}</svg>`)).png().toBuffer();
+  await sharp(base).webp({ quality: 84 }).toFile(resolve(outDir, `${slug}.webp`));
+  await sharp(base).resize(640, 360).webp({ quality: 82 }).toFile(resolve(outDir, `${slug}-640.webp`));
+  if (slug === 'default') return;
+  const title = frontMatter(slug).match(/^title: "(.+)"$/m)[1];
+  const lines = wrap(title, 34); const size = lines.length > 2 ? 58 : 66; const lh = size * 1.14; const boxH = lines.length * lh + 118; const top = 630 - boxH;
+  const overlay = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect y="${top}" width="1200" height="${boxH}" fill="#0b1120"/>${lines.map((l, i) => `<text x="60" y="${top + 34 + size * 0.86 + i * lh}" font-family="Charter, Georgia, serif" font-weight="700" font-size="${size}" fill="#ffffff">${esc(l)}</text>`).join('')}<text x="60" y="596" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="28" fill="#9fb0cc">codefrydev.in/blog</text></svg>`;
+  await sharp(base).resize(1200, 675).extract({ left: 0, top: 22, width: 1200, height: 630 }).composite([{ input: Buffer.from(overlay) }]).jpeg({ quality: 84 }).toFile(resolve(outDir, `${slug}-og.jpg`));
+}
+
+if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
+const only = process.argv[2];
+const posts = readdirSync(resolve(root, 'content/blog')).filter((d) => existsSync(resolve(root, `content/blog/${d}/index.md`)));
+const missing = posts.filter((p) => !covers[p]);
+for (const slug of Object.keys(covers)) if ((!only || slug.includes(only)) && (slug === 'default' || posts.includes(slug))) await render(slug);
+if (missing.length) console.log(`No drawing yet, using default.webp: ${missing.join(', ')}`);
+console.log('Covers written to static/images/blog/');

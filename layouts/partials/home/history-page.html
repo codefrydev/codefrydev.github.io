@@ -15,11 +15,11 @@
         {{- $info := partial "home/history-month-info.html" .date -}}
         {{- $inlineStyle := printf "--accent-color: %s; --accent-mid: %s; --accent-glow: %s;" $info.color $info.mid $info.glow -}}
         <li style="{{ $inlineStyle | safeCSS }}" role="listitem">
-          <a href="{{ partial "home/ensure-trailing-slash.html" .link }}" class="history-item-link group" aria-label="History item: {{ .title }}">
+          {{ if .link }}<a href="{{ partial "home/ensure-trailing-slash.html" .link }}" class="history-item-link group" aria-label="History item: {{ .title }}">{{ else }}<div class="history-item-link">{{ end }}
             <div class="date">{{ .date }}</div>
             <div class="title">{{ .title }}</div>
             <div class="descr">{{ .description }}</div>
-          </a>
+          {{ if .link }}</a>{{ else }}</div>{{ end }}
         </li>
         {{- end -}}
       </ul>

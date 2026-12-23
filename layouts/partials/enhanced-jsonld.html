@@ -127,10 +127,11 @@
   {{- range $data.home.categories -}}
     {{- $catName := .name -}}
     {{- $items := slice -}}
-    {{- range $idx, $it := .items -}}
+    {{- $shown := where .items "hidden" "!=" true -}}
+    {{- range $idx, $it := $shown -}}
       {{- $items = $items | append (dict "@type" "ListItem" "position" (add $idx 1) "item" (dict "@type" "WebApplication" "name" $it.name "url" ($it.url | absURL) "description" (print $it.name " - " $catName " tool by CodeFryDev") "applicationCategory" $catName "operatingSystem" "Web Browser" "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD" "availability" "https://schema.org/InStock") "publisher" (dict "@id" (print $.Site.BaseURL "#organization")))) -}}
     {{- end -}}
-    {{- $homeLists = $homeLists | append (dict "@type" "ItemList" "name" .name "description" (print .name " tools and resources") "numberOfItems" (len .items) "itemListElement" $items) -}}
+    {{- $homeLists = $homeLists | append (dict "@type" "ItemList" "name" .name "description" (print .name " tools and resources") "numberOfItems" (len $shown) "itemListElement" $items) -}}
   {{- end -}}
   {{- $home := dict "@type" "ItemList" "name" "CodeFryDev Tools and Games Collection" "description" "Complete collection of creative tools, games, and utilities" "url" .Site.BaseURL "numberOfItems" (len $data.home.categories) "itemListElement" $homeLists -}}
   {{- $pageSchema = $pageSchema | append $home -}}
@@ -313,8 +314,24 @@
   {{- $wpTitle := .Params.seo_title | default .Title -}}
   {{- $wpDesc := .Description | default (.Summary | plainify | truncate 160) -}}
   {{- $schemaType := "WebPage" -}}
+  {{- $extra := dict -}}
   {{- if or (eq .Section "press") (eq .Section "history") -}}
     {{- $schemaType = "Article" -}}
+  {{- else if eq .Section "blog" -}}
+    {{- $schemaType = "BlogPosting" -}}
+    {{- $slug := path.Base .File.Dir -}}
+    {{- $author := dict "@type" "Organization" "name" "CodeFryDev" "url" ("/about-us/" | absLangURL) -}}
+    {{- with .Params.author -}}
+      {{- if strings.Contains (lower .) "prashant" -}}
+        {{- $author = dict "@type" "Person" "name" "Prashant Priyadarshi" "url" ("/about/users/prashant/" | absLangURL) -}}
+      {{- else if strings.Contains (lower .) "abhijeet" -}}
+        {{- $author = dict "@type" "Person" "name" "Abhijeet" "url" ("/about/users/abhijeet/" | absLangURL) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $extra = dict "author" $author "wordCount" .WordCount "mainEntityOfPage" .Permalink -}}
+    {{- if fileExists (printf "static/images/blog/%s.webp" $slug) -}}
+      {{- $extra = merge $extra (dict "image" (slice (printf "/images/blog/%s-og.jpg" $slug | absURL) (printf "/images/blog/%s.webp" $slug | absURL))) -}}
+    {{- end -}}
   {{- end -}}
   {{- $webPage := dict
     "@type" $schemaType
@@ -329,7 +346,7 @@
     "datePublished" (.Date.Format "2006-01-02")
     "dateModified" (.Lastmod.Format "2006-01-02")
   -}}
-  {{- $pageSchema = $pageSchema | append $webPage -}}
+  {{- $pageSchema = $pageSchema | append (merge $webPage $extra) -}}
 {{- end -}}
 
 {{- /* Output page-specific schema */ -}}

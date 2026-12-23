@@ -46,15 +46,11 @@
   translation: "Choose language"
 
 - id: footer_product
-  translation: "Product"
+  translation: "Explore"
 - id: footer_company
-  translation: "Company"
+  translation: "About"
 - id: footer_help
-  translation: "Help & legal"
-- id: footer_browse_all
-  translation: "Browse all tools"
-- id: footer_free_count
-  translation: "+ free in your browser"
+  translation: "Help"
 - id: footer_back_top
   translation: "Back to top"
 - id: footer_games
@@ -68,7 +64,7 @@
 - id: footer_all_categories
   translation: "All categories"
 - id: footer_about
-  translation: "About us"
+  translation: "Who we are"
 - id: footer_history
   translation: "History"
 - id: footer_press
@@ -86,18 +82,12 @@
 - id: footer_contact
   translation: "Contact"
 - id: footer_legacy
-  translation: "Legacy"
-- id: footer_privacy
-  translation: "Privacy"
-- id: footer_terms
-  translation: "Terms"
-- id: footer_legal_links
-  translation: "Legal links"
+  translation: "Old site"
 
 - id: cookie_title
   translation: "Cookie Consent"
 - id: cookie_message
-  translation: 'We use cookies to enhance your browsing experience and analyze site traffic. By clicking "Accept", you consent to our use of cookies.'
+  translation: 'We use cookies to see how the site is used and to show the ads on our blog that help pay for it. "Accept" allows both. "Decline" turns off analytics and gives you non-personalised ads.'
 - id: cookie_learn_more
   translation: "Learn more about our privacy policy"
 - id: cookie_accept
@@ -177,7 +167,7 @@
 - id: seo_designlab
   translation: "Design Tools & Creative Resources | CodeFryDev Design Lab"
 - id: seo_about_us
-  translation: "About Us - CodeFryDev | Free Online Tools & Resources Platform"
+  translation: "About CodeFryDev: two people, small tools and games"
 - id: seo_team_list
   translation: "Devs and Designers - CodeFryDev | Meet Our Team"
 - id: seo_team_member
@@ -199,7 +189,7 @@
 - id: seo_cfddc_year
   translation: "CFDDC %s (%s) | CodeFryDev Developer Conference"
 - id: seo_store
-  translation: "Free Mobile Apps | CodeFryDev Store"
+  translation: "Android, Windows and Mac Apps | CodeFryDev Store"
 - id: seo_page
   translation: "%s | CodeFryDev"
 - id: seo_default
@@ -222,46 +212,14 @@
 - id: tool_default_description
   translation: "Open %s — free in your browser."
 
-- id: about_browse_tools
-  translation: "Browse tools →"
-- id: about_press_media
-  translation: "Press & media"
 - id: about_mission_heading
   translation: "Our mission"
-- id: about_mission_aria
-  translation: "What we stand for"
-- id: about_stats_heading
-  translation: "Platform at a glance"
-- id: about_stats_subhead
-  translation: "A quick snapshot of what is live on CodeFryDev today."
-- id: about_stat_tools
-  translation: "Tools & apps"
-- id: about_stat_ai
-  translation: "AI projects"
-- id: about_stat_games
-  translation: "Games"
-- id: about_stat_design
-  translation: "Design tools"
 - id: about_team_heading
   translation: "Our team"
 - id: about_team_subhead
   translation: "The people building tools, games, and experiments in the open."
 - id: about_all_members
   translation: "All members →"
-- id: about_connect_heading
-  translation: "Explore & connect"
-- id: about_connect_subhead
-  translation: "Credits, community, and resources behind the platform."
-- id: about_cta_eyebrow
-  translation: "Get started"
-- id: about_cta_title
-  translation: "Ready to explore?"
-- id: about_cta_text
-  translation: "Jump into tools, games, or AI apps—everything runs in your browser."
-- id: about_cta_home
-  translation: "Go to homepage →"
-- id: about_cta_timeline
-  translation: "Our timeline ↗"
 
 - id: faq_help_center
   translation: "Help center"
@@ -305,3 +263,13 @@
   translation: "No questions match your search. Try different keywords or"
 - id: faq_no_results_after
   translation: "for help."
+- id: footer_all_articles
+  translation: "All articles"
+- id: footer_donate
+  translation: "Buy us a coffee"
+- id: footer_palette
+  translation: "Random palette"
+- id: footer_nav
+  translation: "Footer"
+- id: footer_projects
+  translation: "Projects"

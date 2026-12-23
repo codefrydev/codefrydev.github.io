@@ -1,42 +1,40 @@
-{{- $data := partial "get-data.html" . -}}
-{{- $cta := $data.homepage.cta.coffee -}}
-{{- if $cta -}}
-<section id="support" data-section-label="Support" class="bg-gray-50/50 dark:bg-slate-900/30 py-8 md:py-10 border-b border-gray-100 dark:border-slate-800/80" aria-labelledby="coffee-heading">
-  <div class="max-w-7xl mx-auto px-4 w-full">
-    <div class="site-support-card bg-white dark:bg-slate-800/90 border border-gray-200/80 dark:border-slate-700 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 shadow-sm">
-      <div class="flex items-start gap-4 min-w-0">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/60 text-amber-600 dark:text-amber-400 shrink-0 flex items-center justify-center" aria-hidden="true">
-          {{ partial "icon.html" (dict "name" "coffee" "weight" "fill" "class" "w-6 h-6") }}
-        </div>
-        <div class="min-w-0">
-          <h2 id="coffee-heading" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white m-0">{{ $cta.title | default "Support CodeFryDev" }}</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-0 max-w-2xl leading-relaxed">{{ $cta.description }}</p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-3 shrink-0">
-        {{- with $cta.buttonUrl -}}
-        {{- $btnUrl := . -}}
-        {{- if hasPrefix $btnUrl "/" -}}
-          {{- $btnUrl = $btnUrl | relLangURL -}}
-        {{- end -}}
-        <a href="{{ $btnUrl }}" data-cfd-cta="coffee_support" class="site-cta-support">
-          {{ partial "icon.html" (dict "name" "coffee" "weight" "fill" "class" "w-4 h-4 shrink-0") }}
-          <span>{{ $cta.buttonText | default "Support us today" }}</span>
+{{- $cta := (partial "get-data.html" .).homepage.cta.coffee -}}
+{{- with $cta }}
+<section id="support" data-section-label="Support" class="hs" aria-labelledby="coffee-heading">
+  <div class="hs__inner">
+    <div class="hs-coffee">
+      <svg class="hs-coffee__cup" viewBox="0 0 240 220" aria-hidden="true" focusable="false">
+        <g class="hs-coffee__steam" fill="none" stroke-width="9" stroke-linecap="round">
+          <path d="M82 74c-14-14 14-26 0-42"/>
+          <path d="M118 66c-16-16 16-30 0-48"/>
+          <path d="M154 74c-14-14 14-26 0-42"/>
+        </g>
+        <ellipse class="hs-coffee__plate" cx="118" cy="202" rx="98" ry="11"/>
+        <path class="hs-coffee__handle" d="M184 112h10a26 26 0 0 1 0 52h-22" fill="none" stroke-width="13"/>
+        <path class="hs-coffee__body" d="M48 94h140v42a58 58 0 0 1-58 58h-24a58 58 0 0 1-58-58z"/>
+        <path class="hs-coffee__drink" d="M60 94h116v10H60z"/>
+        <path class="hs-coffee__code" d="M100 134l-16 15 16 15M136 134l16 15-16 15M125 129l-14 40" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="hs-coffee__text">
+        <h2 id="coffee-heading">{{ .title }}</h2>
+        <p>{{ .description }}</p>
+        <a href="{{ .buttonUrl }}" class="hs-btn hs-btn--warm" data-cfd-cta="coffee_support">
+          {{ partial "icon.html" (dict "name" "coffee" "weight" "fill" "class" "w-4 h-4") }}
+          <span>{{ .buttonText }}</span>
         </a>
-        {{- end -}}
-        {{- with $cta.secondaryUrl -}}
-        {{- $secUrl := . -}}
-        {{- if hasPrefix $secUrl "/" -}}
-          {{- $secUrl = $secUrl | relLangURL -}}
-        {{- end -}}
-        <a href="{{ $secUrl }}" data-cfd-cta="coffee_learn_more" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors no-underline">
-          <span>{{ $cta.secondaryText | default "Learn more" }}</span>
-          <span aria-hidden="true">→</span>
-        </a>
-        {{- end -}}
       </div>
+      {{- with .free }}
+      <div class="hs-coffee__free">
+        <h3>{{ .title }}</h3>
+        <ul>
+          {{- range .items }}
+          {{- $ext := hasPrefix .url "http" }}
+          <li><a href="{{ if $ext }}{{ .url }}{{ else }}{{ .url | relLangURL }}{{ end }}"{{ if $ext }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .text }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
     </div>
   </div>
 </section>
-{{- end -}}
+{{- end }}

@@ -9,7 +9,7 @@
 <nav class="b-breadcrumb" aria-label="Breadcrumb">
   <a href="{{ "/" | relLangURL }}">Home</a>
   <span aria-hidden="true">/</span>
-  <a href="{{ "/blog/" | relLangURL }}">Blog</a>
+  <a href="/blog/">Blog</a>
   <span aria-hidden="true">/</span>
   <span aria-current="page">{{ .Title }}</span>
 </nav>
@@ -116,7 +116,7 @@
 {{- end }}
 {{- else }}
 <div class="b-empty is-visible" role="status">
-  No {{ lower .Title }} published in this language yet. <a href="{{ "/blog/" | relLangURL }}">Browse articles</a>
+  No {{ lower .Title }} published in this language yet. <a href="/blog/">Browse articles</a>
 </div>
 {{- end }}
 

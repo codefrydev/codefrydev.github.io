@@ -13,7 +13,7 @@
 <nav class="b-breadcrumb" aria-label="Breadcrumb">
   <a href="{{ "/" | relLangURL }}">Home</a>
   <span aria-hidden="true">/</span>
-  <a href="{{ "/blog/" | relLangURL }}">Blog</a>
+  <a href="/blog/">Blog</a>
   <span aria-hidden="true">/</span>
   <a href="{{ $indexHref }}">{{ $pluralTitle }}</a>
   <span aria-hidden="true">/</span>
@@ -92,7 +92,7 @@
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
             <span>·</span>
             {{- if $isProject -}}
-              <span>{{ delimit (.Params.platforms | default (slice "Product page")) " · " }}</span>
+              <span>{{ .Params.kind }}</span>
             {{- else -}}
               <span>{{ .ReadingTime }} min read</span>
             {{- end -}}

@@ -1,3 +1,11 @@
+team: "Nous deux"
+credits: "Crédits et liens"
+facts:
+  tools: "outils et jeux qui s'ouvrent dans un onglet"
+  apps: "applications Android et de bureau"
+  entries: "lignes dans notre historique depuis mars 2024"
+  languages: "langues"
+
 cards:
 - accent_color: "#667eea"
   title: Contributeurs

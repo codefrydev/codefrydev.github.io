@@ -85,7 +85,7 @@
   --line-w: 0.25rem;
   position: relative;
   display: grid;
-  grid-template-columns: var(--line-w) 1fr;
+  grid-template-columns: var(--line-w) minmax(0, 1fr);   /* long web addresses may not push the page wider */
   grid-auto-columns: max-content;
   column-gap: var(--col-gap);
   list-style: none;
@@ -119,6 +119,7 @@
   margin-inline: var(--inlineP);
   grid-row: span 2;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: min-content min-content min-content;
   position: relative;
   z-index: 1;
@@ -129,7 +130,9 @@
 
 .page-history .history-item-link {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: min-content min-content min-content;
+  overflow-wrap: anywhere;
   text-decoration: none;
   color: inherit;
   border-radius: 0.75rem;

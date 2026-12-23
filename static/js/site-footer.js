@@ -5,7 +5,7 @@
   if (!footer) return;
 
   var mqDesktop = window.matchMedia('(min-width: 768px)');
-  var accordions = footer.querySelectorAll('.site-footer__accordion');
+  var accordions = footer.querySelectorAll('[data-footer-group]');
 
   function syncAccordions() {
     accordions.forEach(function (el) {

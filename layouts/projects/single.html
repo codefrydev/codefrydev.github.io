@@ -1,43 +1,62 @@
-{{ partial "blog/shell-start.html" (dict "page" . "navActive" "projects" "brandTag" "Products" "brandHref" ("/projects/" | relLangURL) "extraCss" "/css/projects.css") }}
+{{ partial "blog/shell-start.html" (dict "page" . "navActive" "projects" "brandTag" "Products" "brandHref" "/projects/" "extraCss" "/css/projects.css") }}
 
-{{- $projectSlug := .File.ContentBaseName -}}
-{{- if eq $projectSlug "index" -}}
-  {{- $projectSlug = path.Base .File.Dir -}}
+{{- $p := .Params -}}
+{{- $slug := path.Base .File.Dir -}}
+{{- $posts := slice -}}
+{{- range where site.RegularPages "Section" "blog" -}}
+  {{- if in (.Params.relatedProjects | default slice) $slug -}}{{- $posts = $posts | append . -}}{{- end -}}
 {{- end -}}
-
-{{- $blogSection := site.GetPage "section" "blog" -}}
-{{- $relatedPosts := slice -}}
-{{- if $blogSection -}}
-  {{- range $blogSection.RegularPages.ByDate.Reverse -}}
-    {{- if in (.Params.relatedProjects | default slice) $projectSlug -}}
-      {{- $relatedPosts = $relatedPosts | append . -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-
-{{- $pType := .Params.projectType | default "mobile-app" -}}
-{{- $ctx := dict "page" . "slug" $projectSlug "relatedPosts" $relatedPosts -}}
+{{- /* The article that covers this product best comes first, then the running order of its topic. */ -}}
+{{- $main := where $posts "File.ContentBaseName" ($p.article | default "") -}}
+{{- $posts = union $main (sort (sort $posts "Date" "desc") "Params.part") -}}
 
 <nav class="b-breadcrumb" aria-label="Breadcrumb">
-  <a href="{{ "/" | relLangURL }}">Home</a>
+  <a href="/">Home</a>
   <span aria-hidden="true">/</span>
-  <a href="{{ "/projects/" | relLangURL }}">Projects</a>
-  <span aria-hidden="true">/</span>
-  <span>{{ .Title }}</span>
+  <a href="/projects/">Projects</a>
 </nav>
 
-{{- if eq $pType "devtools" -}}
-  {{ partial "projects/variant-devtools.html" $ctx }}
-{{- else if eq $pType "game" -}}
-  {{ partial "projects/variant-game.html" $ctx }}
-{{- else if eq $pType "desktop-app" -}}
-  {{ partial "projects/variant-desktop.html" $ctx }}
-{{- else if eq $pType "web-app" -}}
-  {{ partial "projects/variant-webapp.html" $ctx }}
-{{- else -}}
-  {{ partial "projects/variant-mobile.html" $ctx }}
-{{- end -}}
+<article class="p-page">
+  <header class="p-hero p-hero--{{ $p.projectType }}">
+    <div class="p-hero__icon">
+      {{ partial "projects/icon.html" (dict "page" . "slug" $slug) }}
+    </div>
+    <div class="p-hero__text">
+      <p class="p-hero__kind">{{ $p.kind }}</p>
+      <h1 class="p-hero__title">{{ .Title }}</h1>
+      <p class="p-hero__desc">{{ .Description }}</p>
+      <div class="p-hero__links">
+        {{- with $p.storeUrl }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="p-cta" data-cfd-cta="project_get">{{ $p.storeLabel }}</a>
+        {{- end }}
+        {{- range $p.links }}
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="p-cta p-cta--plain">{{ .text }}</a>
+        {{- end }}
+      </div>
+    </div>
+  </header>
 
-{{ partial "projects/related-articles.html" $ctx }}
+  <div class="p-body">
+    <div class="p-main">
+      {{ partial "projects/screenshots.html" (dict "page" . "slug" $slug) }}
+      <div class="b-prose">
+        {{ .Content }}
+      </div>
+    </div>
+    <aside class="p-facts" aria-labelledby="facts-heading">
+      <h2 id="facts-heading">At a glance</h2>
+      <dl>
+        {{- range $p.facts }}
+        <div>
+          <dt>{{ .name }}</dt>
+          <dd>{{ .value | markdownify }}</dd>
+        </div>
+        {{- end }}
+      </dl>
+    </aside>
+  </div>
+</article>
+
+{{ partial "projects/related-articles.html" (dict "page" . "posts" $posts) }}
 
 {{ partial "blog/shell-end.html" (dict "page" .) }}

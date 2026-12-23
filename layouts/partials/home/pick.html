@@ -1,0 +1,33 @@
+{{- /* Chooses a tool at random. The strip is only a picture; the answer is text and a normal link. */ -}}
+{{- $t := (partial "get-data.html" .).homepage.pick -}}
+{{- $tools := partialCached "home/web-tools.html" . .Site.Language.Lang -}}
+{{- if and $t $tools }}
+<section id="pick" data-section-label="{{ $t.button }}" class="hs hs--tight" aria-labelledby="pick-heading">
+  <div class="hs__inner">
+    <div class="hs-card hs-pick" data-pick>
+      <div>
+        <h2 id="pick-heading">{{ $t.title }}</h2>
+        <p class="hs-pick__say" role="status" data-pick-say>{{ replace $t.text "{n}" (len $tools) }}</p>
+        <div class="hs-pick__do">
+          <button type="button" class="hs-btn" data-pick-button data-again="{{ $t.again }}" data-cfd-cta="home_pick" disabled>
+            {{ partial "icon.html" (dict "name" "shuffle" "weight" "fill" "class" "w-4 h-4") }}
+            <span>{{ $t.button }}</span>
+          </button>
+          <a href="{{ "/browse/" | relLangURL }}" class="hs-btn hs-btn--plain" data-pick-open data-text="{{ $t.open }}" data-cfd-cta="home_pick_open" hidden></a>
+        </div>
+      </div>
+      <div class="hs-pick__window" aria-hidden="true">
+        <ul data-pick-track>
+          {{- range $tools }}
+          {{- $href := partial "home/ensure-trailing-slash.html" .item.url }}
+          <li data-name="{{ .item.name }}" data-about="{{ .item.description }}" data-url="{{ $href }}">
+            {{- if .item.icon }}<img src="/images/{{ .iconDir }}/{{ .item.icon }}.svg" alt="" width="48" height="48" loading="lazy">
+            {{- else }}{{ partial "icon.html" (dict "name" (.item.phosphorIcon | default "app-window") "weight" "fill" "class" "w-10 h-10") }}{{ end -}}
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}

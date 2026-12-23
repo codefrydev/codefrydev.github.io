@@ -51,7 +51,7 @@
       {{ partial "home/tool-card.html" (dict
         "item" (dict
           "name" .title
-          "url" .link
+          "url" (.link | default "/history/")
           "description" .description
           "dateLabel" .date
           "iconEmoji" "🚀"

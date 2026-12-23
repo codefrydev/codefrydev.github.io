@@ -1,6 +1,8 @@
 /**
  * Cookie Consent Manager
- * Handles GDPR/CCPA compliance for Google Analytics and Microsoft Clarity
+ * Handles consent for Google Analytics, Microsoft Clarity and the ads on blog pages.
+ * Visitors in the EEA, UK and Switzerland also need Google's own consent message
+ * (AdSense > Privacy & messaging): this banner is not a Google-certified CMP.
  */
 
 (function() {
@@ -9,6 +11,9 @@
   const COOKIE_CONSENT_KEY = 'cookie-consent';
   const COOKIE_CONSENT_ACCEPTED = 'accepted';
   const COOKIE_CONSENT_DECLINED = 'declined';
+  // Set once a visitor accepts the current wording, which covers ads as well as analytics.
+  // Anyone who accepted the older, analytics-only wording is asked again.
+  const ADS_CONSENT_KEY = 'cookie-consent-ads';
   
   // Get GA Measurement ID from data attribute (set from Hugo config in hugo.toml)
   function getGAMeasurementId() {
@@ -59,6 +64,20 @@
   // Set consent status
   function setConsentStatus(status) {
     localStorage.setItem(COOKIE_CONSENT_KEY, status);
+  }
+
+  function hasAdsConsent() {
+    return localStorage.getItem(ADS_CONSENT_KEY) === COOKIE_CONSENT_ACCEPTED;
+  }
+
+  function grantedSignals() {
+    const ads = hasAdsConsent() ? 'granted' : 'denied';
+    return {
+      analytics_storage: 'granted',
+      ad_storage: ads,
+      ad_user_data: ads,
+      ad_personalization: ads,
+    };
   }
 
   // Show cookie consent banner
@@ -123,7 +142,7 @@
     }
 
     if (window.__cfdGaLoadedId === gaMeasurementId) {
-      gtag('consent', 'update', { analytics_storage: 'granted' });
+      gtag('consent', 'update', grantedSignals());
       return;
     }
 
@@ -135,7 +154,7 @@
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
-    gtag('consent', 'update', { analytics_storage: 'granted' });
+    gtag('consent', 'update', grantedSignals());
 
     if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
       const script = document.createElement('script');
@@ -169,6 +188,7 @@
   // Handle accept button click
   function handleAccept() {
     setConsentStatus(COOKIE_CONSENT_ACCEPTED);
+    localStorage.setItem(ADS_CONSENT_KEY, COOKIE_CONSENT_ACCEPTED);
     hideCookieBanner();
     scheduleGoogleAnalytics();
   }
@@ -176,9 +196,15 @@
   // Handle decline button click
   function handleDecline() {
     setConsentStatus(COOKIE_CONSENT_DECLINED);
+    localStorage.removeItem(ADS_CONSENT_KEY);
     hideCookieBanner();
     if (typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      window.gtag('consent', 'update', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
     }
   }
 
@@ -212,6 +238,7 @@
       showCookieBanner();
     } else if (consentStatus === COOKIE_CONSENT_ACCEPTED) {
       scheduleGoogleAnalytics();
+      if (!hasAdsConsent()) showCookieBanner();
     }
     // If declined, do nothing
 

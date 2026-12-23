@@ -1,112 +1,66 @@
-{{ partial "blog/shell-start.html" (dict "page" . "navActive" "projects" "brandTag" "Products" "brandHref" ("/projects/" | relLangURL) "extraCss" "/css/projects.css") }}
+{{ partial "blog/shell-start.html" (dict "page" . "navActive" "projects" "brandTag" "Products" "brandHref" "/projects/" "extraCss" "/css/projects.css") }}
 
 {{- $projects := .RegularPages.ByDate.Reverse -}}
-{{- $blogSection := site.GetPage "section" "blog" -}}
+{{- $groupOf := dict "game" "games" "mobile-app" "android" "web-app" "browser" "desktop-app" "desktop" "devtools" "desktop" -}}
+{{- $groups := slice
+  (dict "key" "games" "name" "Games")
+  (dict "key" "android" "name" "Android apps")
+  (dict "key" "browser" "name" "Browser tools")
+  (dict "key" "desktop" "name" "Windows and Mac")
+-}}
 
 <header class="b-masthead">
-  <p class="b-masthead__eyebrow">Software Product Ecosystem</p>
-  <h1 class="b-masthead__title">CodeFryDev Products &amp; Projects</h1>
-  <p class="b-masthead__desc">Dedicated product pages, previews, tech stacks, store links, and engineering articles across every app, tool, and game.</p>
-
+  <h1 class="b-masthead__title">Things we have made</h1>
+  <p class="b-masthead__desc">{{ len $projects }} games, apps and tools. Each page says what it does, what it costs and what it can’t do yet.</p>
   <div class="b-filters">
-    <div class="b-filter-tabs" role="tablist" aria-label="Filter products by category">
-      <button type="button" class="b-filter-tab is-active" data-project-filter="all" role="tab" aria-selected="true">All ({{ len $projects }})</button>
-      <button type="button" class="b-filter-tab" data-project-filter="web-app" role="tab" aria-selected="false">Web Apps</button>
-      <button type="button" class="b-filter-tab" data-project-filter="devtools" role="tab" aria-selected="false">Developer Tools</button>
-      <button type="button" class="b-filter-tab" data-project-filter="game" role="tab" aria-selected="false">Games</button>
-      <button type="button" class="b-filter-tab" data-project-filter="desktop-app" role="tab" aria-selected="false">Desktop Apps</button>
-      <button type="button" class="b-filter-tab" data-project-filter="mobile-app" role="tab" aria-selected="false">Mobile Apps</button>
+    <div class="b-filter-tabs" role="group" aria-label="Show">
+      <button type="button" class="b-filter-tab is-active" data-project-filter="all" aria-pressed="true">Everything</button>
+      {{- range $groups }}
+      <button type="button" class="b-filter-tab" data-project-filter="{{ .key }}" aria-pressed="false">{{ .name }}</button>
+      {{- end }}
     </div>
-    <span class="b-count-pill" id="projects-visible-count">{{ len $projects }} products</span>
+    <span id="projects-visible-count" role="status">{{ len $projects }} products</span>
   </div>
 </header>
 
-<div class="p-grid" id="projects-grid">
-  {{- range $projects -}}
-    {{- $slug := .File.ContentBaseName -}}
-    {{- if eq $slug "index" -}}
-      {{- $slug = path.Base .File.Dir -}}
-    {{- end -}}
-    {{- $pType := .Params.projectType | default "mobile-app" -}}
-    {{- $typeLabel := "Mobile App" -}}
-    {{- $badgeMod := "tutorial" -}}
-    {{- if eq $pType "devtools" -}}
-      {{- $typeLabel = "Developer Tool" -}}
-      {{- $badgeMod = "engineering" -}}
-    {{- else if eq $pType "game" -}}
-      {{- $typeLabel = "Game" -}}
-      {{- $badgeMod = "devlog" -}}
-    {{- else if eq $pType "desktop-app" -}}
-      {{- $typeLabel = "Desktop App" -}}
-      {{- $badgeMod = "announcement" -}}
-    {{- else if eq $pType "web-app" -}}
-      {{- $typeLabel = "Web App" -}}
-      {{- $badgeMod = "announcement" -}}
-    {{- end -}}
-
-    {{- $articleCount := 0 -}}
-    {{- if $blogSection -}}
-      {{- range $blogSection.RegularPages -}}
-        {{- if in (.Params.relatedProjects | default slice) $slug -}}
-          {{- $articleCount = add $articleCount 1 -}}
-        {{- end -}}
-      {{- end -}}
-    {{- end -}}
-
-    <article class="p-card" data-project-type="{{ $pType }}">
-      <div class="p-card__body">
-        <div class="p-card__top">
-          <div class="p-card__icon-wrap p-card__icon-wrap--lg">
-            {{ partial "projects/icon.html" (dict "page" . "slug" $slug "size" "") }}
-          </div>
-          <span class="b-badge b-badge--{{ $badgeMod }}">{{ $typeLabel }}</span>
-        </div>
-
-        <h2 class="p-card__title">
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </h2>
-        <p class="p-card__desc">{{ .Description }}</p>
-
-        <div class="p-card__footer">
-          <div class="b-chip-group">
-            {{- range first 2 (.Params.platforms | default slice) -}}
-            <span class="b-chip">{{ . }}</span>
-            {{- end -}}
-          </div>
-          <span class="b-read-more">
-            {{- if gt $articleCount 0 -}}
-              {{ $articleCount }} {{ cond (eq $articleCount 1) "article" "articles" }} →
-            {{- else -}}
-              Explore →
-            {{- end -}}
-          </span>
-        </div>
-      </div>
-    </article>
-  {{- end -}}
+<div class="b-cards" id="projects-grid">
+  {{- range $i, $page := $projects }}
+  {{- $slug := path.Base .File.Dir }}
+  {{- $cover := printf "/images/blog/%s-640.webp" (.Params.article | default "default") }}
+  <article class="b-card p-card" data-project-group="{{ index $groupOf .Params.projectType }}">
+    <div class="b-card__media">
+      <img src="{{ $cover }}" width="640" height="360" alt="" decoding="async"{{ if ge $i 6 }} loading="lazy"{{ end }}>
+    </div>
+    <div class="p-card__icon">{{ partial "projects/icon.html" (dict "page" . "slug" $slug) }}</div>
+    <div class="b-card__body">
+      <h2 class="b-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p class="b-card__desc">{{ .Description }}</p>
+      {{- $price := "" }}
+      {{- range .Params.facts }}{{ if eq .name "Price" }}{{ $price = index (split (index (split .value ",") 0) ":") 0 }}{{ end }}{{ end }}
+      <p class="b-card__meta">{{ index (split .Params.kind ",") 0 }}{{ with $price }}, {{ lower . }}{{ end }}</p>
+    </div>
+  </article>
+  {{- end }}
 </div>
 
 <script>
   (function () {
     var tabs = document.querySelectorAll('[data-project-filter]');
-    var cards = document.querySelectorAll('#projects-grid [data-project-type]');
-    var countEl = document.getElementById('projects-visible-count');
-    if (!tabs.length || !cards.length) return;
+    var cards = document.querySelectorAll('[data-project-group]');
+    var count = document.getElementById('projects-visible-count');
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
-        var filter = tab.getAttribute('data-project-filter');
+        var want = tab.dataset.projectFilter;
         var shown = 0;
         tabs.forEach(function (t) {
-          var active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('is-active', t === tab);
+          t.setAttribute('aria-pressed', String(t === tab));
         });
         cards.forEach(function (card) {
-          var match = filter === 'all' || card.getAttribute('data-project-type') === filter;
-          card.style.display = match ? '' : 'none';
-          if (match) shown++;
+          card.hidden = want !== 'all' && card.dataset.projectGroup !== want;
+          if (!card.hidden) shown++;
         });
-        if (countEl) countEl.textContent = shown + (shown === 1 ? ' product' : ' products');
+        count.textContent = shown + (shown === 1 ? ' product' : ' products');
       });
     });
   })();

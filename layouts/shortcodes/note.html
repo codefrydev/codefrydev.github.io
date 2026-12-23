@@ -1,0 +1,5 @@
+{{- /* An aside. [[< note title="..." >]]text[[< /note >]] */ -}}
+<aside class="b-note">
+  {{- with .Get "title" }}<p class="b-note__title">{{ . }}</p>{{ end }}
+  {{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}
+</aside>

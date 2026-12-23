@@ -1,53 +1,75 @@
 ---
 title: "Online3D Converter"
+seo_title: "Online3D Converter: open and convert STEP, STL and GLB"
 date: 2026-12-20T00:00:00Z
+lastmod: 2026-12-23
 draft: false
-description: "Free offline-capable 3D CAD and polygon mesh viewer and batch converter for STEP, IGES, BREP, STL, OBJ, PLY, GLB, glTF, 3MF, OFF, and DXF—100% in your browser."
+description: "Open STEP, IGES, STL, GLB and 3MF files in your browser. Look inside, measure, and save them in another format. Nothing is uploaded."
+kind: "Browser tool"
 projectType: "web-app"
-stage: "CAD & Mesh Studio"
 icon: "cfd-online3dconverter"
 storeUrl: "https://codefrydev.in/Online3DConverter/"
-storeLabel: "Open Online3D Converter"
-platforms:
-  - Web Browser
-  - Offline / WebAssembly
-techStack:
-  - OpenCascade WASM
-  - Three.js
-  - WebGL
-  - Web Workers
+storeLabel: "Open the converter"
+links:
+  - text: "Source code"
+    url: "https://github.com/PrashantUnity/Online3DConverter"
+# The blog post that covers this product best. Its cover is used on /projects/ and when the page is shared.
+article: "converting-step-iges-cad-files-to-stl-3mf-in-browser"
+facts:
+  - name: "Price"
+    value: "Free"
+  - name: "Runs in"
+    value: "A browser. A computer is easier than a phone"
+  - name: "Opens"
+    value: "STEP, IGES, BREP, STL, OBJ, PLY, GLB, glTF, 3MF, OFF"
+  - name: "Saves"
+    value: "STL, OBJ, PLY, GLB, glTF, 3MF, OFF, DXF"
+  - name: "Your files"
+    value: "Never leave your device"
+  - name: "Made with"
+    value: "OpenCascade and Three.js"
 categories:
   - Applications
   - Developer Tools
 tags:
-  - Online3D Converter
   - 3D Converter
   - CAD
   - STEP
   - STL
-  - GLB
-  - 3MF
+  - 3D Printing
   - Three.js
-highlights:
-  - title: "100% Client-Side & Private"
-    detail: "Runs locally via WebAssembly and WebGL—your CAD and 3D mesh files never leave your device."
-  - title: "CAD & Mesh Formats"
-    detail: "Import STEP, IGES, BREP, STL, OBJ, PLY, GLB, glTF, 3MF, and OFF; batch export to STL, OBJ, PLY, GLB, glTF, 3MF, OFF, and DXF."
-  - title: "Inspect Before You Convert"
-    detail: "Interactive Three.js viewport with camera presets, section plane, surface measurement, tessellation presets, and ZIP batch export."
 ---
 
-## Overview
+A supplier sends a STEP file. Your slicer wants an STL. This converts one into the other in a browser tab, with nothing to install, and the file stays on your computer.
 
-**Online3D Converter** ([codefrydev.in/Online3DConverter/](https://codefrydev.in/Online3DConverter/)) is an offline-capable, browser-based 3D CAD and polygon mesh viewer and batch converter. Powered by **OpenCascade WebAssembly** and **Three.js**, it lets you inspect, measure, transform, and convert engineering CAD solids and 3D meshes with zero server uploads.
+## What it is good for
 
-## Supported Formats
+- **Getting a CAD file ready to print**, with control over how smooth the curves come out.
+- **Checking a file somebody sent you** before you quote for it or print it.
+- **Converting a batch of files** in one go. Several results come back as a ZIP.
+- **Shrinking a model for a website** by saving it as GLB.
 
-- **Import:** `STEP` (`.step`, `.stp`), `IGES` (`.iges`, `.igs`), `BREP` (`.brep`, `.brp`), `STL`, `OBJ`, `PLY`, `GLB`, self-contained `glTF`, `3MF`, `OFF`
-- **Export:** `STL`, `OBJ`, `PLY`, `GLB`, `glTF`, `3MF`, `OFF`, `DXF` (3D face)
+## Which quality setting?
 
-## Key Capabilities
+This decides how many flat triangles replace each curve. For a cylinder 50 mm across and 100 mm tall:
 
-1. **CAD Tessellation Quality Control**: Choose `Draft`, `Standard`, `Fine`, `Ultra`, or custom linear and angular deflection when converting `STEP`, `IGES`, or `BREP` solids into triangle meshes.
-2. **Interactive 3D Inspection**: Orbit, pan, zoom, snap to 7 camera presets (`Iso`, `Front`, `Back`, `Top`, `Bottom`, `Right`, `Left`), toggle grid and render modes, slice with a live **section plane**, and take **point-to-point surface measurements**.
-3. **Batch Export & Print Prep**: Apply unit/scale transforms, `±90°` axis rotations, center-to-origin, and drop-to-bed (`min.z = 0`), then export multiple files or formats bundled automatically into a single `.zip`.
+| Setting | Triangles | Use it for |
+| :--- | :--- | :--- |
+| Draft | 88 | A quick look |
+| Standard | 240 | Most printing |
+| Fine | 544 | Parts that fit together |
+| Ultra | 1,088 | Large, smooth, visible curves |
+
+[See what each one does to a hole](/blog/converting-step-iges-cad-files-to-stl-3mf-in-browser/).
+
+## Looking inside
+
+Slice the model with a moving cut to see wall thickness and hidden cavities. Click two points for the distance between them, inside as well as out. [Six checks worth doing](/blog/inspecting-3d-models-with-section-planes-and-surface-measurement/) take about two minutes.
+
+## Good to know
+
+- **STL and OBJ don't record a unit.** The converter assumes millimetres, and you can change that before opening the file.
+- **Colours and part names survive only in GLB and glTF.** [How the formats compare](/blog/batch-converting-3d-meshes-to-glb-gltf-obj-offline/).
+- **A CAD model may lie on its back in GLB**, because the two disagree about which way is up. Turn X by −90° before you export.
+- **It works offline once it has loaded.** Wait for the label to say the CAD engine is ready, and that tab no longer needs a connection.
+- **It opens shapes, not projects.** Textures, animations and assembly trees are left behind.

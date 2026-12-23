@@ -30,7 +30,7 @@ data:
 - name: Online Games
   icon: cfd-onlinegames
   url: https://onlinegames.codefrydev.in/
-  description: ब्राउज़र गेम संग्रह — पहेलियाँ, क्लासिक और आर्केड एक ही जगह।
+  description: "चेस, लूडो और Chain Reaction दोस्तों के साथ, एक स्क्रीन पर या ऑनलाइन।"
   date: '2026-06-11'
   phosphorIcon: grid-four
   featured: true
@@ -45,7 +45,7 @@ data:
 - name: Chess
   icon: cfd-chess
   url: https://chess.codefrydev.in/
-  description: मुफ्त ऑनलाइन 2-प्लेयर शतरंज — ब्राउज़र में दोस्त के साथ खेलें।
+  description: "लिंक से दोस्त के साथ, पास बैठे किसी के साथ, या कंप्यूटर से।"
   date: '2026-06-11'
   phosphorIcon: game-controller
   featured: true
@@ -59,7 +59,7 @@ data:
 - name: WordDice
   icon: cfd-worddice
   url: https://worddice.codefrydev.in/
-  description: पासों से चुनौतियों वाला शब्द पहेली गेम।
+  description: "रोज़ एक अंग्रेज़ी शब्द: सुनें, बोलें और वाक्य में इस्तेमाल करें।"
   date: '2025-11-08'
   phosphorIcon: dice-five
   featured: true
@@ -138,7 +138,7 @@ data:
 - name: Ludo
   icon: cfd-ludo
   url: "/Ludo/"
-  description: क्लासिक Ludo बोर्ड गेम ऑनलाइन।
+  description: "दो से चार खिलाड़ी। किसी भी जगह इंसान या बॉट बिठाएँ।"
   date: '2026-03-11'
   phosphorIcon: dice-six
   featured: true
@@ -151,7 +151,7 @@ data:
 - name: Carrom
   icon: cfd-carrom
   url: "/Carrom/"
-  description: स्मूथ नियंत्रण के साथ ऑनलाइन carrom खेलें।
+  description: "स्ट्राइकर पीछे खींचें और छोड़ें। पहले 25 अंक वाला जीतता है।"
   date: '2026-03-11'
   phosphorIcon: target
   featured: false
@@ -164,7 +164,7 @@ data:
 - name: Billiards
   icon: cfd-billiards
   url: "/Billiards/"
-  description: यथार्थवादी भौतिकी के साथ ब्राउज़र बिलियर्ड्स।
+  description: "आठ गेंद वाला पूल। निशाने के लिए पीछे खींचें, छोड़ते ही शॉट।"
   date: '2026-03-11'
   phosphorIcon: circle
   featured: false
@@ -177,7 +177,7 @@ data:
 - name: Archery
   icon: cfd-archery
   url: "/Archery/"
-  description: इस ब्राउज़र Archery चुनौती में निशाना लगाएँ और गोली चलाएँ।
+  description: "दस तीर, एक निशाना, और हवा।"
   date: '2026-03-11'
   phosphorIcon: target
   featured: false
@@ -190,7 +190,7 @@ data:
 - name: DotsAndBox
   icon: cfd-dotbox
   url: "/DotsAndBox/"
-  description: DotsAndBox खोलें — CodeFryDev पर ब्राउज़र में मुफ़्त।
+  description: "लाइन खींचें, डिब्बे पूरे करें। कंप्यूटर या दोस्त के साथ।"
   date: '2026-03-10'
   phosphorIcon: game-controller
   featured: false
@@ -203,7 +203,7 @@ data:
 - name: TicTacToe
   icon: cfd-ttt
   url: "/TicTacToe/"
-  description: TicTacToe खोलें — CodeFryDev पर ब्राउज़र में मुफ़्त।
+  description: "एक कतार में तीन। कंप्यूटर कभी नहीं हारता, इसलिए दोस्त के साथ भी खेलें।"
   date: '2026-03-10'
   phosphorIcon: game-controller
   featured: false

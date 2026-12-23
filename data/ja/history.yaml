@@ -274,7 +274,6 @@ history:
   - date: 04 January 2026
     title: White Board Collabration
     description: アイデアの共同作業のために共有できるホワイトボード画面 — 共通キャンバスやボードを共有
-    link: "/CFDPenney/"
   - date: 29 December 2025
     title: Blue Screen of Death :)
     description: スクリーンセーバーと単色背景用のブルースクリーン。
@@ -418,11 +417,11 @@ history:
   - date: 12 April 2024
     title: Wallpaper App
     description: 手作りまたはコード生成の壁紙コレクション。
-    link: "/projects/Wallpaper/Index.html"
+    link: "/Wallpaper/"
   - date: 26 March 2024
     title: Challenge App
     description: 習慣を記録し一貫性を保つアプリ。
-    link: "/projects/Challenge/Index.html"
+    link: "/Challenge/"
   - date: 01 March 2024
     title: "Crispy Launch, Dinner \U0001F37B"
     description: ウェブサイトの最初のバージョンを公開。

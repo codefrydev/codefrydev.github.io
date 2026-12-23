@@ -27,7 +27,7 @@
 
   function getSections() {
     return Array.from(
-      container.querySelectorAll(':scope > section[data-section-label], :scope > footer.site-footer[data-section-label]')
+      container.querySelectorAll(':scope > section[data-section-label]')
     ).filter(function (el) {
       return !el.hidden && el.getBoundingClientRect().height > 0;
     });

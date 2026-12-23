@@ -1,146 +1,73 @@
-{{ partial "home/modern-page-start.html" (dict "page" . "navActive" "about" "headExtra" `<meta name="keywords" content="about codefrydev, team, developers, designers, contributors, free online tools platform">`) }}
+{{ partial "home/modern-page-start.html" (dict "page" . "navActive" "about") }}
 
 {{- $data := partial "get-data.html" . -}}
-{{- $why := $data.homepage.why -}}
+{{- $about := $data.about -}}
 {{- $members := .Site.GetPage "/about/users" -}}
-{{- $totalTools := 0 -}}
-{{- range $data.home.categories -}}
-  {{- $totalTools = add $totalTools (len (where .items "hidden" "!=" true)) -}}
-{{- end -}}
+{{- $counts := dict
+  "tools" (len (partialCached "home/web-tools.html" . .Site.Language.Lang))
+  "apps" (len $data.store.data)
+  "entries" (len $data.history.history)
+  "languages" (len hugo.Sites)
+-}}
 
 {{ partial "home/subpage-hero.html" (dict "page" . "bannerKey" "about-us" "heroContext" "page_about_us" "showDiscoveryActions" false) }}
 
-<section class="browse-index pt-6 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-  {{- .Scratch.Set "breadcrumbsAtTop" true -}}
-  <div class="mb-5">
+<section class="hs ab" aria-label="{{ .Title }}">
+  <div class="hs__inner">
+    {{- .Scratch.Set "breadcrumbsAtTop" true -}}
     {{ partial "home/breadcrumbs.html" (dict "page" . "label" .Title) }}
-  </div>
-  {{- if .Content -}}
-  <div class="browse-index__section grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-    <div class="lg:col-span-2">
-      <h2 id="about-mission-heading" class="browse-index__section-title">{{ i18n "about_mission_heading" }}</h2>
-      <div class="prose prose-slate max-w-none text-slate-600 bg-white rounded-2xl border border-gray-200/80 p-6 md:p-8 shadow-sm mt-2">
+
+    <div class="ab__grid">
+      <div class="ab__text">
         {{ .Content }}
       </div>
+
+      <aside class="ab__side">
+        {{- with $members }}
+        <h2>{{ $about.team }}</h2>
+        <ul class="ab__team">
+          {{- range sort .Pages "Weight" }}
+          <li class="hs-card">
+            <img src="{{ .Params.listProfile_image }}" alt="" width="72" height="72" loading="lazy">
+            <div>
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+              {{- with .Params.subtitle }}
+              <span>{{ replaceRE `\s*[,·]\s*` ", " . | replaceRE "Youtuber" "YouTuber" }}</span>
+              {{- end }}
+            </div>
+          </li>
+          {{- end }}
+        </ul>
+        {{- end }}
+        <dl class="ab__facts">
+          {{- range $key := slice "tools" "apps" "entries" "languages" }}
+          <div>
+            <dt>{{ index $about.facts $key }}</dt>
+            <dd>{{ index $counts $key }}</dd>
+          </div>
+          {{- end }}
+        </dl>
+      </aside>
     </div>
 
-    <aside class="bg-white rounded-2xl border border-gray-200/80 p-6 shadow-sm mt-7" aria-label="{{ i18n "about_stats_heading" }}">
-      <h2 class="text-xs font-bold uppercase tracking-widest text-slate-400 m-0 mb-4">{{ i18n "about_stats_heading" }}</h2>
-      <dl class="grid grid-cols-2 gap-4 m-0">
-        <div class="rounded-xl bg-slate-50/90 dark:bg-slate-800/60 p-3.5 border border-slate-100 dark:border-slate-700/60">
-          <dt class="text-xs text-slate-500 m-0">{{ i18n "about_stat_tools" }}</dt>
-          <dd class="text-2xl font-bold text-slate-900 dark:text-white m-0 mt-1">{{ $totalTools }}+</dd>
-        </div>
-        <div class="rounded-xl bg-slate-50/90 dark:bg-slate-800/60 p-3.5 border border-slate-100 dark:border-slate-700/60">
-          <dt class="text-xs text-slate-500 m-0">{{ i18n "about_stat_games" }}</dt>
-          <dd class="text-2xl font-bold text-slate-900 dark:text-white m-0 mt-1">{{ len $data.games.data }}</dd>
-        </div>
-        <div class="rounded-xl bg-slate-50/90 dark:bg-slate-800/60 p-3.5 border border-slate-100 dark:border-slate-700/60">
-          <dt class="text-xs text-slate-500 m-0">{{ i18n "about_stat_ai" }}</dt>
-          <dd class="text-2xl font-bold text-slate-900 dark:text-white m-0 mt-1">{{ len $data.ai.data }}</dd>
-        </div>
-        <div class="rounded-xl bg-slate-50/90 dark:bg-slate-800/60 p-3.5 border border-slate-100 dark:border-slate-700/60">
-          <dt class="text-xs text-slate-500 m-0">{{ i18n "about_stat_design" }}</dt>
-          <dd class="text-2xl font-bold text-slate-900 dark:text-white m-0 mt-1">{{ len $data.designlab.data }}</dd>
-        </div>
-      </dl>
-    </aside>
-  </div>
-  {{- end -}}
-
-  {{- with $why.highlights -}}
-  <div class="browse-index__section">
-    <h2 class="browse-index__section-title">{{ i18n "about_mission_aria" }}</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-3">
-      {{- range . -}}
-      <article class="home-why__card h-full">
-        <h3 class="home-why__card-title m-0">{{ .title }}</h3>
-        <p class="home-why__card-text m-0">{{ .text | markdownify }}</p>
-      </article>
-      {{- end -}}
-    </div>
-  </div>
-  {{- end -}}
-
-  {{- if $members -}}
-  <div class="browse-index__section">
-    <div class="browse-category__header">
-      <div>
-        <h2 class="browse-index__section-title m-0">{{ i18n "about_team_heading" }}</h2>
-        <p class="browse-index__section-desc m-0 mt-1">{{ i18n "about_team_subhead" }}</p>
-      </div>
-      <a href="{{ $members.RelPermalink }}" class="about-link-arrow no-underline">
-        {{ i18n "about_all_members" }}
-      </a>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
-      {{- range sort $members.Pages "Weight" -}}
-      <a href="{{ .RelPermalink }}" class="about-team-card group no-underline">
-        <div class="about-team-card__avatar-wrap">
-          <img src="{{ .Params.listProfile_image }}" alt="{{ .Title }}" width="64" height="64" class="about-team-card__avatar" loading="lazy">
-        </div>
-        <div class="about-team-card__body">
-          <span class="about-team-card__name">{{ .Title }}</span>
-          {{- with .Params.subtitle -}}
-          <span class="about-team-card__role">{{ replace . "," " · " }}</span>
-          {{- end -}}
-        </div>
-        <span class="about-team-card__arrow" aria-hidden="true">→</span>
-      </a>
-      {{- end -}}
-    </div>
-  </div>
-  {{- end -}}
-
-  {{- with $data.about.cards -}}
-  <div class="browse-index__section browse-index__section--hubs">
-    <h2 class="browse-index__section-title">{{ i18n "about_connect_heading" }}</h2>
-    <p class="browse-index__section-desc m-0">{{ i18n "about_connect_subhead" }}</p>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-3">
-      {{- range . -}}
-      {{- $isExternal := strings.HasPrefix .url "http" -}}
-      {{- $cardUrl := .url -}}
-      {{- if and (not $isExternal) (hasPrefix $cardUrl "/") -}}
-        {{- $cardUrl = $cardUrl | relLangURL -}}
-      {{- end -}}
-      {{- $iconName := .phosphorIcon | default "link" -}}
-      {{- if eq $iconName "envelope" -}}{{- $iconName = "link" -}}{{- end -}}
-      <a href="{{ $cardUrl }}" class="about-connect-card group no-underline"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
-        <span class="about-connect-card__icon" style="--about-accent: {{ .accent_color | default "#0284c7" }};" aria-hidden="true">
-          {{ partial "icon.html" (dict "name" $iconName "weight" "fill" "class" "about-connect-card__glyph") }}
+    {{- with $about.cards }}
+    <h2 class="ab__credits">{{ $about.credits }}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {{- range . }}
+      {{- $out := hasPrefix .url "http" }}
+      {{- $icon := .phosphorIcon | default "link" }}
+      <a href="{{ if or $out (eq .url "/CodefrydevUserDataGenerator/") }}{{ .url }}{{ else }}{{ .url | relLangURL }}{{ end }}" class="about-connect-card group no-underline"{{ if $out }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        <span class="about-connect-card__icon" style="--about-accent: {{ .accent_color | default "#0284c7" | safeCSS }};" aria-hidden="true">
+          {{ partial "icon.html" (dict "name" $icon "weight" "fill" "class" "about-connect-card__glyph") }}
         </span>
         <span class="about-connect-card__text">
           <span class="about-connect-card__title">{{ .title }}</span>
           <span class="about-connect-card__desc">{{ .content }}</span>
         </span>
-        <span class="about-connect-card__arrow" aria-hidden="true">{{ if $isExternal }}↗{{ else }}→{{ end }}</span>
       </a>
-      {{- end -}}
+      {{- end }}
     </div>
-  </div>
-  {{- end -}}
-
-  <div class="browse-index__section browse-index__section--hubs">
-    <h2 class="browse-index__section-title">{{ i18n "about_cta_title" }}</h2>
-    <p class="browse-index__section-desc m-0">{{ i18n "about_cta_text" }}</p>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
-      <a href="{{ "/" | relLangURL }}" class="browse-hub-card no-underline">
-        {{ partial "icon.html" (dict "name" "app-window" "weight" "duotone" "class" "w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0") }}
-        <span class="browse-hub-card__label">{{ i18n "about_cta_home" }}</span>
-      </a>
-      <a href="{{ "/browse/" | relLangURL }}" class="browse-hub-card no-underline">
-        {{ partial "icon.html" (dict "name" "squares-four" "weight" "duotone" "class" "w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0") }}
-        <span class="browse-hub-card__label">{{ i18n "about_browse_tools" }}</span>
-      </a>
-      <a href="{{ "/history/" | relLangURL }}" class="browse-hub-card no-underline">
-        {{ partial "icon.html" (dict "name" "clock-counter-clockwise" "weight" "fill" "class" "w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0") }}
-        <span class="browse-hub-card__label">{{ i18n "about_cta_timeline" }}</span>
-      </a>
-      <a href="{{ "/press/" | relLangURL }}" class="browse-hub-card no-underline">
-        {{ partial "icon.html" (dict "name" "article" "weight" "fill" "class" "w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0") }}
-        <span class="browse-hub-card__label">{{ i18n "about_press_media" }}</span>
-      </a>
-    </div>
+    {{- end }}
   </div>
 </section>
 

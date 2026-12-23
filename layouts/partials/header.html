@@ -1,10 +1,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="google-adsense-account" content="ca-pub-7757666112779873">
-{{- if eq .Section "blog" }}
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7757666112779873" crossorigin="anonymous"></script>
+{{- with .Site.Params.ads.client }}
+<meta name="google-adsense-account" content="{{ . }}">
 {{- end }}
+{{ partial "ads/head.html" . }}
 {{ partial "googlegtag.html" . }}
 
 {{- /* Page-specific title (single source of truth; do not add <title> in section layouts) */ -}}
@@ -33,8 +33,11 @@
 {{- if .Params.keywords -}}
 <meta name="keywords" content="{{ delimit .Params.keywords ", " }}">
 {{- end -}}
-{{- $robots := "index, follow" -}}
-{{- if eq .Section "search" -}}
+{{- $robots := "index, follow, max-image-preview:large" -}}
+{{- if and (eq .Kind "term") (lt (len .Pages) 3) -}}
+  {{- /* A tag with one or two entries is a near-empty page: keep it for visitors, out of search. */ -}}
+  {{- $robots = "noindex, follow" -}}
+{{- else if eq .Section "search" -}}
   {{- $robots = "noindex, follow" -}}
 {{- else if .Params.robots -}}
   {{- $robots = .Params.robots -}}
@@ -70,6 +73,10 @@
   {{- else -}}
     {{- $ogImage = (path.Join .RelPermalink .Params.cover.image) | absURL -}}
   {{- end -}}
+{{- else if and .IsPage (eq .Section "blog") (fileExists (printf "static/images/blog/%s-og.jpg" (path.Base .File.Dir))) -}}
+  {{- $ogImage = printf "/images/blog/%s-og.jpg" (path.Base .File.Dir) | absURL -}}
+{{- else if and .IsPage (eq .Section "projects") .Params.article (fileExists (printf "static/images/blog/%s-og.jpg" .Params.article)) -}}
+  {{- $ogImage = printf "/images/blog/%s-og.jpg" .Params.article | absURL -}}
 {{- else if .Site.Params.default_og_image -}}
   {{- $ogImage = printf "%s%s" .Site.BaseURL (strings.TrimPrefix "/" .Site.Params.default_og_image) -}}
   {{- $ogWidth = "1200" -}}

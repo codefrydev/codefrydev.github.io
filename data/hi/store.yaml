@@ -1,125 +1,122 @@
+# Apps that are installed rather than opened in a tab. Shown on /store/.
 data:
-- name: Office Circus
-  icon: cfd-officecircus
-  url: https://play.google.com/store/apps/details?id=com.codefrydev.officecircus
-  description: सिनर्जी मीटिंग्स से बचें, कॉफ़ी पिएं और बॉस को चकमा देकर आगे बढ़ें! Google Play पर Android गेम।
-  date: '2026-11-04'
-  phosphorIcon: game-controller
-  featured: true
-  external: true
-  aliases:
-  - office circus
-  - arcade
-  - casual game
-  - android game
-  - google play
-  - boss
-- name: FrySharp
-  icon: cfd-frysharp
-  url: https://apps.microsoft.com/detail/9mx55lk7c843?hl=en-US&gl=IN
-  description: आधुनिक C# डेवलपमेंट वर्कस्पेस और इंटरएक्टिव नोटबुक, Jupyter और LINQPad के समान, मल्टी-लैंग्वेज सपोर्ट (C#, Python, C++, Rust, Go, JS, Java, SQL) के साथ — Microsoft Store पर उपलब्ध।
-  date: '2026-09-21'
-  phosphorIcon: code
-  featured: true
-  external: true
-  aliases:
-  - frysharp
-  - csharp
-  - c#
-  - notebook
-  - jupyter
-  - linqpad
-  - code studio
-  - roslyn
-  - script automation
-  - python
-  - rust
-  - go
-  - javascript
-  - java
-  - sql
-  - microsoft store
-  - windows app
-  - desktop app
-- name: Water Reminder
-  icon: cfd-waterreminder
-  url: https://play.google.com/store/apps/details?id=com.codefrydev.waterreminder
-  description: हाइड्रेटेड रहें — Google Play पर Android ऐप।
-  date: '2025-01-01'
-  phosphorIcon: drop
-  featured: true
-  external: true
-  aliases:
-  - hydration
-  - android app
-  - drink water
-  - reminder
-- name: abintudyog
-  icon: cfd-abint
-  url: https://play.google.com/store/apps/details?id=com.priyadarshi.abhijeet.abintudyog
-  description: Google Play पर शैक्षिक Android ऐप।
-  date: '2025-02-02'
-  phosphorIcon: student
-  featured: true
-  external: true
-  aliases:
-  - education app
-  - learning
-  - android
-  - study
-- name: Tiny fish
-  icon: cfd-tinyfish
-  url: https://play.google.com/store/apps/details?id=in.codefrydev.developer.abhijeet.tinyfish
-  description: कैज़ुअल फिश गेम — Google Play पर Android ऐप।
-  date: '2025-03-03'
-  phosphorIcon: fish
-  featured: true
-  external: true
-  aliases:
-  - fish game
-  - casual game
-  - android
-  - aquarium
-- name: Galactic gunner
-  icon: cfd-galacticgunner
-  url: https://play.google.com/store/apps/details?id=org.codefrydev.developer.abhijeet.galacticgunner
-  description: स्पेस शूटर — Google Play पर Android ऐप।
-  date: '2025-04-04'
-  phosphorIcon: rocket
-  featured: true
-  external: true
-  aliases:
-  - space shooter
-  - arcade
-  - android game
-  - galactic
-- name: NirmaanAdvert
-  icon: cfd-nirmaan
-  url: https://apps.microsoft.com/detail/9nzr99j6hxz7
-  description: निर्माण और साइट प्रबंधन ऐप — Microsoft Store पर उपलब्ध।
-  date: '2026-08-11'
-  phosphorIcon: wrench
-  featured: true
-  external: true
-  aliases:
-  - construction
-  - management
-  - microsoft store
-  - windows app
-- name: FryPDF
-  icon: cfd-frypdf
-  url: https://apps.microsoft.com/store/detail/9P5GW2Q81B33?cid=DevShareMCLPCS
-  description: डेस्कटॉप PDF क्रिएटर और एडिटर स्टूडियो — Microsoft Store पर उपलब्ध (प्रारंभिक विकास चरण)।
-  date: '2026-08-31'
-  phosphorIcon: files
-  featured: true
-  external: true
-  aliases:
-  - pdf editor
-  - pdf studio
-  - microsoft store
-  - windows app
-  - desktop app
-  - avalonia
-
-
+  - name: "Office Circus"
+    icon: /images/projects/office-circus/icon.webp
+    imageRounded: true
+    url: "https://play.google.com/store/apps/details?id=com.codefrydev.officecircus"
+    description: "दफ़्तर में दौड़ने वाला गेम। मेज़ फाँदें, बैनर के नीचे से निकलें, बॉस से बचें।"
+    date: "2026-11-04"
+    phosphorIcon: game-controller
+    featured: true
+    external: true
+    aliases: ["android", "game", "arcade", "runner", "jetpack"]
+  - name: "Authenticator"
+    icon: /images/projects/authenticator/icon.webp
+    imageRounded: true
+    url: "https://play.google.com/store/apps/details?id=in.codefrydev.auth"
+    description: "दो-चरणीय लॉगिन कोड, आपके फ़ोन पर ही बनते हैं। इंटरनेट की अनुमति नहीं है।"
+    date: "2026-07-10"
+    phosphorIcon: shield-check
+    featured: true
+    external: true
+    aliases: ["android", "2fa", "totp", "two factor", "security", "login codes"]
+  - name: "FryPDF"
+    icon: /images/projects/frypdf/icon.webp
+    imageRounded: true
+    url: "https://apps.microsoft.com/store/detail/9P5GW2Q81B33?cid=DevShareMCLPCS"
+    description: "PDF जोड़ें, बाँटें, बदलें, भरें और छिपाएँ, सब अपने कंप्यूटर पर।"
+    date: "2026-08-31"
+    phosphorIcon: files
+    featured: true
+    external: true
+    aliases: ["windows", "mac", "pdf editor", "merge pdf", "split pdf", "redact", "desktop app"]
+  - name: "FrySharp"
+    icon: /images/projects/frysharp/icon.webp
+    imageRounded: true
+    url: "https://apps.microsoft.com/detail/9mx55lk7c843?hl=en-US&gl=IN"
+    description: "C# के लिए नोटबुक, साथ में आठ और भाषाएँ।"
+    date: "2026-09-21"
+    phosphorIcon: code
+    featured: true
+    external: true
+    aliases: ["windows", "mac", "csharp", "c#", "notebook", "jupyter", "linqpad", "roslyn", "python", "sql", "desktop app"]
+  - name: "Nirmaan"
+    icon: /images/projects/nirmaan-advert/icon.webp
+    imageRounded: true
+    url: "https://play.google.com/store/apps/details?id=in.codefrydev.nirman"
+    description: "साइट की हाज़िरी, माल की डिलीवरी और ठेकेदार का हिसाब।"
+    date: "2026-08-11"
+    phosphorIcon: wrench
+    featured: true
+    external: true
+    aliases: ["android", "construction", "attendance", "hajri", "site management", "khata"]
+  - name: "Nirmaan for Windows"
+    icon: /images/projects/nirmaan-advert/icon.webp
+    imageRounded: true
+    url: "https://apps.microsoft.com/detail/9nzr99j6hxz7"
+    description: "डेस्कटॉप वाला अलग प्रोग्राम, ज़्यादा सुविधाओं के साथ।"
+    date: "2026-08-11"
+    phosphorIcon: wrench
+    featured: true
+    external: true
+    aliases: ["windows", "construction", "site management", "desktop app"]
+  - name: "Brickworks"
+    icon: /images/projects/brickworks/icon.webp
+    imageRounded: true
+    url: "https://play.google.com/store/apps/details?id=in.codefrydev.brickworks"
+    description: "ईंट भट्ठे का हिसाब: स्टॉक, मज़दूरी, बिक्री और नकद। बिना इंटरनेट के।"
+    date: "2026-07-15"
+    phosphorIcon: package
+    featured: true
+    external: true
+    aliases: ["android", "brick kiln", "ledger", "wages", "stock", "bhatta"]
+  - name: "V Manager"
+    icon: /images/projects/v-manager/icon.webp
+    imageRounded: true
+    url: "https://play.google.com/store/apps/details?id=in.codefrydev.vehiclemanager"
+    description: "गाड़ियाँ, ड्राइवर, ईंधन और मरम्मत एक जगह। अभी शुरुआती डेमो है।"
+    date: "2026-07-20"
+    phosphorIcon: gauge
+    featured: true
+    external: true
+    aliases: ["android", "vehicle", "fleet", "fuel", "maintenance", "driver"]
+  - name: "Water Reminder"
+    icon: /images/projects/water-reminder/icon.webp
+    imageRounded: true
+    url: "https://play.google.com/store/apps/details?id=com.codefrydev.waterreminder"
+    description: "अपने चुने समय पर पानी की याद, और हफ़्ते भर का चार्ट।"
+    date: "2025-01-01"
+    phosphorIcon: drop
+    featured: true
+    external: true
+    aliases: ["android", "hydration", "drink water", "reminder", "health"]
+  - name: "Tiny Fish"
+    icon: /images/projects/tiny-fish/icon.webp
+    imageRounded: true
+    url: "https://play.google.com/store/apps/details?id=in.codefrydev.developer.abhijeet.tinyfish"
+    description: "छोटी मछली को काँटों से बचाएँ। शांत गेम, और पेड।"
+    date: "2025-03-03"
+    phosphorIcon: fish
+    featured: true
+    external: true
+    aliases: ["android", "game", "calm", "casual game", "paid"]
+  - name: "Galactic Gunner"
+    icon: /images/projects/galactic-gunner/icon.webp
+    imageRounded: true
+    url: "https://play.google.com/store/apps/details?id=org.codefrydev.developer.abhijeet.galacticgunner"
+    description: "छोटा स्पेस शूटर, जिसमें एक ही काम है: ज़िंदा रहना।"
+    date: "2025-04-04"
+    phosphorIcon: rocket
+    featured: true
+    external: true
+    aliases: ["android", "game", "space shooter", "arcade"]
+  - name: "A.B Int Udyog"
+    icon: /images/projects/abintudyog/icon.webp
+    imageRounded: true
+    url: "https://play.google.com/store/apps/details?id=com.priyadarshi.abhijeet.abintudyog"
+    description: "बिहार के एक ईंट कारखाने का कैटलॉग, दीवार के कैलकुलेटर के साथ।"
+    date: "2025-02-02"
+    phosphorIcon: package
+    featured: true
+    external: true
+    aliases: ["android", "bricks", "brick factory", "calculator", "construction"]

@@ -22,9 +22,9 @@ CodeFryDev is a free, privacy-focused platform offering 100+ browser-based tools
 {{ end }}
 
 ## Key Features
-- 100% free with no login or account required
+- The web tools and games are free and need no account
 - Runs directly in your browser — zero install
-- Privacy-focused — local client-side data processing
+- Most tools process data on the visitor's own device
 - Multi-language support: English, Japanese, French, Hindi
 
 ## Optional

@@ -27,7 +27,7 @@ categories:
       - name: Chess
         icon: cfd-chess
         url: https://chess.codefrydev.in/
-        description: Free online 2-player chess—play in your browser with a friend.
+        description: "Play a friend by link, somebody beside you, or the computer."
         date: "2026-06-11"
         phosphorIcon: game-controller
         featured: true
@@ -36,7 +36,7 @@ categories:
       - name: Online Games
         icon: cfd-onlinegames
         url: https://onlinegames.codefrydev.in/
-        description: Browser game collection—puzzles, classics, and arcade favorites in one place.
+        description: "Chess, Ludo and Chain Reaction with friends, on one screen or online."
         date: "2026-06-11"
         phosphorIcon: grid-four
         featured: true
@@ -281,7 +281,7 @@ categories:
       - name: Color
         icon: cfd-color
         url: /color/
-        description: Real-time design system & palette generator—scales, harmonic rules, accessibility picks, semantic tokens, and live previews from a single colour.
+        description: "Turn one colour into a full palette, with contrast checks and code to copy."
         date: "2026-10-06"
         phosphorIcon: palette
         featured: true
@@ -307,7 +307,7 @@ categories:
         aliases: [little pdf, pdf tools, merge pdf, split pdf, sign pdf, organize pdf, extract pdf, watermark pdf, convert pdf, pdf to images, images to pdf, pdf to text, private pdf, client-side pdf]
       - name: FrySharp
         icon: cfd-frysharp
-        url: https://prashant.codefrydev.in/CSharpPlayground/
+        url: https://github.com/PrashantUnity/CSharpPlayground
         description: Interactive C# code studio and notebook playground, similar to Jupyter and LINQPad, with multi-language support (C#, Python, C++, Rust, Go, JavaScript, Java, SQL).
         date: "2026-09-21"
         phosphorIcon: code
@@ -380,6 +380,7 @@ categories:
       - name: CFD's Penney
         icon: cfd-cfdpenney
         url: /CFDPenney/
+        hidden: true   # offline: GitHub Pages is switched off for this project. Delete this line to list it again.
         description: Penny auction demo and learning tool.
         date: "2026-01-04"
         phosphorIcon: coins
@@ -690,7 +691,7 @@ categories:
       - name: Chess
         icon: cfd-chess
         url: https://chess.codefrydev.in/
-        description: Free online 2-player chess—play in your browser with a friend.
+        description: "Play a friend by link, somebody beside you, or the computer."
         date: "2026-06-11"
         phosphorIcon: game-controller
         featured: true
@@ -699,7 +700,7 @@ categories:
       - name: Online Games
         icon: cfd-onlinegames
         url: https://onlinegames.codefrydev.in/
-        description: Browser game collection—puzzles, classics, and arcade favorites in one place.
+        description: "Chess, Ludo and Chain Reaction with friends, on one screen or online."
         date: "2026-06-11"
         phosphorIcon: grid-four
         featured: true
@@ -717,7 +718,7 @@ categories:
       - name: WordDice
         icon: cfd-worddice
         url: https://worddice.codefrydev.in/
-        description: Word puzzle game with dice-driven challenges.
+        description: "One English word a day. Hear it, say it, and use it in a sentence."
         date: "2025-11-08"
         phosphorIcon: dice-five
         featured: true
@@ -780,7 +781,7 @@ categories:
       - name: Dot Box
         icon: cfd-dotbox
         url: /DotsAndBox/
-        description: Dots and boxes strategy game for two players.
+        description: "Draw lines, close boxes, earn another turn. Against the computer or a friend."
         date: "2026-03-10"
         phosphorIcon: grid-four
         featured: false
@@ -789,7 +790,7 @@ categories:
       - name: TTT
         icon: cfd-ttt
         url: /TicTacToe/
-        description: Tic-tac-toe—play against a friend or the computer.
+        description: "Three in a row. The computer never loses, so try a friend as well."
         date: "2026-03-10"
         phosphorIcon: x
         featured: false
@@ -807,7 +808,7 @@ categories:
       - name: Archery
         icon: cfd-archery
         url: /Archery/
-        description: Aim and shoot in this browser archery challenge.
+        description: "Ten arrows, one target, and the wind."
         date: "2026-03-11"
         phosphorIcon: target
         featured: false
@@ -816,7 +817,7 @@ categories:
       - name: Ludo
         icon: cfd-ludo
         url: /Ludo/
-        description: Classic Ludo board game online.
+        description: "Two to four players. Give any seat to a person or a bot."
         date: "2026-03-11"
         phosphorIcon: dice-six
         featured: false
@@ -825,7 +826,7 @@ categories:
       - name: Billiards
         icon: cfd-billiards
         url: /Billiards/
-        description: Browser billiards with realistic physics.
+        description: "Eight-ball pool. Drag back to aim, let go to shoot."
         date: "2026-03-11"
         phosphorIcon: circle
         featured: false
@@ -834,7 +835,7 @@ categories:
       - name: Carrom
         icon: cfd-carrom
         url: /Carrom/
-        description: Play carrom online with smooth controls.
+        description: "Pull the striker back and let go. First to 25 wins."
         date: "2026-03-11"
         phosphorIcon: target
         featured: false

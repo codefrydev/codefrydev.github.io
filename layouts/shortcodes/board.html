@@ -1,0 +1,47 @@
+{{- /*
+  A Chain Reaction position. Drawn here, playable once the demo script loads.
+    [[< board title="..." turn="o" tap="1,1" caption="..." >]]
+    o1 b2 .  /
+    .  .  .
+    [[< /board >]]
+  Cells: o = orange, b = blue, then the orb count. "." is empty, "/" ends a row.
+  tap = cells to try ("row,col"). reply = the cell the other side answers with.
+  answer = correct cells, with right="" and wrong="" messages.
+*/ -}}
+{{- .Page.Store.Set "demos" true -}}
+{{- $p := .Params -}}
+{{- $rows := slice -}}
+{{- range split (strings.TrimSpace .Inner) "/" -}}
+  {{- $rows = $rows | append (dict "cells" (split (strings.TrimSpace (replaceRE `\s+` " " .)) " ")) -}}
+{{- end -}}
+{{- $cols := len (index $rows 0).cells -}}
+{{- $n := len $rows -}}
+{{- $tap := split (.Get "tap" | default "") " " -}}
+{{- $names := dict "o" "orange" "b" "blue" "g" "green" "v" "violet" -}}
+<figure class="b-demo b-demo--board" data-demo="board" data-position="{{ .Inner | strings.TrimSpace }}"
+  {{- range $k := slice "turn" "tap" "answer" "right" "wrong" "after" "prompt" "reply" }}{{ with index $p $k }} data-{{ $k }}="{{ . }}"{{ end }}{{ end }}>
+  <figcaption class="b-demo__head">
+    <strong>{{ .Get "title" }}</strong>
+    {{- with .Get "caption" }}<span>{{ . | markdownify }}</span>{{ end }}
+  </figcaption>
+  <div class="d-stage">
+    <div class="cr-board is-readonly" style="--cols:{{ $cols }};--rows:{{ $n }}" role="img" aria-label="Board with {{ $n }} rows and {{ $cols }} columns. {{ range $r, $row := $rows }}{{ range $c, $cell := $row.cells }}{{ if ne $cell "." }}Row {{ add $r 1 }} column {{ add $c 1 }}: {{ index $names (substr $cell 0 1) }} {{ substr $cell 1 }}. {{ end }}{{ end }}{{ end }}">
+      {{- range $r, $row := $rows }}
+      <div class="cr-row">
+        {{- range $c, $cell := $row.cells -}}
+          {{- $mark := in $tap (printf "%d,%d" (add $r 1) (add $c 1)) -}}
+          {{- if eq $cell "." -}}
+        <span class="cr-cell{{ if $mark }} is-marked{{ end }}"></span>
+          {{- else -}}
+            {{- $count := int (substr $cell 1) -}}
+            {{- $edges := add (cond (or (eq $r 0) (eq $r (sub $n 1))) 1 0) (cond (or (eq $c 0) (eq $c (sub $cols 1))) 1 0) -}}
+        <span class="cr-cell is-{{ substr $cell 0 1 }}{{ if eq $count (sub 3 $edges) }} is-primed{{ end }}{{ if $mark }} is-marked{{ end }}"><span class="cr-orbs" data-n="{{ $count }}">{{ range seq $count }}<i></i>{{ end }}</span></span>
+          {{- end -}}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+  <div class="d-controls"><p class="d-status">{{ .Get "static" }}</p></div>
+</figure>
+<span data-demo-end hidden></span>

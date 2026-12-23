@@ -1,0 +1,27 @@
+{{- /*
+  One ad position. Params: position = article | rail | end | feed.
+  "Advertisements" is one of the two labels AdSense allows. Do not reword it.
+*/ -}}
+{{- $pos := .position -}}
+{{- $ads := site.Params.ads -}}
+{{- $slot := index ($ads.slots | default dict) $pos | default "" -}}
+{{- if $ads.enabled -}}
+  {{- if and $slot hugo.IsProduction -}}
+<aside class="b-ad b-ad--{{ $pos }}" aria-label="Advertisements">
+  <p class="b-ad__label">Advertisements</p>
+  {{- if eq $pos "article" }}
+  <ins class="adsbygoogle" style="display:block;text-align:center" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="{{ $ads.client }}" data-ad-slot="{{ $slot }}"></ins>
+  {{- else if eq $pos "rail" }}
+  <ins class="adsbygoogle b-ad__rail-unit" data-ad-client="{{ $ads.client }}" data-ad-slot="{{ $slot }}"></ins>
+  {{- else }}
+  <ins class="adsbygoogle" style="display:block" data-ad-format="auto" data-full-width-responsive="true" data-ad-client="{{ $ads.client }}" data-ad-slot="{{ $slot }}"></ins>
+  {{- end }}
+  <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+  {{- else if hugo.IsServer -}}
+<div class="b-ad b-ad--{{ $pos }} b-ad--preview" aria-hidden="true">
+  <p class="b-ad__label">Advertisements</p>
+  <p class="b-ad__note">Ad position: <strong>{{ $pos }}</strong><br>{{ if $slot }}Slot {{ $slot }}{{ else }}No slot ID yet, so nothing shows on the live site{{ end }}</p>
+</div>
+  {{- end -}}
+{{- end -}}

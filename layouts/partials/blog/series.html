@@ -1,0 +1,30 @@
+{{- /* Previous/next plus the full running order of an ordered topic. */ -}}
+{{- $page := .page -}}
+{{- $parts := .parts -}}
+{{- $n := $page.Params.part | int -}}
+{{- $prev := "" -}}{{- $next := "" -}}
+{{- range $parts -}}
+  {{- if eq (int .Params.part) (sub $n 1) -}}{{- $prev = . -}}{{- end -}}
+  {{- if eq (int .Params.part) (add $n 1) -}}{{- $next = . -}}{{- end -}}
+{{- end -}}
+<nav class="b-series" aria-label="{{ .topic.name }} series">
+  <p class="b-series__name">{{ .topic.name }} <span>Part {{ $n }} of {{ len $parts }}</span></p>
+  <div class="b-series__steps">
+    {{- with $prev }}
+    <a href="{{ .RelPermalink }}" class="b-series__step"><span>Previous</span>{{ .LinkTitle }}</a>
+    {{- end }}
+    {{- with $next }}
+    <a href="{{ .RelPermalink }}" class="b-series__step b-series__step--next"><span>Next</span>{{ .LinkTitle }}</a>
+    {{- end }}
+  </div>
+  <details class="b-series__all">
+    <summary>See all {{ len $parts }} parts</summary>
+    <ol>
+      {{- range $parts }}
+      <li{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>
+        {{- if eq .RelPermalink $page.RelPermalink }}{{ .LinkTitle }}{{ else }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+      </li>
+      {{- end }}
+    </ol>
+  </details>
+</nav>

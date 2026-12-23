@@ -1,0 +1,26 @@
+{{- /*
+  One post card. Params: page, level (heading level, default 3), variant (std | lead | mini), eager.
+*/ -}}
+{{- $page := .page -}}
+{{- $level := .level | default 3 -}}
+{{- $variant := .variant | default "std" -}}
+{{- $info := partialCached "blog/info.html" $page $page.RelPermalink -}}
+{{- $topic := $info.topic -}}
+<article class="b-card b-card--{{ $variant }}" data-topic="{{ $topic.key }}">
+  <div class="b-card__media">
+    <img
+      src="{{ cond (eq $variant "lead") $info.cover $info.coverSmall }}"
+      srcset="{{ $info.coverSmall }} 640w, {{ $info.cover }} 1200w"
+      sizes="{{ cond (eq $variant "lead") "(min-width: 1000px) 640px, 94vw" "(min-width: 1000px) 370px, (min-width: 640px) 46vw, 94vw" }}"
+      width="640" height="360" alt="" decoding="async"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+    {{- with $page.Params.interactive }}
+    <span class="b-card__flag">{{ . }}</span>
+    {{- end }}
+  </div>
+  <div class="b-card__body">
+    <p class="b-card__kicker">{{ $topic.short }}{{ if and $topic.ordered $page.Params.part }} · Part {{ $page.Params.part }}{{ end }}</p>
+    <h{{ $level }} class="b-card__title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h{{ $level }}>
+    <p class="b-card__desc">{{ $page.Description }}</p>
+    <p class="b-card__meta">{{ $page.ReadingTime }} min read</p>
+  </div>
+</article>

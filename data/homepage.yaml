@@ -23,26 +23,27 @@ nav:
         icon: "article"
 
 why:
-  title: "Why Choose CodeFryDev?"
-  intro: "Fast browser utilities, indie games, and AI experiments built cleanly without login walls or bloat."
-  bullets:
-    - "100% free with no account required"
-    - "Runs directly in your browser with zero install"
-    - "Regular updates with new tools, apps, and games"
-    - "Privacy-minded by default so files stay on your device"
-  highlights:
-    - title: "Creative & Assets"
-      icon: "🎨"
-      text: "Digital art tools, wallpapers, 3D models, DSA learning resources, and more for designers and developers."
-    - title: "Tools & Utilities"
-      icon: "🛠️"
-      text: "JSON formatters, SEO tools, meta tag generators, text editors, and everyday productivity utilities."
-    - title: "Games & Fun"
-      icon: "🎮"
-      text: "Wordle, Snake, Chain Reaction, and arcade classics—play instantly in your browser."
-    - title: "Design Lab & Apps"
-      icon: "sparkles"
-      text: "Vector SVG studios, color tools, typography generators, plus our desktop and Android releases."
+  title: "Why use CodeFryDev? See for yourself."
+  intro: "{n} free tools and games that open in a tab. No account, nothing to install."
+  try:
+    title: "Your files stay on your device"
+    text: "Choose a photo and this page picks out its colours. The work happens in your browser, so the photo never leaves your device."
+    button: "Choose a photo"
+    drop: "or drop one here"
+    alt: "Sample picture: a frying pan seen from above, with an egg and chopped vegetables"
+    start: "These six came from the sample picture. Press one to copy it."
+    done: "{n} colours found in {ms} ms. Nothing was uploaded."
+    copied: "Copied {hex}"
+    copy: "Copy {hex}"
+    error: "This browser can't open that file as a picture. Try a JPG, PNG or WebP."
+  new:
+    title: "Just added"
+    link: "All updates"
+  people:
+    title: "Made by two people"
+    text: "Prashant codes, paints and plays games. Abhijeet is a designer, artist and YouTuber. Write to us and one of them will read it."
+    contact: "Say hello"
+    code: "Read our code"
 
 hubBanners:
   games:
@@ -102,49 +103,37 @@ hubBanners:
   store:
     image: "/images/hero/hub/store-hub-1.webp"
     title: "Store"
-    imageAlt: "CodeFryDev mobile apps on Google Play"
+    imageAlt: "A cartoon character choosing apps on a phone"
     imageTitle: "Store"
-    description: "Free Android and Windows apps for productivity, development, and games on Google Play and Microsoft Store."
+    description: "Android, Windows and Mac apps. All free, except one."
     autoplayMs: 6000
     slides:
       - image: "/images/hero/hub/store-hub-1.webp"
-        imageAlt: "Cartoon character browsing mobile apps with phone and app icons"
+        imageAlt: "A cartoon character choosing apps on a phone"
         imageTitle: "Store"
         title: "Store"
-        description: "Android and Windows apps for coding, PDFs, utilities, and arcade games."
+        description: "Android, Windows and Mac apps. All free, except one."
       - image: "/images/hero/hub/store-hub-2.webp"
-        imageAlt: "Cartoon person downloading free Android apps on a smartphone"
+        imageAlt: "A cartoon character choosing apps on a phone"
         imageTitle: "Google Play & Microsoft Store"
         title: "Google Play & Microsoft Store"
-        description: "Download our Android and Windows releases directly from official app stores."
+        description: "Every app comes from an official store, or from our own GitHub page."
 
 pageBanners:
   about-us:
-    autoplayMs: 6000
     slides:
       - image: "/images/hero/page/about-us-1.webp"
-        imageAlt: "Cartoon team of developers, designers, and makers waving together"
+        imageAlt: "A group of cartoon makers waving"
         imageTitle: "About us"
         title: "About us"
-        description: "Our mission, team, and free online tools, games, and AI apps—built for developers, designers, and curious makers."
-      - image: "/images/hero/page/about-us-2.webp"
-        imageAlt: "Cartoon maker building free browser tools with laptop and app icons"
-        imageTitle: "Built in the browser"
-        title: "Built in the browser"
-        description: "No install, no signup for most tools—just open a tab and start creating, playing, or experimenting."
+        description: "Two people, small tools, and a list of launches that keeps growing."
   faq:
-    autoplayMs: 6000
     slides:
       - image: "/images/hero/page/faq-1.webp"
-        imageAlt: "Cartoon help desk with FAQ bubbles and question marks"
+        imageAlt: "A cartoon helper answering questions"
         imageTitle: "FAQ"
         title: "FAQ"
-        description: "Answers about our free tools, games, AI apps, privacy practices, and how to get support."
-      - image: "/images/hero/page/faq-2.webp"
-        imageAlt: "Cartoon support assistant with privacy and tools icons"
-        imageTitle: "Tools, privacy & support"
-        title: "Tools, privacy & support"
-        description: "Find answers about using our apps, your data, and how to reach the team."
+        description: "Is it free, is it private, does it work offline, and who makes it."
   about-users:
     autoplayMs: 6000
     slides:
@@ -324,31 +313,41 @@ hero:
 
 cta:
   coffee:
-    title: "Buy us a Coffee"
-    description: "If our tools have helped you, consider supporting ongoing development of free utilities for everyone."
-    buttonText: "Support us today"
-    buttonUrl: "/donate"
-    secondaryText: "Learn about our mission"
-    secondaryUrl: "/about-us/"
+    title: "Did a tool save you an afternoon?"
+    description: "Buy us a coffee and it goes towards building the next one."
+    buttonText: "Buy us a coffee"
+    buttonUrl: "/donate/"
+    free:
+      title: "Or help for free"
+      items:
+        - text: "Tell us about a bug"
+          url: "/contact-us/"
+        - text: "Ask for a tool you need"
+          url: "/contact-us/"
+        - text: "Star us on GitHub"
+          url: "https://github.com/codefrydev"
 
-marquee:
-  enabled: true
-  label: "Built for makers worldwide"
-  items:
-    - name: "No Signup"
-    - name: "Browser Tools"
-    - name: "Free Games"
-    - name: "AI Apps"
-    - name: "Design Lab"
-    - name: "Open Access"
+pick:
+  title: "Can't decide? Let us pick."
+  text: "One press, one of {n} tools and games."
+  button: "Pick one for me"
+  again: "Pick another"
+  open: "Open {name}"
+
+blog:
+  title: "From the blog"
+  text: "How things work, with the working shown. Most articles have something to play with."
+  link: "All articles"
+
+faqSection:
+  title: "Questions people ask"
+  link: "All {n} questions"
+  contact: "Ask something else"
 
 testimonials:
   - quote: "CodeFryDev is my go-to when I need a quick JSON formatter or a JSON playground in general to work on JSON."
     author: "Shubham P"
     handle: "@shubham.p"
-  - quote: "I came here just for Chain Reaction. Zero ads and no annoying extras."
-    author: "Umang Kumar"
-    handle: "@umangKum"
   - quote: "I came here looking for OCR tools. I love this website, thank you so much guys."
     author: "Avinash Kumar"
     handle: "@Avibaoss"

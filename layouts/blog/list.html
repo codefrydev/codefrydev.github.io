@@ -1,269 +1,74 @@
 {{ partial "blog/shell-start.html" (dict "page" . "navActive" "blog") }}
 
 {{- $posts := .RegularPages.ByDate.Reverse -}}
-{{- $featured := index $posts 0 -}}
-{{- $rest := after 1 $posts -}}
-{{- $projectsSection := site.GetPage "section" "projects" -}}
+{{- $lead := index (where $posts "Params.lead" true) 0 | default (index $posts 0) -}}
+{{- $picks := where (where $posts "Params.pick" "ne" nil) "RelPermalink" "ne" $lead.RelPermalink -}}
+{{- $picks = first 3 (sort $picks "Params.pick") -}}
 
-<header class="b-masthead">
-  <p class="b-masthead__eyebrow">CodeFryDev Publication</p>
-  <h1 class="b-masthead__title">Engineering Blog &amp; Product Devlogs</h1>
-  <p class="b-masthead__desc">Deep-dives, architecture notes, game devlogs, and practical guides across every CodeFryDev app, tool, and game.</p>
-
-  <div class="b-filters">
-    <div class="b-filter-tabs" role="tablist" aria-label="Filter articles by format">
-      <button type="button" class="b-filter-tab is-active" data-blog-filter="all" role="tab" aria-selected="true">All ({{ len $posts }})</button>
-      <button type="button" class="b-filter-tab" data-blog-filter="engineering" role="tab" aria-selected="false">Engineering</button>
-      <button type="button" class="b-filter-tab" data-blog-filter="devlog" role="tab" aria-selected="false">Devlogs</button>
-      <button type="button" class="b-filter-tab" data-blog-filter="tutorial" role="tab" aria-selected="false">Tutorials</button>
-      <button type="button" class="b-filter-tab" data-blog-filter="announcement" role="tab" aria-selected="false">Announcements</button>
-    </div>
-    <div class="b-filters__tools">
-      <label class="b-search-inline">
-        <svg class="b-search-inline__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="blog-filter-input" class="b-search-inline__input" placeholder="Filter articles..." aria-label="Filter articles by keyword">
-      </label>
-      <span class="b-count-pill" id="blog-visible-count">{{ len $posts }} articles</span>
-    </div>
-  </div>
+<header class="b-masthead b-masthead--blog">
+  <h1 class="b-masthead__title">{{ .Params.heading | default .Title }}</h1>
+  <p class="b-masthead__desc">{{ .Params.intro | default .Description }}</p>
 </header>
 
-{{- with $featured -}}
-  {{- $fType := .Params.postType | default "engineering" -}}
-  {{- $fProjSlug := index (.Params.relatedProjects | default slice) 0 | default "" -}}
-  {{- $fProj := "" -}}
-  {{- if $fProjSlug -}}
-    {{- $fProj = site.GetPage (printf "/projects/%s" $fProjSlug) -}}
+<section class="b-front" aria-label="Start here">
+  {{ partial "blog/card.html" (dict "page" $lead "level" 2 "variant" "lead" "eager" true) }}
+  <div class="b-front__side">
+    <h2 class="b-front__label">Good places to start</h2>
+    {{- range $picks }}
+    {{ partial "blog/card.html" (dict "page" . "level" 3 "variant" "mini") }}
+    {{- end }}
+  </div>
+</section>
+
+{{- range hugo.Data.blog_topics -}}
+  {{- if .ordered -}}
+    {{- $topic := . -}}
+    {{- $parts := sort (where $posts "Params.topic" .key) "Params.part" -}}
+    {{- if ge (len $parts) 6 }}
+<section class="b-shelf" aria-labelledby="shelf-{{ .key }}">
+  <div class="b-shelf__intro">
+    <h2 id="shelf-{{ .key }}">{{ .name }}</h2>
+    <p>{{ .blurb }}</p>
+    <a href="{{ (index $parts 0).RelPermalink }}" class="b-btn">Start with part 1</a>
+  </div>
+  <ol class="b-shelf__list">
+    {{- range $parts }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{- with .Params.interactive }}<span>{{ . }}</span>{{ end -}}
+    </li>
+    {{- end }}
+  </ol>
+</section>
+    {{- end -}}
   {{- end -}}
+{{- end }}
 
-  <article class="b-featured" data-post-type="{{ $fType }}">
-    <div class="b-featured__content">
-      <div>
-        <div class="b-post-row__meta">
-          <span class="b-badge b-badge--{{ $fType }}">{{ $fType }}</span>
-          <span>Featured</span>
-          <span>·</span>
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
-          <span>·</span>
-          <span>{{ .ReadingTime }} min read</span>
-        </div>
-        <h2 class="b-featured__title">
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </h2>
-        <p class="b-featured__desc">{{ .Description | default (.Summary | plainify | truncate 180) }}</p>
-      </div>
-
-      <div class="b-post-row__footer">
-        <div class="b-chip-group">
-          {{- range (.Params.relatedProjects | default slice) -}}
-            {{- $proj := site.GetPage (printf "/projects/%s" .) -}}
-            {{- if $proj -}}
-            <a href="{{ $proj.RelPermalink }}" class="b-chip">{{ $proj.Title }}</a>
-            {{- end -}}
-          {{- end -}}
-        </div>
-        <span class="b-read-more">Read article →</span>
-      </div>
+<section class="b-all" id="all-articles" aria-labelledby="all-heading">
+  <div class="b-section-head">
+    <h2 id="all-heading">All articles</h2>
+    <span id="blog-visible-count" role="status">{{ len $posts }} articles</span>
+  </div>
+  <div class="b-filters">
+    <div class="b-filter-tabs" role="group" aria-label="Filter by topic">
+      <button type="button" class="b-filter-tab is-active" data-topic-filter="all" aria-pressed="true">Everything</button>
+      {{- range hugo.Data.blog_topics }}
+      <button type="button" class="b-filter-tab" data-topic-filter="{{ .key }}" aria-pressed="false">{{ .short }}</button>
+      {{- end }}
     </div>
-
-    {{- $fIsPortrait := false -}}
-    {{- if $fProj -}}
-      {{- $fpType := $fProj.Params.projectType | default "" -}}
-      {{- $fIsPortrait = or (eq $fpType "mobile-app") (eq $fpType "game") -}}
-    {{- end -}}
-    {{- $fShots := slice -}}
-    {{- if $fProjSlug -}}
-      {{- range (seq 1 3) -}}
-        {{- $rel := printf "images/projects/%s/screenshot-%d.webp" $fProjSlug . -}}
-        {{- if fileExists (printf "static/%s" $rel) -}}
-          {{- $fShots = $fShots | append (printf "/%s" $rel) -}}
-        {{- end -}}
-      {{- end -}}
-    {{- end -}}
-    <div class="b-featured__media{{ if and $fIsPortrait (gt (len $fShots) 1) }} b-featured__media--gallery{{ end }}">
-      {{- if and $fIsPortrait (gt (len $fShots) 1) -}}
-        {{- range $idx, $src := $fShots -}}
-        <img src="{{ $src }}" alt="{{ $.Title }} preview {{ add $idx 1 }}" class="is-portrait-shot" loading="eager" decoding="async">
-        {{- end -}}
-      {{- else if gt (len $fShots) 0 -}}
-        <img src="{{ index $fShots 0 }}" alt="{{ .Title }}" class="is-shot" loading="eager" decoding="async">
-      {{- else if and $fProjSlug (fileExists (printf "static/images/projects/%s/icon.webp" $fProjSlug)) -}}
-        <img src="/images/projects/{{ $fProjSlug }}/icon.webp" alt="{{ .Title }}" class="is-icon" loading="eager" decoding="async">
-      {{- else if and $fProj $fProj.Params.icon (fileExists (printf "static/images/games/%s.svg" $fProj.Params.icon)) -}}
-        <img src="/images/games/{{ $fProj.Params.icon }}.svg" alt="{{ .Title }}" class="is-icon" loading="eager" decoding="async">
-      {{- else -}}
-        <img src="/images/IconCodefrydev.svg" alt="CodeFryDev" class="is-icon" loading="eager" decoding="async">
-      {{- end -}}
-    </div>
-  </article>
-{{- end -}}
-
-<div class="b-layout">
-  <div class="b-feed" id="blog-feed">
-    {{- range $rest -}}
-      {{- $pType := .Params.postType | default "engineering" -}}
-      {{- $projSlug := index (.Params.relatedProjects | default slice) 0 | default "" -}}
-      {{- $projObj := "" -}}
-      {{- if $projSlug -}}
-        {{- $projObj = site.GetPage (printf "/projects/%s" $projSlug) -}}
-      {{- end -}}
-
-      <article class="b-post-row" data-post-type="{{ $pType }}">
-        <div class="b-post-row__body">
-          <div class="b-post-row__meta">
-            <span class="b-badge b-badge--{{ $pType }}">{{ $pType }}</span>
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
-            <span>·</span>
-            <span>{{ .ReadingTime }} min read</span>
-          </div>
-
-          <h2 class="b-post-row__title">
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          </h2>
-          <p class="b-post-row__desc">{{ .Description | default (.Summary | plainify | truncate 160) }}</p>
-
-          <div class="b-post-row__footer">
-            <div class="b-chip-group">
-              {{- range first 2 (.Params.relatedProjects | default slice) -}}
-                {{- $p := site.GetPage (printf "/projects/%s" .) -}}
-                {{- if $p -}}
-                <a href="{{ $p.RelPermalink }}" class="b-chip">{{ $p.Title }}</a>
-                {{- end -}}
-              {{- end -}}
-              {{- range first 2 (.GetTerms "tags") -}}
-              <a href="{{ .RelPermalink }}" class="b-chip">#{{ .LinkTitle }}</a>
-              {{- end -}}
-            </div>
-            <span class="b-read-more">Read →</span>
-          </div>
-        </div>
-
-        {{- if $projSlug -}}
-        <div class="b-post-row__thumb" aria-hidden="true">
-          {{- if fileExists (printf "static/images/projects/%s/icon.webp" $projSlug) -}}
-            <img src="/images/projects/{{ $projSlug }}/icon.webp" alt="" width="64" height="64" decoding="async">
-          {{- else if and $projObj $projObj.Params.icon (fileExists (printf "static/images/games/%s.svg" $projObj.Params.icon)) -}}
-            <img src="/images/games/{{ $projObj.Params.icon }}.svg" alt="" width="48" height="48" decoding="async">
-          {{- else if and $projObj $projObj.Params.icon (fileExists (printf "static/images/store/%s.svg" $projObj.Params.icon)) -}}
-            <img src="/images/store/{{ $projObj.Params.icon }}.svg" alt="" width="48" height="48" decoding="async">
-          {{- end -}}
-        </div>
-        {{- end -}}
-      </article>
-    {{- end -}}
-    <div class="b-empty" id="blog-empty-state">
-      No matching articles found. Try clearing your filter or search keyword.
-    </div>
+    <label class="b-search-inline">
+      <svg class="b-search-inline__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="blog-filter-input" class="b-search-inline__input" placeholder="Search articles" aria-label="Search articles">
+    </label>
   </div>
 
-  <aside class="b-sidebar" aria-label="Blog topics and products">
-    <section class="b-series-card">
-      <h2 class="b-series-card__title">Chain Reaction Series</h2>
-      <p class="b-series-card__desc">Rules, sandpile math, winning openings, and multiplayer architecture—plus play free at codefrydev.in/ChainReaction/.</p>
-      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-        <a href="https://codefrydev.in/ChainReaction/" target="_blank" rel="noopener noreferrer" class="b-rss-btn">Play Game ↗</a>
-        <a href="{{ "/blog/index.xml" | relLangURL }}" class="b-chip">RSS Feed</a>
-      </div>
-    </section>
-    {{- if $projectsSection -}}
-    <section class="b-widget">
-      <h2 class="b-widget__title">Products Covered</h2>
-      <ul class="b-project-list">
-        {{- range $projectsSection.RegularPages.ByTitle -}}
-          {{- $slug := .File.ContentBaseName -}}
-          {{- if eq $slug "index" -}}{{- $slug = path.Base .File.Dir -}}{{- end -}}
-          {{- $cnt := 0 -}}
-          {{- range $posts -}}
-            {{- if in (.Params.relatedProjects | default slice) $slug -}}
-              {{- $cnt = add $cnt 1 -}}
-            {{- end -}}
-          {{- end -}}
-          {{- if gt $cnt 0 -}}
-          <li>
-            <a href="{{ .RelPermalink }}">
-              <span class="b-project-list__left">
-                {{- if fileExists (printf "static/images/projects/%s/icon.webp" $slug) -}}
-                  <img src="/images/projects/{{ $slug }}/icon.webp" alt="" width="22" height="22" decoding="async">
-                {{- else if and .Params.icon (fileExists (printf "static/images/games/%s.svg" .Params.icon)) -}}
-                  <img src="/images/games/{{ .Params.icon }}.svg" alt="" width="22" height="22" decoding="async">
-                {{- else if and .Params.icon (fileExists (printf "static/images/store/%s.svg" .Params.icon)) -}}
-                  <img src="/images/store/{{ .Params.icon }}.svg" alt="" width="22" height="22" decoding="async">
-                {{- end -}}
-                <span>{{ .Title }}</span>
-              </span>
-              <span class="b-count-pill">{{ $cnt }}</span>
-            </a>
-          </li>
-          {{- end -}}
-        {{- end -}}
-      </ul>
-    </section>
-    {{- end -}}
-
-    {{- with site.Taxonomies.categories -}}
-    <section class="b-widget">
-      <h2 class="b-widget__title">Categories</h2>
-      <div class="b-chip-group">
-        {{- range .Alphabetical -}}
-        <a href="{{ .Page.RelPermalink }}" class="b-chip">{{ .Page.Title }} ({{ .Count }})</a>
-        {{- end -}}
-      </div>
-    </section>
-    {{- end -}}
-
-    {{- with site.Taxonomies.tags -}}
-    <section class="b-widget">
-      <h2 class="b-widget__title">Popular Tags</h2>
-      <div class="b-chip-group">
-        {{- range first 14 .ByCount -}}
-        <a href="{{ .Page.RelPermalink }}" class="b-chip">#{{ .Page.Title }}</a>
-        {{- end -}}
-      </div>
-    </section>
-    {{- end -}}
-  </aside>
-</div>
-
-<script>
-  (function () {
-    var tabs = document.querySelectorAll('[data-blog-filter]');
-    var articles = document.querySelectorAll('[data-post-type]');
-    var input = document.getElementById('blog-filter-input');
-    var countEl = document.getElementById('blog-visible-count');
-    var emptyEl = document.getElementById('blog-empty-state');
-    if (!tabs.length || !articles.length) return;
-    var activeFilter = 'all';
-
-    function applyFilters() {
-      var q = (input ? input.value : '').trim().toLowerCase();
-      var shown = 0;
-      articles.forEach(function (art) {
-        var typeMatch = activeFilter === 'all' || art.getAttribute('data-post-type') === activeFilter;
-        var textMatch = !q || art.textContent.toLowerCase().indexOf(q) !== -1;
-        var match = typeMatch && textMatch;
-        art.style.display = match ? '' : 'none';
-        if (match) shown++;
-      });
-      if (countEl) countEl.textContent = shown + (shown === 1 ? ' article' : ' articles');
-      if (emptyEl) emptyEl.style.display = shown === 0 ? 'block' : 'none';
-    }
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        activeFilter = tab.getAttribute('data-blog-filter');
-        tabs.forEach(function (t) {
-          var active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        applyFilters();
-      });
-    });
-
-    if (input) {
-      input.addEventListener('input', applyFilters);
-    }
-  })();
-</script>
+  <div class="b-cards" id="blog-list">
+    {{- range $i, $p := $posts }}
+    {{ partial "blog/card.html" (dict "page" $p) }}
+    {{- if eq $i 5 }}{{ partial "ads/slot.html" (dict "position" "feed") }}{{ end -}}
+    {{- end }}
+  </div>
+  <p class="b-empty" id="blog-empty-state" hidden>Nothing matches that. Try a shorter word, or choose “Everything”.</p>
+</section>
 
 {{ partial "blog/shell-end.html" (dict "page" .) }}

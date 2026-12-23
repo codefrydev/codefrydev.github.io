@@ -1,0 +1,13 @@
+{{- /* Loads AdSense on blog pages of the live site only, never on `hugo server`. */ -}}
+{{- $ads := site.Params.ads -}}
+{{- if and $ads.enabled $ads.client hugo.IsProduction (eq .Section "blog") }}
+<script>
+  // A visitor who declined cookies gets non-personalised ads.
+  try {
+    if (localStorage.getItem('cookie-consent') === 'declined') {
+      (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+    }
+  } catch (e) {}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ $ads.client }}" crossorigin="anonymous"></script>
+{{- end -}}

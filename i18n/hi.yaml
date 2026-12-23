@@ -42,15 +42,11 @@
   translation: "भाषा चुनें"
 
 - id: footer_product
-  translation: "उत्पाद"
+  translation: "देखें"
 - id: footer_company
-  translation: "कंपनी"
+  translation: "हमारे बारे में"
 - id: footer_help
-  translation: "सहायता और कानूनी"
-- id: footer_browse_all
-  translation: "सभी टूल ब्राउज़ करें"
-- id: footer_free_count
-  translation: "+ मुफ़्त — आपके ब्राउज़र में"
+  translation: "सहायता"
 - id: footer_back_top
   translation: "ऊपर जाएँ"
 - id: footer_games
@@ -64,7 +60,7 @@
 - id: footer_all_categories
   translation: "सभी श्रेणियाँ"
 - id: footer_about
-  translation: "हमारे बारे में"
+  translation: "हम कौन हैं"
 - id: footer_history
   translation: "इतिहास"
 - id: footer_press
@@ -83,17 +79,11 @@
   translation: "संपर्क"
 - id: footer_legacy
   translation: "पुरानी साइट"
-- id: footer_privacy
-  translation: "गोपनीयता"
-- id: footer_terms
-  translation: "शर्तें"
-- id: footer_legal_links
-  translation: "कानूनी लिंक"
 
 - id: cookie_title
   translation: "कुकी सहमति"
 - id: cookie_message
-  translation: "हम आपके अनुभव को बेहतर बनाने और साइट ट्रैफ़िक का विश्लेषण करने के लिए कुकीज़ का उपयोग करते हैं। «स्वीकार करें» पर क्लिक करके आप सहमति देते हैं।"
+  translation: "हम कुकीज़ का उपयोग यह समझने के लिए करते हैं कि साइट कैसे इस्तेमाल होती है, और ब्लॉग पर वे विज्ञापन दिखाने के लिए जो इसका खर्च उठाने में मदद करते हैं। «स्वीकार करें» से दोनों की अनुमति मिलती है। «अस्वीकार करें» से एनालिटिक्स बंद हो जाता है और गैर-व्यक्तिगत विज्ञापन दिखते हैं।"
 - id: cookie_learn_more
   translation: "हमारी गोपनीयता नीति के बारे में और जानें"
 - id: cookie_accept
@@ -173,7 +163,7 @@
 - id: seo_designlab
   translation: "डिज़ाइन टूल और क्रिएटिव संसाधन | CodeFryDev"
 - id: seo_about_us
-  translation: "हमारे बारे में | CodeFryDev"
+  translation: "CodeFryDev के बारे में: दो लोग, छोटे टूल और गेम"
 - id: seo_team_list
   translation: "डेवलपर और डिज़ाइनर | CodeFryDev टीम"
 - id: seo_team_member
@@ -195,7 +185,7 @@
 - id: seo_cfddc_year
   translation: "CFDDC %s (%s) | CodeFryDev"
 - id: seo_store
-  translation: "मुफ़्त मोबाइल ऐप | CodeFryDev Store"
+  translation: "Android, Windows और Mac ऐप | CodeFryDev Store"
 - id: seo_page
   translation: "%s | CodeFryDev"
 - id: seo_default
@@ -218,46 +208,14 @@
 - id: tool_default_description
   translation: "%s खोलें — आपके ब्राउज़र में मुफ़्त।"
 
-- id: about_browse_tools
-  translation: "टूल ब्राउज़ करें →"
-- id: about_press_media
-  translation: "प्रेस और मीडिया"
 - id: about_mission_heading
   translation: "हमारा मिशन"
-- id: about_mission_aria
-  translation: "हम किसके लिए काम करते हैं"
-- id: about_stats_heading
-  translation: "प्लेटफ़ॉर्म एक नज़र में"
-- id: about_stats_subhead
-  translation: "CodeFryDev पर आज क्या लाइव है — एक त्वरित झलक।"
-- id: about_stat_tools
-  translation: "टूल और ऐप"
-- id: about_stat_ai
-  translation: "AI प्रोजेक्ट"
-- id: about_stat_games
-  translation: "गेम"
-- id: about_stat_design
-  translation: "डिज़ाइन टूल"
 - id: about_team_heading
   translation: "हमारी टीम"
 - id: about_team_subhead
   translation: "टूल, गेम और प्रयोग खुले तौर पर बनाने वाले लोग।"
 - id: about_all_members
   translation: "सभी सदस्य →"
-- id: about_connect_heading
-  translation: "एक्सप्लोर और जुड़ें"
-- id: about_connect_subhead
-  translation: "प्लेटफ़ॉर्म के पीछे क्रेडिट, समुदाय और संसाधन।"
-- id: about_cta_eyebrow
-  translation: "शुरू करें"
-- id: about_cta_title
-  translation: "एक्सप्लोर करने के लिए तैयार?"
-- id: about_cta_text
-  translation: "टूल, गेम या AI ऐप में कूदें — सब कुछ आपके ब्राउज़र में चलता है।"
-- id: about_cta_home
-  translation: "होमपेज पर जाएँ →"
-- id: about_cta_timeline
-  translation: "हमारी टाइमलाइन ↗"
 
 - id: faq_help_center
   translation: "सहायता केंद्र"
@@ -301,3 +259,17 @@
   translation: "आपकी खोज से कोई प्रश्न मेल नहीं खाता। दूसरे कीवर्ड आज़माएँ या"
 - id: faq_no_results_after
   translation: "करके सहायता लें।"
+- id: footer_all_articles
+  translation: "सभी लेख"
+- id: footer_donate
+  translation: "कॉफ़ी पिलाएँ"
+- id: footer_palette
+  translation: "रंग बदलें"
+- id: footer_nav
+  translation: "फ़ुटर"
+- id: nav_projects
+  translation: "प्रोजेक्ट"
+- id: nav_blog
+  translation: "ब्लॉग"
+- id: footer_projects
+  translation: "प्रोजेक्ट (अंग्रेज़ी)"

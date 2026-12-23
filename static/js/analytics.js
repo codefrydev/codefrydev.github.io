@@ -212,7 +212,7 @@
         return;
       }
 
-      if (link.closest('footer.site-footer, #footer')) {
+      if (link.closest('#footer')) {
         track('footer_click', {
           link_text: (link.textContent || '').trim().slice(0, 80),
           link_url: link.getAttribute('href') || '',

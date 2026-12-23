@@ -1,0 +1,30 @@
+{{- /* Four articles from different topics. The blog is in English only, so other languages skip this. */ -}}
+{{- $t := (partial "get-data.html" .).homepage.blog -}}
+{{- $all := where .Site.RegularPages "Section" "blog" -}}
+{{- $show := first 4 (append (sort (where $all "Params.pick" ">" 0) "Params.pick") (where $all "Params.lead" true)) -}}
+{{- if and $t (ge (len $show) 3) }}
+<section id="blog" data-section-label="Blog" class="hs" aria-labelledby="blog-heading">
+  <div class="hs__inner">
+    <header class="hs__head hs__head--split">
+      <div>
+        <h2 id="blog-heading">{{ $t.title }}</h2>
+        <p>{{ $t.text }}</p>
+      </div>
+      <a href="/blog/" class="hs-more" data-cfd-cta="home_blog_all">{{ $t.link }}</a>
+    </header>
+    <div class="hs-posts">
+      {{- range $show }}
+      {{- $info := partialCached "blog/info.html" . .RelPermalink }}
+      <article class="hs-post">
+        <div class="hs-post__media">
+          <img src="{{ $info.coverSmall }}" srcset="{{ $info.coverSmall }} 640w, {{ $info.cover }} 1200w" sizes="(min-width: 1024px) 290px, (min-width: 640px) 46vw, 92vw" width="640" height="360" alt="" loading="lazy" decoding="async">
+          {{- with .Params.interactive }}<span>{{ . }}</span>{{ end }}
+        </div>
+        <h3><a href="{{ .RelPermalink }}" data-cfd-cta="home_blog_post">{{ .Title }}</a></h3>
+        <p>{{ $info.topic.short | default $info.topic.name }}, {{ .ReadingTime }} min read</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}

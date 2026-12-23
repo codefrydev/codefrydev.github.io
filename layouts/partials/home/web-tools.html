@@ -1,0 +1,23 @@
+{{- /*
+  Every tool and game that opens in a browser tab, listed once. Leaves out site pages,
+  packages and store apps, so counts such as "84 tools" stay true.
+*/ -}}
+{{- $out := slice -}}
+{{- range partial "home/collect-all-tools.html" . -}}
+  {{- $url := .item.url | default "" -}}
+  {{- $skip := or (hasPrefix .urlKey "/blog") (findRE `(play\.google|apps\.microsoft|hub\.docker|npmjs|github)\.com` $url 1) -}}
+  {{- if not $skip -}}
+    {{- $out = $out | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $site := slice -}}
+{{- range (partial "get-data.html" .).home.categories -}}
+  {{- if in (slice "site-links" "containers-packages") .slug -}}
+    {{- range .items -}}{{- $site = $site | append (partial "home/normalize-tool-url.html" .url) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $tools := slice -}}
+{{- range $out -}}
+  {{- if not (in $site .urlKey) -}}{{- $tools = $tools | append . -}}{{- end -}}
+{{- end -}}
+{{- return $tools -}}

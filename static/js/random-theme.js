@@ -281,7 +281,7 @@
     css += '[data-theme="random"] header,\n';
     css += '[data-theme="random"] .tool-card,\n';
     css += '[data-theme="random"] .home-card,\n';
-    css += '[data-theme="random"] .site-footer {\n';
+    css += '[data-theme="random"] .foot {\n';
     css += '  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.3s ease, box-shadow 0.4s ease !important;\n';
     css += '}\n\n';
 
@@ -395,7 +395,7 @@
     css += '}\n\n';
 
     // Footer
-    css += '[data-theme="random"] .site-footer {\n';
+    css += '[data-theme="random"] .foot {\n';
     css += '  background-color: ' + t['--bg-secondary'] + ' !important;\n';
     css += '  border-top-color: ' + t['--border-light'] + ' !important;\n';
     css += '}\n\n';

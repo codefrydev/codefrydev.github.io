@@ -2,7 +2,7 @@ data:
 - name: डिज़ाइन
   icon: cfd-design
   url: "/design/"
-  description: क्रिएटिव प्रोजेक्ट के लिए डिज़ाइन टूल हब।
+  description: "केस स्टडी: एक ऐप की स्क्रीन को फ़ोन के लिए दोबारा डिज़ाइन करना (अंग्रेज़ी में)।"
   date: '2024-07-26'
   phosphorIcon: paint-brush
   featured: true
@@ -15,7 +15,7 @@ data:
 - name: 3D Musilizer
   icon: cfd-musilizer
   url: "/3DMUSILIZER/"
-  description: ऑडियो-प्रतिक्रियाशील ग्राफ़िक्स के साथ 3D में संगीत विज़ुअलाइज़ करें।
+  description: "3D मॉडल और गाना चुनें, मॉडल धुन के साथ चलेगा।"
   date: '2025-02-02'
   phosphorIcon: music-notes
   featured: true
@@ -41,7 +41,7 @@ data:
 - name: DSGN.LIB
   icon: cfd-dsgn
   url: "/dsgnlib/"
-  description: कंपोनेंट और पैटर्न की डिज़ाइन लाइब्रेरी।
+  description: "डिज़ाइन स्कूल के काम का संग्रह। अपना काम भी भेज सकते हैं।"
   date: '2025-06-18'
   phosphorIcon: books
   featured: true
@@ -54,7 +54,7 @@ data:
 - name: JUICY HAPTIC
   icon: cfd-juicy
   url: https://juicyhapticdesign.codefrydev.in/
-  description: haptic फ़ीडबैक डिज़ाइन पैटर्न और डेमो।
+  description: "फ़ोन पर महसूस करने के लिए 100 से ज़्यादा वाइब्रेशन पैटर्न।"
   date: '2025-07-12'
   phosphorIcon: device-mobile
   featured: true
@@ -67,7 +67,7 @@ data:
 - name: DataViz
   icon: cfd-datavis
   url: https://dataviz.codefrydev.in/
-  description: ब्राउज़र में चार्ट और डेटा विज़ुअलाइज़ेशन।
+  description: "चार्ट के प्रकार, और कौन सा कब इस्तेमाल करें।"
   date: '2025-07-14'
   phosphorIcon: chart-bar
   featured: true
@@ -80,7 +80,7 @@ data:
 - name: Neural Music Player
   icon: cfd-music
   url: https://neuralmusicplayer.codefrydev.in
-  description: न्यूरल विज़ुअल के साथ AI-चालित संगीत प्लेयर।
+  description: "आपके गाने, चलते हुए 3D दृश्य के साथ।"
   date: '2025-07-14'
   phosphorIcon: music-notes
   featured: false

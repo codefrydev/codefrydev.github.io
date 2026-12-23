@@ -1,38 +1,14 @@
-{{- $page := .page -}}
-{{- $relatedPosts := .relatedPosts -}}
-
-<section class="b-related" aria-labelledby="related-articles-heading">
-  <div class="b-related__head">
-    <div>
-      <h2 id="related-articles-heading" class="b-related__title">Articles &amp; Devlogs ({{ len $relatedPosts }})</h2>
-    </div>
-    <a href="{{ "/blog/" | relLangURL }}" class="b-chip">All Blog Articles →</a>
+{{- /* Articles about a product, as cards. Shows nothing when there are none. */ -}}
+{{- with .posts }}
+<section class="b-more" aria-labelledby="related-articles-heading">
+  <div class="b-section-head">
+    <h2 id="related-articles-heading">{{ cond (gt (len .) 1) "Articles about it" "The article about it" }}</h2>
+    <a href="/blog/">All articles</a>
   </div>
-
-  {{- if gt (len $relatedPosts) 0 -}}
-  <div class="b-feed">
-    {{- range $relatedPosts -}}
-      {{- $pType := .Params.postType | default "engineering" -}}
-      <article class="b-post-row">
-        <div class="b-post-row__body">
-          <div class="b-post-row__meta">
-            <span class="b-badge b-badge--{{ $pType }}">{{ $pType }}</span>
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
-            <span>·</span>
-            <span>{{ .ReadingTime }} min read</span>
-          </div>
-          <h3 class="b-post-row__title">
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          </h3>
-          <p class="b-post-row__desc">{{ .Description | default (.Summary | plainify | truncate 160) }}</p>
-        </div>
-        <span class="b-read-more" style="align-self:center;white-space:nowrap;">Read →</span>
-      </article>
-    {{- end -}}
+  <div class="b-cards">
+    {{- range first 6 . }}
+    {{ partial "blog/card.html" (dict "page" .) }}
+    {{- end }}
   </div>
-  {{- else -}}
-  <div class="b-empty" style="display:block;">
-    No articles linked to {{ $page.Title }} yet. Add <code>relatedProjects: ["{{ .slug }}"]</code> to any blog post front matter.
-  </div>
-  {{- end -}}
 </section>
+{{- end }}

@@ -7,7 +7,8 @@
  *   3. modern-dark-theme
  *   4. modern-glass-theme
  *   5. home-tailwind    — Tailwind utilities (must come after theme vars)
- *   6. accessibility    — overrides that sit on top of everything
+ *   6. home-sections    — lower homepage sections and the site footer
+ *   7. accessibility    — overrides that sit on top of everything
  *
  * Run: npm run build:css (invoked automatically after Tailwind step)
  */
@@ -26,6 +27,7 @@ const SOURCE_FILES = [
   resolve(root, 'assets/css/modern-dark-theme.css'),
   resolve(root, 'assets/css/modern-glass-theme.css'),
   resolve(root, 'static/css/home-tailwind.css'),   // Tailwind output (built first)
+  resolve(root, 'assets/css/home-sections.css'),
   resolve(root, 'static/css/accessibility.css'),
 ];
 

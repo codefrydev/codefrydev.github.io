@@ -4,8 +4,8 @@
 {{- if gt (len $relatedSlugs) 0 -}}
 <section class="b-related" aria-labelledby="related-projects-heading">
   <div class="b-related__head">
-    <h2 id="related-projects-heading" class="b-related__title">Featured Product{{ if gt (len $relatedSlugs) 1 }}s{{ end }}</h2>
-    <a href="{{ "/projects/" | relLangURL }}" class="b-chip">All Projects →</a>
+    <h2 id="related-projects-heading" class="b-related__title">In this article</h2>
+    <a href="/projects/" class="b-chip">All projects</a>
   </div>
 
   <div class="b-related__grid">

@@ -19,7 +19,7 @@
 
 | Tool | URL | Description |
 |------|-----|-------------|
-{{ range .items -}}
+{{ range where .items "hidden" "!=" true -}}
 {{- $url := .url -}}
 {{- if not (or (hasPrefix $url "http://") (hasPrefix $url "https://")) -}}
   {{- if not (hasPrefix $url "/") -}}{{- $url = printf "/%s" $url -}}{{- end -}}

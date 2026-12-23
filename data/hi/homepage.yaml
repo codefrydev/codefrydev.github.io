@@ -1,4 +1,4 @@
-quote: यह एक मंच है जहाँ हम सीखते, प्रयोग करते, गेम खेलते, नए विचार बनाते और बहुत कुछ…
+quote: "ब्राउज़र में चलने वाले छोटे, तेज़ टूल और गेम। अकाउंट की ज़रूरत नहीं।"
 nav:
   megaMenu:
     label: ब्राउज़
@@ -18,26 +18,28 @@ nav:
       url: "/store/"
       icon: shopping-bag
 why:
-  title: CodeFryDev क्यों चुनें?
-  intro: यह एक मंच है जहाँ हम सीखते, प्रयोग करते, गेम खेलते, नए विचार बनाते और बहुत कुछ…
-  bullets:
-  - 100% मुफ़्त — ज़्यादातर टूल में साइनअप नहीं
-  - आपके ब्राउज़र में चलता है — इंस्टॉल की ज़रूरत नहीं
-  - नए टूल और गेम के साथ नियमित अपडेट
-  - गोपनीयता-केंद्रित — आपका काम आपके डिवाइस पर रहता है
-  highlights:
-  - title: क्रिएटिव & एसेट
-    icon: "\U0001F3A8"
-    text: डिज़ाइनर और डेवलपर के लिए डिजिटल आर्ट टूल, वॉलपेपर, 3D मॉडल, DSA सीखने के संसाधन और अधिक।
-  - title: टूल & यूटिलिटी
-    icon: "\U0001F6E0️"
-    text: JSON फ़ॉर्मेटर, SEO टूल, meta tag जनरेटर, टेक्स्ट एडिटर और रोज़मर्रा की उत्पादकता यूटिलिटी।
-  - title: गेम & फ़न
-    icon: "\U0001F3AE"
-    text: Wordle, Snake, Chain Reaction और आर्केड क्लासिक — ब्राउज़र में तुरंत खेलें।
-  - title: AI & डिज़ाइन लैब
-    icon: "\U0001F916"
-    text: AI ऐप्स के साथ डिज़ाइन यूटिलिटी, विज़ुअलाइज़र और क्रिएटिव वर्कफ़्लो एक जगह।
+  title: "CodeFryDev क्यों? खुद आज़माकर देखिए।"
+  intro: "{n} मुफ़्त टूल और गेम, जो सीधे टैब में खुलते हैं। न अकाउंट, न इंस्टॉल।"
+  try:
+    title: "आपकी फ़ाइल आपके डिवाइस पर ही रहती है"
+    text: "कोई फ़ोटो चुनिए और यह पेज उसके रंग निकाल देगा। सारा काम आपके ब्राउज़र में होता है, इसलिए फ़ोटो डिवाइस से बाहर नहीं जाती।"
+    button: "फ़ोटो चुनें"
+    drop: "या यहाँ छोड़ दें"
+    alt: "नमूना चित्र: ऊपर से दिखता फ़्राइंग पैन, जिसमें अंडा और कटी सब्ज़ियाँ हैं"
+    start: "ये छह रंग नमूना चित्र से निकले हैं। कॉपी करने के लिए किसी एक को दबाएँ।"
+    done: "{ms} मिलीसेकंड में {n} रंग मिले। कुछ भी अपलोड नहीं हुआ।"
+    copied: "{hex} कॉपी हो गया"
+    copy: "{hex} कॉपी करें"
+    error: "यह फ़ाइल चित्र की तरह नहीं खुल पाई। JPG, PNG या WebP आज़माएँ।"
+  new:
+    title: "हाल में जोड़े गए"
+    link: "सभी अपडेट"
+  people:
+    title: "इसे दो लोग बनाते हैं"
+    text: "Prashant: कोडिंग, पेंटिंग और गेमिंग। Abhijeet: डिज़ाइनर, कलाकार और YouTuber। हमें लिखिए, हर संदेश पढ़ा जाता है।"
+    contact: "हमें लिखें"
+    code: "हमारा कोड देखें"
+
 hubBanners:
   games:
     image: "/images/hero/browse/games-fun-1.webp"
@@ -94,11 +96,39 @@ hubBanners:
         title: विज़ुअलाइज़ करें और बनाएँ
         description: मॉकअप, पैलेट, ग्रेडिएंट और विज़ुअलाइज़र — ब्राउज़र में प्रयोग करें।
   store:
-    image: "/images/banners/store.jpg"
-    title: CodeFryDev Store
-    imageAlt: Google Play पर CodeFryDev मोबाइल ऐप
-    imageTitle: CodeFryDev Store
-    description: Google Play पर मोबाइल ऐप और डाउनलोड।
+    image: "/images/hero/hub/store-hub-1.webp"
+    title: "स्टोर"
+    imageAlt: "A cartoon character choosing apps on a phone"
+    imageTitle: "स्टोर"
+    description: "Android, Windows और Mac ऐप। एक को छोड़कर सब मुफ़्त।"
+    autoplayMs: 6000
+    slides:
+      - image: "/images/hero/hub/store-hub-1.webp"
+        imageAlt: "A cartoon character choosing apps on a phone"
+        imageTitle: "स्टोर"
+        title: "स्टोर"
+        description: "Android, Windows और Mac ऐप। एक को छोड़कर सब मुफ़्त।"
+      - image: "/images/hero/hub/store-hub-2.webp"
+        imageAlt: "A cartoon character choosing apps on a phone"
+        imageTitle: "Google Play और Microsoft Store"
+        title: "Google Play और Microsoft Store"
+        description: "हर ऐप आधिकारिक स्टोर या हमारे GitHub पेज से मिलता है।"
+
+pageBanners:
+  about-us:
+    slides:
+      - image: "/images/hero/page/about-us-1.webp"
+        imageAlt: "A group of cartoon makers waving"
+        imageTitle: "हमारे बारे में"
+        title: "हमारे बारे में"
+        description: "दो लोग, छोटे टूल, और बढ़ती हुई सूची।"
+  faq:
+    slides:
+      - image: "/images/hero/page/faq-1.webp"
+        imageAlt: "A cartoon helper answering questions"
+        imageTitle: "अक्सर पूछे जाने वाले सवाल"
+        title: "अक्सर पूछे जाने वाले सवाल"
+        description: "क्या यह मुफ़्त है, निजी है, ऑफ़लाइन चलता है, और इसे कौन बनाता है।"
 browseIndex:
   autoplayMs: 6000
   searchPlaceholder: टूल, गेम, AI ऐप खोजें…
@@ -226,33 +256,39 @@ hero:
     description: क्रिएटिव एसेट, उत्पादकता टूल, गेम और AI हेल्पर एक जगह।
 cta:
   coffee:
-    title: हमें कॉफ़ी पिलाएँ
-    description: अगर हमारे टूल से मदद मिली हो, तो सभी के लिए मुफ़्त यूटिलिटी के विकास में सहयोग करें।
-    buttonText: आज हमारा समर्थन करें
-    buttonUrl: "/donate"
-    secondaryText: हमारे मिशन के बारे में
-    secondaryUrl: "/about-us/"
-marquee:
-  enabled: true
-  label: दुनिया भर के मेकर्स के लिए
-  items:
-  - name: बिना साइनअप
-  - name: ब्राउज़र टूल
-  - name: मुफ़्त गेम
-  - name: AI ऐप
-  - name: डिज़ाइन लैब
-  - name: खुली पहुँच
+    title: "क्या किसी टूल ने आपका आधा दिन बचाया?"
+    description: "हमें एक कॉफ़ी पिलाएँ, उससे अगला टूल बनाने में मदद मिलेगी।"
+    buttonText: "कॉफ़ी पिलाएँ"
+    buttonUrl: "/donate/"
+    free:
+      title: "या बिना पैसे मदद करें"
+      items:
+        - text: "गड़बड़ी की जानकारी दें"
+          url: "/contact-us/"
+        - text: "अपनी ज़रूरत का टूल बताएँ"
+          url: "/contact-us/"
+        - text: "GitHub पर स्टार दें"
+          url: "https://github.com/codefrydev"
+
+pick:
+  title: "क्या खोलें, समझ नहीं आ रहा? हम चुन देते हैं।"
+  text: "एक बटन दबाइए, {n} टूल और गेम में से एक सामने आ जाएगा।"
+  button: "मेरे लिए चुनें"
+  again: "कोई और"
+  open: "{name} खोलें"
+
+faqSection:
+  title: "अक्सर पूछे जाने वाले सवाल"
+  link: "सभी {n} सवाल"
+  contact: "कुछ और पूछें"
+
 testimonials:
 - quote: JSON फ़ॉर्मेटर या JSON प्लेग्राउंड चाहिए हो तो CodeFryDev मेरा पहला विकल्प है।
   author: Shubham P
   handle: "@shubham.p"
-- quote: मैं सिर्फ Chain Reaction के लिए आया — कोई विज्ञापन या परेशान करने वाला extra नहीं।
-  author: Umang Kumar
-  handle: "@umangKum"
 - quote: OCR टूल खोजते हुए आया। इस वेबसाइट से प्यार है — बहुत-बहुत धन्यवाद।
   author: Avinash Kumar
   handle: "@Avibaoss"
-  avatar: https://i.pravatar.cc/150?img=33
 - quote: हमारी टीम SEO और meta tag टूल साप्ताहिक उपयोग करती है। सरल UI, कोई clutter नहीं — सब मुफ़्त, स्थानीय रूप से चलता
     है।
   author: Fredrick

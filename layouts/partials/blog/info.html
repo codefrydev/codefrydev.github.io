@@ -1,0 +1,15 @@
+{{- /* Facts every blog template needs about a post: slug, topic entry, cover paths. */ -}}
+{{- $page := . -}}
+{{- $slug := path.Base $page.File.Dir -}}
+{{- $topic := dict -}}
+{{- range hugo.Data.blog_topics -}}
+  {{- if eq .key ($page.Params.topic | default "") -}}{{- $topic = . -}}{{- end -}}
+{{- end -}}
+{{- $cover := printf "images/blog/%s.webp" $slug -}}
+{{- $has := fileExists (printf "static/%s" $cover) -}}
+{{- return dict
+  "slug" $slug
+  "topic" $topic
+  "cover" (cond $has (printf "/%s" $cover) "/images/blog/default.webp")
+  "coverSmall" (cond $has (printf "/images/blog/%s-640.webp" $slug) "/images/blog/default-640.webp")
+-}}

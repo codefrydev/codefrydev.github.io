@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
 @layer base {
   html:has(body.home-page) {
     --home-nav-height: 73px;
@@ -859,10 +858,6 @@
 
   .cfd-lucky-btn {
     @apply inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 bg-white/95 border border-slate-200 shadow-sm hover:border-slate-300 hover:bg-white hover:text-slate-900 transition-all cursor-pointer;
-  }
-
-  .site-cta-support {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-slate-900 text-white hover:bg-slate-800 transition-colors shadow-sm w-full sm:w-auto no-underline;
   }
 
   .cfd-cat-rail-scroll {
@@ -1989,74 +1984,6 @@
   }
 
   /* Why us section (#why) */
-  .home-why {
-    @apply bg-white;
-  }
-
-  .home-why__header {
-    @apply mb-12 shrink-0;
-  }
-
-  .home-why__hero {
-    @apply relative overflow-hidden rounded-2xl border border-gray-200/80 bg-gradient-to-br from-white via-slate-50/80 to-sky-50/40 shadow-sm md:rounded-3xl;
-  }
-
-  .home-why__hero-inner {
-    @apply relative z-10 px-6 py-8 text-center sm:px-10 sm:py-10;
-  }
-
-  .home-why__title {
-    @apply text-xl sm:text-2xl font-bold tracking-tight text-slate-900;
-  }
-
-  .home-why__intro {
-    @apply mt-0.5 max-w-2xl text-xs sm:text-sm font-medium text-slate-500;
-  }
-
-  .home-why__intro--rich p {
-    @apply m-0;
-  }
-
-  .home-why__intro--rich p + p {
-    @apply mt-4;
-  }
-
-  .home-why__grid {
-    @apply shrink-0;
-  }
-
-  .home-why__card {
-    @apply rounded-2xl border border-gray-200/80 bg-gray-50/80 p-5 text-left transition-all md:p-6;
-    @apply hover:border-slate-300/80 hover:bg-white hover:-translate-y-0.5 hover:shadow-md;
-  }
-
-  .home-why__card-title {
-    @apply mb-1.5 text-base font-semibold text-slate-900;
-  }
-
-  .home-why__card-text {
-    @apply text-xs leading-relaxed text-slate-500 xl:text-[13px];
-  }
-
-  .home-why__card-text a {
-    @apply font-medium text-brand no-underline hover:underline;
-  }
-
-  .home-why__perks {
-    @apply mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4;
-  }
-
-  .home-why__perk {
-    @apply flex items-center gap-2.5 rounded-xl border border-gray-200/80 bg-slate-50/90 px-4 py-3 text-left text-xs sm:text-[13px] leading-snug text-slate-600;
-  }
-
-  .home-why__perk-icon {
-    @apply shrink-0 text-lg text-emerald-500;
-  }
-
-  .home-why__perk-text {
-    @apply min-w-0 flex-1 text-sm leading-snug text-slate-600;
-  }
 
   .home-faq-scroll {
     scrollbar-width: thin;
@@ -2070,149 +1997,6 @@
   .home-faq-scroll::-webkit-scrollbar-thumb {
     background: #cbd5e1;
     border-radius: 999px;
-  }
-
-  /* Footer — light base; dark palette in modern-dark-theme.css (slate-900, matches site) */
-  .site-footer {
-    @apply relative border-t border-slate-200 text-slate-600;
-    background-color: rgb(241 245 249);
-  }
-
-  .site-footer__inner {
-    @apply mx-auto w-full max-w-7xl px-4 pt-8 pb-28 sm:px-6 sm:pt-10 lg:pb-12 md:px-8 md:py-12;
-  }
-
-  .site-footer__mast {
-    @apply mb-6 border-b border-slate-200/80 pb-6 md:mb-10 md:pb-0 md:border-0;
-  }
-
-  .site-footer__brand {
-    @apply inline-flex items-center gap-2.5 no-underline mb-3;
-  }
-
-  .site-footer__logo {
-    @apply h-7 w-7 rounded-md shrink-0;
-  }
-
-  .site-footer__name {
-    @apply text-base font-semibold tracking-tight text-slate-900 sm:text-lg;
-  }
-
-  .site-footer__tagline {
-    @apply m-0 max-w-md text-sm leading-relaxed text-slate-500 line-clamp-3 sm:line-clamp-2;
-  }
-
-  .site-footer__mast-actions {
-    @apply mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4;
-  }
-
-  .site-footer__cta {
-    @apply inline-flex w-fit items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 no-underline shadow-sm transition-colors hover:border-slate-400 hover:bg-slate-50;
-  }
-
-  .site-footer__mast-meta {
-    @apply flex flex-wrap items-center gap-3;
-  }
-
-  .site-footer__stat {
-    @apply text-xs text-slate-700;
-  }
-
-  .site-footer__nav {
-    @apply flex flex-col md:grid md:grid-cols-3 md:gap-10 lg:gap-14;
-  }
-
-  .site-footer__accordion {
-    @apply border-b border-slate-200/80;
-  }
-
-  .site-footer__accordion:last-child {
-    @apply border-b-0 md:border-0;
-  }
-
-  .site-footer__summary {
-    @apply flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 text-sm font-medium text-slate-900 select-none;
-  }
-
-  .site-footer__summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .site-footer__chevron {
-    @apply text-base text-slate-400 transition-transform duration-200 shrink-0;
-  }
-
-  .site-footer__accordion[open] .site-footer__chevron {
-    transform: rotate(180deg);
-  }
-
-  .site-footer__links {
-    @apply m-0 list-none space-y-0 p-0 pb-4;
-  }
-
-  .site-footer__links a {
-    @apply flex min-h-[2.75rem] items-center text-sm text-slate-600 no-underline transition-colors hover:text-slate-900;
-  }
-
-  @media (min-width: 768px) {
-    .site-footer__accordion {
-      @apply border-0;
-    }
-
-    .site-footer__summary {
-      @apply pointer-events-none cursor-default py-0 mb-4 text-xs font-semibold uppercase tracking-wider text-slate-700;
-    }
-
-    .site-footer__summary .site-footer__chevron {
-      @apply hidden;
-    }
-
-    .site-footer__accordion > .site-footer__links {
-      display: block !important;
-    }
-
-    .site-footer__links {
-      @apply space-y-1 pb-0;
-    }
-
-    .site-footer__links a {
-      @apply min-h-0 py-1.5;
-    }
-  }
-
-  .site-footer__back-top {
-    @apply mt-2 flex w-full items-center justify-center gap-2 border-0 bg-transparent py-3 text-sm font-medium text-slate-500 cursor-pointer transition-colors hover:text-slate-900;
-  }
-
-  @media (min-width: 768px) {
-    .site-footer__back-top {
-      @apply hidden;
-    }
-  }
-
-  .site-footer__bar {
-    @apply mt-6 flex flex-col items-center gap-4 border-t border-slate-200/80 pt-6 text-center md:mt-10 md:flex-row md:justify-between md:text-left;
-  }
-
-  .site-footer__copy {
-    @apply m-0 text-xs text-slate-600;
-  }
-
-  .site-footer__legal {
-    @apply m-0 flex list-none flex-wrap items-center justify-center gap-x-1 gap-y-2 p-0 text-xs;
-  }
-
-  .site-footer__legal li {
-    @apply flex items-center;
-  }
-
-  .site-footer__legal li:not(:last-child)::after {
-    content: '';
-    @apply mx-2 h-3 w-px bg-slate-300;
-  }
-
-  .site-footer__legal a {
-    @apply px-1 py-1 text-slate-600 no-underline transition-colors hover:text-slate-900;
   }
 
   /* Editorial prose styling for project/article Markdown content */

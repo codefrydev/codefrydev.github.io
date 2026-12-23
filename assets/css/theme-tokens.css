@@ -3,6 +3,37 @@
  * Loaded on every page alongside Tailwind + theme override sheets.
  */
 
+/* Dark (default). Must come first: ":root" weighs the same as "[data-theme]", so the last one wins. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --bg-card: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --text-quaternary: #64748b;
+  --link-color: #60a5fa;
+  --link-hover: #3b82f6;
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-medium: #475569;
+  --border-dark: #334155;
+  --shadow-light: hsl(0 0% 100% / 0.15);
+  --shadow-dark: hsl(0 0% 0% / 0.6);
+  --shadow-light-alt: hsl(0 0% 100% / 0.12);
+  --shadow-dark-alt: hsl(0 0% 0% / 0.7);
+  --shadow-card: rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: rgba(0, 0, 0, 0.4);
+  --accent-color: #60a5fa;
+  --accent-hover: #3b82f6;
+  --button-text: #cbd5e1;
+  --button-text-hover: #60a5fa;
+  --button-bg: #0f172a;
+  --text-on-accent: #ffffff;
+}
+
 /* Light */
 [data-theme="light"] {
   color-scheme: light;
@@ -60,37 +91,6 @@
   --button-text: #1e293b;
   --button-text-hover: #0ea5e9;
   --button-bg: rgba(255, 255, 255, 0.6);
-  --text-on-accent: #ffffff;
-}
-
-/* Dark (default) */
-:root,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-tertiary: #334155;
-  --bg-card: #1e293b;
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-tertiary: #94a3b8;
-  --text-quaternary: #64748b;
-  --link-color: #60a5fa;
-  --link-hover: #3b82f6;
-  --border-light: rgba(255, 255, 255, 0.1);
-  --border-medium: #475569;
-  --border-dark: #334155;
-  --shadow-light: hsl(0 0% 100% / 0.15);
-  --shadow-dark: hsl(0 0% 0% / 0.6);
-  --shadow-light-alt: hsl(0 0% 100% / 0.12);
-  --shadow-dark-alt: hsl(0 0% 0% / 0.7);
-  --shadow-card: rgba(0, 0, 0, 0.3);
-  --shadow-card-hover: rgba(0, 0, 0, 0.4);
-  --accent-color: #60a5fa;
-  --accent-hover: #3b82f6;
-  --button-text: #cbd5e1;
-  --button-text-hover: #60a5fa;
-  --button-bg: #0f172a;
   --text-on-accent: #ffffff;
 }
 

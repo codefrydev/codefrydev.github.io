@@ -1,3 +1,11 @@
+team: "हम दोनों"
+credits: "आभार और लिंक"
+facts:
+  tools: "टैब में खुलने वाले टूल और गेम"
+  apps: "Android और डेस्कटॉप ऐप"
+  entries: "मार्च 2024 से इतिहास में एंट्री"
+  languages: "भाषाएँ"
+
 cards:
 - accent_color: "#667eea"
   title: योगदानकर्ता

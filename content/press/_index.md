@@ -1,25 +1,44 @@
 ---
 translationKey: "press"
-title: "Press & Media"
+title: "Press"
 date: 2025-02-23T00:00:00Z
 draft: false
-description: "CodeFryDev press and media kit—logo, boilerplate, contact. Free online tools, games, and AI apps platform. Media inquiries welcome."
+description: "What CodeFryDev is, in a sentence or a paragraph, with facts, logos and a contact."
 keywords: ["CodeFryDev press", "media kit", "press kit", "logo", "contact"]
 ---
 
-## Boilerplate
+## In one sentence
 
-**CodeFryDev** — *An independent lab building free browser utilities, indie games, design resources, and AI tools.*
+CodeFryDev makes small tools and games that open in a browser tab.
 
-We offer free online tools, games, and AI apps—no signup required. CodeFryDev has been building and shipping in the browser since 2024, with a growing collection of utilities, games, AI helpers, and design lab resources.
+## In a paragraph
 
-## Logo & assets
+CodeFryDev is two people, Prashant Priyadarshi and Abhijeet, making small tools and games for the browser, along with a few Android and desktop apps. It started in March 2024. Most of the tools run on the visitor's own device, need no account, and cost nothing. Its blog explains how things work with boards, sliders and calculators that readers can try, using figures the team measured itself.
 
-- **Logo (SVG):** [CodeFryDev logo](/images/IconCodefrydev.svg) — use for digital and print with appropriate clear space.
-- **Social share image:** [Default OG image](/images/og-default.png) (1200×630) — for link previews and social posts.
+You are welcome to use either as it stands.
 
-## Media contact
+## Facts you can check
 
-For press inquiries, interviews, or partnership requests, please use our main contact channel:
+- **Started:** 1 March 2024, the first entry in [the timeline](/history/)
+- **People:** [Prashant Priyadarshi](/about/users/prashant/) and [Abhijeet](/about/users/abhijeet/)
+- **Languages:** English, Japanese, French and Hindi
+- **Open source:** [Chain Reaction](https://github.com/codefrydev/ChainReaction), [FryPDF](https://github.com/codefrydev/frypdf) and [FrySharp](https://github.com/PrashantUnity/CSharpPlayground), under the MIT licence
+- **What pays for it:** ads on the blog and in one game, one paid Android game, and donations
 
-- [Contact us](/contact-us/) — support, feedback, and general inquiries.
+## Good stories to start from
+
+- [A finished house design, 92 problems](/blog/inside-house-38-threejs-coordination-audit-and-stl-pipeline/), and how a browser found them
+- [What 100,000 test games say about a popular strategy](/blog/chain-reaction-winning-strategies-corners-edges-and-cascades/)
+- [Why a black box doesn't hide text in a PDF](/blog/getting-started-with-frypdf-desktop-studio/)
+
+## Logos
+
+- [Logo, SVG](/images/IconCodefrydev.svg). Please leave some clear space around it.
+- [App icon, PNG, 512 × 512](/android-chrome-512x512.png)
+- [Sharing image, JPG, 1200 × 630](/images/og-default.jpg)
+
+The name is one word with three capitals: **CodeFryDev**.
+
+## Contact
+
+[Write to us](/contact-us/) and say what you are working on and when you need an answer.

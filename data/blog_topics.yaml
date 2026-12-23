@@ -1,0 +1,31 @@
+# Topics on /blog/. Each post names one in its front matter: `topic: <key>`.
+# Posts in an ordered topic also set `part: 1, 2, 3...` and get previous/next links.
+- key: chain-reaction
+  name: "Chain Reaction lab"
+  short: "Chain Reaction"
+  ordered: true
+  blurb: "One small orb game, taken apart. We ran tens of thousands of matches on the game's own rules to find out which advice holds up."
+
+- key: 3d
+  name: "3D files and models"
+  short: "3D files"
+  ordered: true
+  blurb: "What happens inside a STEP file when it becomes triangles, and what a browser can do with a whole house."
+
+- key: business
+  name: "Books for small businesses"
+  short: "Small business"
+  ordered: false
+  blurb: "Wages, stock, materials and running costs, worked through with real numbers from kilns, sites and vehicles."
+
+- key: software
+  name: "Everyday software"
+  short: "Everyday software"
+  ordered: false
+  blurb: "Login codes, PDFs, code notebooks and reminders: how they work, and what to check before you trust them."
+
+- key: devlogs
+  name: "Game devlogs"
+  short: "Game devlogs"
+  ordered: false
+  blurb: "Speeds, jump arcs and spawn gaps from the games we ship, with the sums that decide whether they feel fair."

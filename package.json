@@ -5,6 +5,7 @@
     "build:css": "tailwindcss -i ./assets/css/tailwind-input.css -o ./static/css/home-tailwind.css --minify && node ./scripts/bundle-site-css.mjs",
     "build:js": "node ./scripts/bundle-site-js.mjs",
     "convert:hero": "node ./scripts/convert-hero-images.mjs",
+    "build:covers": "node ./scripts/build-blog-covers.mjs",
     "build": "npm run build:css && npm run build:js",
     "sync:rankings": "node ./scripts/sync-tool-rankings.mjs",
     "sync:images": "node ./scripts/sync-project-images.mjs",

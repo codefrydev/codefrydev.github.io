@@ -98,4 +98,11 @@
       </div>
       {{- end -}}
     </section>
+    {{- if and $page.Params.guide $page.Content }}
+    <section class="hs guide" aria-label="Guide">
+      <div class="hs__inner ab__text">
+        {{ $page.Content }}
+      </div>
+    </section>
+    {{- end }}
 {{ partial "home/modern-page-end.html" (dict "page" $page) }}

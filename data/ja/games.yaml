@@ -30,7 +30,7 @@ data:
 - name: Online Games
   icon: cfd-onlinegames
   url: https://onlinegames.codefrydev.in/
-  description: ブラウザゲームコレクション — パズル、クラシック、アーケードを一か所で。
+  description: "チェス、ルドー、Chain Reactionを友だちと。同じ画面でもオンラインでも。"
   date: '2026-06-11'
   phosphorIcon: grid-four
   featured: true
@@ -45,7 +45,7 @@ data:
 - name: Chess
   icon: cfd-chess
   url: https://chess.codefrydev.in/
-  description: 無料オンライン2人対戦チェス — ブラウザで友達と対戦。
+  description: "リンクで友だちと、隣の人と、またはコンピューターと。"
   date: '2026-06-11'
   phosphorIcon: game-controller
   featured: true
@@ -59,7 +59,7 @@ data:
 - name: WordDice
   icon: cfd-worddice
   url: https://worddice.codefrydev.in/
-  description: サイコロ駆動チャレンジ付き単語パズルゲーム。
+  description: "毎日ひとつ、英単語。聞いて、話して、文にしてみます。"
   date: '2025-11-08'
   phosphorIcon: dice-five
   featured: true
@@ -138,7 +138,7 @@ data:
 - name: Ludo
   icon: cfd-ludo
   url: "/Ludo/"
-  description: クラシックLudoボードゲームオンライン。
+  description: "2〜4人用。どの席にも人かボットを選べます。"
   date: '2026-03-11'
   phosphorIcon: dice-six
   featured: true
@@ -151,7 +151,7 @@ data:
 - name: Carrom
   icon: cfd-carrom
   url: "/Carrom/"
-  description: スムーズな操作でオンラインカラムをプレイ。
+  description: "ストライカーを引いて放す。先に25点取れば勝ち。"
   date: '2026-03-11'
   phosphorIcon: target
   featured: false
@@ -164,7 +164,7 @@ data:
 - name: Billiards
   icon: cfd-billiards
   url: "/Billiards/"
-  description: リアルな物理演算のブラウザビリヤード。
+  description: "エイトボール。後ろに引いて狙い、離して撃ちます。"
   date: '2026-03-11'
   phosphorIcon: circle
   featured: false
@@ -177,7 +177,7 @@ data:
 - name: Archery
   icon: cfd-archery
   url: "/Archery/"
-  description: ブラウザの弓道チャレンジで狙って撃つ。
+  description: "矢は10本、的はひとつ。風も吹きます。"
   date: '2026-03-11'
   phosphorIcon: target
   featured: false
@@ -190,7 +190,7 @@ data:
 - name: DotsAndBox
   icon: cfd-dotbox
   url: "/DotsAndBox/"
-  description: DotsAndBoxを開く — CodeFryDevでブラウザ無料。
+  description: "線を引いて箱を閉じる。コンピューターとも友だちとも遊べます。"
   date: '2026-03-10'
   phosphorIcon: game-controller
   featured: false
@@ -203,7 +203,7 @@ data:
 - name: TicTacToe
   icon: cfd-ttt
   url: "/TicTacToe/"
-  description: TicTacToeを開く — CodeFryDevでブラウザ無料。
+  description: "3つ並べたら勝ち。コンピューターは負けないので、友だちともどうぞ。"
   date: '2026-03-10'
   phosphorIcon: game-controller
   featured: false

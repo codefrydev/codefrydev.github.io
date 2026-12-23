@@ -232,9 +232,6 @@
 [data-theme="glass"] body .contact-link,
 [data-theme="glass"] body .faq-main-card,
 [data-theme="glass"] body .about-pillar,
-[data-theme="glass"] body .site-support-card,
-[data-theme="glass"] body .home-why__card,
-[data-theme="glass"] body .home-why__perk,
 [data-theme="glass"] body .search-explore-card,
 [data-theme="glass"] body article.bg-white.rounded-2xl.flex,
 [data-theme="glass"] body article.bg-white.rounded-2xl,
@@ -299,7 +296,6 @@
 
 /* ── Hero panels (have bg-gradient-to-br — must also clear background-image) ── */
 [data-theme="glass"] body .browse-index__hero,
-[data-theme="glass"] body .home-why__hero,
 [data-theme="glass"] body .about-hero__panel,
 [data-theme="glass"] body .about-cta__panel {
   background-image: none !important;
@@ -333,13 +329,11 @@
   background-color: rgba(255, 255, 255, 0.96) !important;
 }
 
-[data-theme="glass"] body .site-cta-support,
 [data-theme="glass"] body .contact-submit {
   background-color: #0f172a !important;
   color: #ffffff !important;
 }
 
-[data-theme="glass"] body .site-cta-support:hover,
 [data-theme="glass"] body .contact-submit:hover {
   background-color: #1e293b !important;
 }
@@ -450,11 +444,6 @@
   border-color: rgba(203, 213, 225, 0.5) !important;
 }
 
-/* ── Why-us section ── */
-[data-theme="glass"] body .home-why {
-  background-color: transparent !important;
-}
-
 /* ── Site beta tag ── */
 [data-theme="glass"] body .site-beta-tag {
   color: #0284c7 !important;
@@ -480,13 +469,6 @@
   background-color: rgba(255, 255, 255, 0.85) !important;
 }
 
-[data-theme="glass"] body .site-footer__cta {
-  background-color: rgba(255, 255, 255, 0.7) !important;
-  border-color: rgba(203, 213, 225, 0.5) !important;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-
 /* ── Marquee fades ── */
 [data-theme="glass"] body .from-white {
   --tw-gradient-from: #f6f7fb var(--tw-gradient-from-position);
@@ -496,22 +478,6 @@
 
 [data-theme="glass"] body .to-white {
   --tw-gradient-to: rgba(246, 247, 251, 0) var(--tw-gradient-to-position);
-}
-
-/* ── Partners marquee ── */
-[data-theme="glass"] body .home-partners {
-  background-color: rgba(255, 255, 255, 0.32) !important;
-  -webkit-backdrop-filter: blur(var(--glass-blur-chrome)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur-chrome)) saturate(var(--glass-saturate));
-  border-color: var(--glass-border) !important;
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
-}
-
-[data-theme="glass"] body .home-partners__fade--left,
-[data-theme="glass"] body .home-partners__fade--right {
-  --tw-gradient-from: rgba(246, 247, 251, 0.95) var(--tw-gradient-from-position);
-  --tw-gradient-to: rgba(246, 247, 251, 0) var(--tw-gradient-to-position);
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
 }
 
 /* ── FAQ: one glass panel on the scroll container (backdrop-filter needs the
@@ -665,27 +631,6 @@
   border-color: rgba(255, 255, 255, 0.45) !important;
   background-color: rgba(255, 255, 255, 0.25) !important;
   color: rgb(71 85 105) !important;
-}
-
-/* ── Footer ── */
-[data-theme="glass"] body .site-footer {
-  background-color: var(--glass-chrome-bg) !important;
-  -webkit-backdrop-filter: blur(var(--glass-blur-chrome)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur-chrome)) saturate(var(--glass-saturate));
-  border-top-color: var(--glass-border) !important;
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
-}
-
-[data-theme="glass"] body .site-footer__accordion {
-  border-bottom-color: rgba(203, 213, 225, 0.35) !important;
-}
-
-[data-theme="glass"] body .site-footer__bar {
-  border-top-color: rgba(203, 213, 225, 0.35) !important;
-}
-
-[data-theme="glass"] body .site-footer__mast {
-  border-bottom-color: rgba(203, 213, 225, 0.35) !important;
 }
 
 /* ── Browse category page header ── */
@@ -848,44 +793,7 @@
   color: #92400e !important;
 }
 
-/* Footer */
-[data-theme="glass"] body .site-footer {
-  color: #475569 !important;
-}
-
-[data-theme="glass"] body .site-footer__name {
-  color: #0f172a !important;
-}
-
-[data-theme="glass"] body .site-footer__tagline,
-[data-theme="glass"] body .site-footer__copy,
-[data-theme="glass"] body .site-footer__stat {
-  color: #334155 !important;
-}
-
-[data-theme="glass"] body .site-footer__links a,
-[data-theme="glass"] body .site-footer__legal a,
-[data-theme="glass"] body .site-footer__back-top {
-  color: #475569 !important;
-}
-
-[data-theme="glass"] body .site-footer__summary {
-  color: #0f172a !important;
-}
-
-[data-theme="glass"] body .site-footer__chevron {
-  color: #94a3b8 !important;
-}
-
 /* Home sections */
-[data-theme="glass"] body .home-why__intro,
-[data-theme="glass"] body .home-why__card-text {
-  color: #475569 !important;
-}
-
-[data-theme="glass"] body .home-why__perk-text {
-  color: #334155 !important;
-}
 
 [data-theme="glass"] body .home-testimonial-card p {
   color: #475569 !important;
@@ -936,8 +844,7 @@
   [data-theme="glass"] body .nav-mega__panel,
   [data-theme="glass"] body #mobile-menu,
   [data-theme="glass"] body .search-palette__dialog,
-  [data-theme="glass"] body .search-palette__footer,
-  [data-theme="glass"] body .site-footer {
+  [data-theme="glass"] body .search-palette__footer {
     background-color: rgba(255, 255, 255, 0.96) !important;
   }
 
@@ -945,11 +852,8 @@
   [data-theme="glass"] body .browse-hub-card,
   [data-theme="glass"] body .about-card,
   [data-theme="glass"] body .about-pillar,
-  [data-theme="glass"] body .home-why__card,
-  [data-theme="glass"] body .home-why__perk,
   [data-theme="glass"] body .home-faq-scroll,
   [data-theme="glass"] body .browse-index__hero,
-  [data-theme="glass"] body .home-why__hero,
   [data-theme="glass"] body .about-hero__panel,
   [data-theme="glass"] body .about-cta__panel {
     background-color: rgba(255, 255, 255, 0.96) !important;
@@ -1033,11 +937,8 @@
   [data-theme="glass"] body .browse-category-card,
   [data-theme="glass"] body .browse-hub-card,
   [data-theme="glass"] body .about-card,
-  [data-theme="glass"] body .home-why__card,
-  [data-theme="glass"] body .home-why__perk,
   [data-theme="glass"] body .home-faq-scroll,
   [data-theme="glass"] body .browse-index__hero,
-  [data-theme="glass"] body .home-why__hero,
   [data-theme="glass"] body .about-hero__panel,
   [data-theme="glass"] body .about-cta__panel {
     background-color: rgba(255, 255, 255, 0.97) !important;

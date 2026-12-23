@@ -42,15 +42,11 @@
   translation: "言語を選択"
 
 - id: footer_product
-  translation: "プロダクト"
+  translation: "見てまわる"
 - id: footer_company
-  translation: "会社情報"
+  translation: "CodeFryDevについて"
 - id: footer_help
-  translation: "ヘルプと法的情報"
-- id: footer_browse_all
-  translation: "すべてのツールを見る"
-- id: footer_free_count
-  translation: "+ 件の無料ツール（ブラウザで利用可能）"
+  translation: "ヘルプ"
 - id: footer_back_top
   translation: "トップへ戻る"
 - id: footer_games
@@ -83,17 +79,11 @@
   translation: "お問い合わせ"
 - id: footer_legacy
   translation: "旧サイト"
-- id: footer_privacy
-  translation: "プライバシー"
-- id: footer_terms
-  translation: "利用規約"
-- id: footer_legal_links
-  translation: "法的情報リンク"
 
 - id: cookie_title
   translation: "Cookieの同意"
 - id: cookie_message
-  translation: "当サイトでは、閲覧体験の向上とトラフィック分析のためにCookieを使用しています。「同意する」をクリックすると、Cookieの使用に同意したことになります。"
+  translation: "当サイトでは、利用状況の把握と、運営費をまかなうブログ広告の表示のためにCookieを使用しています。「同意する」は両方を許可します。「拒否する」を選ぶと分析は無効になり、パーソナライズされない広告が表示されます。"
 - id: cookie_learn_more
   translation: "プライバシーポリシーの詳細"
 - id: cookie_accept
@@ -173,7 +163,7 @@
 - id: seo_designlab
   translation: "デザインツールとクリエイティブリソース | CodeFryDev"
 - id: seo_about_us
-  translation: "私たちについて | CodeFryDev"
+  translation: "CodeFryDevについて：ふたりで作る小さなツールとゲーム"
 - id: seo_team_list
   translation: "開発者とデザイナー | CodeFryDev チーム"
 - id: seo_team_member
@@ -195,7 +185,7 @@
 - id: seo_cfddc_year
   translation: "CFDDC %s (%s) | CodeFryDev"
 - id: seo_store
-  translation: "無料モバイルアプリ | CodeFryDev ストア"
+  translation: "Android・Windows・Macアプリ | CodeFryDev ストア"
 - id: seo_page
   translation: "%s | CodeFryDev"
 - id: seo_default
@@ -218,46 +208,14 @@
 - id: tool_default_description
   translation: "%s を開く — ブラウザで無料。"
 
-- id: about_browse_tools
-  translation: "ツールを見る →"
-- id: about_press_media
-  translation: "プレス・メディア"
 - id: about_mission_heading
   translation: "私たちのミッション"
-- id: about_mission_aria
-  translation: "私たちが大切にしていること"
-- id: about_stats_heading
-  translation: "プラットフォーム概要"
-- id: about_stats_subhead
-  translation: "CodeFryDev で現在公開中の内容をざっくりご紹介します。"
-- id: about_stat_tools
-  translation: "ツールとアプリ"
-- id: about_stat_ai
-  translation: "AIプロジェクト"
-- id: about_stat_games
-  translation: "ゲーム"
-- id: about_stat_design
-  translation: "デザインツール"
 - id: about_team_heading
   translation: "チーム"
 - id: about_team_subhead
   translation: "ツール、ゲーム、実験をオープンに作っているメンバー。"
 - id: about_all_members
   translation: "メンバー一覧 →"
-- id: about_connect_heading
-  translation: "探索とつながり"
-- id: about_connect_subhead
-  translation: "プラットフォームを支えるクレジット、コミュニティ、リソース。"
-- id: about_cta_eyebrow
-  translation: "はじめる"
-- id: about_cta_title
-  translation: "探索してみませんか？"
-- id: about_cta_text
-  translation: "ツール、ゲーム、AIアプリへ — すべてブラウザで動作します。"
-- id: about_cta_home
-  translation: "ホームへ →"
-- id: about_cta_timeline
-  translation: "タイムライン ↗"
 
 - id: faq_help_center
   translation: "ヘルプセンター"
@@ -301,3 +259,17 @@
   translation: "検索に一致する質問がありません。別のキーワードを試すか、"
 - id: faq_no_results_after
   translation: "してサポートを受けてください。"
+- id: footer_all_articles
+  translation: "すべての記事"
+- id: footer_donate
+  translation: "コーヒーをおごる"
+- id: footer_palette
+  translation: "配色をランダムに"
+- id: footer_nav
+  translation: "フッター"
+- id: nav_projects
+  translation: "プロジェクト"
+- id: nav_blog
+  translation: "ブログ"
+- id: footer_projects
+  translation: "プロジェクト（英語）"

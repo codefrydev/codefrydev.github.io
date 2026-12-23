@@ -1,0 +1,21 @@
+{{- /*
+  Screenshots from static/images/projects/<project>/. One per line: number | alt text
+    [[< screens project="frypdf" caption="..." >]]
+    1 | The home screen listing 32 tools
+    [[< /screens >]]
+*/ -}}
+{{- $project := .Get "project" -}}
+{{- $items := split (strings.TrimSpace .Inner) "\n" -}}
+<figure class="b-screens b-screens--{{ len $items }}">
+  <div class="b-screens__row">
+    {{- range $items }}
+    {{- $f := split . "|" }}
+    {{- $src := printf "images/projects/%s/screenshot-%s.webp" $project (strings.TrimSpace (index $f 0)) }}
+    {{- $size := images.Config (printf "/static/%s" $src) }}
+    <img src="/{{ $src }}" alt="{{ strings.TrimSpace (index $f 1) }}" width="{{ $size.Width }}" height="{{ $size.Height }}" loading="lazy" decoding="async">
+    {{- end }}
+  </div>
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

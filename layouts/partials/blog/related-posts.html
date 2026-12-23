@@ -1,0 +1,27 @@
+{{- /* Three more posts: hand-picked ones first (front matter `next`), then the same topic, then the newest. */ -}}
+{{- $page := .page -}}
+{{- $picked := slice -}}
+{{- range $page.Params.next | default slice -}}
+  {{- with $page.Site.GetPage (printf "/blog/%s" .) -}}{{- $picked = $picked | append . -}}{{- end -}}
+{{- end -}}
+{{- $others := where $page.CurrentSection.RegularPages "RelPermalink" "ne" $page.RelPermalink -}}
+{{- $picked = $picked | append (where $others "Params.topic" .topic.key) | append $others.ByDate.Reverse -}}
+{{- $shown := slice -}}
+{{- $seen := slice -}}
+{{- range $picked -}}
+  {{- if and (lt (len $shown) 3) (not (in $seen .RelPermalink)) -}}
+    {{- $shown = $shown | append . -}}
+    {{- $seen = $seen | append .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+<section class="b-more" aria-labelledby="more-heading">
+  <div class="b-section-head">
+    <h2 id="more-heading">Keep reading</h2>
+    <a href="/blog/">All articles</a>
+  </div>
+  <div class="b-cards">
+    {{- range $shown }}
+    {{ partial "blog/card.html" (dict "page" .) }}
+    {{- end }}
+  </div>
+</section>

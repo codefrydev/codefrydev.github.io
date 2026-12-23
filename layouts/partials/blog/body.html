@@ -1,0 +1,38 @@
+{{- /*
+  Article HTML with ads placed between sections.
+  An ad goes before a heading only when enough has been read since the last one, enough
+  is left to read, and no interactive demo sits close by (AdSense asks for clear space
+  around games and controls).
+*/ -}}
+{{- $page := .page -}}
+{{- $ads := site.Params.ads -}}
+{{- $gap := $ads.wordsBetween | default 350 | int -}}
+{{- $max := $ads.maxInArticle | default 3 | int -}}
+{{- $buffer := 40 -}}
+{{- /* Keep sizes such as "9 × 6" on one line. */ -}}
+{{- $content := $page.Content | replaceRE `(\d) × (\d)` "$1&nbsp;×&nbsp;$2" -}}
+{{- $parts := split $content "<h2" -}}
+{{- $last := sub (len $parts) 1 -}}
+{{- $total := $page.WordCount -}}
+{{- $seen := 0 -}}
+{{- $since := 0 -}}
+{{- $placed := 0 -}}
+{{- $prev := "" -}}
+{{- range $i, $part := $parts -}}
+  {{- $html := cond (gt $i 0) (printf "<h2%s" $part) $part -}}
+  {{- $words := $html | plainify | countwords -}}
+  {{- if gt $i 1 -}}
+    {{- $before := index (last 1 (split $prev "data-demo-end")) 0 | plainify | countwords -}}
+    {{- $after := index (split $html "data-demo") 0 | plainify | countwords -}}
+    {{- $left := sub $total $seen -}}
+    {{- if and (lt $placed $max) (ge $since $gap) (ge $left 180) (ge $before $buffer) (ge $after $buffer) -}}
+      {{ partial "ads/slot.html" (dict "position" "article") }}
+      {{- $placed = add $placed 1 -}}
+      {{- $since = 0 -}}
+    {{- end -}}
+  {{- end -}}
+  {{ $html | safeHTML }}
+  {{- $seen = add $seen $words -}}
+  {{- $since = add $since $words -}}
+  {{- $prev = $html -}}
+{{- end -}}

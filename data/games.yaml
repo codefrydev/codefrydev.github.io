@@ -20,7 +20,7 @@ data:
   - name: Online Games
     icon: cfd-onlinegames
     url: https://onlinegames.codefrydev.in/
-    description: Browser game collection—puzzles, classics, and arcade favorites in one place.
+    description: "Chess, Ludo and Chain Reaction with friends, on one screen or online."
     date: "2026-06-11"
     phosphorIcon: grid-four
     featured: true
@@ -29,7 +29,7 @@ data:
   - name: Chess
     icon: cfd-chess
     url: https://chess.codefrydev.in/
-    description: Free online 2-player chess—play in your browser with a friend.
+    description: "Play a friend by link, somebody beside you, or the computer."
     date: "2026-06-11"
     phosphorIcon: game-controller
     featured: true
@@ -38,7 +38,7 @@ data:
   - name: WordDice
     icon: cfd-worddice
     url: https://worddice.codefrydev.in/
-    description: Word puzzle game with dice-driven challenges.
+    description: "One English word a day. Hear it, say it, and use it in a sentence."
     date: "2025-11-08"
     phosphorIcon: dice-five
     featured: true
@@ -93,7 +93,7 @@ data:
   - name: Ludo
     icon: cfd-ludo
     url: /Ludo/
-    description: Classic Ludo board game online.
+    description: "Two to four players. Give any seat to a person or a bot."
     date: "2026-03-11"
     phosphorIcon: dice-six
     featured: true
@@ -102,7 +102,7 @@ data:
   - name: Carrom
     icon: cfd-carrom
     url: /Carrom/
-    description: Play carrom online with smooth controls.
+    description: "Pull the striker back and let go. First to 25 wins."
     date: "2026-03-11"
     phosphorIcon: target
     featured: false
@@ -111,7 +111,7 @@ data:
   - name: Billiards
     icon: cfd-billiards
     url: /Billiards/
-    description: Browser billiards with realistic physics.
+    description: "Eight-ball pool. Drag back to aim, let go to shoot."
     date: "2026-03-11"
     phosphorIcon: circle
     featured: false
@@ -120,7 +120,7 @@ data:
   - name: Archery
     icon: cfd-archery
     url: /Archery/
-    description: Aim and shoot in this browser archery challenge.
+    description: "Ten arrows, one target, and the wind."
     date: "2026-03-11"
     phosphorIcon: target
     featured: false
@@ -129,7 +129,7 @@ data:
   - name: DotsAndBox
     icon: cfd-dotbox
     url: /DotsAndBox/
-    description: Open DotsAndBox — free in your browser on CodeFryDev.
+    description: "Draw lines, close boxes, earn another turn. Against the computer or a friend."
     date: "2026-03-10"
     phosphorIcon: game-controller
     featured: false
@@ -138,7 +138,7 @@ data:
   - name: TicTacToe
     icon: cfd-ttt
     url: /TicTacToe/
-    description: Open TicTacToe — free in your browser on CodeFryDev.
+    description: "Three in a row. The computer never loses, so try a friend as well."
     date: "2026-03-10"
     phosphorIcon: game-controller
     featured: false

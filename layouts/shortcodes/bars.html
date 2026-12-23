@@ -1,0 +1,45 @@
+{{- /*
+  Horizontal bars, drawn as a real table so the numbers are readable without the picture.
+    [[< bars title="..." unit="%" max="100" ref="50" reflabel="Even match" note="..." >]]
+    Label | 12.5 | *
+    [[< /bars >]]
+  A trailing "*" picks out the row the text is about; when any row has one, the rest go grey.
+*/ -}}
+{{- .Page.Store.Set "demos" true -}}
+{{- $unit := .Get "unit" | default "" -}}
+{{- $rows := slice -}}
+{{- $top := 0.0 -}}
+{{- $any := false -}}
+{{- range split (strings.TrimSpace .Inner) "\n" -}}
+  {{- $f := split . "|" -}}
+  {{- $v := float (strings.TrimSpace (index $f 1)) -}}
+  {{- $hot := gt (len $f) 2 -}}
+  {{- if $hot -}}{{- $any = true -}}{{- end -}}
+  {{- $top = math.Max $top $v -}}
+  {{- $rows = $rows | append (dict "label" (strings.TrimSpace (index $f 0)) "v" $v "hot" $hot) -}}
+{{- end -}}
+{{- $max := float (.Get "max" | default $top) -}}
+<figure class="b-chart{{ if $any }} b-chart--emphasis{{ end }}"{{ with .Get "ref" }} style="--ref:{{ mul 100 (div (float .) $max) }}%"{{ end }}>
+  <figcaption>
+    <strong>{{ .Get "title" }}</strong>
+    {{- with .Get "sub" }}<span>{{ . | markdownify }}</span>{{ end }}
+  </figcaption>
+  <table>
+    <caption class="b-sr">{{ .Get "title" }}</caption>
+    <thead class="b-sr"><tr><th scope="col">{{ .Get "rowhead" | default "Item" }}</th><th scope="col">{{ .Get "valuehead" | default "Value" }}</th></tr></thead>
+    <tbody>
+      {{- range $rows }}
+      <tr{{ if .hot }} class="is-hot"{{ end }}>
+        <th scope="row">{{ .label | markdownify }}</th>
+        <td><span class="b-chart__track"><span class="b-chart__bar" style="width:{{ mul 100 (div .v $max) }}%"></span><span class="b-chart__value">{{ lang.FormatNumberCustom (cond (eq (math.Floor .v) .v) 0 1) .v }}{{ $unit }}</span></span></td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+  {{- with .Get "reflabel" }}
+  <p class="b-chart__ref">{{ . }}</p>
+  {{- end }}
+  {{- with .Get "note" }}
+  <p class="b-chart__note">{{ . | markdownify }}</p>
+  {{- end }}
+</figure>

@@ -36,7 +36,7 @@ categories:
   - name: Chess
     icon: cfd-chess
     url: https://chess.codefrydev.in/
-    description: Échecs en ligne gratuits à deux joueurs — jouez dans votre navigateur avec un ami.
+    description: "Contre un ami par lien, quelqu'un à côté de vous, ou l'ordinateur."
     date: '2026-06-11'
     phosphorIcon: game-controller
     featured: true
@@ -50,7 +50,7 @@ categories:
   - name: Online Games
     icon: cfd-onlinegames
     url: https://onlinegames.codefrydev.in/
-    description: Collection de jeux navigateur — puzzles, classiques et arcade au même endroit.
+    description: "Échecs, ludo et Chain Reaction entre amis, sur un écran ou en ligne."
     date: '2026-06-11'
     phosphorIcon: grid-four
     featured: true
@@ -448,7 +448,7 @@ categories:
     - private pdf
   - name: FrySharp
     icon: cfd-frysharp
-    url: https://prashant.codefrydev.in/CSharpPlayground/
+    url: https://github.com/PrashantUnity/CSharpPlayground
     description: Studio de code C# interactif et carnets de notes, similaire à Jupyter et LINQPad, avec support multilingue (C#, Python, C++, Rust, Go, JavaScript, Java, SQL).
     date: '2026-09-21'
     phosphorIcon: code
@@ -568,6 +568,7 @@ categories:
   - name: CFD's Penney
     icon: cfd-cfdpenney
     url: "/CFDPenney/"
+    hidden: true   # offline: GitHub Pages is switched off for this project. Delete this line to list it again.
     description: Démo et outil d'apprentissage d'enchères au centime.
     date: '2026-01-04'
     phosphorIcon: coins
@@ -1002,7 +1003,7 @@ categories:
   - name: Chess
     icon: cfd-chess
     url: https://chess.codefrydev.in/
-    description: Échecs en ligne gratuits à deux joueurs — jouez dans votre navigateur avec un ami.
+    description: "Contre un ami par lien, quelqu'un à côté de vous, ou l'ordinateur."
     date: '2026-06-11'
     phosphorIcon: game-controller
     featured: true
@@ -1016,7 +1017,7 @@ categories:
   - name: Online Games
     icon: cfd-onlinegames
     url: https://onlinegames.codefrydev.in/
-    description: Collection de jeux navigateur — puzzles, classiques et arcade au même endroit.
+    description: "Échecs, ludo et Chain Reaction entre amis, sur un écran ou en ligne."
     date: '2026-06-11'
     phosphorIcon: grid-four
     featured: true
@@ -1045,7 +1046,7 @@ categories:
   - name: WordDice
     icon: cfd-worddice
     url: https://worddice.codefrydev.in/
-    description: Jeu de mots avec défis pilotés par des dés.
+    description: "Un mot anglais par jour : écoutez-le, dites-le, placez-le dans une phrase."
     date: '2025-11-08'
     phosphorIcon: dice-five
     featured: true
@@ -1138,7 +1139,7 @@ categories:
   - name: Dot Box
     icon: cfd-dotbox
     url: "/DotsAndBox/"
-    description: Jeu de stratégie points et cases pour deux joueurs.
+    description: "Tracez des traits, fermez des cases. Contre l'ordinateur ou un ami."
     date: '2026-03-10'
     phosphorIcon: grid-four
     featured: false
@@ -1151,7 +1152,7 @@ categories:
   - name: TTT
     icon: cfd-ttt
     url: "/TicTacToe/"
-    description: Morpion — jouez contre un ami ou l'ordinateur.
+    description: "Trois à la suite. L'ordinateur est imbattable, alors essayez aussi avec un ami."
     date: '2026-03-10'
     phosphorIcon: x
     featured: false
@@ -1177,7 +1178,7 @@ categories:
   - name: Archery
     icon: cfd-archery
     url: "/Archery/"
-    description: Visez et tirez dans ce défi de tir à l'arc dans le navigateur.
+    description: "Dix flèches, une cible, et du vent."
     date: '2026-03-11'
     phosphorIcon: target
     featured: false
@@ -1190,7 +1191,7 @@ categories:
   - name: Ludo
     icon: cfd-ludo
     url: "/Ludo/"
-    description: Jeu de plateau Ludo classique en ligne.
+    description: "De deux à quatre joueurs. Chaque place peut revenir à un robot."
     date: '2026-03-11'
     phosphorIcon: dice-six
     featured: false
@@ -1203,7 +1204,7 @@ categories:
   - name: Billiards
     icon: cfd-billiards
     url: "/Billiards/"
-    description: Billard dans le navigateur avec une physique réaliste.
+    description: "Billard américain. Tirez en arrière pour viser, relâchez pour jouer."
     date: '2026-03-11'
     phosphorIcon: circle
     featured: false
@@ -1216,7 +1217,7 @@ categories:
   - name: Carrom
     icon: cfd-carrom
     url: "/Carrom/"
-    description: Jouez au carrom en ligne avec des contrôles fluides.
+    description: "Tirez le palet en arrière et lâchez. Le premier à 25 points gagne."
     date: '2026-03-11'
     phosphorIcon: target
     featured: false

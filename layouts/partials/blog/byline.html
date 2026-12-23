@@ -1,36 +1,36 @@
 {{- $page := .page -}}
 {{- $authorKey := $page.Params.author | default "codefrydev" | lower -}}
-{{- $authorName := "CodeFryDev Team" -}}
-{{- $authorRole := "Engineering & Product Studio" -}}
-{{- $authorUrl := "/about-us/" | relLangURL -}}
+{{- $name := "CodeFryDev Team" -}}
+{{- $url := "/about-us/" | relLangURL -}}
 {{- $avatar := "/images/IconCodefrydev.svg" -}}
-{{- $isBrandAvatar := true -}}
+{{- $brand := true -}}
 
 {{- if strings.Contains $authorKey "prashant" -}}
-  {{- $authorName = "Prashant Priyadarshi" -}}
-  {{- $authorRole = "Developer · CodeFryDev" -}}
-  {{- $authorUrl = "/about/users/prashant/" | relLangURL -}}
+  {{- $name = "Prashant Priyadarshi" -}}
+  {{- $url = "/about/users/prashant/" | relLangURL -}}
   {{- $avatar = "/about/users/prashant/prashant.jpg" -}}
-  {{- $isBrandAvatar = false -}}
+  {{- $brand = false -}}
 {{- else if strings.Contains $authorKey "abhijeet" -}}
-  {{- $authorName = "Abhijeet" -}}
-  {{- $authorRole = "Designer & Artist · CodeFryDev" -}}
-  {{- $authorUrl = "/about/users/abhijeet/" | relLangURL -}}
+  {{- $name = "Abhijeet" -}}
+  {{- $url = "/about/users/abhijeet/" | relLangURL -}}
   {{- $avatar = "https://avatars.githubusercontent.com/u/71241536?v=4" -}}
-  {{- $isBrandAvatar = false -}}
+  {{- $brand = false -}}
 {{- end -}}
 
 <div class="b-byline">
-  <a href="{{ $authorUrl }}" class="b-byline__author">
-    <img src="{{ $avatar }}" alt="{{ $authorName }}" width="34" height="34" class="b-byline__avatar{{ if $isBrandAvatar }} b-byline__avatar--brand{{ end }}" loading="lazy">
-    <div>
-      <div class="b-byline__name">{{ $authorName }}</div>
-      <div class="b-byline__role">{{ $authorRole }}</div>
-    </div>
-  </a>
-
-  <button type="button" class="b-share-btn" data-blog-copy-link aria-label="Copy article link">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+  <img src="{{ $avatar }}" alt="" width="36" height="36" class="b-byline__avatar{{ if $brand }} b-byline__avatar--brand{{ end }}">
+  <p class="b-byline__text">
+    <a href="{{ $url }}" class="b-byline__name">{{ $name }}</a>
+    <span class="b-byline__facts">
+      <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2 January 2006" }}</time>
+      {{- if gt ($page.Lastmod.Sub $page.Date).Hours 24.0 }}
+      <span>Updated <time datetime="{{ $page.Lastmod.Format "2006-01-02" }}">{{ $page.Lastmod.Format "2 January 2006" }}</time></span>
+      {{- end }}
+      <span>{{ $page.ReadingTime }} min read</span>
+    </span>
+  </p>
+  <button type="button" class="b-share-btn" data-blog-copy-link>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
     <span>Copy link</span>
   </button>
 </div>

@@ -3,10 +3,12 @@
  *
  * Outputs:
  *   site.min.js           — theme, a11y, nav, cookie consent, analytics, footer
- *   home.min.js           — hero carousel, scroll (homepage only)
+ *   home.min.js           — hero carousel, scroll, colour picker, tool picker (homepage only)
  *   ladybug.min.js        — ladybug easter egg (homepage only, lazy-loaded)
  *   search-palette.min.js — search palette (after inline window.CFD_SEARCH)
  *   cfddc.min.js          — CFDDC year pages only
+ *   blog.min.js           — blog, project and tag pages (consent, analytics, article helpers)
+ *   demos.min.js          — interactive demos inside articles (only on posts that use one)
  *
  * Run: npm run build:js
  */
@@ -34,7 +36,7 @@ const BUNDLES = [
   },
   {
     out: 'home.min.js',
-    files: ['hero-carousel.js', 'home-scroll.js'],
+    files: ['hero-carousel.js', 'home-scroll.js', 'home-sections.js'],
   },
   {
     out: 'hero-carousel.min.js',
@@ -47,6 +49,7 @@ const BUNDLES = [
   {
     out: 'search-palette.min.js',
     files: ['search-palette.js'],
+    modules: true,
   },
   {
     out: 'cfddc.min.js',
@@ -56,6 +59,15 @@ const BUNDLES = [
     out: 'random-theme.min.js',
     files: ['random-theme.js'],
   },
+  {
+    out: 'blog.min.js',
+    files: ['cookie-consent.js', 'analytics.js', 'blog.js'],
+  },
+  {
+    out: 'demos.min.js',
+    files: ['demos/index.js'],
+    modules: true,
+  },
 ];
 
 let totalIn = 0;
@@ -64,7 +76,7 @@ let totalOut = 0;
 for (const bundle of BUNDLES) {
   const outPath = resolve(jsDir, bundle.out);
 
-  if (bundle.out === 'search-palette.min.js') {
+  if (bundle.modules) {
     const entryPath = resolve(jsDir, bundle.files[0]);
     const source = readFileSync(entryPath, 'utf8');
     const result = buildSync({

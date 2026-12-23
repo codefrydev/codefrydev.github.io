@@ -42,15 +42,11 @@
   translation: "Choisir la langue"
 
 - id: footer_product
-  translation: "Produit"
+  translation: "Explorer"
 - id: footer_company
-  translation: "Entreprise"
+  translation: "À propos"
 - id: footer_help
-  translation: "Aide et mentions légales"
-- id: footer_browse_all
-  translation: "Parcourir tous les outils"
-- id: footer_free_count
-  translation: "+ gratuits dans votre navigateur"
+  translation: "Aide"
 - id: footer_back_top
   translation: "Retour en haut"
 - id: footer_games
@@ -64,7 +60,7 @@
 - id: footer_all_categories
   translation: "Toutes les catégories"
 - id: footer_about
-  translation: "À propos"
+  translation: "Qui nous sommes"
 - id: footer_history
   translation: "Historique"
 - id: footer_press
@@ -83,17 +79,11 @@
   translation: "Contact"
 - id: footer_legacy
   translation: "Ancien site"
-- id: footer_privacy
-  translation: "Confidentialité"
-- id: footer_terms
-  translation: "Conditions"
-- id: footer_legal_links
-  translation: "Liens légaux"
 
 - id: cookie_title
   translation: "Consentement aux cookies"
 - id: cookie_message
-  translation: "Nous utilisons des cookies pour améliorer votre expérience et analyser le trafic. En cliquant sur « Accepter », vous consentez à leur utilisation."
+  translation: "Nous utilisons des cookies pour comprendre l’usage du site et pour afficher sur le blog des publicités qui aident à le financer. « Accepter » autorise les deux. « Refuser » désactive l’analyse et affiche des publicités non personnalisées."
 - id: cookie_learn_more
   translation: "En savoir plus sur notre politique de confidentialité"
 - id: cookie_accept
@@ -173,7 +163,7 @@
 - id: seo_designlab
   translation: "Outils de design et ressources créatives | CodeFryDev"
 - id: seo_about_us
-  translation: "À propos | CodeFryDev"
+  translation: "À propos de CodeFryDev : deux personnes, de petits outils"
 - id: seo_team_list
   translation: "Développeurs et designers | Équipe CodeFryDev"
 - id: seo_team_member
@@ -195,7 +185,7 @@
 - id: seo_cfddc_year
   translation: "CFDDC %s (%s) | CodeFryDev"
 - id: seo_store
-  translation: "Applications mobiles gratuites | CodeFryDev Store"
+  translation: "Applications Android, Windows et Mac | CodeFryDev Store"
 - id: seo_page
   translation: "%s | CodeFryDev"
 - id: seo_default
@@ -218,46 +208,14 @@
 - id: tool_default_description
   translation: "Ouvrir %s — gratuit dans votre navigateur."
 
-- id: about_browse_tools
-  translation: "Parcourir les outils →"
-- id: about_press_media
-  translation: "Presse et médias"
 - id: about_mission_heading
   translation: "Notre mission"
-- id: about_mission_aria
-  translation: "Ce que nous défendons"
-- id: about_stats_heading
-  translation: "La plateforme en un coup d'œil"
-- id: about_stats_subhead
-  translation: "Un aperçu rapide de ce qui est en ligne sur CodeFryDev aujourd'hui."
-- id: about_stat_tools
-  translation: "Outils et apps"
-- id: about_stat_ai
-  translation: "Projets IA"
-- id: about_stat_games
-  translation: "Jeux"
-- id: about_stat_design
-  translation: "Outils design"
 - id: about_team_heading
   translation: "Notre équipe"
 - id: about_team_subhead
   translation: "Les personnes qui construisent outils, jeux et expériences en open source."
 - id: about_all_members
   translation: "Tous les membres →"
-- id: about_connect_heading
-  translation: "Explorer et connecter"
-- id: about_connect_subhead
-  translation: "Crédits, communauté et ressources derrière la plateforme."
-- id: about_cta_eyebrow
-  translation: "Commencer"
-- id: about_cta_title
-  translation: "Prêt à explorer ?"
-- id: about_cta_text
-  translation: "Plongez dans les outils, jeux ou apps IA — tout fonctionne dans votre navigateur."
-- id: about_cta_home
-  translation: "Aller à l'accueil →"
-- id: about_cta_timeline
-  translation: "Notre chronologie ↗"
 
 - id: faq_help_center
   translation: "Centre d'aide"
@@ -301,3 +259,17 @@
   translation: "Aucune question ne correspond à votre recherche. Essayez d'autres mots-clés ou"
 - id: faq_no_results_after
   translation: "pour obtenir de l'aide."
+- id: footer_all_articles
+  translation: "Tous les articles"
+- id: footer_donate
+  translation: "Offrir un café"
+- id: footer_palette
+  translation: "Couleurs au hasard"
+- id: footer_nav
+  translation: "Pied de page"
+- id: nav_projects
+  translation: "Projets"
+- id: nav_blog
+  translation: "Blog"
+- id: footer_projects
+  translation: "Projets (en anglais)"

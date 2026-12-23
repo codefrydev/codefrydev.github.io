@@ -1,3 +1,11 @@
+team: "The two of us"
+credits: "Credits and links"
+facts:
+  tools: "tools and games that open in a tab"
+  apps: "Android and desktop apps"
+  entries: "entries in our timeline since March 2024"
+  languages: "languages"
+
 cards:
   - accent_color: "#667eea"
     title: "Contributors"

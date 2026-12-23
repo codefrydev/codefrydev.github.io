@@ -29,11 +29,12 @@
     {{- range $data.home.categories -}}
       {{ partial "home/category-section.html" (dict "category" . "Site" $.Site) }}
     {{- end -}}
-    {{ partial "home/testimonials.html" . }}
-    {{ partial "home/cta-coffee.html" . }}
+    {{ partial "home/pick.html" . }}
     {{ partial "home/why.html" . }}
+    {{ partial "home/blog.html" . }}
+    {{ partial "home/testimonials.html" . }}
     {{ partial "home/faq.html" . }}
-    {{ partial "home/marquee.html" . }}
+    {{ partial "home/cta-coffee.html" . }}
   </main>
 
   {{ partial "home/footer.html" . }}

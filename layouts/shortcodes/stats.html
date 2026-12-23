@@ -1,0 +1,8 @@
+{{- /* Headline numbers. One per line: value | what it means */ -}}
+{{- .Page.Store.Set "demos" true -}}
+<dl class="b-stats">
+  {{- range split (strings.TrimSpace .Inner) "\n" }}
+  {{- $f := split . "|" }}
+  <div><dd>{{ strings.TrimSpace (index $f 0) }}</dd><dt>{{ strings.TrimSpace (index $f 1) | markdownify }}</dt></div>
+  {{- end }}
+</dl>

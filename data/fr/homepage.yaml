@@ -1,4 +1,4 @@
-quote: Une plateforme où nous apprenons, expérimentons, jouons, inventons des idées innovantes et bien plus encore…
+quote: "De petits outils et jeux rapides qui s'ouvrent dans votre navigateur, sans compte."
 nav:
   megaMenu:
     label: Parcourir
@@ -18,26 +18,28 @@ nav:
       url: "/store/"
       icon: shopping-bag
 why:
-  title: Pourquoi choisir CodeFryDev ?
-  intro: Une plateforme où nous apprenons, expérimentons, jouons, inventons des idées innovantes et bien plus encore…
-  bullets:
-  - 100 % gratuit — la plupart des outils sans inscription
-  - Fonctionne dans votre navigateur — aucune installation
-  - Mises à jour régulières avec de nouveaux outils et jeux
-  - Respect de la vie privée — votre travail reste sur votre appareil
-  highlights:
-  - title: Créatif & Assets
-    icon: "\U0001F3A8"
-    text: Outils d'art numérique, fonds d'écran, modèles 3D, ressources DSA et plus pour designers et développeurs.
-  - title: Outils & Utilitaires
-    icon: "\U0001F6E0️"
-    text: Formateurs JSON, outils SEO, générateurs de meta tags, éditeurs de texte et utilitaires de productivité quotidiens.
-  - title: Jeux & Fun
-    icon: "\U0001F3AE"
-    text: Wordle, Snake, Chain Reaction et classiques d'arcade — jouez instantanément dans votre navigateur.
-  - title: IA & Design Lab
-    icon: "\U0001F916"
-    text: Applications IA, utilitaires de design, visualiseurs et workflows créatifs en un seul endroit.
+  title: "Pourquoi CodeFryDev ? Jugez par vous-même."
+  intro: "{n} outils et jeux gratuits qui s'ouvrent dans un onglet. Sans compte, sans installation."
+  try:
+    title: "Vos fichiers restent chez vous"
+    text: "Choisissez une photo et cette page en extrait les couleurs. Tout se passe dans votre navigateur : la photo ne quitte pas votre appareil."
+    button: "Choisir une photo"
+    drop: "ou déposez-en une ici"
+    alt: "Image d'exemple : une poêle vue de dessus, avec un œuf et des légumes coupés"
+    start: "Ces six couleurs viennent de l'image d'exemple. Cliquez sur l'une d'elles pour la copier."
+    done: "{n} couleurs trouvées en {ms} ms. Rien n'a été envoyé."
+    copied: "{hex} copié"
+    copy: "Copier {hex}"
+    error: "Ce navigateur n'arrive pas à ouvrir ce fichier comme une image. Essayez un JPG, un PNG ou un WebP."
+  new:
+    title: "Derniers ajouts"
+    link: "Toutes les nouveautés"
+  people:
+    title: "Fait par deux personnes"
+    text: "Prashant code, peint et joue. Abhijeet fait du design, de l'art et des vidéos YouTube. Écrivez-nous : nous lisons tous les messages."
+    contact: "Nous écrire"
+    code: "Voir notre code"
+
 hubBanners:
   games:
     image: "/images/hero/browse/games-fun-1.webp"
@@ -94,11 +96,39 @@ hubBanners:
         title: Visualisez et créez
         description: Maquettes, palettes, dégradés et visualiseurs — expérimentez dans votre navigateur.
   store:
-    image: "/images/banners/store.jpg"
-    title: Boutique CodeFryDev
-    imageAlt: Applications mobiles CodeFryDev sur Google Play
-    imageTitle: Boutique CodeFryDev
-    description: Applications mobiles et téléchargements sur Google Play.
+    image: "/images/hero/hub/store-hub-1.webp"
+    title: "Boutique"
+    imageAlt: "A cartoon character choosing apps on a phone"
+    imageTitle: "Boutique"
+    description: "Des applications Android, Windows et Mac. Toutes gratuites, sauf une."
+    autoplayMs: 6000
+    slides:
+      - image: "/images/hero/hub/store-hub-1.webp"
+        imageAlt: "A cartoon character choosing apps on a phone"
+        imageTitle: "Boutique"
+        title: "Boutique"
+        description: "Des applications Android, Windows et Mac. Toutes gratuites, sauf une."
+      - image: "/images/hero/hub/store-hub-2.webp"
+        imageAlt: "A cartoon character choosing apps on a phone"
+        imageTitle: "Google Play et Microsoft Store"
+        title: "Google Play et Microsoft Store"
+        description: "Chaque application vient d'une boutique officielle ou de notre page GitHub."
+
+pageBanners:
+  about-us:
+    slides:
+      - image: "/images/hero/page/about-us-1.webp"
+        imageAlt: "A group of cartoon makers waving"
+        imageTitle: "À propos"
+        title: "À propos"
+        description: "Deux personnes, de petits outils et une liste qui s'allonge."
+  faq:
+    slides:
+      - image: "/images/hero/page/faq-1.webp"
+        imageAlt: "A cartoon helper answering questions"
+        imageTitle: "FAQ"
+        title: "FAQ"
+        description: "Est-ce gratuit, privé, utilisable hors ligne, et qui est derrière."
 browseIndex:
   autoplayMs: 6000
   searchPlaceholder: "Rechercher outils, jeux, apps IA…"
@@ -226,36 +256,40 @@ hero:
     description: Explorez assets créatifs, outils de productivité, jeux et assistants IA en un seul endroit.
 cta:
   coffee:
-    title: Offrez-nous un café
-    description: Si nos outils vous ont aidé, pensez à soutenir le développement continu d'utilitaires gratuits pour tous.
-    buttonText: Soutenez-nous aujourd'hui
-    buttonUrl: "/donate"
-    secondaryText: Découvrez notre mission
-    secondaryUrl: "/about-us/"
-marquee:
-  enabled: true
-  label: Conçu pour les makers du monde entier
-  items:
-  - name: Sans inscription
-  - name: Outils navigateur
-  - name: Jeux gratuits
-  - name: Apps IA
-  - name: Design Lab
-  - name: Accès ouvert
+    title: "Un outil vous a fait gagner un après-midi ?"
+    description: "Offrez-nous un café : il servira à fabriquer le suivant."
+    buttonText: "Offrir un café"
+    buttonUrl: "/donate/"
+    free:
+      title: "Ou aidez-nous sans rien dépenser"
+      items:
+        - text: "Signaler un bug"
+          url: "/contact-us/"
+        - text: "Demander un outil qui vous manque"
+          url: "/contact-us/"
+        - text: "Mettre une étoile sur GitHub"
+          url: "https://github.com/codefrydev"
+
+pick:
+  title: "Vous hésitez ? On choisit pour vous."
+  text: "Un clic, un outil ou un jeu parmi {n}."
+  button: "Choisir pour moi"
+  again: "Un autre"
+  open: "Ouvrir {name}"
+
+faqSection:
+  title: "Les questions qu'on nous pose"
+  link: "Les {n} questions"
+  contact: "Poser une autre question"
+
 testimonials:
 - quote: CodeFryDev est mon réflexe quand j'ai besoin d'un formateur JSON rapide ou d'un bac à sable JSON.
   author: Shubham P
   handle: "@shubham.p"
-- quote: Je suis venu uniquement pour Chain Reaction — pas de pub ni d'extras agaçants.
-  author: Umang Kumar
-  handle: "@umangKum"
 - quote: Je suis venu chercher des outils OCR. J'adore ce site — merci beaucoup les gars.
   author: Avinash Kumar
   handle: "@Avibaoss"
-  avatar: https://i.pravatar.cc/150?img=33
-- quote: >-
-    Notre équipe utilise les outils SEO et meta tags chaque semaine. Interface simple, sans encombrement — pas d'abonnement,
-    pas de pub, tout gratuit, et ça tourne localement. Ça aide beaucoup de développeurs.
+- quote: Notre équipe utilise les outils SEO et meta tags chaque semaine. Interface claire, pas d'encombrement, pas d'abonnement, et tout tourne en local.
   author: Fredrick
   handle: "@sriLankanFredrick"
 - quote: Je ne sais pas quel outil choisir en premier — chaque outil ici est génial. Merci de le garder gratuit.

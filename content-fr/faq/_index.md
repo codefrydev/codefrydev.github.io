@@ -3,8 +3,8 @@ translationKey: "faq"
 title: "FAQ"
 date: 2025-05-25T00:00:00Z
 draft: false
-description: "Questions fréquentes sur CodeFryDev — outils gratuits, jeux, apps IA, confidentialité et support."
+description: "CodeFryDev est-il gratuit ? Mes fichiers sont-ils envoyés ? Est-ce utilisable hors ligne ? Des réponses courtes."
 keywords: ["FAQ", "CodeFryDev", "outils gratuits", "support", "confidentialité"]
 ---
 
-Réponses aux questions courantes sur nos outils, jeux, apps IA, pratiques de confidentialité et support.
+Des réponses courtes sur le prix, la confidentialité, les cookies, l'usage hors ligne et ceux qui font tout ça.

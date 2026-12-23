@@ -1,4 +1,4 @@
-quote: 学び、実験プロジェクト、ゲーム、アイデア創出などを行うプラットフォーム…
+quote: "登録なしで使える、小さくて速いブラウザツールとゲーム。"
 nav:
   megaMenu:
     label: 閲覧
@@ -18,26 +18,28 @@ nav:
       url: "/store/"
       icon: shopping-bag
 why:
-  title: なぜCodeFryDevを選ぶのか？
-  intro: 学び、実験プロジェクト、ゲーム、アイデア創出などを行うプラットフォーム…
-  bullets:
-  - 100%無料——ほとんどのツールは登録不要
-  - ブラウザで動作——インストール不要
-  - 新しいツールとゲームを定期的に追加
-  - プライバシー重視——作業はデバイス上に留まります
-  highlights:
-  - title: クリエイティブ & アセット
-    icon: "\U0001F3A8"
-    text: デザイナーと開発者向けデジタルアートツール、壁紙、3Dモデル、DSA学習リソースなど。
-  - title: ツール & ユーティリティ
-    icon: "\U0001F6E0️"
-    text: JSONフォーマッター、SEOツール、meta tagジェネレーター、テキストエディター、日常の生産性ユーティリティ。
-  - title: ゲーム & ファン
-    icon: "\U0001F3AE"
-    text: Wordle、Snake、Chain Reaction、アーケードクラシック — ブラウザですぐプレイ。
-  - title: AI & デザインラボ
-    icon: "\U0001F916"
-    text: AIアプリに加え、デザインユーティリティ、ビジュアライザー、クリエイティブワークフローを一箇所に。
+  title: "CodeFryDevを選ぶ理由は、ここで試せます。"
+  intro: "タブで開くだけの無料ツールとゲームが{n}個。登録もインストールも不要です。"
+  try:
+    title: "ファイルは端末の外に出ません"
+    text: "写真を選ぶと、このページが色を抜き出します。処理はブラウザの中だけで行うので、写真が送信されることはありません。"
+    button: "写真を選ぶ"
+    drop: "ここにドロップしてもOK"
+    alt: "見本の絵：目玉焼きと刻んだ野菜が入ったフライパンを上から見たところ"
+    start: "見本の絵から取り出した6色です。押すとコピーできます。"
+    done: "{ms}ミリ秒で{n}色を見つけました。何も送信していません。"
+    copied: "{hex} をコピーしました"
+    copy: "{hex} をコピー"
+    error: "このファイルは画像として開けません。JPG、PNG、WebPをお試しください。"
+  new:
+    title: "新しく追加したもの"
+    link: "更新情報を見る"
+  people:
+    title: "ふたりで作っています"
+    text: "Prashantはコードと絵とゲーム。Abhijeetはデザイナーで、アーティストで、YouTuberです。いただいたメッセージは、どちらかが必ず読みます。"
+    contact: "メッセージを送る"
+    code: "コードを見る"
+
 hubBanners:
   games:
     image: "/images/hero/browse/games-fun-1.webp"
@@ -94,11 +96,39 @@ hubBanners:
         title: 可視化して創作
         description: モックアップ、パレット、グラデーション、ビジュアライザー — ブラウザで試せます。
   store:
-    image: "/images/banners/store.jpg"
-    title: CodeFryDev Store
-    imageAlt: Google PlayのCodeFryDevモバイルアプリ
-    imageTitle: CodeFryDev Store
-    description: Google Playのモバイルアプリとダウンロード。
+    image: "/images/hero/hub/store-hub-1.webp"
+    title: "ストア"
+    imageAlt: "A cartoon character choosing apps on a phone"
+    imageTitle: "ストア"
+    description: "Android、Windows、Macのアプリ。1本を除いて無料です。"
+    autoplayMs: 6000
+    slides:
+      - image: "/images/hero/hub/store-hub-1.webp"
+        imageAlt: "A cartoon character choosing apps on a phone"
+        imageTitle: "ストア"
+        title: "ストア"
+        description: "Android、Windows、Macのアプリ。1本を除いて無料です。"
+      - image: "/images/hero/hub/store-hub-2.webp"
+        imageAlt: "A cartoon character choosing apps on a phone"
+        imageTitle: "Google PlayとMicrosoft Store"
+        title: "Google PlayとMicrosoft Store"
+        description: "どのアプリも公式ストアか、GitHubの公式ページから入手できます。"
+
+pageBanners:
+  about-us:
+    slides:
+      - image: "/images/hero/page/about-us-1.webp"
+        imageAlt: "A group of cartoon makers waving"
+        imageTitle: "私たちについて"
+        title: "私たちについて"
+        description: "ふたりで作る、小さなツールとゲーム。"
+  faq:
+    slides:
+      - image: "/images/hero/page/faq-1.webp"
+        imageAlt: "A cartoon helper answering questions"
+        imageTitle: "よくある質問"
+        title: "よくある質問"
+        description: "料金、プライバシー、オフライン、作っている人について。"
 browseIndex:
   autoplayMs: 6000
   searchPlaceholder: ツール、ゲーム、AIアプリを検索…
@@ -226,34 +256,40 @@ hero:
     description: クリエイティブアセット、生産性ツール、ゲーム、AIヘルパーを一箇所で探索。
 cta:
   coffee:
-    title: コーヒーをおごる
-    description: ツールがお役に立ったなら、みんなのための無料ユーティリティの継続開発をご支援ください。
-    buttonText: 今日サポートする
-    buttonUrl: "/donate"
-    secondaryText: 私たちのミッションについて
-    secondaryUrl: "/about-us/"
-marquee:
-  enabled: true
-  label: 世界中のメーカーのために
-  items:
-  - name: 登録不要
-  - name: ブラウザツール
-  - name: 無料ゲーム
-  - name: AIアプリ
-  - name: デザインラボ
-  - name: オープンアクセス
+    title: "ツールで時間を節約できましたか？"
+    description: "コーヒー一杯が、次のツールを作る力になります。"
+    buttonText: "コーヒーをおごる"
+    buttonUrl: "/donate/"
+    free:
+      title: "お金をかけずに応援するなら"
+      items:
+        - text: "不具合を知らせる"
+          url: "/contact-us/"
+        - text: "ほしいツールを伝える"
+          url: "/contact-us/"
+        - text: "GitHubでスターをつける"
+          url: "https://github.com/codefrydev"
+
+pick:
+  title: "迷ったら、おまかせで。"
+  text: "ボタンひとつで、{n}個の中からひとつ選びます。"
+  button: "ひとつ選んで"
+  again: "もう一度"
+  open: "{name}を開く"
+
+faqSection:
+  title: "よくある質問"
+  link: "{n}件すべて見る"
+  contact: "ほかの質問を送る"
+
 testimonials:
 - quote: JSONフォーマッターやJSONプレイグラウンドが必要なとき、CodeFryDevが定番です。
   author: Shubham P
   handle: "@shubham.p"
-- quote: Chain Reactionのために来ました — 広告も余計なものもありません。
-  author: Umang Kumar
-  handle: "@umangKum"
 - quote: OCRツールを探して来ました。このサイトが大好きです — 本当にありがとう。
   author: Avinash Kumar
   handle: "@Avibaoss"
-  avatar: https://i.pravatar.cc/150?img=33
-- quote: チームはSEOとmeta tagツールを毎週使用。シンプルUI、散らかりなし — サブスクなし、広告なし、すべて無料、ローカル実行。多くの開発者の助けに。
+- quote: チームで毎週、SEOとmeta tagのツールを使っています。画面がすっきりしていて、サブスクもなく、すべて手元で動きます。
   author: Fredrick
   handle: "@sriLankanFredrick"
 - quote: どのツールから選べばいいかわかりません — ここのツールはすべて素晴らしい。無料のままでお願いします。

@@ -81,7 +81,7 @@
         </a>
 
         <!-- Hub 2: Projects -->
-        <a href="{{ "/projects/" | relLangURL }}" class="browse-hub-feature-card group">
+        <a href="/projects/" class="browse-hub-feature-card group">
           <div class="browse-hub-feature-card__img-wrap">
             <img src="/images/hero/slide-2.webp" alt="CodeFryDev Projects Showcase" width="400" height="225" class="browse-hub-feature-card__img" loading="lazy">
             <span class="browse-hub-feature-card__badge">
@@ -255,59 +255,6 @@
       {{- end -}}
     </div>
   </div>
-
-  <!-- AEO / FAQ Knowledge Section -->
-  <div class="mt-16 pt-10 border-t border-gray-200/80 dark:border-slate-800">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white text-center mb-2">Frequently Asked Questions</h2>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 text-center mb-8">Everything you need to know about browsing and using CodeFryDev tools</p>
-      <div class="space-y-3.5">
-        <details class="browse-faq-item bg-white dark:bg-slate-800/80 rounded-2xl border border-gray-200/80 dark:border-slate-700/80 p-5 shadow-sm transition-all group">
-          <summary class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer flex items-center justify-between select-none">
-            <span>Are all tools and games on CodeFryDev free to use?</span>
-            <span class="text-slate-400 text-lg transition-transform duration-200 group-open:rotate-180">▾</span>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-            Yes, 100% of the tools, browser games, and AI applications on CodeFryDev are completely free to use. There are no paywalls, subscriptions, or hidden charges.
-          </p>
-        </details>
-        <details class="browse-faq-item bg-white dark:bg-slate-800/80 rounded-2xl border border-gray-200/80 dark:border-slate-700/80 p-5 shadow-sm transition-all group">
-          <summary class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer flex items-center justify-between select-none">
-            <span>Do I need to create an account or sign in?</span>
-            <span class="text-slate-400 text-lg transition-transform duration-200 group-open:rotate-180">▾</span>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-            No signup is required for any tool. You can open any tool or game in your browser and start working or playing instantly.
-          </p>
-        </details>
-        <details class="browse-faq-item bg-white dark:bg-slate-800/80 rounded-2xl border border-gray-200/80 dark:border-slate-700/80 p-5 shadow-sm transition-all group">
-          <summary class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer flex items-center justify-between select-none">
-            <span>How does the Saved Tools feature work?</span>
-            <span class="text-slate-400 text-lg transition-transform duration-200 group-open:rotate-180">▾</span>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-            Click the bookmark star icon on any tool card to save it. Your favorites are stored directly in your local browser window so they are instantly accessible whenever you return to CodeFryDev.
-          </p>
-        </details>
-        <details class="browse-faq-item bg-white dark:bg-slate-800/80 rounded-2xl border border-gray-200/80 dark:border-slate-700/80 p-5 shadow-sm transition-all group">
-          <summary class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer flex items-center justify-between select-none">
-            <span>Can I use CodeFryDev tools on mobile devices?</span>
-            <span class="text-slate-400 text-lg transition-transform duration-200 group-open:rotate-180">▾</span>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-            Yes! All tools, calculators, formatters, and browser games are fully responsive and work seamlessly on mobile browsers (Chrome, Safari, Firefox), tablets, and desktop computers alike.
-          </p>
-        </details>
-        <details class="browse-faq-item bg-white dark:bg-slate-800/80 rounded-2xl border border-gray-200/80 dark:border-slate-700/80 p-5 shadow-sm transition-all group">
-          <summary class="font-semibold text-sm sm:text-base text-slate-900 dark:text-white cursor-pointer flex items-center justify-between select-none">
-            <span>Are my inputs and files private when using these tools?</span>
-            <span class="text-slate-400 text-lg transition-transform duration-200 group-open:rotate-180">▾</span>
-          </summary>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-            Yes. Client-side utilities (such as SVG vector editors, JSON playgrounds, calculators, and image formatters) process data locally within your browser sandbox. None of your inputs, code snippets, or uploaded images are sent to or stored on remote servers.
-          </p>
-        </details>
-      </div>
-    </div>
-  </div>
 </section>
+
+{{ partial "home/faq.html" $page }}

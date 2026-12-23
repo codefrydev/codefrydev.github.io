@@ -288,7 +288,6 @@ history:
   - date: 04 January 2026
     title: White Board Collabration
     description: विचारों पर सहयोग के लिए साझा किया जा सकने वाला व्हाइटबोर्ड — सामान्य कैनवास या बोर्ड साझा करके
-    link: "/CFDPenney/"
   - date: 29 December 2025
     title: Blue Screen of Death :)
     description: स्क्रीन सेवर और ठोस पृष्ठभूमि के लिए ब्लू स्क्रीन।
@@ -434,11 +433,11 @@ history:
   - date: 12 April 2024
     title: Wallpaper App
     description: हाथ से बनाए या कोड से जनरेट किए गए वॉलपेपर का संग्रह।
-    link: "/projects/Wallpaper/Index.html"
+    link: "/Wallpaper/"
   - date: 26 March 2024
     title: Challenge App
     description: आदतें ट्रैक करने और नियमित रहने में मदद करने वाला ऐप।
-    link: "/projects/Challenge/Index.html"
+    link: "/Challenge/"
   - date: 01 March 2024
     title: "Crispy Launch, Dinner \U0001F37B"
     description: वेबसाइट का पहला संस्करण लॉन्च।

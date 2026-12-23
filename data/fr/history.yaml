@@ -330,7 +330,6 @@ history:
   - date: 04 January 2026
     title: White Board Collabration
     description: Un tableau blanc partageable pour collaborer sur des idées en partageant un canevas ou un écran commun
-    link: "/CFDPenney/"
   - date: 29 December 2025
     title: Écran bleu de la mort :)
     description: Écran bleu de la mort pour économiseur d'écran et fond uni.
@@ -480,11 +479,11 @@ history:
   - date: 12 April 2024
     title: Wallpaper App
     description: Une collection de fonds d'écran, créés à la main ou générés par code.
-    link: "/projects/Wallpaper/Index.html"
+    link: "/Wallpaper/"
   - date: 26 March 2024
     title: Challenge App
     description: Une application pour suivre vos habitudes et rester régulier.
-    link: "/projects/Challenge/Index.html"
+    link: "/Challenge/"
   - date: 01 March 2024
     title: "Lancement croustillant, dîner \U0001F37B"
     description: La toute première version du site a été lancée.

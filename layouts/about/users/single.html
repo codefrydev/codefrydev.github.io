@@ -70,7 +70,7 @@
     </div>
     <div class="browse-category__grid mt-2">
       {{- range . -}}
-      {{- $icon := "arrow-square-out" -}}
+      {{- $icon := "link" -}}
       {{- $nameLower := lower .name -}}
       {{- if in $nameLower "github" -}}{{- $icon = "code" -}}
       {{- else if in $nameLower "linkedin" -}}{{- $icon = "link" -}}

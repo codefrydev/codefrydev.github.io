@@ -1,26 +1,24 @@
 {{- $data := partial "get-data.html" . -}}
-{{- if $data.faq.faqs -}}
-<section id="faq" data-section-label="FAQ" class="bg-gray-50/50 dark:bg-slate-900/30 py-10 md:py-14 home-faq border-b border-gray-100 dark:border-slate-800/80" aria-labelledby="faq-heading">
-  <div class="max-w-7xl mx-auto px-4 w-full">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-4">
-        <p class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400 m-0 mb-1.5">FAQ</p>
-        <h2 id="faq-heading" class="text-2xl sm:text-3xl font-bold text-[#0B162C] dark:text-white tracking-tight m-0 mb-2">Frequently asked questions</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed m-0 mb-5">Quick answers on browser privacy, offline use, accounts, and how to report issues.</p>
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="{{ "/faq/" | relLangURL }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 dark:text-sky-400 hover:underline no-underline">
-            <span>View all {{ len $data.faq.faqs }} questions</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <span class="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
-          <a href="{{ "/contact-us/" | relLangURL }}" class="inline-flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Contact us</a>
-        </div>
+{{- $t := $data.homepage.faqSection -}}
+{{- $faqs := where $data.faq.faqs "home" true -}}
+{{- if and $t $faqs }}
+<section id="faq" data-section-label="FAQ" class="hs" aria-labelledby="faq-heading">
+  <div class="hs__inner">
+    <header class="hs__head hs__head--split">
+      <h2 id="faq-heading">{{ $t.title }}</h2>
+      <div class="hs__links">
+        <a href="{{ "/faq/" | relLangURL }}" class="hs-more">{{ replace $t.link "{n}" (len $data.faq.faqs) }}</a>
+        <a href="{{ "/contact-us/" | relLangURL }}" class="hs-more">{{ $t.contact }}</a>
       </div>
-
-      <div class="lg:col-span-8 min-w-0">
-        {{ partial "faq/accordion.html" (dict "page" . "headingLevel" "h2" "headingId" "faq-heading-list" "showEyebrow" false "showTitle" false "limit" 6 "scrollClass" "home-faq-scroll flex flex-col gap-2.5") }}
+    </header>
+    <div class="hs-faq">
+      {{- range $faqs }}
+      <div>
+        <h3>{{ .question }}</h3>
+        <p>{{ .answer }}</p>
       </div>
+      {{- end }}
     </div>
   </div>
 </section>
-{{- end -}}
+{{- end }}

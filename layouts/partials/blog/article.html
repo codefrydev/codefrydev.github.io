@@ -1,0 +1,97 @@
+{{- $page := . -}}
+{{- $info := partialCached "blog/info.html" $page $page.RelPermalink -}}
+{{- $topic := $info.topic -}}
+{{- $siblings := slice -}}
+{{- if and $topic.ordered $page.Params.part -}}
+  {{- $siblings = sort (where $page.CurrentSection.RegularPages "Params.topic" $topic.key) "Params.part" -}}
+{{- end -}}
+
+<article class="b-article">
+  <header class="b-article__head">
+    <nav class="b-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ "/" | relLangURL }}">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/blog/">Blog</a>
+      {{- with $topic.key }}
+      <span aria-hidden="true">/</span>
+      <a href="/blog/#{{ . }}">{{ $topic.name }}</a>
+      {{- end }}
+    </nav>
+    <h1 class="b-article__title">{{ $page.Title }}</h1>
+    <p class="b-article__dek">{{ $page.Description }}</p>
+    {{ partial "blog/byline.html" (dict "page" $page) }}
+  </header>
+
+  <div class="b-article__grid">
+    <figure class="b-cover">
+      <img
+        src="{{ $info.cover }}"
+        srcset="{{ $info.coverSmall }} 640w, {{ $info.cover }} 1200w"
+        sizes="(min-width: 1100px) 740px, 94vw"
+        width="1200" height="675" alt="{{ $page.Params.coverAlt | default "" }}" fetchpriority="high" decoding="async">
+      {{- with $page.Params.coverCaption }}
+      <figcaption>{{ . | markdownify }}</figcaption>
+      {{- end }}
+    </figure>
+
+    <aside class="b-rail" aria-label="Article tools">
+      {{- if $page.TableOfContents }}
+      <div class="b-toc">
+        <button type="button" class="b-toc__toggle" aria-expanded="false" aria-controls="b-toc-nav">
+          <span class="b-toc__title">In this article</span>
+          <svg class="b-toc__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <p class="b-toc__title b-toc__heading">In this article</p>
+        <div id="b-toc-nav" class="b-toc__body">{{ $page.TableOfContents }}</div>
+      </div>
+      {{- end }}
+      {{ partial "ads/slot.html" (dict "position" "rail") }}
+    </aside>
+
+    <div class="b-article__main">
+      {{- with $page.Params.takeaways }}
+      <section class="b-brief" aria-label="The short version">
+        <p class="b-brief__title">The short version</p>
+        <ul>
+          {{- range . }}
+          <li>{{ . | markdownify }}</li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+
+      <div class="b-prose">
+        {{ partial "blog/body.html" (dict "page" $page) }}
+      </div>
+
+      {{- with $page.Params.sources }}
+      <section class="b-sources" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources</h2>
+        <ol>
+          {{- range . }}
+          <li><a href="{{ .url }}" rel="noopener noreferrer" target="_blank">{{ .title }}</a>{{ with .note }}. {{ . | markdownify }}{{ end }}</li>
+          {{- end }}
+        </ol>
+      </section>
+      {{- end }}
+
+      {{- with $page.GetTerms "tags" }}
+      <ul class="b-tags" aria-label="Tags">
+        {{- range . }}
+        <li><a href="{{ .RelPermalink }}" class="b-chip">{{ .LinkTitle }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+
+      {{ partial "ads/slot.html" (dict "position" "end") }}
+
+      {{- if gt (len $siblings) 1 }}
+      {{ partial "blog/series.html" (dict "page" $page "topic" $topic "parts" $siblings) }}
+      {{- end }}
+
+      {{ partial "blog/related-projects.html" (dict "page" $page) }}
+    </div>
+  </div>
+
+  {{ partial "blog/related-posts.html" (dict "page" $page "topic" $topic) }}
+</article>
