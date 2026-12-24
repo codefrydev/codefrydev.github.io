@@ -92,20 +92,31 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     continue-on-error: true
-    timeout-minutes: 3
+    timeout-minutes: 5
     permissions: {}
     env:
       SITE: https://codefrydev.in
-      KEY: faa28d8f9d4845e4872ca79465351f43
+      KEY: e3cd3365d90639b706ec7d9bcf6555e9
+      INDEXNOW: https://api.indexnow.org/indexnow
     steps:
       - name: Send new posts to IndexNow
         run: |
+          # A key whose file isn't there the first time it is used stays refused for good.
+          # So check that ours is live, and send nothing until it is.
+          for try in $(seq 12); do
+            [ "$(curl -s "$SITE/$KEY.txt")" = "$KEY" ] && break
+            if [ "$try" = 12 ]; then echo "The key file isn't live, so nothing was sent"; exit 1; fi
+            sleep 10
+          done
           curl -sSf --retry 3 "$SITE/blog/index.json" > posts.json
           jq --arg site "$SITE" --arg key "$KEY" --arg since "$(date -u -d '3 days ago' +%F)" \
             '{host: ($site | ltrimstr("https://")), key: $key, urlList: [.[] | select(.date >= $since) | $site + .permalink]}' \
             posts.json > new.json
           jq -r '.urlList[]' new.json
           if [ "$(jq '.urlList | length' new.json)" -gt 0 ]; then
-            curl -sS -o /dev/null -w 'IndexNow answered %{http_code}\n' \
-              -H 'Content-Type: application/json; charset=utf-8' -d @new.json https://api.indexnow.org/indexnow
+            code=$(curl -sS -o answer.txt -w '%{http_code}' \
+              -H 'Content-Type: application/json; charset=utf-8' -d @new.json "$INDEXNOW")
+            echo "IndexNow answered $code"
+            # 200 and 202 mean accepted. Anything else marks this step as failed, with the reason.
+            case "$code" in 200|202) ;; *) cat answer.txt; exit 1 ;; esac
           fi

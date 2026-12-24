@@ -71,7 +71,7 @@ Product pages are in `content/projects/`. The `facts` list fills the "At a glanc
 
 The leave planner reads its dates from `data/holidays_2027.json`, and the robots in the top 10 come from `data/robots.json`.
 
-After each deploy, blog posts from the last three days are sent to Bing and other search engines through [IndexNow](https://www.indexnow.org/).
+After each deploy, blog posts from the last three days are sent to Bing and other search engines through [IndexNow](https://www.indexnow.org/). Its key is the name and the content of a file in `static/`, and is repeated in the workflow. If the search engines ever answer 403, make a new key: a refused one stays refused.
 
 ## Ads
 
