@@ -332,6 +332,15 @@ categories:
         featured: true
         external: true
         aliases: [online3d converter, 3d converter, step to stl, cad converter, stl, obj, glb, gltf, 3mf, iges, brep, dxf, mesh viewer, opencascade]
+      - name: ZUI Canvas
+        icon: cfd-zuicanvas
+        url: https://codefrydev.in/Present/
+        description: Presentation editor where slides sit inside other slides and you fly between them by zooming. Free, no account, and your decks stay in your browser.
+        date: "2026-12-24"
+        phosphorIcon: presentation
+        featured: true
+        external: true
+        aliases: [zui canvas, present, presentation, presentation maker, slides, slideshow, zooming presentation, zoom slides, prezi alternative, powerpoint alternative, infinite canvas, speaker notes]
       - name: FryPDF
         icon: cfd-frypdf
         url: /frypdfs/

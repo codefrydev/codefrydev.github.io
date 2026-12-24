@@ -31,7 +31,7 @@
   name: "Everyday software"
   short: "Everyday software"
   ordered: false
-  blurb: "Login codes, PDFs, code notebooks and reminders: how they work, and what to check before you trust them."
+  blurb: "Login codes, PDFs, slides, code notebooks and reminders: how they work, and what to check before you trust them."
 
 - key: devlogs
   name: "Game devlogs"

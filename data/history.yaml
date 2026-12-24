@@ -1,4 +1,8 @@
 history:
+  - date: "24 December 2026"
+    title: "ZUI Canvas"
+    description: "A presentation editor where slides sit inside other slides and you fly between them. It saves in your browser, and exports a deck as one web page that plays offline."
+    link: "https://codefrydev.in/Present/"
   - date: "20 December 2026"
     title: "Online3D Converter"
     description: "Opens 3D CAD files (STEP, IGES, BREP) and meshes (STL, OBJ, PLY, GLB, glTF, 3MF, OFF, DXF) in the browser, and converts them in batches. Works offline."

@@ -1,4 +1,8 @@
 history:
+  - date: '2026-12-24'
+    title: ZUI Canvas
+    description: "スライドの中にスライドを入れ、ズームで移動するプレゼンテーション作成ツール。アカウント不要でブラウザ上で動き、オフラインでも再生できる1つのHTMLファイルに書き出せます。"
+    link: "https://codefrydev.in/Present/"
   - date: '2026-12-20'
     title: Online3D Converter
     description: "codefrydev.in/Online3DConverter/ で Online3D Converter を公開 — OpenCascade WASM と Three.js を活用し、STEP・IGES・BREP の3D CADや STL・OBJ・PLY・GLB・glTF・3MF・OFF・DXF メッシュをオフラインかつ完全クライアントサイドで表示・一括変換できるツール。"

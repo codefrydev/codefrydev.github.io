@@ -32,7 +32,7 @@ sources:
     url: "https://github.com/codefrydev/frypdf"
 next:
   - understanding-offline-totp-two-factor-authentication
-  - converting-step-iges-cad-files-to-stl-3mf-in-browser
+  - how-to-make-a-zooming-presentation-free
   - introducing-frysharp-interactive-csharp-notebooks
 params:
   relatedProjects:

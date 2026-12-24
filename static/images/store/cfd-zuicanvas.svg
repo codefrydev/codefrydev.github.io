@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="zui_bg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a3648"/>
+      <stop offset="1" stop-color="#1b2430"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="26" fill="url(#zui_bg)"/>
+  <!-- A slide, a slide inside it, and one inside that -->
+  <rect x="16" y="33" width="88" height="54" rx="3" stroke="#f1f4f3" stroke-width="7"/>
+  <rect x="51" y="52" width="42" height="25" rx="2" stroke="#f1f4f3" stroke-width="5"/>
+  <rect x="71" y="62" width="14" height="8.5" rx="1" fill="#f0739f"/>
+</svg>

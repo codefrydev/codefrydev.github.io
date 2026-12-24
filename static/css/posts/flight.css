@@ -1,0 +1,57 @@
+/* The camera flight between two slides: static/js/posts/flight.js. The audience's view keeps its own colours in every theme. */
+.fl-screen {
+  overflow: hidden;
+  border: 1px solid var(--b-border-strong);
+  border-radius: 0.6rem;
+  background: #e3ebea;
+}
+
+.fl-screen svg,
+.fl-side svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fl-screen text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+.fl-side { margin-top: 0.5rem; }
+.fl-ground { fill: none; stroke: var(--b-border-strong); stroke-width: 2; }
+.fl-slide { fill: var(--b-text); }
+.fl-path { fill: none; stroke: var(--b-muted); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
+.fl-cone { fill: var(--b-text); opacity: 0.12; }
+.fl-cam { fill: var(--b-text); }
+.fl-name { font-size: 17px; fill: var(--b-muted); }
+
+.b-demo .fl-go { margin: 0.9rem 0 0; }
+
+.b-demo .fl-facts {
+  display: grid;
+  gap: 0.5rem 1.25rem;
+  margin: 1rem 0 0;
+}
+
+.fl-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.fl-facts dt { font-size: 0.875rem; color: var(--b-muted); }
+.fl-facts dd { margin: 0; font-size: 1.0625rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--b-text); }
+
+@media (min-width: 640px) {
+  .b-demo .fl-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fl-facts > div { display: block; }
+  .fl-facts dd { font-size: 1.1875rem; }
+}
+
+@media (max-width: 639px) {
+  .fl-name { font-size: 24px; }
+}
+
+/* AdSense asks for 150px between something to play with and an ad, and on wide screens one stands beside this. */
+@media (min-width: 1100px) {
+  .fl { max-width: calc(100% - 72px); }
+}

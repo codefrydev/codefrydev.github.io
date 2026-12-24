@@ -505,6 +505,27 @@ categories:
     - obj
     - glb
     - 3mf
+  - name: ZUI Canvas
+    icon: cfd-zuicanvas
+    url: https://codefrydev.in/Present/
+    description: Éditeur de présentations où les diapositives s’emboîtent et où l’on passe de l’une à l’autre en zoomant. Gratuit, sans compte, et vos présentations restent dans votre navigateur.
+    date: '2026-12-24'
+    phosphorIcon: presentation
+    featured: true
+    external: true
+    aliases:
+    - zui canvas
+    - present
+    - presentation
+    - presentation maker
+    - slides
+    - slideshow
+    - zooming presentation
+    - zoom slides
+    - prezi alternative
+    - powerpoint alternative
+    - infinite canvas
+    - speaker notes
   - name: FryPDF
     icon: cfd-frypdf
     url: /frypdfs/

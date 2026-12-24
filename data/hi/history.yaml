@@ -1,4 +1,8 @@
 history:
+  - date: '2026-12-24'
+    title: ZUI Canvas
+    description: "ऐसा प्रेज़ेंटेशन एडिटर जिसमें स्लाइड के अंदर स्लाइड रखी जाती है और ज़ूम करके एक से दूसरी तक पहुँचते हैं। बिना अकाउंट के ब्राउज़र में चलता है, और पूरा प्रेज़ेंटेशन एक वेब पेज फ़ाइल बनकर ऑफ़लाइन भी चलता है।"
+    link: "https://codefrydev.in/Present/"
   - date: '2026-12-20'
     title: Online3D Converter
     description: "codefrydev.in/Online3DConverter/ पर Online3D Converter लॉन्च किया गया — OpenCascade WASM और Three.js द्वारा संचालित ऑफ़लाइन-सक्षम, 100% क्लाइंट-साइड 3D CAD (STEP, IGES, BREP) और मेश (STL, OBJ, PLY, GLB, glTF, 3MF, OFF, DXF) व्यूअर और बैच कन्वर्टर।"

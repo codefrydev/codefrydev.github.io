@@ -31,7 +31,7 @@ sources:
     url: "https://github.com/PrashantUnity/CSharpPlayground"
 next:
   - understanding-offline-totp-two-factor-authentication
-  - building-chain-reaction-online-multiplayer-architecture
+  - how-far-can-you-zoom-before-numbers-run-out
   - getting-started-with-frypdf-desktop-studio
 params:
   relatedProjects:

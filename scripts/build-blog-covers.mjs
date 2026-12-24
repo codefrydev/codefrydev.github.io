@@ -17,6 +17,7 @@ import { fileURLToPath } from 'url';
 import sharp from 'sharp';
 import { Match, chooseMove, createBoard } from '../static/js/demos/chain-reaction-engine.js';
 import { SHAPES } from '../static/js/demos/robot-shapes.js';
+import { drawing, onOneRuler, nested, pathOf } from '../static/js/demos/zoom-engine.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = resolve(root, 'static/images/blog');
@@ -404,6 +405,21 @@ const covers = {
         + text(`$${Math.round(film.took / 1e6)}m`, x + 234, top - 30, 96, fill, { textAnchor: 'middle', letterSpacing: '-2' });
     };
     return page(bg, line(40, floor + 6, 1160, floor + 6, '#8d2f43', 5) + pile('doomsday', '2025', 90, '#f4c542') + pile('endgame', '2019', 642, '#f7ead8'));
+  },
+  'how-far-can-you-zoom-before-numbers-run-out'() {
+    // The DNA slide, stored as distances from the Earth (left) and from its own middle (right). Real arithmetic, not a sketch.
+    const strand = (move, x) => g(drawing('dna').map((s) => path(pathOf(s, move), { stroke: s.line, strokeWidth: s.w, strokeLinecap: 'round', strokeLinejoin: 'round' })).join(''), { transform: `translate(${x} ${H / 2}) scale(0.86)` });
+    return page('#f6d9cc', rect(600, 0, 600, H, '#dcebe6') + strand(onOneRuler(6), 300) + strand(nested, 900) + line(600, 0, 600, H, '#1b2430', 10));
+  },
+  'how-to-make-a-zooming-presentation-free'() {
+    // Four slides, each inside a box on the one before, and the camera's way down through them.
+    const ink = '#1b2430'; const tones = ['#e2bd5f', '#c4622d', '#4f8a6c', '#1f5fa8']; const shrink = 0.5;
+    const slide = (depth) => rect(0, 0, 1200, 675, depth ? '#ffffff' : '#f5f0e3', 0, depth ? { stroke: ink, strokeWidth: 9 } : {}) + rect(56, 62, 300, 52, ink, 6) + rect(56, 146, 250, 20, '#c3ccce', 10) + rect(56, 186, 206, 20, '#c3ccce', 10)
+      + rect(56, 262, 300, 350, '#e8eeed', 0, { stroke: ink, strokeWidth: 8 }) + rect(430, 62, 714, 550, tones[depth], 0, { stroke: ink, strokeWidth: 8 })
+      + (depth < 3 ? g(slide(depth + 1), { transform: `translate(487 112) scale(${shrink})` }) : '');
+    const spot = (n) => { let [x, y, k] = [206, 88, 1]; for (let i = 0; i < n; i++) { x = 487 + x * shrink; y = 112 + y * shrink; k *= shrink; } return [x, y, k]; };
+    const hop = [0, 1, 2].map((i) => { const [x0, y0] = spot(i); const [x1, y1] = spot(i + 1); return path(`M${x0} ${y0 - 36 * shrink ** i}Q${(x0 + x1) / 2} ${Math.min(y0, y1) - 130 * shrink ** (i * 0.7)} ${x1} ${y1 - 34 * shrink ** (i + 1)}`, { stroke: '#b4235f', strokeWidth: 9 * 0.8 ** i, strokeDasharray: `1 ${17 * 0.8 ** i}`, strokeLinecap: 'round' }); }).join('');
+    return page('#ffffff', slide(0) + hop);
   },
   default() {
     const steam = (x, h) => path(`M${x} 262q-26 -34 0 -68t0 -${h}`, { stroke: INK.cream, strokeWidth: 14, strokeLinecap: 'round' });

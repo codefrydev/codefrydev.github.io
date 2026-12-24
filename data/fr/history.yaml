@@ -1,4 +1,8 @@
 history:
+  - date: '2026-12-24'
+    title: ZUI Canvas
+    description: "Un éditeur de présentations où les diapositives s’emboîtent les unes dans les autres et où l’on se déplace en zoomant. Il fonctionne dans le navigateur, sans compte, et exporte un seul fichier HTML lisible hors ligne."
+    link: "https://codefrydev.in/Present/"
   - date: '2026-12-20'
     title: Online3D Converter
     description: "Lancement de Online3D Converter sur codefrydev.in/Online3DConverter/ — visionneuse et convertisseur par lots 3D CAO (STEP, IGES, BREP) et maillages (STL, OBJ, PLY, GLB, glTF, 3MF, OFF, DXF) hors ligne et 100 % côté client avec OpenCascade WASM et Three.js."
