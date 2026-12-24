@@ -1,24 +1,71 @@
+{{- /*
+  The chat. On a wide screen tawk.to shows its own button. Where the bar at the bottom is shown (mobile-dock.html),
+  that button and its greeting would cover the page, so tawk.to stays hidden there and the round button beside
+  the bar opens it. It loads when that is tapped, or right away if the visitor used the chat in this tab, so
+  that an answer isn't missed.
+*/ -}}
 {{- $propertyId := .Site.Params.tawk_property_id | default "65e349c48d261e1b5f67a15f" -}}
 {{- $widgetId := .Site.Params.tawk_widget_id | default "1hnvtgaht" -}}
 {{- if and $propertyId $widgetId -}}
 <script>
 (function () {
-  var fired = false;
-  function loadTawk() {
-    if (fired) return;
-    fired = true;
-    window.Tawk_API = window.Tawk_API || {};
+  var button = document.querySelector('[data-chat-open]');
+  var hasBar = button && window.matchMedia('(max-width: 1023.98px)').matches;
+  var USED = 'cfd-chat-used';
+  var isLoading = false, isReady = false, isWanted = false;
+
+  function load() {
+    if (isLoading) return;
+    isLoading = true;
+    var api = window.Tawk_API = window.Tawk_API || {};
     window.Tawk_LoadStart = new Date();
-    var s1 = document.createElement('script');
-    var s0 = document.getElementsByTagName('script')[0];
-    s1.async = true;
-    s1.src = 'https://embed.tawk.to/{{ $propertyId }}/{{ $widgetId }}';
-    s1.charset = 'UTF-8';
-    s1.setAttribute('crossorigin', '*');
-    s0.parentNode.insertBefore(s1, s0);
+    if (hasBar) {
+      api.onLoad = function () {
+        isReady = true;
+        if (isWanted) open(); else api.hideWidget();
+      };
+      api.onChatMinimized = function () { api.hideWidget(); };
+      api.onUnreadCountChanged = function (count) {
+        var badge = button.querySelector('[data-chat-count]');
+        badge.textContent = count;
+        badge.hidden = !count;
+      };
+    }
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://embed.tawk.to/{{ $propertyId }}/{{ $widgetId }}';
+    script.charset = 'UTF-8';
+    script.setAttribute('crossorigin', '*');
+    script.onerror = giveUp;
+    document.head.appendChild(script);
   }
-  ['scroll', 'click', 'keydown', 'touchstart'].forEach(function (ev) {
-    window.addEventListener(ev, loadTawk, { once: true, passive: true });
+
+  // Blocked, offline or too slow: then the button is a link to the contact page, as without JavaScript
+  function giveUp() {
+    if (isWanted && !isReady) location.href = button.href;
+  }
+
+  function open() {
+    button.removeAttribute('aria-busy');
+    window.Tawk_API.showWidget();
+    window.Tawk_API.maximize();
+  }
+
+  if (hasBar) {
+    button.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      try { sessionStorage.setItem(USED, '1'); } catch (e) {}
+      if (isReady) return open();
+      isWanted = true;
+      button.setAttribute('aria-busy', 'true');
+      setTimeout(giveUp, 8000);
+      load();
+    });
+    try { if (!sessionStorage.getItem(USED)) return; } catch (e) { return; }
+  }
+  ['scroll', 'click', 'keydown', 'touchstart'].forEach(function (name) {
+    window.addEventListener(name, load, { once: true, passive: true });
   });
 })();
 </script>

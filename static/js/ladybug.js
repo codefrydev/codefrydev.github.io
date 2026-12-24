@@ -250,18 +250,8 @@
                 var slideEl = n.cloneNode(false);
                 if (n.id) slideEl.id = n.id;
                 if (n.className) slideEl.className = n.className;
-                var stSlide = n.textContent;
-                for (var ks = 0; ks < stSlide.length; ks++) {
-                    var cs = stSlide[ks];
-                    if (cs === ' ') {
-                        slideEl.appendChild(document.createTextNode(' '));
-                        continue;
-                    }
-                    var spSlide = document.createElement('span');
-                    spSlide.className = 'ladybug-h1-char';
-                    spSlide.textContent = cs;
-                    slideEl.appendChild(spSlide);
-                }
+                // From hero-carousel.js
+                if (window.cfdTitleLetters) window.cfdTitleLetters(slideEl, n.textContent); else slideEl.textContent = n.textContent;
                 out.appendChild(slideEl);
             } else if (n.nodeType === 1 && n.tagName === 'SUP') {
                 var hasReveal = n.querySelector && n.querySelector('#ladybug-reveal-alpha, #ladybug-reveal-beta');

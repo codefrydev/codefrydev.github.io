@@ -293,6 +293,11 @@ body.ladybug-no-cursor * {
     outline-offset: 2px;
 }
 
+#ladybug-h1-bite-target .ladybug-h1-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
 #ladybug-h1-bite-target .ladybug-h1-char {
     display: inline-block;
     position: relative;

@@ -1,3 +1,34 @@
+/**
+ * Splits a title into letters, for the ladybug (ladybug.js) to eat. The letters of a word stay together, so that
+ * a line never ends inside one. Japanese has no spaces, so there the browser finds the words. Hindi letters
+ * change shape beside each other, so there a word is one piece.
+ */
+window.cfdTitleLetters = function (el, text) {
+  el.textContent = '';
+  var words = text.split(/( )/);
+  if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(text) && window.Intl && Intl.Segmenter) {
+    words = Array.from(new Intl.Segmenter('ja', { granularity: 'word' }).segment(text)).reduce(function (list, part) {
+      // A comma or a full stop never starts a line
+      if (part.isWordLike || part.segment === ' ' || !list.length) list.push(part.segment);
+      else list[list.length - 1] += part.segment;
+      return list;
+    }, []);
+  }
+  words.forEach(function (word) {
+    if (!word) return;
+    if (word === ' ') return el.appendChild(document.createTextNode(' '));
+    var whole = document.createElement('span');
+    whole.className = 'ladybug-h1-word';
+    (/[\u0900-\u097f]/.test(word) ? [word] : Array.from(word)).forEach(function (letter) {
+      var span = document.createElement('span');
+      span.className = 'ladybug-h1-char';
+      span.textContent = letter;
+      whole.appendChild(span);
+    });
+    el.appendChild(whole);
+  });
+};
+
 (function () {
   'use strict';
 
@@ -101,18 +132,7 @@
       var heroTitle = getHeroTitleEl();
       if (!heroTitle) return;
       if (heroTitle.querySelector('.ladybug-h1-char')) {
-        heroTitle.innerHTML = '';
-        for (var i = 0; i < text.length; i++) {
-          var ch = text[i];
-          if (ch === ' ') {
-            heroTitle.appendChild(document.createTextNode(' '));
-            continue;
-          }
-          var sp = document.createElement('span');
-          sp.className = 'ladybug-h1-char';
-          sp.textContent = ch;
-          heroTitle.appendChild(sp);
-        }
+        window.cfdTitleLetters(heroTitle, text);
       } else {
         heroTitle.textContent = text;
       }

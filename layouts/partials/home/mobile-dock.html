@@ -22,4 +22,9 @@
       <span>Random</span>
     </button>
   </div>
+  {{- /* Opens the chat (tawk-to.html). Without the chat it's a link to the contact page. */ -}}
+  <a href="{{ "/contact-us/" | relLangURL }}" class="cfd-mobile-dock__chat" data-chat-open aria-label="Chat with us">
+    {{ partial "icon.html" (dict "name" "chat-circle" "weight" "fill" "class" "w-6 h-6") }}
+    <span class="cfd-mobile-dock__chat-count" data-chat-count hidden></span>
+  </a>
 </aside>

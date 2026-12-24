@@ -1070,3 +1070,46 @@
   .hs-swatch,
   .hs-pick__window li { forced-color-adjust: none; }
 }
+
+/* ---------------------------- The top of the page on a phone -----------------------------
+   The picture gets a place of its own, and the words stand below it on plain ground. A little of the
+   next section shows above the bar, so nobody has to be told to scroll. "Random" is in the bar. */
+@media (max-width: 639.98px) {
+  body.home-page .home-hero:not(.home-hero--subpage) {
+    height: calc(100svh - var(--home-nav-height, 73px) - 9.25rem);
+    min-height: 26rem;
+    max-height: 44rem;
+    justify-content: flex-end;
+    padding: 0 1rem 2.1rem;
+  }
+
+  .home-hero:not(.home-hero--subpage) .home-hero__bg {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    align-self: stretch;
+    min-height: 0;
+    margin: 0 -1rem 0.35rem;
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  }
+  .home-hero:not(.home-hero--subpage) .home-hero__overlay,
+  .home-hero:not(.home-hero--subpage) .home-scroll-hint,
+  .home-hero:not(.home-hero--subpage) .cfd-lucky-btn { display: none; }
+
+  /* What matters in each picture */
+  .home-hero__bg-img[src*="hero/slide-1"] { object-position: 47% 100%; }
+  .home-hero__bg-img[src*="hero/slide-2"] { object-position: 24% 100%; }
+  .home-hero__bg-img[src*="hero/slide-3"] { object-position: 62% 50%; }
+
+  /* As tall as the longest words, so the picture keeps its size when they change */
+  .home-hero:not(.home-hero--subpage) [data-hero-content] { display: grid; align-content: center; min-height: 9.6rem; }
+  .home-hero:not(.home-hero--subpage) [data-hero-title],
+  .home-hero:not(.home-hero--subpage) [data-hero-desc] { text-wrap: balance; text-shadow: none !important; }
+  .home-hero:not(.home-hero--subpage) [data-hero-desc] { margin-bottom: 1.1rem; }
+  .home-hero:not(.home-hero--subpage) .home-hero__indicators { padding-top: 0; }
+}
+/* A line doesn't end inside a Japanese word */
+.home-hero [data-hero-title]:lang(ja), .home-hero [data-hero-desc]:lang(ja) { word-break: auto-phrase; }
+/* A phone on its side: there it lay on the search box */
+@media (max-height: 599.98px) { .home-scroll-hint { display: none; } }
