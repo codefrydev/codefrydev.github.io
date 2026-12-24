@@ -83,7 +83,7 @@
 - id: cookie_title
   translation: "Cookieの同意"
 - id: cookie_message
-  translation: "当サイトでは、利用状況の把握と、運営費をまかなうブログ広告の表示のためにCookieを使用しています。「同意する」は両方を許可します。「拒否する」を選ぶと分析は無効になり、パーソナライズされない広告が表示されます。"
+  translation: "当サイトでは、利用状況の把握と、運営費をまかなうブログとShortsの広告の表示のためにCookieを使用しています。「同意する」は両方を許可します。「拒否する」を選ぶと分析は無効になり、パーソナライズされない広告が表示されます。"
 - id: cookie_learn_more
   translation: "プライバシーポリシーの詳細"
 - id: cookie_accept

@@ -87,7 +87,7 @@
 - id: cookie_title
   translation: "Cookie Consent"
 - id: cookie_message
-  translation: 'We use cookies to see how the site is used and to show the ads on our blog that help pay for it. "Accept" allows both. "Decline" turns off analytics and gives you non-personalised ads.'
+  translation: 'We use cookies to see how the site is used and to show the ads on our blog and in Shorts that help pay for it. "Accept" allows both. "Decline" turns off analytics and gives you non-personalised ads.'
 - id: cookie_learn_more
   translation: "Learn more about our privacy policy"
 - id: cookie_accept

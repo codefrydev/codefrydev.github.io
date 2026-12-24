@@ -3,7 +3,7 @@ title: 'Why login codes work in flight mode'
 date: 2026-12-24T03:30:00Z
 draft: false
 article: "understanding-offline-totp-two-factor-authentication"
-more: "See one being made"
+more: "See a live code"
 about: "login codes"
 feel: surprising
 level: 2

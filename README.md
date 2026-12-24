@@ -138,13 +138,15 @@ A month with one launch, or none, shows the cartoon developer. The scenes are dr
 
 ## Ads
 
-Ads load only on blog pages, English and Hindi, and on shorts once they have slot IDs, and only in a production build. Before a blog in another language shows them, add it to the privacy policy's list of pages with ads, and to the pages that AdSense's Auto ads skip. Until then, switch them off with `[languages.<code>.params.ads]` and `enabled = false` in `hugo.toml`. Paste the slot IDs from AdSense into `[params.ads.slots]` in `hugo.toml`. An empty slot shows nothing on the live site, and a dashed outline on `hugo server`.
+Ads load only on blog pages, English and Hindi, and on shorts, and only in a production build. Paste the slot IDs from AdSense into `[params.ads.slots]` in `hugo.toml`. An empty slot shows nothing on the live site, and a dashed outline on `hugo server`.
 
-Shorts have two positions of their own: `shorts-top`, above the first one, and `shorts`, above every fifth one after that and at the end. Both are empty for now. An ad belongs to its screen, never to a short, so nothing the suggestions do can load it again. The AdSense script stays off `/shorts/` until one of them has an ID, because the script alone lets Auto ads in. So do these in order:
+Before ads go on a new section, or on a blog in another language, do these in order:
 
-1. Add `/shorts/` to the privacy policy's lists of pages with ads, and to the cookie banner, which says the ads are on the blog (`cookie_` entries in `i18n/`).
-2. In AdSense, add `codefrydev.in/shorts/` to the pages that Auto ads skip, as "All pages under this section".
-3. Create two display ad units and paste their IDs into `hugo.toml`.
+1. Name it in the privacy policy's lists of pages with ads (`general.md`, `cookies.md`, `_index.md` and `subprocessors.md` in the `tncprivacy` repository), and in the cookie banner (`cookie_message` in `i18n/`) if it isn't part of the blog.
+2. In AdSense, add its address to the pages that Auto ads skip, as "All pages under this section". The script alone lets Auto ads in.
+3. Only then let it load ads. Until a blog in another language is ready, switch them off there with `[languages.<code>.params.ads]` and `enabled = false` in `hugo.toml`.
+
+Shorts have two positions of their own: `shorts-top`, above the first one, and `shorts`, above every fifth one after that and at the end. An ad belongs to its screen, never to a short, so nothing the suggestions do can load it again. Without either ID, the AdSense script stays off `/shorts/`.
 
 ## License
 

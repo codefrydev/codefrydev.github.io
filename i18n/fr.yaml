@@ -83,7 +83,7 @@
 - id: cookie_title
   translation: "Consentement aux cookies"
 - id: cookie_message
-  translation: "Nous utilisons des cookies pour comprendre l’usage du site et pour afficher sur le blog des publicités qui aident à le financer. « Accepter » autorise les deux. « Refuser » désactive l’analyse et affiche des publicités non personnalisées."
+  translation: "Nous utilisons des cookies pour comprendre l’usage du site et pour afficher sur le blog et dans Shorts des publicités qui aident à le financer. « Accepter » autorise les deux. « Refuser » désactive l’analyse et affiche des publicités non personnalisées."
 - id: cookie_learn_more
   translation: "En savoir plus sur notre politique de confidentialité"
 - id: cookie_accept

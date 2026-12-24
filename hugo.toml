@@ -70,9 +70,8 @@ enableMissingTranslationPlaceholders = false
       rail = "3832082454"         # Display ad, vertical: beside the post, wide screens only
       end = "4159385515"          # Display ad, horizontal: after the post
       feed = "1758930371"         # Display ad, horizontal: between cards on /blog/
-      # Shorts: read "Ads" in the README before filling these in.
-      shorts-top = ""             # Display ad, horizontal: above the first short
-      shorts = ""                 # Display ad, horizontal: after every fifth short, and after the last
+      shorts-top = "7601675183"   # Display ad, horizontal: above the first short
+      shorts = "6288593515"       # Display ad, horizontal: above every fifth short after that, and at the end
   
   [assets]
     favicon = "favicon.ico"

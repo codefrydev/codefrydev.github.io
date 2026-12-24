@@ -241,12 +241,13 @@ body.s-page {
   color: var(--i);
 }
 
-/* Too little room for a picture, as on a small phone with an ad above: the words manage alone. */
+/* Too little room for a picture, on a small phone: the words manage alone. Below an ad there is no header to clear,
+   so a drawing gets by with less. */
 @container (max-height: 128px) {
-  .s-poster:not(.s-poster--scene) .s-poster__art img { display: none; }
+  .s-slot:not(.s-slot--ad) .s-poster:not(.s-poster--scene) .s-poster__art img { display: none; }
 }
 
-@container (max-height: 80px) {
+@container (max-height: 72px) {
   .s-poster__art > * { display: none; }
 }
 
@@ -349,6 +350,14 @@ body.s-page {
 }
 
 .s-poster .s-poster__copy .s-go { flex: 1; }
+
+@media (max-width: 379px) {
+  .s-poster .s-poster__copy .s-go {
+    gap: 0.35rem;
+    padding-inline: 1.05rem 0.8rem;
+    font-size: 0.9375rem;
+  }
+}
 
 .s-go .s-icon { transition: translate 0.2s ease; }
 .s-go:hover .s-icon { translate: 4px 0; }
@@ -755,7 +764,14 @@ body.s-page {
     mask-image: linear-gradient(90deg, #000 82%, transparent);
   }
 
-  .s-poster__art .b-photo__credit { right: auto; bottom: 1rem; left: 1.75rem; }
+  .s-poster__art .b-photo__credit {
+    right: auto;
+    bottom: 1rem;
+    left: 1.25rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.4rem;
+    background: var(--g);
+  }
 
   /* Above both halves, each in its own colour */
   .s-top,

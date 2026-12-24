@@ -77,9 +77,8 @@ function run(feed) {
     if (!taste || spent < 0.8) return;   // only passing by
     const words = Number(inSlot(k).dataset.words);
     if (!taste.seen(id)) times.push({ seconds: spent, words });
-    const score = readingScore(spent, words, paceFrom(times));
-    taste.record(id, 'read', score);
-    window.cfdTrack?.('short_view', { item_id: id, seconds: Math.round(spent), score: Math.round(100 * score), position: k + 1, picked: sums.has(id) });
+    taste.record(id, 'read', readingScore(spent, words, paceFrom(times)));
+    window.cfdTrack?.('short_view', { item_id: id, seconds: Math.round(spent), position: k + 1, picked: sums.has(id) });
     keep();
   }
 
@@ -363,9 +362,13 @@ function run(feed) {
     say(tr(on ? 'shorts_will_remember' : 'shorts_wont_remember'));
   });
   $('[data-forget]').addEventListener('click', () => {
+    $('#s-why').hidePopover();
     taste?.forget();
     times.length = 0;
     seconds.clear();
+    sums.clear();
+    posters.forEach((p) => { const line = $('[data-topic]', p); if (line.dataset.topic) line.textContent = line.dataset.topic; });
+    if (at < slots.length) $('.s-go', inSlot(at)).focus({ preventScroll: true });
     if (store.get(TASTE)?.on) store.set(TASTE, { on: true, log: [] });
     keep();
     if (at + 1 < slots.length) next(at + 1);
