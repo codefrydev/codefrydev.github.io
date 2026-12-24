@@ -1,0 +1,31 @@
+{
+  "note": "For the ticket calculator, checked 24 December 2026. prices: average ticket in US dollars for each year, from The Numbers. 2026's is due in February 2027: add it here, then check the figures in the article. films: takings from the opening weekend in the US and Canada, from Box Office Mojo. counted = millions of tickets that weekend, as estimated by EntTelligence, where it has been published.",
+  "prices": {
+    "2008": 7.18,
+    "2012": 7.96,
+    "2015": 8.43,
+    "2017": 8.97,
+    "2018": 9.11,
+    "2019": 9.16,
+    "2021": 10.17,
+    "2023": 10.94,
+    "2024": 11.31,
+    "2025": 11.96
+  },
+  "films": [
+    { "key": "doomsday", "name": "Avengers: Doomsday", "year": 2026, "took": 365317242, "counted": 22.4 },
+    { "key": "brand-new-day", "name": "Spider-Man: Brand New Day", "year": 2026, "took": 360091572, "counted": 24.1 },
+    { "key": "endgame", "name": "Avengers: Endgame", "year": 2019, "took": 357115007 },
+    { "key": "no-way-home", "name": "Spider-Man: No Way Home", "year": 2021, "took": 260138569, "counted": 20 },
+    { "key": "infinity-war", "name": "Avengers: Infinity War", "year": 2018, "took": 257698183 },
+    { "key": "force-awakens", "name": "Star Wars: The Force Awakens", "year": 2015, "took": 247966675 },
+    { "key": "last-jedi", "name": "Star Wars: The Last Jedi", "year": 2017, "took": 220009584 },
+    { "key": "deadpool-wolverine", "name": "Deadpool & Wolverine", "year": 2024, "took": 211435291 },
+    { "key": "jurassic-world", "name": "Jurassic World", "year": 2015, "took": 208806270 },
+    { "key": "avengers", "name": "The Avengers", "year": 2012, "took": 207438708 },
+    { "key": "black-panther", "name": "Black Panther", "year": 2018, "took": 202003951 },
+    { "key": "ultron", "name": "Avengers: Age of Ultron", "year": 2015, "took": 191271109 },
+    { "key": "barbie", "name": "Barbie", "year": 2023, "took": 162022044 },
+    { "key": "dark-knight", "name": "The Dark Knight", "year": 2008, "took": 158411483 }
+  ]
+}

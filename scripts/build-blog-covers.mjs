@@ -377,6 +377,33 @@ const covers = {
     const marks = [1, 2].map((m) => line(0, floor - m * 100 * k, W, floor - m * 100 * k, '#ffffff', 3, { opacity: 0.22, strokeDasharray: '4 16' })).join('');
     return page('#2f6f73', marks + rect(0, floor, W, H - floor, '#24575b') + put('perseverance', 166) + put('atlas', 642) + put('digit', 822) + put('person', 972) + put('spot', 1186, -1));
   },
+  'why-fog-cancels-flights-and-slows-trains'() {
+    // A runway, with its lights 15 m apart, and an aircraft coming in to land through the fog.
+    const at = (x, z) => [600 + (720 * x) / z, 318 + (720 * 5) / z];
+    const defs = '<defs><linearGradient id="fog" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4f5e72"/><stop offset="0.47" stop-color="#97a4b0"/><stop offset="1" stop-color="#7d8996"/></linearGradient><linearGradient id="tarmac" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#97a4b0" stop-opacity="0"/><stop offset="0.3" stop-color="#4a5663" stop-opacity="0.75"/><stop offset="1" stop-color="#1f2832"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#fff3c9"/><stop offset="0.25" stop-color="#fff3c9" stop-opacity="0.5"/><stop offset="1" stop-color="#fff3c9" stop-opacity="0"/></radialGradient></defs>';
+    const lamp = (x, y, r, o) => g(disc(x, y, r * 4.5, 'url(#glow)') + disc(x, y, r, '#fffaf0'), { opacity: o.toFixed(2) });
+    const lights = (x, z) => { const [px, py] = at(x, z); return lamp(px, py, Math.min(17, 260 / z), Math.min(1, 1.35 * Math.exp(-z / 62))); };
+    const row = (from, by, n, xs) => Array.from({ length: n }, (_, i) => xs.map((x) => lights(x, from + i * by)).join('')).join('');
+    const tarmac = el('polygon', { points: [[-24, 3000], [24, 3000], [24, 7.4], [-24, 7.4]].map((p) => at(...p).map((v) => v.toFixed(0)).join(',')).join(' '), fill: 'url(#tarmac)' });
+    const plane = g(path('M236 176L566 196V216L236 184ZM964 176L634 196V216L964 184Z', { fill: '#2b3643' }) + path('M592 62H608L612 160H588Z', { fill: '#2b3643' }) + path('M520 128L600 138L680 128V136L600 150L520 136Z', { fill: '#2b3643' }) + disc(600, 190, 46, '#2b3643') + disc(486, 216, 23, '#2b3643') + disc(714, 216, 23, '#2b3643'), { opacity: 0.4 });
+    return page('#97a4b0', defs + rect(0, 0, W, H, 'url(#fog)') + tarmac + row(34, 60, 3, [-24, 24]) + row(12, 15, 12, [0]) + plane + lamp(548, 212, 15, 1) + lamp(652, 212, 15, 1) + lamp(600, 246, 11, 1));
+  },
+  'avengers-doomsday-vs-endgame-tickets-sold'() {
+    // One ticket for every million sold: more money on the left, more tickets on the right.
+    const { films, prices } = JSON.parse(readFileSync(resolve(root, 'data/box_office.json'), 'utf8'));
+    const bg = '#5c1626'; const tw = 84; const th = 50; const step = 62; const floor = 648;
+    const ticket = (x, y, fill, part, id) => {
+      const whole = rect(x, y, tw, th, fill, 7) + line(x + 22, y + 9, x + 22, y + th - 9, bg, 3, { strokeDasharray: '2 7' }) + disc(x, y + th / 2, 8, bg) + disc(x + tw, y + th / 2, 8, bg);
+      return part < 1 ? `<clipPath id="${id}">${rect(x, y, tw * part, th, '#000')}</clipPath>` + g(whole, { clipPath: `url(#${id})` }) : whole;
+    };
+    const pile = (key, year, x, fill) => {
+      const film = films.find((f) => f.key === key); const m = film.took / prices[year] / 1e6; const rows = Math.ceil(m / 5);
+      const top = floor - rows * step + step - th;
+      return Array.from({ length: Math.ceil(m) }, (_, i) => ticket(x + (i % 5) * (tw + 12), floor - th - Math.floor(i / 5) * step, fill, Math.min(1, m - i), key + i)).join('')
+        + text(`$${Math.round(film.took / 1e6)}m`, x + 234, top - 30, 96, fill, { textAnchor: 'middle', letterSpacing: '-2' });
+    };
+    return page(bg, line(40, floor + 6, 1160, floor + 6, '#8d2f43', 5) + pile('doomsday', '2025', 90, '#f4c542') + pile('endgame', '2019', 642, '#f7ead8'));
+  },
   default() {
     const steam = (x, h) => path(`M${x} 262q-26 -34 0 -68t0 -${h}`, { stroke: INK.cream, strokeWidth: 14, strokeLinecap: 'round' });
     return page(INK.navy, steam(540, 62) + steam(604, 92) + steam(668, 62) + el('path', { d: 'M386 330H814C814 470 728 548 600 548S386 470 386 330Z', fill: INK.cream }) + rect(520, 560, 160, 26, INK.cream, 13));

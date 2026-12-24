@@ -1,0 +1,97 @@
+/* The fog slider: static/js/posts/fog.js. The view keeps its own colours in every theme. */
+.fg-scene {
+  overflow: hidden;
+  margin-top: 1rem;
+  border-radius: 0.7rem;
+  background: #66727f;
+}
+
+.fg-scene svg { display: block; width: 100%; height: auto; }
+
+.fg-air { fill: #66727f; }
+.fg-stop { stop-color: #66727f; }
+.fg-grass { fill: #2f3a34; }
+.fg-runway { fill: #20262d; }
+.fg-paint { fill: #d9dee4; }
+.fg-ballast { fill: #3a3835; }
+.fg-sleeper { fill: #6d675f; }
+.fg-rail { fill: #c9d1da; }
+.fg-mast { fill: #14181d; }
+.fg-lamp { fill: #fff6d6; }
+.fg-lamp-red { fill: #ff3b2f; }
+
+.b-demo .fg-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1.25rem;
+  margin: 0.9rem 0 0;
+}
+
+.fg-facts dt { font-size: 0.875rem; color: var(--b-muted); }
+.fg-facts dd { margin: 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--b-text); }
+
+.b-demo .fg-ends {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.1rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--b-muted);
+}
+
+.b-demo .fg-says {
+  min-height: 1.45em;
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.45;
+  color: var(--b-text);
+}
+
+.b-demo .fg-title {
+  margin: 1.1rem 0 0.1rem;
+  font-size: 0.9rem;
+  color: var(--b-muted);
+}
+
+.b-demo .fg-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.b-prose .fg-list li {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  gap: 0 0.75rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--b-border-strong);
+}
+
+.fg-mark { font-variant-numeric: tabular-nums; color: var(--b-text); }
+.is-yes .fg-mark { color: var(--d-good); }
+.is-no .fg-mark { color: var(--d-bad); }
+.fg-name { font-weight: 600; color: var(--b-text); }
+.fg-name span { display: block; font-size: 0.875rem; font-weight: 400; color: var(--b-muted); }
+.is-no .fg-name { color: var(--b-muted); }
+.fg-need { font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--b-muted); }
+
+.b-prose .fg-rails li { grid-template-columns: 7.25rem minmax(0, 1fr); }
+.fg-rails .fg-mark { white-space: nowrap; }
+
+.fg .b-share { margin-top: 1.35rem; }
+
+@media (min-width: 640px) {
+  .fg-name span { display: inline; margin-left: 0.5rem; }
+}
+
+@media (max-width: 639px) {
+  .b-demo .fg-says { min-height: 4.35em; }
+  .fg-need span { display: none; }
+}
+
+/* AdSense asks for 150px between something to play with and an ad, and on wide screens one stands beside this. */
+@media (min-width: 1100px) {
+  .fg { max-width: calc(100% - 72px); }
+}
