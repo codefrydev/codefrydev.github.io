@@ -88,7 +88,7 @@ A Hindi post goes in `content-hi/blog/<slug>/index.md`, with the slug of the Eng
 
 ## Ads
 
-Ads load only on English blog pages, and only in a production build. The Hindi blog has them switched off in `hugo.toml`, where a note says what to do before turning them on. Paste the slot IDs from AdSense into `[params.ads.slots]` in `hugo.toml`. An empty slot shows nothing on the live site, and a dashed outline on `hugo server`.
+Ads load only on blog pages, English and Hindi, and only in a production build. Before a blog in another language shows them, add it to the privacy policy's list of pages with ads, and to the pages that AdSense's Auto ads skip. Until then, switch them off with `[languages.<code>.params.ads]` and `enabled = false` in `hugo.toml`. Paste the slot IDs from AdSense into `[params.ads.slots]` in `hugo.toml`. An empty slot shows nothing on the live site, and a dashed outline on `hugo server`.
 
 ## License
 
