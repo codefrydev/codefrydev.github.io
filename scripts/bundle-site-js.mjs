@@ -12,6 +12,9 @@
  *   demos-2048.min.js     — boards, bots and checkers for the 2048 articles
  *   post-<name>.min.js    — one per file in static/js/posts/, for demos that belong to one article
  *
+ * The English words in the blog's scripts come from i18n/en.yaml: the entries whose id starts with "js_".
+ * See static/js/text.js.
+ *
  * Run: npm run build:js
  */
 
@@ -19,6 +22,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { transformSync, buildSync } from 'esbuild';
+import { parse } from 'yaml';
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const jsDir = resolve(__dir, '../static/js');
@@ -79,9 +83,19 @@ const BUNDLES = [
 ];
 
 const postDir = resolve(jsDir, 'posts');
-for (const file of existsSync(postDir) ? readdirSync(postDir).filter((f) => f.endsWith('.js')) : []) {
-  BUNDLES.push({ out: `post-${file.slice(0, -3)}.min.js`, files: [`posts/${file}`], modules: true });
+const posts = existsSync(postDir) ? readdirSync(postDir).filter((f) => f.endsWith('.js')).map((f) => f.slice(0, -3)) : [];
+for (const post of posts) {
+  BUNDLES.push({ out: `post-${post}.min.js`, files: [`posts/${post}.js`], modules: true, post });
 }
+
+/** The English words for one bundle: the shared ones, plus its own if it belongs to a post ("js_quiz_..."). */
+const english = parse(readFileSync(resolve(__dir, '../i18n/en.yaml'), 'utf8')).filter(({ id }) => id.startsWith('js_'));
+const wordsFor = (own) =>
+  Object.fromEntries(
+    english
+      .filter(({ id }) => !posts.some((post) => post !== own && id.startsWith(`js_${post}_`)))
+      .map(({ id, translation }) => [id.slice(3), translation])
+  );
 
 let totalIn = 0;
 let totalOut = 0;
@@ -98,6 +112,7 @@ for (const bundle of BUNDLES) {
       format: 'iife',
       minify: true,
       target: 'es2018',
+      define: { ENGLISH: JSON.stringify(wordsFor(bundle.post)) },
       write: false,
     });
     const code = result.outputFiles[0].text;

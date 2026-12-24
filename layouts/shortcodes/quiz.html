@@ -13,7 +13,7 @@
     [[< /quiz >]]
   choices   = the same buttons for every question, unless a question brings its own.
   style     = "messages" draws each question as a text message, with `from` above it.
-  via       = a word for how a message arrived, such as "Phone call". Defaults to "Text message".
+  via       = a word for how a message arrived, such as "Phone call". Defaults to "Text message" (blog_text_message in i18n).
   share     = what the share button says. {score} and {total} are filled in.
   verdicts  = what to say for a low, middle and top score, split with "|".
   Without JavaScript the answers are simply shown.
@@ -44,13 +44,13 @@
     <li class="q-item" data-answer="{{ $q.answer }}" data-choices="{{ delimit $options "|" }}">
       {{- if $messages }}
       <div class="q-msg">
-        <p class="q-msg__from"><span>{{ $q.via | default "Text message" }}</span> <b>{{ $q.from }}</b></p>
+        <p class="q-msg__from"><span>{{ $q.via | default (i18n "blog_text_message") }}</span> <b>{{ $q.from }}</b></p>
         <p class="q-msg__text">{{ $q.ask }}</p>
       </div>
       {{- else }}
       <p class="q-ask">{{ $q.ask | markdownify }}</p>
       {{- end }}
-      <p class="q-why"><b>{{ $q.answer }}.</b> {{ $q.why | markdownify }}</p>
+      <p class="q-why"><b>{{ $q.answer }}{{ i18n "blog_stop" }}</b> {{ $q.why | markdownify }}</p>
     </li>
     {{- end }}
   </ol>

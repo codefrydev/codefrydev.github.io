@@ -108,7 +108,7 @@ jobs:
             if [ "$try" = 12 ]; then echo "The key file isn't live, so nothing was sent"; exit 1; fi
             sleep 10
           done
-          curl -sSf --retry 3 "$SITE/blog/index.json" > posts.json
+          for blog in blog hi/blog; do curl -sSf --retry 3 "$SITE/$blog/index.json"; done | jq -s add > posts.json
           jq --arg site "$SITE" --arg key "$KEY" --arg since "$(date -u -d '3 days ago' +%F)" \
             '{host: ($site | ltrimstr("https://")), key: $key, urlList: [.[] | select(.date >= $since) | $site + .permalink]}' \
             posts.json > new.json

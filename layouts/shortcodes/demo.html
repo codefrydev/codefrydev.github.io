@@ -19,7 +19,7 @@
     <strong>{{ .Get "title" }}</strong>
     {{- with .Inner | strings.TrimSpace }}<span>{{ . | markdownify }}</span>{{ end }}
   </figcaption>
-  <div class="d-stage"><p class="d-fallback">{{ .Get "fallback" | default "This part is interactive and needs JavaScript." }}</p></div>
+  <div class="d-stage"><p class="d-fallback">{{ .Get "fallback" | default (i18n "blog_needs_js") }}</p></div>
   <div class="d-controls"></div>
 </figure>
 <span data-demo-end hidden></span>

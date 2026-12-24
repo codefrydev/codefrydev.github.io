@@ -1,25 +1,29 @@
 {{- $page := .page -}}
+{{- $blog := partialCached "blog/home-url.html" . site.Language.Lang -}}
     </div>
   </main>
 
   <footer class="b-footer">
     <div class="b-container b-footer__inner">
       <p class="b-footer__copy">© {{ now.Format "2006" }} CodeFryDev</p>
-      <nav class="b-footer__links" aria-label="Blog footer">
-        <a href="/blog/">All Articles</a>
-        <a href="/projects/">Projects</a>
-        <a href="{{ "/categories/" | relLangURL }}">Categories</a>
-        <a href="{{ "/tags/" | relLangURL }}">Tags</a>
-        <a href="/blog/index.xml">RSS</a>
-        <a href="/tncprivacy/">Privacy</a>
-        <a href="{{ "/contact-us/" | relLangURL }}">Contact</a>
-        <a href="{{ "/" | relLangURL }}">CodeFryDev home</a>
+      <nav class="b-footer__links" aria-label="{{ i18n "blog_footer" }}">
+        <a href="{{ $blog }}">{{ i18n "blog_footer_all" }}</a>
+        <a href="/projects/">{{ i18n "blog_footer_projects" }}</a>
+        <a href="{{ "/categories/" | relLangURL }}">{{ i18n "blog_nav_categories" }}</a>
+        <a href="{{ "/tags/" | relLangURL }}">{{ i18n "blog_nav_tags" }}</a>
+        <a href="{{ $blog }}index.xml">RSS</a>
+        <a href="/tncprivacy/">{{ i18n "blog_footer_privacy" }}</a>
+        <a href="{{ "/contact-us/" | relLangURL }}">{{ i18n "blog_footer_contact" }}</a>
+        <a href="{{ "/" | relLangURL }}">{{ i18n "blog_footer_home" }}</a>
       </nav>
     </div>
   </footer>
 
   {{ partial "home/search-palette.html" $page }}
   {{ partial "cookie-consent.html" $page }}
+  {{- with partial "blog/script-text.html" $page }}
+  <script type="application/json" id="b-text">{{ . | jsonify | safeJS }}</script>
+  {{- end }}
   <script src="{{ partialCached "asset-url.html" "/js/blog.min.js" "/js/blog.min.js" }}" defer></script>
   {{- if $page.Store.Get "demosJs" }}
   <script src="{{ partialCached "asset-url.html" "/js/demos.min.js" "/js/demos.min.js" }}" defer></script>

@@ -1,18 +1,18 @@
-{{- /* The first four picks (front matter `pick`). The blog is in English only, so other languages skip this. */ -}}
+{{- /* The first four picks (front matter `pick`). A language shows this once it has two of them, and a `blog` entry in its homepage.yaml. */ -}}
 {{- $t := (partial "get-data.html" .).homepage.blog -}}
 {{- $all := where .Site.RegularPages "Section" "blog" -}}
 {{- $show := first 4 (sort (where $all "Params.pick" ">" 0) "Params.pick") -}}
-{{- if and $t (ge (len $show) 3) }}
-<section id="blog" data-section-label="Blog" class="hs" aria-labelledby="blog-heading">
+{{- if and $t (ge (len $show) 2) }}
+<section id="blog" data-section-label="{{ i18n "blog_name" }}" class="hs" aria-labelledby="blog-heading">
   <div class="hs__inner">
     <header class="hs__head hs__head--split">
       <div>
         <h2 id="blog-heading">{{ $t.title }}</h2>
         <p>{{ $t.text }}</p>
       </div>
-      <a href="/blog/" class="hs-more" data-cfd-cta="home_blog_all">{{ $t.link }}</a>
+      <a href="{{ partialCached "blog/home-url.html" . .Site.Language.Lang }}" class="hs-more" data-cfd-cta="home_blog_all">{{ $t.link }}</a>
     </header>
-    <div class="hs-posts">
+    <div class="hs-posts{{ if lt (len $show) 4 }} hs-posts--few{{ end }}">
       {{- range $show }}
       {{- $info := partialCached "blog/info.html" . .RelPermalink }}
       <article class="hs-post">
@@ -21,7 +21,7 @@
           {{- with .Params.interactive }}<span>{{ . }}</span>{{ end }}
         </div>
         <h3><a href="{{ .RelPermalink }}" data-cfd-cta="home_blog_post">{{ .Title }}</a></h3>
-        <p>{{ $info.topic.short | default $info.topic.name }}, {{ .ReadingTime }} min read</p>
+        <p>{{ $info.topic.short | default $info.topic.name }}, {{ i18n "blog_minutes" .ReadingTime }}</p>
       </article>
       {{- end }}
     </div>

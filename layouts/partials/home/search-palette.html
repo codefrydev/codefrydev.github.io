@@ -1,4 +1,16 @@
 {{- $data := partial "get-data.html" . -}}
+{{- /* Every language searches the English blog. One with a blog of its own searches that first. */ -}}
+{{- $sources := slice (dict "id" "blog" "url" "/blog/index.json" "category" (i18n "search_remote_blog") "type" "blog" "icon" "article") -}}
+{{- $blog := partialCached "blog/home-url.html" . .Site.Language.Lang -}}
+{{- if ne $blog "/blog/" -}}
+  {{- $sources = $sources | append (dict "id" (printf "blog-%s" .Site.Language.Lang) "url" (printf "%sindex.json" $blog) "category" (i18n "search_remote_blog") "type" "blog" "icon" "article") | collections.Reverse -}}
+{{- end -}}
+{{- $sources = $sources | append
+  (dict "id" "projects" "url" "/projects/index.json" "category" (i18n "search_remote_projects") "type" "projects" "icon" "package")
+  (dict "id" "updates" "url" "/Updates/index.json" "category" (i18n "search_remote_updates") "type" "updates" "icon" "code")
+  (dict "id" "reinforcement" "url" "/Reinforcement/index.json" "category" (i18n "search_remote_reinforcement") "type" "reinforcement" "icon" "brain")
+  (dict "id" "math" "url" "https://prashant.codefrydev.in/Math/index.json" "baseURL" "https://prashant.codefrydev.in/Math/" "external" true "category" (i18n "search_remote_math") "type" "math" "icon" "pi")
+-}}
 <div id="search-palette" class="search-palette" hidden inert>
   <div class="search-palette__backdrop" data-search-close></div>
   <div class="search-palette__dialog" role="dialog" aria-modal="true" aria-labelledby="search-palette-title">
@@ -119,13 +131,7 @@ window.CFD_SEARCH = {{- dict
     "designlab" $data.designlab
     "store" $data.store
   )
-  "remoteSources" (slice
-    (dict "id" "blog" "url" "/blog/index.json" "category" (i18n "search_remote_blog") "type" "blog" "icon" "article")
-    (dict "id" "projects" "url" "/projects/index.json" "category" (i18n "search_remote_projects") "type" "projects" "icon" "package")
-    (dict "id" "updates" "url" "/Updates/index.json" "category" (i18n "search_remote_updates") "type" "updates" "icon" "code")
-    (dict "id" "reinforcement" "url" "/Reinforcement/index.json" "category" (i18n "search_remote_reinforcement") "type" "reinforcement" "icon" "brain")
-    (dict "id" "math" "url" "https://prashant.codefrydev.in/Math/index.json" "baseURL" "https://prashant.codefrydev.in/Math/" "external" true "category" (i18n "search_remote_math") "type" "math" "icon" "pi")
-  )
+  "remoteSources" $sources
 | jsonify | safeJS -}};
 </script>
 <script src="{{ partialCached "asset-url.html" "/js/search-palette.min.js" "/js/search-palette.min.js" }}" defer></script>

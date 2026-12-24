@@ -1,6 +1,6 @@
 {{- $page := .page -}}
 {{- $authorKey := $page.Params.author | default "codefrydev" | lower -}}
-{{- $name := "CodeFryDev Team" -}}
+{{- $name := i18n "blog_team" -}}
 {{- $url := "/about-us/" | relLangURL -}}
 {{- $avatar := "/images/IconCodefrydev.svg" -}}
 {{- $brand := true -}}
@@ -22,15 +22,18 @@
   <p class="b-byline__text">
     <a href="{{ $url }}" class="b-byline__name">{{ $name }}</a>
     <span class="b-byline__facts">
-      <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2 January 2006" }}</time>
+      <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date | time.Format "2 January 2006" }}</time>
       {{- if gt ($page.Lastmod.Sub $page.Date).Hours 24.0 }}
-      <span>Updated <time datetime="{{ $page.Lastmod.Format "2006-01-02" }}">{{ $page.Lastmod.Format "2 January 2006" }}</time></span>
+      <span>{{ i18n "blog_updated" }} <time datetime="{{ $page.Lastmod.Format "2006-01-02" }}">{{ $page.Lastmod | time.Format "2 January 2006" }}</time></span>
       {{- end }}
-      <span>{{ $page.ReadingTime }} min read</span>
+      <span>{{ i18n "blog_minutes" $page.ReadingTime }}</span>
+      {{- if ne $page.Language.Lang "en" }}{{ range where $page.Translations "Language.Lang" "en" }}
+      <a href="{{ .RelPermalink }}" hreflang="en" lang="en">{{ i18n "blog_read_english" }}</a>
+      {{- end }}{{ end }}
     </span>
   </p>
   <button type="button" class="b-share-btn" data-blog-copy-link>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-    <span>Copy link</span>
+    <span>{{ i18n "blog_copy_link" }}</span>
   </button>
 </div>

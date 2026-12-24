@@ -2,6 +2,7 @@
  * Blog, project and taxonomy pages: theme button, mobile menu, article helpers, list filters.
  */
 import { shareRow } from './share.js';
+import { tr } from './text.js';
 
 (function () {
   'use strict';
@@ -18,7 +19,7 @@ import { shareRow } from './share.js';
     var current = function () { return document.documentElement.getAttribute('data-theme') || 'dark'; };
     var following = function () { return order[(order.indexOf(current()) + 1) % order.length]; };
     var label = function () {
-      var text = 'Switch to ' + following() + ' theme';
+      var text = tr('theme', { theme: tr('theme_' + following()) });
       btn.setAttribute('aria-label', text);
       btn.setAttribute('title', text);
     };
@@ -85,7 +86,7 @@ import { shareRow } from './share.js';
       var a = document.createElement('a');
       a.className = 'b-anchor';
       a.href = '#' + h.id;
-      a.setAttribute('aria-label', 'Link to “' + h.textContent + '”');
+      a.setAttribute('aria-label', tr('link_to', { heading: h.textContent }));
       a.textContent = '#';
       h.appendChild(a);
     });
@@ -96,14 +97,21 @@ import { shareRow } from './share.js';
         navigator.clipboard.writeText(window.location.href.split('#')[0]).then(function () {
           var text = $('span', btn);
           var before = text.textContent;
-          text.textContent = 'Link copied';
+          text.textContent = tr('link_copied');
           setTimeout(function () { text.textContent = before; }, 1800);
         });
       });
     });
 
     var share = $('.b-share-slot');
-    if (share) share.append(shareRow($('.b-article__title').textContent.trim(), 'article'));
+    if (share) {
+      var row = shareRow($('.b-article__title').textContent.trim(), 'article');
+      var title = document.createElement('p');
+      title.className = 'b-share__title';
+      title.textContent = tr('share_title');
+      row.prepend(title);
+      share.append(row);
+    }
 
     var toc = $('.b-toc');
     var tocToggle = toc && $('.b-toc__toggle', toc);
@@ -163,7 +171,7 @@ import { shareRow } from './share.js';
         card.hidden = !ok;
         if (ok) shown++;
       });
-      if (count) count.textContent = shown + (shown === 1 ? ' article' : ' articles');
+      if (count) count.textContent = tr('articles', { n: shown });
       if (empty) empty.hidden = shown !== 0;
       if (ad) ad.classList.toggle('is-last', shown < cards.length);
     }

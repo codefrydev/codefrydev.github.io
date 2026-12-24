@@ -1,4 +1,5 @@
 {{- $page := . -}}
+{{- $blog := partialCached "blog/home-url.html" . site.Language.Lang -}}
 {{- $info := partialCached "blog/info.html" $page $page.RelPermalink -}}
 {{- $topic := $info.topic -}}
 {{- $siblings := slice -}}
@@ -8,13 +9,13 @@
 
 <article class="b-article">
   <header class="b-article__head">
-    <nav class="b-breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ "/" | relLangURL }}">Home</a>
+    <nav class="b-breadcrumb" aria-label="{{ i18n "blog_breadcrumb" }}">
+      <a href="{{ "/" | relLangURL }}">{{ i18n "blog_home" }}</a>
       <span aria-hidden="true">/</span>
-      <a href="/blog/">Blog</a>
+      <a href="{{ $blog }}">{{ i18n "blog_name" }}</a>
       {{- with $topic.key }}
       <span aria-hidden="true">/</span>
-      <a href="/blog/#{{ . }}">{{ $topic.name }}</a>
+      <a href="{{ $blog }}#{{ . }}">{{ $topic.name }}</a>
       {{- end }}
     </nav>
     <h1 class="b-article__title">{{ $page.Title }}</h1>
@@ -34,14 +35,14 @@
       {{- end }}
     </figure>
 
-    <aside class="b-rail" aria-label="Article tools">
+    <aside class="b-rail" aria-label="{{ i18n "blog_article_tools" }}">
       {{- if $page.TableOfContents }}
       <div class="b-toc">
         <button type="button" class="b-toc__toggle" aria-expanded="false" aria-controls="b-toc-nav">
-          <span class="b-toc__title">In this article</span>
+          <span class="b-toc__title">{{ i18n "blog_in_this_article" }}</span>
           <svg class="b-toc__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <p class="b-toc__title b-toc__heading">In this article</p>
+        <p class="b-toc__title b-toc__heading">{{ i18n "blog_in_this_article" }}</p>
         <div id="b-toc-nav" class="b-toc__body">{{ $page.TableOfContents }}</div>
       </div>
       {{- end }}
@@ -50,8 +51,8 @@
 
     <div class="b-article__main">
       {{- with $page.Params.takeaways }}
-      <section class="b-brief" aria-label="The short version">
-        <p class="b-brief__title">The short version</p>
+      <section class="b-brief" aria-label="{{ i18n "blog_short_version" }}">
+        <p class="b-brief__title">{{ i18n "blog_short_version" }}</p>
         <ul>
           {{- range . }}
           <li>{{ . | markdownify }}</li>
@@ -67,17 +68,17 @@
 
       {{- with $page.Params.sources }}
       <section class="b-sources" aria-labelledby="sources-heading">
-        <h2 id="sources-heading">Sources</h2>
+        <h2 id="sources-heading">{{ i18n "blog_sources" }}</h2>
         <ol>
           {{- range . }}
-          <li><a href="{{ .url }}" rel="noopener noreferrer" target="_blank">{{ .title }}</a>{{ with .note }}. {{ . | markdownify }}{{ end }}</li>
+          <li><a href="{{ .url }}" rel="noopener noreferrer" target="_blank">{{ .title }}</a>{{ with .note }}{{ i18n "blog_stop" }} {{ . | markdownify }}{{ end }}</li>
           {{- end }}
         </ol>
       </section>
       {{- end }}
 
       {{- with $page.GetTerms "tags" }}
-      <ul class="b-tags" aria-label="Tags">
+      <ul class="b-tags" aria-label="{{ i18n "blog_nav_tags" }}">
         {{- range . }}
         <li><a href="{{ .RelPermalink }}" class="b-chip">{{ .LinkTitle }}</a></li>
         {{- end }}

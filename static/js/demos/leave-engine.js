@@ -86,8 +86,3 @@ export const STYLES = {
 
 export const leaveDays = (days, b) => days.slice(b.from, b.to + 1).filter((d) => !d.off);
 export const holidayNames = (days, b) => days.slice(b.from, b.to + 1).filter((d) => d.holiday).map((d) => d.holiday);
-
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-export const say = (d, month = true) => `${DAYS[d.weekday]} ${d.date.getUTCDate()}${month ? ` ${MONTHS[d.date.getUTCMonth()]}` : ''}`;
-export const span = (a, b) => (a.date.getUTCMonth() === b.date.getUTCMonth() ? `${say(a, false)} to ${say(b)}` : `${say(a)} to ${say(b)}`);

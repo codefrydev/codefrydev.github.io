@@ -1,19 +1,23 @@
 {{ partial "blog/shell-start.html" (dict "page" . "navActive" "blog") }}
 
+{{- $data := partial "get-data.html" . -}}
 {{- $posts := .RegularPages.ByDate.Reverse -}}
 {{- $lead := index (where $posts "Params.lead" true) 0 | default (index $posts 0) -}}
 {{- $picks := where (where $posts "Params.pick" "ne" nil) "RelPermalink" "ne" $lead.RelPermalink -}}
 {{- $picks = first 3 (sort $picks "Params.pick") -}}
+{{- /* A blog that is new in its language has too few posts to sort or filter: it gets one set of cards. */ -}}
+{{- $few := lt (len $posts) 6 -}}
 
 <header class="b-masthead b-masthead--blog">
   <h1 class="b-masthead__title">{{ .Params.heading | default .Title }}</h1>
   <p class="b-masthead__desc">{{ .Params.intro | default .Description }}</p>
 </header>
 
-<section class="b-front" aria-label="Start here">
+{{- if not $few }}
+<section class="b-front" aria-label="{{ i18n "blog_start_here" }}">
   {{ partial "blog/card.html" (dict "page" $lead "level" 2 "variant" "lead" "eager" true) }}
   <div class="b-front__side">
-    <h2 class="b-front__label">Good places to start</h2>
+    <h2 class="b-front__label">{{ i18n "blog_good_start" }}</h2>
     {{- range $picks }}
     {{ partial "blog/card.html" (dict "page" . "level" 3 "variant" "mini") }}
     {{- end }}
@@ -21,9 +25,9 @@
 </section>
 
 <nav class="b-kinds" aria-labelledby="kinds-heading">
-  <h2 id="kinds-heading">What are you in the mood for?</h2>
+  <h2 id="kinds-heading">{{ i18n "blog_mood" }}</h2>
   <ul>
-    {{- range $kind := hugo.Data.blog_kinds }}
+    {{- range $kind := $data.blog_kinds }}
     {{- with where $posts "Params.postType" $kind.key }}
     <li>
       <a href="#kind-{{ $kind.key }}">{{ $kind.name }} <span class="b-kinds__count">{{ len . }}</span></a>
@@ -34,7 +38,7 @@
   </ul>
 </nav>
 
-{{- range hugo.Data.blog_topics -}}
+{{- range $data.blog_topics -}}
   {{- if .shelf -}}
     {{- $topic := . -}}
     {{- $parts := sort (where $posts "Params.topic" .key) "Params.part" -}}
@@ -43,7 +47,7 @@
   <div class="b-shelf__intro">
     <h2 id="shelf-{{ .key }}">{{ .name }}</h2>
     <p>{{ .blurb }}</p>
-    <a href="{{ (index $parts 0).RelPermalink }}" class="b-btn">Start with part 1</a>
+    <a href="{{ (index $parts 0).RelPermalink }}" class="b-btn">{{ i18n "blog_part_one" }}</a>
   </div>
   <ol class="b-shelf__list">
     {{- range $parts }}
@@ -57,25 +61,29 @@
     {{- end -}}
   {{- end -}}
 {{- end }}
+{{- end }}
 
 <section class="b-all" id="all-articles" aria-labelledby="all-heading">
   <div class="b-section-head">
-    <h2 id="all-heading">All articles</h2>
-    <span id="blog-visible-count" role="status">{{ len $posts }} articles</span>
+    <h2 id="all-heading">{{ i18n "blog_all_articles" }}</h2>
+    <span id="blog-visible-count" role="status">{{ i18n "blog_count" (len $posts) }}</span>
   </div>
+  {{- if not $few }}
   <div class="b-filters">
-    <div class="b-filter-tabs" role="group" aria-label="Filter by topic">
-      <button type="button" class="b-filter-tab is-active" data-topic-filter="all" aria-pressed="true">Everything</button>
-      {{- range hugo.Data.blog_topics }}
+    <div class="b-filter-tabs" role="group" aria-label="{{ i18n "blog_filter_topic" }}">
+      <button type="button" class="b-filter-tab is-active" data-topic-filter="all" aria-pressed="true">{{ i18n "blog_everything" }}</button>
+      {{- range $data.blog_topics }}
+      {{- if where $posts "Params.topic" .key }}
       <button type="button" class="b-filter-tab" data-topic-filter="{{ .key }}" aria-pressed="false">{{ .short }}</button>
+      {{- end }}
       {{- end }}
     </div>
     <div class="b-filters__tools">
     <label class="b-select">
-      <span class="b-sr">Kind of article</span>
+      <span class="b-sr">{{ i18n "blog_filter_kind" }}</span>
       <select id="blog-kind-filter">
-        <option value="all">Any kind</option>
-        {{- range hugo.Data.blog_kinds }}
+        <option value="all">{{ i18n "blog_any_kind" }}</option>
+        {{- range $data.blog_kinds }}
         {{- if where $posts "Params.postType" .key }}
         <option value="{{ .key }}">{{ .name }}</option>
         {{- end }}
@@ -84,18 +92,22 @@
     </label>
     <label class="b-search-inline">
       <svg class="b-search-inline__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" id="blog-filter-input" class="b-search-inline__input" placeholder="Search articles" aria-label="Search articles">
+      <input type="search" id="blog-filter-input" class="b-search-inline__input" placeholder="{{ i18n "blog_search_articles" }}" aria-label="{{ i18n "blog_search_articles" }}">
     </label>
     </div>
   </div>
+  {{- end }}
 
-  <div class="b-cards" id="blog-list">
+  <div class="b-cards{{ if $few }} b-cards--few{{ end }}" id="blog-list">
     {{- range $i, $p := $posts }}
     {{ partial "blog/card.html" (dict "page" $p) }}
     {{- if eq $i 5 }}{{ partial "ads/slot.html" (dict "position" "feed") }}{{ end -}}
     {{- end }}
   </div>
-  <p class="b-empty" id="blog-empty-state" hidden>Nothing matches that. Try a shorter word, or choose “Everything”.</p>
+  <p class="b-empty" id="blog-empty-state" hidden>{{ i18n "blog_no_match" }}</p>
+  {{- if ne site.Language.Lang "en" }}
+  <p class="b-more-english">{{ i18n "blog_more_english" }} <a href="/blog/" hreflang="en">{{ i18n "blog_english_blog" }}</a></p>
+  {{- end }}
 </section>
 
 {{ partial "blog/shell-end.html" (dict "page" .) }}

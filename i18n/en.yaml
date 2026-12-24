@@ -273,3 +273,295 @@
   translation: "Footer"
 - id: footer_projects
   translation: "Projects"
+
+# The blog: pages, tag and category pages, and the quiz and demo boxes inside articles.
+- id: blog_name
+  translation: "Blog"
+- id: blog_home
+  translation: "Home"
+- id: blog_brand_home
+  translation: "CodeFryDev {{ . }} Home"
+- id: blog_nav
+  translation: "Blog navigation"
+- id: blog_nav_articles
+  translation: "Articles"
+- id: blog_nav_projects
+  translation: "Projects"
+- id: blog_nav_categories
+  translation: "Categories"
+- id: blog_nav_tags
+  translation: "Tags"
+- id: blog_nav_site
+  translation: "Main Site ↗"
+- id: blog_search
+  translation: "Search"
+- id: blog_theme
+  translation: "Switch theme"
+- id: blog_menu
+  translation: "Toggle navigation menu"
+- id: blog_footer
+  translation: "Blog footer"
+- id: blog_footer_all
+  translation: "All Articles"
+- id: blog_footer_projects
+  translation: "Projects"
+- id: blog_footer_privacy
+  translation: "Privacy"
+- id: blog_footer_contact
+  translation: "Contact"
+- id: blog_footer_home
+  translation: "CodeFryDev home"
+
+- id: blog_start_here
+  translation: "Start here"
+- id: blog_good_start
+  translation: "Good places to start"
+- id: blog_mood
+  translation: "What are you in the mood for?"
+- id: blog_part_one
+  translation: "Start with part 1"
+- id: blog_all_articles
+  translation: "All articles"
+- id: blog_count
+  translation:
+    one: "{{ .Count }} article"
+    other: "{{ .Count }} articles"
+- id: blog_filter_topic
+  translation: "Filter by topic"
+- id: blog_everything
+  translation: "Everything"
+- id: blog_filter_kind
+  translation: "Kind of article"
+- id: blog_any_kind
+  translation: "Any kind"
+- id: blog_search_articles
+  translation: "Search articles"
+- id: blog_no_match
+  translation: "Nothing matches that. Try a shorter word, or choose “Everything”."
+
+- id: blog_breadcrumb
+  translation: "Breadcrumb"
+- id: blog_article_tools
+  translation: "Article tools"
+- id: blog_in_this_article
+  translation: "In this article"
+- id: blog_short_version
+  translation: "The short version"
+- id: blog_sources
+  translation: "Sources"
+- id: blog_team
+  translation: "CodeFryDev Team"
+- id: blog_updated
+  translation: "Updated"
+- id: blog_minutes
+  translation: "{{ .Count }} min read"
+- id: blog_copy_link
+  translation: "Copy link"
+- id: blog_keep_reading
+  translation: "Keep reading"
+- id: blog_all_projects
+  translation: "All projects"
+- id: blog_all_games
+  translation: "All games"
+- id: blog_play
+  translation: "Play {{ . }}"
+- id: blog_icon
+  translation: "{{ . }} icon"
+- id: blog_part
+  translation: "Part {{ .Count }}"
+- id: blog_part_of
+  translation: "Part {{ .Part }} of {{ .Total }}"
+- id: blog_series
+  translation: "{{ . }} series"
+- id: blog_previous
+  translation: "Previous"
+- id: blog_next
+  translation: "Next"
+- id: blog_all_parts
+  translation: "See all {{ .Count }} parts"
+
+- id: blog_table
+  translation: "Table, scrolls sideways on small screens"
+- id: blog_text_message
+  translation: "Text message"
+- id: blog_stop
+  translation: "."
+- id: blog_needs_js
+  translation: "This part is interactive and needs JavaScript."
+
+- id: blog_term_category
+  translation: "Category"
+- id: blog_term_tag
+  translation: "Tag"
+- id: blog_term_category_items
+  translation:
+    one: "{{ .Count }} item filed under the {{ .Title }} category across CodeFryDev articles and product pages."
+    other: "{{ .Count }} items filed under the {{ .Title }} category across CodeFryDev articles and product pages."
+- id: blog_term_tag_items
+  translation:
+    one: "{{ .Count }} item tagged with {{ .Title }} across CodeFryDev articles and product pages."
+    other: "{{ .Count }} items tagged with {{ .Title }} across CodeFryDev articles and product pages."
+- id: blog_term_category_meta
+  translation: "{{ .Count }} items in the {{ .Title }} category across CodeFryDev blog articles and product pages."
+- id: blog_term_tag_meta
+  translation: "{{ .Count }} items tagged with {{ .Title }} across CodeFryDev blog articles and product pages."
+- id: blog_terms_all
+  translation: "← All {{ . }}"
+- id: blog_read
+  translation: "Read →"
+- id: blog_browse_related
+  translation: "Browse related topics"
+- id: blog_popular_tags
+  translation: "Popular Tags"
+- id: blog_all_tags_count
+  translation: "All tags ({{ .Count }}) →"
+- id: blog_terms_index
+  translation: "Topic Index · {{ .Count }} {{ .Name }}"
+- id: blog_terms_desc
+  translation: "Browse all {{ . }} across CodeFryDev blog articles and product pages."
+- id: blog_terms_categories
+  translation: "Browse Categories"
+- id: blog_terms_tags
+  translation: "Browse All Tags"
+- id: blog_terms_filter
+  translation: "Filter {{ . }}..."
+- id: blog_terms_filter_aria
+  translation: "Filter {{ . }} by name"
+- id: blog_terms_sort
+  translation: "Sort tags"
+- id: blog_terms_sort_name
+  translation: "A–Z"
+- id: blog_terms_sort_used
+  translation: "Most Used"
+- id: blog_terms_no_match
+  translation: "No matching {{ . }} found. Try clearing your filter."
+- id: blog_terms_none
+  translation: "No {{ . }} published in this language yet."
+- id: blog_terms_browse
+  translation: "Browse articles"
+
+# Only on pages that aren't in English. The first one is for English readers, so it stays in English everywhere.
+- id: blog_read_english
+  translation: "Read in English"
+- id: blog_more_english
+  translation: "There are more articles in English."
+- id: blog_english_blog
+  translation: "Open the English blog"
+
+# What the blog's scripts say. These are built into static/js/*.min.js, so run `npm run build:js` after
+# changing one here. Other languages send theirs with the page instead. An id that starts with the name
+# of a script in static/js/posts/, such as js_quiz_right, goes to that script alone.
+- id: js_theme
+  translation: "Switch to {theme} theme"
+- id: js_theme_light
+  translation: "light"
+- id: js_theme_glass
+  translation: "glass"
+- id: js_theme_dark
+  translation: "dark"
+- id: js_link_to
+  translation: "Link to “{heading}”"
+- id: js_link_copied
+  translation: "Link copied"
+- id: js_articles
+  translation:
+    one: "{n} article"
+    other: "{n} articles"
+- id: js_share_title
+  translation: "Send this to someone"
+- id: js_share
+  translation: "Share…"
+- id: js_copy_link
+  translation: "Copy link"
+- id: js_copied
+  translation: "Copied"
+
+- id: js_quiz_start
+  translation: "{n} questions"
+- id: js_quiz_right
+  translation: "Right."
+- id: js_quiz_wrong
+  translation: "Not this time."
+- id: js_quiz_so_far
+  translation: "{right} right so far, {left} to go"
+- id: js_quiz_score
+  translation: "{score} out of {total}"
+- id: js_quiz_share
+  translation: "I got {score} out of {total} on this quiz."
+
+- id: js_leave_months
+  translation: "January February March April May June July August September October November December"
+- id: js_leave_weekdays
+  translation: "Sun Mon Tue Wed Thu Fri Sat"
+- id: js_leave_from_to
+  translation: "{from} to {to}"
+- id: js_leave_days
+  translation:
+    one: "{n} day"
+    other: "{n} days"
+- id: js_leave_breaks
+  translation:
+    one: "{n} break"
+    other: "{n} breaks"
+- id: js_leave_place
+  translation: "Holidays for"
+- id: js_leave_week
+  translation: "You work"
+- id: js_leave_week_5
+  translation: "Monday to Friday"
+- id: js_leave_week_6
+  translation: "Monday to Saturday"
+- id: js_leave_spend
+  translation: "Days of leave to spend"
+- id: js_leave_style
+  translation: "You’d rather have"
+- id: js_leave_style_short
+  translation: "Many short breaks"
+- id: js_leave_style_long
+  translation: "A week or more at a time"
+- id: js_leave_style_one
+  translation: "One big trip"
+- id: js_leave_counted_all
+  translation: "Holidays: all {n} counted"
+- id: js_leave_counted_some
+  translation: "Holidays: {n} of {total} counted"
+- id: js_leave_untick
+  translation: "Untick any you have to work."
+- id: js_leave_moon
+  translation: "{date}, may move with the moon"
+- id: js_leave_result
+  translation: "off in {breaks}, for {leave} of leave"
+- id: js_leave_take
+  translation: "Take {days}"
+- id: js_leave_plain
+  translation:
+    one: "{n} ordinary long weekend"
+    other: "{n} ordinary long weekends"
+- id: js_leave_and
+  translation: "And {more}"
+- id: js_leave_plain_days
+  translation: "any Friday or Monday with no holiday beside it"
+- id: js_leave_equal
+  translation: "Just as long for the same leave: {list}."
+- id: js_leave_equal_more
+  translation: "{list}, and {n} more"
+- id: js_leave_spare
+  translation: "That leaves {left} unspent, too few for another break this long."
+- id: js_leave_spare_one
+  translation: "That leaves {left} unspent. Another day wouldn’t make this trip any longer than the next weekend does."
+- id: js_leave_none
+  translation: "There’s nothing left to book in 2027 with these settings."
+- id: js_leave_key_leave
+  translation: "Take leave"
+- id: js_leave_key_holiday
+  translation: "Public holiday"
+- id: js_leave_key_break
+  translation: "Part of a break"
+- id: js_leave_copy
+  translation: "Copy my plan"
+- id: js_leave_plan
+  translation: "My 2027 leave plan: {total} off for {leave} of leave"
+- id: js_leave_plan_row
+  translation: "- {when} ({length}): take {days}"
+- id: js_leave_share
+  translation: "I can turn {leave} of leave into {total} off in 2027. Work out yours:"

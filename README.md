@@ -73,9 +73,22 @@ The leave planner reads its dates from `data/holidays_2027.json`, and the robots
 
 After each deploy, blog posts from the last three days are sent to Bing and other search engines through [IndexNow](https://www.indexnow.org/). Its key is the name and the content of a file in `static/`, and is repeated in the workflow. If the search engines ever answer 403, make a new key: a refused one stays refused.
 
+### In Hindi
+
+A Hindi post goes in `content-hi/blog/<slug>/index.md`, with the slug of the English post. That is what pairs the two for search engines. Give its headings the English ids, as in `## शीर्षक {#english-id}`.
+
+| Words | Where they are |
+| --- | --- |
+| In the templates | `blog_...` entries in `i18n/hi.yaml` |
+| In the scripts | `js_...` entries in the same file. The English ones are built in, so run `npm run build:js` after changing them in `i18n/en.yaml` |
+| Topics and kinds | `data/hi/blog_topics.yaml` and `data/hi/blog_kinds.yaml` |
+| Holidays in the leave planner | `data/hi/holidays_2027.yaml`. The build warns about a missing name |
+
+`npm run build:covers -- <slug>` also makes the link preview with the Hindi title. `/hi/blog/` shows plain cards until it has six posts, then the full front page. Quizzes and the leave planner work in Hindi. The older demos (`board`, `totp`, `bricks` and so on) still have English words in their scripts.
+
 ## Ads
 
-Ads load only on blog pages and only in a production build. Paste the slot IDs from AdSense into `[params.ads.slots]` in `hugo.toml`. An empty slot shows nothing on the live site, and a dashed outline on `hugo server`.
+Ads load only on English blog pages, and only in a production build. The Hindi blog has them switched off in `hugo.toml`, where a note says what to do before turning them on. Paste the slot IDs from AdSense into `[params.ads.slots]` in `hugo.toml`. An empty slot shows nothing on the live site, and a dashed outline on `hugo server`.
 
 ## License
 

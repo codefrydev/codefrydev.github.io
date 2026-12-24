@@ -2,11 +2,12 @@
 import { startDemos } from '../demos/start.js';
 import { h } from '../demos/dom.js';
 import { shareRow } from '../share.js';
+import { tr, fill } from '../text.js';
 
 function mountQuiz(el) {
   const items = [...el.querySelectorAll('.q-item')];
   const end = el.querySelector('.q-end');
-  const tally = h('p', { class: 'q-tally', role: 'status' }, `${items.length} questions`);
+  const tally = h('p', { class: 'q-tally', role: 'status' }, tr('quiz_start', { n: items.length }));
   let done = 0;
   let right = 0;
   end.append(tally);
@@ -15,11 +16,12 @@ function mountQuiz(el) {
     const share = result();
     const levels = (el.dataset.verdicts || '').split('|').map((s) => s.trim());
     const level = right === items.length ? 2 : right >= items.length * 0.6 ? 1 : 0;
-    tally.replaceChildren(h('b', {}, `${right} out of ${items.length}`), levels[level] ? ` ${levels[level]}` : '');
+    tally.replaceChildren(h('b', {}, tr('quiz_score', score())), levels[level] ? ` ${levels[level]}` : '');
     end.append(shareRow(share, 'quiz'));
     window.cfdTrack?.('quiz_done', { score: right, total: items.length, event_category: 'engagement' });
   }
-  const result = () => (el.dataset.share || 'I got {score} out of {total} on this quiz.').replace('{score}', right).replace('{total}', items.length);
+  const score = () => ({ score: right, total: items.length });
+  const result = () => (el.dataset.share ? fill(el.dataset.share, score()) : tr('quiz_share', score()));
 
   items.forEach((item) => {
     const why = item.querySelector('.q-why');
@@ -35,11 +37,11 @@ function mountQuiz(el) {
           done += 1;
           right += good;
           item.dataset.result = good ? 'good' : 'bad';
-          lead.textContent = `${good ? 'Right.' : 'Not this time.'} ${lead.textContent}`;
+          lead.textContent = `${tr(good ? 'quiz_right' : 'quiz_wrong')} ${lead.textContent}`;
           row.remove();
           why.hidden = false;
           why.focus({ preventScroll: true });
-          tally.textContent = `${right} right so far, ${items.length - done} to go`;
+          tally.textContent = tr('quiz_so_far', { right, left: items.length - done });
           if (done === items.length) finish();
         },
       }, choice)));

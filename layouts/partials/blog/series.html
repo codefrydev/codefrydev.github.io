@@ -7,18 +7,18 @@
   {{- if eq (int .Params.part) (sub $n 1) -}}{{- $prev = . -}}{{- end -}}
   {{- if eq (int .Params.part) (add $n 1) -}}{{- $next = . -}}{{- end -}}
 {{- end -}}
-<nav class="b-series" aria-label="{{ .topic.name }} series">
-  <p class="b-series__name">{{ .topic.name }} <span>Part {{ $n }} of {{ len $parts }}</span></p>
+<nav class="b-series" aria-label="{{ i18n "blog_series" .topic.name }}">
+  <p class="b-series__name">{{ .topic.name }} <span>{{ i18n "blog_part_of" (dict "Part" $n "Total" (len $parts)) }}</span></p>
   <div class="b-series__steps">
     {{- with $prev }}
-    <a href="{{ .RelPermalink }}" class="b-series__step"><span>Previous</span>{{ .LinkTitle }}</a>
+    <a href="{{ .RelPermalink }}" class="b-series__step"><span>{{ i18n "blog_previous" }}</span>{{ .LinkTitle }}</a>
     {{- end }}
     {{- with $next }}
-    <a href="{{ .RelPermalink }}" class="b-series__step b-series__step--next"><span>Next</span>{{ .LinkTitle }}</a>
+    <a href="{{ .RelPermalink }}" class="b-series__step b-series__step--next"><span>{{ i18n "blog_next" }}</span>{{ .LinkTitle }}</a>
     {{- end }}
   </div>
   <details class="b-series__all">
-    <summary>See all {{ len $parts }} parts</summary>
+    <summary>{{ i18n "blog_all_parts" (len $parts) }}</summary>
     <ol>
       {{- range $parts }}
       <li{{ if eq .RelPermalink $page.RelPermalink }} aria-current="page"{{ end }}>

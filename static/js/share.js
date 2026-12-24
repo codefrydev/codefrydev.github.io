@@ -2,6 +2,8 @@
  * Share buttons that load nothing from anyone else: plain links, plus the phone's own share sheet.
  * Used after every article (blog.js) and for quiz and planner results.
  */
+import { tr } from './text.js';
+
 const pageUrl = () => (document.querySelector('link[rel="canonical"]') || location).href.split('#')[0];
 
 function button(tag, label, props) {
@@ -22,7 +24,7 @@ export function shareRow(text, place) {
 
   row.append(link('WhatsApp', 'whatsapp', `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`));
   if (navigator.share) {
-    row.append(button('button', 'Share…', {
+    row.append(button('button', tr('share'), {
       type: 'button',
       onclick: () => { used('native'); navigator.share({ text, url }).catch(() => { /* closed without sharing */ }); },
     }));
@@ -31,12 +33,12 @@ export function shareRow(text, place) {
     row.append(link('Facebook', 'facebook', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`));
   }
   if (navigator.clipboard) {
-    const copy = button('button', 'Copy link', {
+    const copy = button('button', tr('copy_link'), {
       type: 'button',
       onclick: () => navigator.clipboard.writeText(`${text} ${url}`).then(() => {
         used('copy');
-        copy.textContent = 'Copied';
-        setTimeout(() => { copy.textContent = 'Copy link'; }, 1800);
+        copy.textContent = tr('copied');
+        setTimeout(() => { copy.textContent = tr('copy_link'); }, 1800);
       }),
     });
     row.append(copy);

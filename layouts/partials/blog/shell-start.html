@@ -1,7 +1,8 @@
 {{- $page := .page -}}
 {{- $navActive := .navActive | default "blog" -}}
-{{- $brandTag := .brandTag | default "Blog" -}}
-{{- $brandHref := .brandHref | default "/blog/" -}}
+{{- $blog := partialCached "blog/home-url.html" . site.Language.Lang -}}
+{{- $brandTag := .brandTag | default (i18n "blog_name") -}}
+{{- $brandHref := .brandHref | default $blog -}}
 {{- $extraCss := .extraCss | default "" -}}
 {{- /* Render the body first, so shortcodes can flag which demos this page needs. */ -}}
 {{- $noop := $page.Content -}}
@@ -39,27 +40,27 @@
   {{ partial "icons-sprite.html" $page }}
   <header class="b-header">
     <div class="b-container b-header__inner">
-      <a href="{{ $brandHref }}" class="b-brand" aria-label="CodeFryDev {{ $brandTag }} Home">
+      <a href="{{ $brandHref }}" class="b-brand" aria-label="{{ i18n "blog_brand_home" $brandTag }}">
         <img src="/images/IconCodefrydev.svg" alt="CodeFryDev" width="28" height="28">
         <span class="b-brand__name">CodeFryDev</span>
         <span class="b-brand__tag">{{ $brandTag }}</span>
       </a>
 
-      <nav class="b-nav" aria-label="Blog navigation">
+      <nav class="b-nav" aria-label="{{ i18n "blog_nav" }}">
         <ul id="b-nav-menu" class="b-nav__list">
-          <li><a href="/blog/" class="b-nav__link{{ if eq $navActive "blog" }} is-active{{ end }}"{{ if eq $navActive "blog" }} aria-current="page"{{ end }}>Articles</a></li>
-          <li><a href="/projects/" class="b-nav__link{{ if eq $navActive "projects" }} is-active{{ end }}"{{ if eq $navActive "projects" }} aria-current="page"{{ end }}>Projects</a></li>
-          <li><a href="{{ "/categories/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "categories" }} is-active{{ end }}"{{ if eq $navActive "categories" }} aria-current="page"{{ end }}>Categories</a></li>
-          <li><a href="{{ "/tags/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "tags" }} is-active{{ end }}"{{ if eq $navActive "tags" }} aria-current="page"{{ end }}>Tags</a></li>
-          <li><a href="{{ "/" | relLangURL }}" class="b-nav__link">Main Site ↗</a></li>
+          <li><a href="{{ $blog }}" class="b-nav__link{{ if eq $navActive "blog" }} is-active{{ end }}"{{ if eq $navActive "blog" }} aria-current="page"{{ end }}>{{ i18n "blog_nav_articles" }}</a></li>
+          <li><a href="/projects/" class="b-nav__link{{ if eq $navActive "projects" }} is-active{{ end }}"{{ if eq $navActive "projects" }} aria-current="page"{{ end }}>{{ i18n "blog_nav_projects" }}</a></li>
+          <li><a href="{{ "/categories/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "categories" }} is-active{{ end }}"{{ if eq $navActive "categories" }} aria-current="page"{{ end }}>{{ i18n "blog_nav_categories" }}</a></li>
+          <li><a href="{{ "/tags/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "tags" }} is-active{{ end }}"{{ if eq $navActive "tags" }} aria-current="page"{{ end }}>{{ i18n "blog_nav_tags" }}</a></li>
+          <li><a href="{{ "/" | relLangURL }}" class="b-nav__link">{{ i18n "blog_nav_site" }}</a></li>
         </ul>
       </nav>
 
       <div class="b-header__actions">
-        <button type="button" class="b-icon-btn" data-search-open aria-label="Search">
+        <button type="button" class="b-icon-btn" data-search-open aria-label="{{ i18n "blog_search" }}">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
-        <button type="button" id="blog-theme-toggle" class="b-icon-btn" aria-label="Switch theme" title="Switch theme">
+        <button type="button" id="blog-theme-toggle" class="b-icon-btn" aria-label="{{ i18n "blog_theme" }}" title="{{ i18n "blog_theme" }}">
           <svg class="b-theme-ico b-theme-ico--light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg class="b-theme-ico b-theme-ico--glass" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
           <svg class="b-theme-ico b-theme-ico--dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -72,7 +73,7 @@
           popovertargetaction="toggle"
           aria-controls="b-nav-menu"
           aria-expanded="false"
-          aria-label="Toggle navigation menu">
+          aria-label="{{ i18n "blog_menu" }}">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>

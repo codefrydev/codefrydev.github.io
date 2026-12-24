@@ -1,0 +1,4 @@
+{{- /* Where the blog is in this page's language. A language without a blog of its own uses the English one. */ -}}
+{{- $url := "/blog/" -}}
+{{- with site.GetPage "/blog" -}}{{- $url = .RelPermalink -}}{{- end -}}
+{{- return $url -}}

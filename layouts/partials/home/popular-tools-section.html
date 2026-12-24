@@ -1,4 +1,4 @@
-{{- $rankingsData := index site.Data "tool-rankings" | default dict -}}
+{{- $rankingsData := index hugo.Data "tool-rankings" | default dict -}}
 {{- $catalog := partial "home/collect-all-tools.html" . -}}
 {{- $top := slice -}}
 

@@ -124,6 +124,10 @@ enableMissingTranslationPlaceholders = false
     [languages.hi.params]
       description = "यह एक मंच है जहाँ हम सीखते, प्रयोग करते, गेम खेलते, नए विचार बनाते और बहुत कुछ…"
       footer_tagline = "यह एक मंच है जहाँ हम सीखते, प्रयोग करते, गेम खेलते, नए विचार बनाते और बहुत कुछ…"
+      # No ads on the Hindi blog yet. Before removing this, add /hi/blog/ to the privacy policy's list
+      # of pages with ads, and to the pages that AdSense's Auto ads skip.
+      [languages.hi.params.ads]
+        enabled = false
 
 [module]
   [[module.mounts]]

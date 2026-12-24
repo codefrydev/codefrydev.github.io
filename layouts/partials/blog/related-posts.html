@@ -16,8 +16,8 @@
 {{- end -}}
 <section class="b-more" aria-labelledby="more-heading">
   <div class="b-section-head">
-    <h2 id="more-heading">Keep reading</h2>
-    <a href="/blog/">All articles</a>
+    <h2 id="more-heading">{{ i18n "blog_keep_reading" }}</h2>
+    <a href="{{ partialCached "blog/home-url.html" . site.Language.Lang }}">{{ i18n "blog_all_articles" }}</a>
   </div>
   <div class="b-cards">
     {{- range $shown }}

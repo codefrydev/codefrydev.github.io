@@ -14,14 +14,9 @@
 {{- $description := .Description -}}
 {{- if not $description -}}
   {{- if eq .Kind "taxonomy" -}}
-    {{- $description = printf "Browse all %s across CodeFryDev blog articles and product pages." (lower .Title) -}}
+    {{- $description = i18n "blog_terms_desc" (lower .Title) -}}
   {{- else if eq .Kind "term" -}}
-    {{- $plural := lower .Data.Plural -}}
-    {{- if eq $plural "categories" -}}
-      {{- $description = printf "%d items in the %s category across CodeFryDev blog articles and product pages." (len .Pages) .Title -}}
-    {{- else -}}
-      {{- $description = printf "%d items tagged with %s across CodeFryDev blog articles and product pages." (len .Pages) .Title -}}
-    {{- end -}}
+    {{- $description = i18n (printf "blog_term_%s_meta" .Data.Singular) (dict "Count" (len .Pages) "Title" .Title) -}}
   {{- else if .IsPage -}}
     {{- $description = .Summary | plainify | truncate 160 -}}
   {{- else -}}
@@ -51,7 +46,7 @@
 {{- end -}}
 {{- if and .IsPage (eq .Section "blog") -}}
   {{- with .CurrentSection.OutputFormats.Get "rss" -}}
-<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} Blog" href="{{ .Permalink }}">
+<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} {{ i18n "blog_name" }}" href="{{ .Permalink }}">
   {{- end -}}
 {{- end -}}
 
@@ -60,7 +55,7 @@
 
 {{- /* Language and locale (BCP 47); single source for og:locale and hreflang */ -}}
 {{- $localeRaw := .Site.Language.Locale | default "en-US" -}}
-{{- $localeNorm := $localeRaw | replace "_" "-" -}}
+{{- $localeNorm := replace $localeRaw "_" "-" -}}
 {{- $locale := cond (or (not $localeNorm) (lt (len $localeNorm) 2)) "en-US" $localeNorm -}}
 
 {{- /* Open Graph meta tags */ -}}
@@ -78,8 +73,8 @@
   {{- else -}}
     {{- $ogImage = (path.Join .RelPermalink .Params.cover.image) | absURL -}}
   {{- end -}}
-{{- else if and .IsPage (eq .Section "blog") (fileExists (printf "static/images/blog/%s-og.jpg" (path.Base .File.Dir))) -}}
-  {{- $ogImage = printf "/images/blog/%s-og.jpg" (path.Base .File.Dir) | absURL -}}
+{{- else if and .IsPage (eq .Section "blog") (partialCached "blog/info.html" . .RelPermalink).og -}}
+  {{- $ogImage = (partialCached "blog/info.html" . .RelPermalink).og | absURL -}}
 {{- else if and .IsPage (eq .Section "projects") .Params.article (fileExists (printf "static/images/blog/%s-og.jpg" .Params.article)) -}}
   {{- $ogImage = printf "/images/blog/%s-og.jpg" .Params.article | absURL -}}
 {{- else if .Site.Params.default_og_image -}}

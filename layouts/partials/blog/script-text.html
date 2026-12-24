@@ -1,0 +1,32 @@
+{{- /*
+  What our scripts say on a page that isn't in English: the "js_" entries of i18n/<language>.yaml, without
+  the "js_". English is built into the scripts, so an English page gets nothing here (static/js/text.js).
+  Entries for a script in static/js/posts/ go only to pages that load it. The leave planner also gets
+  the names of its places and holidays, from data/<language>/holidays_2027.yaml.
+*/ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $demos := .Store.Get "postDemos" | default slice -}}
+{{- $text := dict -}}
+{{- if ne $lang "en" -}}
+  {{- range transform.Unmarshal (readFile (printf "i18n/%s.yaml" $lang)) -}}
+    {{- if hasPrefix .id "js_" -}}
+      {{- $script := index (split .id "_") 1 -}}
+      {{- if or (in $demos $script) (not (fileExists (printf "static/js/posts/%s.js" $script))) -}}
+        {{- $text = merge $text (dict (strings.TrimPrefix "js_" .id) .translation) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and $text (in $demos "leave") -}}
+  {{- $names := (index hugo.Data $lang).holidays_2027 -}}
+  {{- $text = merge $text (dict "names" $names) -}}
+  {{- $english := slice -}}
+  {{- range hugo.Data.holidays_2027.places -}}
+    {{- $english = $english | append .name -}}
+    {{- range .days -}}{{- $english = $english | append (index . 1) -}}{{- end -}}
+  {{- end -}}
+  {{- range uniq $english -}}
+    {{- if not (index $names .) -}}{{- warnf "data/%s/holidays_2027.yaml has no name for %q" $lang . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $text -}}

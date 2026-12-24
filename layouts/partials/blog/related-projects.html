@@ -1,22 +1,26 @@
-{{- /* Product pages (front matter `relatedProjects`) and browser games without one (`relatedGames`, names from data/games.yaml). */ -}}
+{{- /*
+  Product pages (front matter `relatedProjects`) and browser games without one (`relatedGames`, names from data/games.yaml).
+  Product pages are in English only. Other languages link to them with the description from their own data/<language>/store.yaml.
+*/ -}}
 {{- $page := .page -}}
+{{- $data := partial "get-data.html" $page -}}
 {{- $relatedSlugs := $page.Params.relatedProjects | default slice -}}
 {{- $games := $page.Params.relatedGames | default slice -}}
 
 {{- if or $relatedSlugs $games -}}
 <section class="b-related" aria-labelledby="related-projects-heading">
   <div class="b-related__head">
-    <h2 id="related-projects-heading" class="b-related__title">In this article</h2>
-    {{ if $relatedSlugs }}<a href="/projects/" class="b-chip">All projects</a>{{ else }}<a href="/games/" class="b-chip">All games</a>{{ end }}
+    <h2 id="related-projects-heading" class="b-related__title">{{ i18n "blog_in_this_article" }}</h2>
+    {{ if $relatedSlugs }}<a href="/projects/" class="b-chip">{{ i18n "blog_all_projects" }}</a>{{ else }}<a href="{{ "/games/" | relLangURL }}" class="b-chip">{{ i18n "blog_all_games" }}</a>{{ end }}
   </div>
 
   <div class="b-related__grid">
     {{- range $games }}
-    {{- range where hugo.Data.games.data "name" . }}
+    {{- range where $data.games.data "name" . }}
       <a href="{{ .url }}" class="b-product-card">
         <div class="b-product-card__icon"><img src="/images/games/{{ .icon }}.svg" alt="" width="44" height="44" decoding="async"></div>
         <div>
-          <h3 class="b-product-card__name">Play {{ .name }}</h3>
+          <h3 class="b-product-card__name">{{ i18n "blog_play" .name }}</h3>
           <p class="b-product-card__desc">{{ .description }}</p>
         </div>
       </a>
@@ -24,23 +28,27 @@
     {{- end }}
     {{- range $relatedSlugs -}}
       {{- $slug := . -}}
-      {{- $proj := site.GetPage (printf "/projects/%s" $slug) -}}
+      {{- $proj := hugo.Sites.Default.GetPage (printf "/projects/%s" $slug) -}}
       {{- if $proj -}}
+      {{- $desc := $proj.Description -}}
+      {{- if ne $page.Language.Lang $proj.Language.Lang -}}
+        {{- range where $data.store.data "name" $proj.Title -}}{{- $desc = .description -}}{{- end -}}
+      {{- end -}}
       <a href="{{ $proj.RelPermalink }}" class="b-product-card">
         <div class="b-product-card__icon">
           {{- if fileExists (printf "static/images/projects/%s/icon.webp" $slug) -}}
-            <img src="/images/projects/{{ $slug }}/icon.webp" alt="{{ $proj.Title }} icon" width="56" height="56" decoding="async">
+            <img src="/images/projects/{{ $slug }}/icon.webp" alt="{{ i18n "blog_icon" $proj.Title }}" width="56" height="56" decoding="async">
           {{- else if and $proj.Params.icon (fileExists (printf "static/images/games/%s.svg" $proj.Params.icon)) -}}
-            <img src="/images/games/{{ $proj.Params.icon }}.svg" alt="{{ $proj.Title }} icon" width="44" height="44" decoding="async">
+            <img src="/images/games/{{ $proj.Params.icon }}.svg" alt="{{ i18n "blog_icon" $proj.Title }}" width="44" height="44" decoding="async">
           {{- else if and $proj.Params.icon (fileExists (printf "static/images/store/%s.svg" $proj.Params.icon)) -}}
-            <img src="/images/store/{{ $proj.Params.icon }}.svg" alt="{{ $proj.Title }} icon" width="44" height="44" decoding="async">
+            <img src="/images/store/{{ $proj.Params.icon }}.svg" alt="{{ i18n "blog_icon" $proj.Title }}" width="44" height="44" decoding="async">
           {{- else -}}
             <span aria-hidden="true">📦</span>
           {{- end -}}
         </div>
         <div>
           <h3 class="b-product-card__name">{{ $proj.Title }}</h3>
-          <p class="b-product-card__desc">{{ $proj.Description }}</p>
+          <p class="b-product-card__desc">{{ $desc }}</p>
         </div>
       </a>
       {{- end -}}

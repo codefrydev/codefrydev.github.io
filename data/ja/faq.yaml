@@ -57,7 +57,7 @@ faqs:
     category: using-tools
 
   - question: "何語に対応していますか？"
-    answer: "英語、日本語、フランス語、ヒンディー語です。ブログと製品ページは英語だけです。"
+    answer: "英語、日本語、フランス語、ヒンディー語です。ブログは英語で、一部の記事はヒンディー語でも読めます。製品ページは英語だけです。"
     category: using-tools
 
   - question: "Cookieは何に使いますか？"

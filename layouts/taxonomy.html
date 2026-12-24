@@ -2,29 +2,30 @@
 
 {{- $plural := lower .Data.Plural -}}
 {{- $altPlural := cond (eq $plural "tags") "categories" "tags" -}}
-{{- $altLabel := cond (eq $plural "tags") "Browse Categories" "Browse All Tags" -}}
+{{- $altLabel := i18n (printf "blog_terms_%s" $altPlural) -}}
 {{- $altHref := printf "/%s/" $altPlural | relLangURL -}}
 {{- $terms := .Data.Terms.Alphabetical -}}
+{{- $blog := partialCached "blog/home-url.html" . site.Language.Lang -}}
 
-<nav class="b-breadcrumb" aria-label="Breadcrumb">
-  <a href="{{ "/" | relLangURL }}">Home</a>
+<nav class="b-breadcrumb" aria-label="{{ i18n "blog_breadcrumb" }}">
+  <a href="{{ "/" | relLangURL }}">{{ i18n "blog_home" }}</a>
   <span aria-hidden="true">/</span>
-  <a href="/blog/">Blog</a>
+  <a href="{{ $blog }}">{{ i18n "blog_name" }}</a>
   <span aria-hidden="true">/</span>
   <span aria-current="page">{{ .Title }}</span>
 </nav>
 
 <header class="b-masthead">
-  <p class="b-masthead__eyebrow">Topic Index · {{ len $terms }} {{ lower .Title }}</p>
+  <p class="b-masthead__eyebrow">{{ i18n "blog_terms_index" (dict "Count" (len $terms) "Name" (lower .Title)) }}</p>
   <h1 class="b-masthead__title">{{ .Title }}</h1>
-  <p class="b-masthead__desc">Browse all {{ lower .Title }} across CodeFryDev blog articles and product pages.</p>
+  <p class="b-masthead__desc">{{ .Description | default (i18n "blog_terms_desc" (lower .Title)) }}</p>
 
   <div class="b-filters b-filters--index">
     {{- if gt (len $terms) 12 }}
     <div class="b-filters__tools">
       <label class="b-search-inline">
         <svg class="b-search-inline__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="topic-filter-input" class="b-search-inline__input" placeholder="Filter {{ lower .Title }}..." aria-label="Filter {{ lower .Title }} by name">
+        <input type="search" id="topic-filter-input" class="b-search-inline__input" placeholder="{{ i18n "blog_terms_filter" (lower .Title) }}" aria-label="{{ i18n "blog_terms_filter_aria" (lower .Title) }}">
       </label>
       <span class="b-count-pill" id="topic-visible-count">{{ len $terms }} {{ lower .Title }}</span>
     </div>
@@ -32,9 +33,9 @@
 
     <div class="b-filters__tools">
       {{- if and (eq $plural "tags") (gt (len $terms) 1) }}
-      <div class="b-filter-tabs" role="group" aria-label="Sort tags">
-        <button type="button" class="b-filter-tab is-active" data-topic-sort="alpha" aria-pressed="true">A–Z</button>
-        <button type="button" class="b-filter-tab" data-topic-sort="popular" aria-pressed="false">Most Used</button>
+      <div class="b-filter-tabs" role="group" aria-label="{{ i18n "blog_terms_sort" }}">
+        <button type="button" class="b-filter-tab is-active" data-topic-sort="alpha" aria-pressed="true">{{ i18n "blog_terms_sort_name" }}</button>
+        <button type="button" class="b-filter-tab" data-topic-sort="popular" aria-pressed="false">{{ i18n "blog_terms_sort_used" }}</button>
       </div>
       {{- end }}
       <a href="{{ $altHref }}" class="b-chip b-chip--nav">{{ $altLabel }} →</a>
@@ -54,7 +55,7 @@
   {{- end -}}
 </ul>
 <div class="b-empty" id="topic-empty-state" role="status" aria-live="polite">
-  No matching {{ lower .Title }} found. Try clearing your filter.
+  {{ i18n "blog_terms_no_match" (lower .Title) }}
 </div>
 
 {{- if gt (len $terms) 12 }}
@@ -116,7 +117,7 @@
 {{- end }}
 {{- else }}
 <div class="b-empty is-visible" role="status">
-  No {{ lower .Title }} published in this language yet. <a href="/blog/">Browse articles</a>
+  {{ i18n "blog_terms_none" (lower .Title) }} <a href="{{ $blog }}">{{ i18n "blog_terms_browse" }}</a>
 </div>
 {{- end }}
 

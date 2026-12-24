@@ -1,20 +1,29 @@
-{{- /* Facts every blog template needs about a post: slug, topic entry, kind entry, cover paths. */ -}}
+{{- /*
+  Facts every blog template needs about a post: slug, topic entry, kind entry, cover paths.
+  A post in another language shares the English cover. Its link preview has its own title on it: <slug>-og-<language>.jpg.
+*/ -}}
 {{- $page := . -}}
+{{- $data := partial "get-data.html" $page -}}
 {{- $slug := path.Base $page.File.Dir -}}
 {{- $topic := dict -}}
-{{- range hugo.Data.blog_topics -}}
+{{- range $data.blog_topics -}}
   {{- if eq .key ($page.Params.topic | default "") -}}{{- $topic = . -}}{{- end -}}
 {{- end -}}
 {{- $kind := dict -}}
-{{- range hugo.Data.blog_kinds -}}
+{{- range $data.blog_kinds -}}
   {{- if eq .key ($page.Params.postType | default "") -}}{{- $kind = . -}}{{- end -}}
 {{- end -}}
 {{- $cover := printf "images/blog/%s.webp" $slug -}}
 {{- $has := fileExists (printf "static/%s" $cover) -}}
+{{- $og := "" -}}
+{{- range slice (printf "images/blog/%s-og.jpg" $slug) (printf "images/blog/%s-og-%s.jpg" $slug $page.Language.Lang) -}}
+  {{- if fileExists (printf "static/%s" .) -}}{{- $og = printf "/%s" . -}}{{- end -}}
+{{- end -}}
 {{- return dict
   "slug" $slug
   "topic" $topic
   "kind" $kind
   "cover" (cond $has (printf "/%s" $cover) "/images/blog/default.webp")
   "coverSmall" (cond $has (printf "/images/blog/%s-640.webp" $slug) "/images/blog/default-640.webp")
+  "og" $og
 -}}

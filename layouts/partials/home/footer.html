@@ -1,10 +1,10 @@
 {{- /*
-  Site footer. Updates, privacy, projects, the blog and the donate page exist once, at the root,
-  so their links carry no language prefix.
+  Site footer. Updates, privacy, projects and the donate page exist once, at the root,
+  so their links carry no language prefix. The blog group shows only where the blog has posts in the language.
 */ -}}
 {{- $data := partial "get-data.html" . -}}
 {{- $all := where .Site.RegularPages "Section" "blog" -}}
-{{- $posts := append (sort (where $all "Params.pick" ">" 0) "Params.pick") (where $all "Params.lead" true) -}}
+{{- $posts := append (sort (where $all "Params.pick" ">" 0) "Params.pick") (where $all "Params.lead" true) | uniq -}}
 {{- $groups := slice
   (dict "name" (i18n "footer_product") "links" (slice
     (dict "text" (i18n "footer_games") "url" ("/games/" | relLangURL))
@@ -16,7 +16,7 @@
 {{- with $posts -}}
   {{- $links := slice -}}
   {{- range first 4 . -}}{{- $links = $links | append (dict "text" .LinkTitle "url" .RelPermalink) -}}{{- end -}}
-  {{- $links = $links | append (dict "text" (i18n "footer_all_articles") "url" "/blog/") -}}
+  {{- $links = $links | append (dict "text" (i18n "footer_all_articles") "url" (partialCached "blog/home-url.html" . $.Site.Language.Lang)) -}}
   {{- $groups = $groups | append (dict "name" (i18n "nav_blog") "links" $links) -}}
 {{- end -}}
 {{- $groups = $groups | append

@@ -5,6 +5,7 @@
  *   <slug>.webp      1200 x 675  article cover, Google Discover
  *   <slug>-640.webp   640 x 360  cards
  *   <slug>-og.jpg    1200 x 630  link previews, with the title set on it
+ *   <slug>-og-hi.jpg             the same with the Hindi title, if the post is in content-hi/blog/ too
  *
  * Run: npm run build:covers            (all posts)
  *      npm run build:covers -- slug    (posts whose folder name contains "slug")
@@ -430,10 +431,15 @@ async function render(slug) {
   await sharp(base).webp({ quality: 84 }).toFile(resolve(outDir, `${slug}.webp`));
   await sharp(base).resize(640, 360).webp({ quality: 82 }).toFile(resolve(outDir, `${slug}-640.webp`));
   if (slug === 'default') return;
-  const title = frontMatter(slug).match(/^title: "(.+)"$/m)[1];
-  const lines = wrap(title, 34); const size = lines.length > 2 ? 58 : 66; const lh = size * 1.14; const boxH = lines.length * lh + 118; const top = 630 - boxH;
-  const overlay = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect y="${top}" width="1200" height="${boxH}" fill="#0b1120"/>${lines.map((l, i) => `<text x="60" y="${top + 34 + size * 0.86 + i * lh}" font-family="Charter, Georgia, serif" font-weight="700" font-size="${size}" fill="#ffffff">${esc(l)}</text>`).join('')}<text x="60" y="596" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="28" fill="#9fb0cc">codefrydev.in/blog</text></svg>`;
-  await sharp(base).resize(1200, 675).extract({ left: 0, top: 22, width: 1200, height: 630 }).composite([{ input: Buffer.from(overlay) }]).jpeg({ quality: 84 }).toFile(resolve(outDir, `${slug}-og.jpg`));
+  await preview(base, frontMatter(slug), `${slug}-og.jpg`, { font: 'Charter, Georgia, serif', leading: 1.14, home: 'codefrydev.in/blog' });
+  const hindi = resolve(root, `content-hi/blog/${slug}/index.md`);
+  if (existsSync(hindi)) await preview(base, readFileSync(hindi, 'utf8'), `${slug}-og-hi.jpg`, { font: 'Kohinoor Devanagari, Nirmala UI, Noto Sans Devanagari, sans-serif', leading: 1.36, home: 'codefrydev.in/hi/blog' });
+}
+async function preview(base, post, file, { font, leading, home }) {
+  const title = post.match(/^title: "(.+)"$/m)[1];
+  const lines = wrap(title, 34); const size = lines.length > 2 ? 58 : 66; const lh = size * leading; const boxH = lines.length * lh + 118; const top = 630 - boxH;
+  const overlay = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect y="${top}" width="1200" height="${boxH}" fill="#0b1120"/>${lines.map((l, i) => `<text x="60" y="${top + 34 + size * 0.86 + i * lh}" font-family="${font}" font-weight="700" font-size="${size}" fill="#ffffff">${esc(l)}</text>`).join('')}<text x="60" y="596" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="28" fill="#9fb0cc">${home}</text></svg>`;
+  await sharp(base).resize(1200, 675).extract({ left: 0, top: 22, width: 1200, height: 630 }).composite([{ input: Buffer.from(overlay) }]).jpeg({ quality: 84 }).toFile(resolve(outDir, file));
 }
 
 if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });

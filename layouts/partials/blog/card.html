@@ -19,9 +19,9 @@
     {{- end }}
   </div>
   <div class="b-card__body">
-    <p class="b-card__kicker">{{ $topic.short }}{{ if and $topic.ordered $page.Params.part }} · Part {{ $page.Params.part }}{{ else }}{{ with $kind.label }} · {{ . }}{{ end }}{{ end }}</p>
+    <p class="b-card__kicker">{{ $topic.short }}{{ if and $topic.ordered $page.Params.part }} · {{ i18n "blog_part" (int $page.Params.part) }}{{ else }}{{ with $kind.label }} · {{ . }}{{ end }}{{ end }}</p>
     <h{{ $level }} class="b-card__title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h{{ $level }}>
     <p class="b-card__desc">{{ $page.Description }}</p>
-    <p class="b-card__meta">{{ $page.ReadingTime }} min read</p>
+    <p class="b-card__meta">{{ i18n "blog_minutes" $page.ReadingTime }}</p>
   </div>
 </article>

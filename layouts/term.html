@@ -1,8 +1,11 @@
 {{ partial "blog/shell-start.html" (dict "page" . "navActive" (lower .Data.Plural)) }}
 
+{{- /* Product pages are in English only, so the words used only for them stay in this file. */ -}}
+{{- $data := partial "get-data.html" . -}}
+{{- $blog := partialCached "blog/home-url.html" . site.Language.Lang -}}
 {{- $plural := lower .Data.Plural -}}
-{{- $singular := .Data.Singular | title -}}
-{{- $pluralTitle := .Data.Plural | title -}}
+{{- $singular := i18n (printf "blog_term_%s" .Data.Singular) -}}
+{{- $pluralTitle := .Parent.LinkTitle -}}
 {{- $indexHref := printf "/%s/" $plural | relLangURL -}}
 {{- $pages := .Pages.ByDate.Reverse -}}
 {{- $blogCount := len (where $pages "Section" "blog") -}}
@@ -10,10 +13,10 @@
 {{- $hasBoth := and (gt $blogCount 0) (gt $projCount 0) -}}
 {{- $currentSlug := .Data.Term | urlize -}}
 
-<nav class="b-breadcrumb" aria-label="Breadcrumb">
-  <a href="{{ "/" | relLangURL }}">Home</a>
+<nav class="b-breadcrumb" aria-label="{{ i18n "blog_breadcrumb" }}">
+  <a href="{{ "/" | relLangURL }}">{{ i18n "blog_home" }}</a>
   <span aria-hidden="true">/</span>
-  <a href="/blog/">Blog</a>
+  <a href="{{ $blog }}">{{ i18n "blog_name" }}</a>
   <span aria-hidden="true">/</span>
   <a href="{{ $indexHref }}">{{ $pluralTitle }}</a>
   <span aria-hidden="true">/</span>
@@ -23,16 +26,12 @@
 <header class="b-masthead">
   <p class="b-masthead__eyebrow">
     {{- $singular -}}
-    {{- if gt $blogCount 0 }} · {{ $blogCount }} {{ cond (eq $blogCount 1) "article" "articles" }}{{- end -}}
+    {{- if gt $blogCount 0 }} · {{ i18n "blog_count" $blogCount }}{{- end -}}
     {{- if gt $projCount 0 }} · {{ $projCount }} {{ cond (eq $projCount 1) "product" "products" }}{{- end -}}
   </p>
   <h1 class="b-masthead__title">{{ .Title }}</h1>
   <p class="b-masthead__desc">
-    {{- if eq $plural "categories" -}}
-      {{ len $pages }} {{ cond (eq (len $pages) 1) "item" "items" }} filed under the {{ .Title }} category across CodeFryDev articles and product pages.
-    {{- else -}}
-      {{ len $pages }} {{ cond (eq (len $pages) 1) "item" "items" }} tagged with {{ .Title }} across CodeFryDev articles and product pages.
-    {{- end -}}
+    {{- i18n (printf "blog_term_%s_items" .Data.Singular) (dict "Count" (len $pages) "Title" .Title) -}}
   </p>
 
   <div class="b-filters b-filters--index">
@@ -43,7 +42,7 @@
       <button type="button" class="b-filter-tab" data-term-filter="projects" role="tab" aria-selected="false">Products ({{ $projCount }})</button>
     </div>
     {{- end }}
-    <a href="{{ $indexHref }}" class="b-chip b-chip--nav">← All {{ $pluralTitle }}</a>
+    <a href="{{ $indexHref }}" class="b-chip b-chip--nav">{{ i18n "blog_terms_all" $pluralTitle }}</a>
   </div>
 </header>
 
@@ -54,7 +53,7 @@
       {{- $isProject := eq .Section "projects" -}}
       {{- $badgeMod := .Params.postType | default "engineering" -}}
       {{- $badgeText := $badgeMod | title -}}
-      {{- range where hugo.Data.blog_kinds "key" $badgeMod }}{{ $badgeText = .label }}{{ end -}}
+      {{- range where $data.blog_kinds "key" $badgeMod }}{{ $badgeText = .label }}{{ end -}}
       {{- $slug := "" -}}
       {{- $projObj := "" -}}
 
@@ -90,12 +89,12 @@
         <div class="b-post-row__body">
           <div class="b-post-row__meta">
             <span class="b-badge b-badge--{{ $badgeMod }}">{{ $badgeText }}</span>
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "02 Jan 2006" }}</time>
             <span>·</span>
             {{- if $isProject -}}
               <span>{{ .Params.productType }}</span>
             {{- else -}}
-              <span>{{ .ReadingTime }} min read</span>
+              <span>{{ i18n "blog_minutes" .ReadingTime }}</span>
             {{- end -}}
           </div>
 
@@ -129,7 +128,7 @@
                 {{- end -}}
               {{- end -}}
             </div>
-            <span class="b-read-more">{{ if $isProject }}View product →{{ else }}Read →{{ end }}</span>
+            <span class="b-read-more">{{ if $isProject }}View product →{{ else }}{{ i18n "blog_read" }}{{ end }}</span>
           </div>
         </div>
 
@@ -154,10 +153,10 @@
     {{- end -}}
   </div>
 
-  <aside class="b-sidebar" aria-label="Browse related topics">
+  <aside class="b-sidebar" aria-label="{{ i18n "blog_browse_related" }}">
     {{- with site.Taxonomies.categories -}}
     <section class="b-widget">
-      <h2 class="b-widget__title">Categories</h2>
+      <h2 class="b-widget__title">{{ i18n "blog_nav_categories" }}</h2>
       <div class="b-chip-group">
         {{- range .Alphabetical -}}
         {{- $isCur := and (eq $plural "categories") (eq (.Page.RelPermalink) $.RelPermalink) -}}
@@ -172,7 +171,7 @@
 
     {{- with site.Taxonomies.tags -}}
     <section class="b-widget">
-      <h2 class="b-widget__title">Popular Tags</h2>
+      <h2 class="b-widget__title">{{ i18n "blog_popular_tags" }}</h2>
       <div class="b-chip-group">
         {{- range first 16 .ByCount -}}
         {{- $isCur := and (eq $plural "tags") (eq (.Page.RelPermalink) $.RelPermalink) -}}
@@ -181,7 +180,7 @@
           <span class="b-count-pill">{{ .Count }}</span>
         </a>
         {{- end -}}
-        <a href="{{ "/tags/" | relLangURL }}" class="b-chip b-chip--nav">All tags ({{ len . }}) →</a>
+        <a href="{{ "/tags/" | relLangURL }}" class="b-chip b-chip--nav">{{ i18n "blog_all_tags_count" (len .) }}</a>
       </div>
     </section>
     {{- end -}}

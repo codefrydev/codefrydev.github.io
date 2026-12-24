@@ -54,6 +54,7 @@
 }
 
 .q-msg__from span::after { content: " from"; }
+:lang(hi) .q-msg__from span::after { content: ":"; }
 
 .b-demo .q-msg__text {
   margin: 0;

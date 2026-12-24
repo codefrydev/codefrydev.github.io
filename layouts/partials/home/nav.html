@@ -2,6 +2,7 @@
 {{- $hp := $data.homepage -}}
 {{- $mega := $hp.nav.megaMenu -}}
 {{- $navActive := .Scratch.Get "navActive" -}}
+{{- $blog := partialCached "blog/home-url.html" . .Site.Language.Lang -}}
 {{- $linkIdle := "inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/80 transition-all duration-200 no-underline whitespace-nowrap" -}}
 {{- $linkActive := "inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-semibold text-brand bg-white shadow-sm ring-1 ring-gray-200/80 transition-all duration-200 no-underline whitespace-nowrap" -}}
 
@@ -39,7 +40,7 @@
         <li><a href="{{ "/games/" | relLangURL }}" class="{{ if eq $navActive "games" }}{{ $linkActive }}{{ else }}{{ $linkIdle }}{{ end }}">{{ i18n "nav_games" }}</a></li>
         <li><a href="{{ "/store/" | relLangURL }}" class="{{ if eq $navActive "store" }}{{ $linkActive }}{{ else }}{{ $linkIdle }}{{ end }}">{{ i18n "nav_store" }}</a></li>
         <li><a href="/projects/" class="{{ if eq $navActive "projects" }}{{ $linkActive }}{{ else }}{{ $linkIdle }}{{ end }}">{{ i18n "nav_projects" | default "Projects" }}</a></li>
-        <li><a href="/blog/" class="{{ if eq $navActive "blog" }}{{ $linkActive }}{{ else }}{{ $linkIdle }}{{ end }}">{{ i18n "nav_blog" | default "Blog" }}</a></li>
+        <li><a href="{{ $blog }}" class="{{ if eq $navActive "blog" }}{{ $linkActive }}{{ else }}{{ $linkIdle }}{{ end }}">{{ i18n "nav_blog" | default "Blog" }}</a></li>
         <li><a href="{{ "/designlab/" | relLangURL }}" class="{{ if eq $navActive "designlab" }}{{ $linkActive }}{{ else }}{{ $linkIdle }}{{ end }}">{{ i18n "nav_design" }}</a></li>
         <li>
           <a href="{{ "/about-us/" | relLangURL }}" class="{{ if or (eq $navActive "about") (eq $navActive "team") }}{{ $linkActive }}{{ else }}{{ $linkIdle }}{{ end }}">{{ i18n "nav_about" }}</a>
@@ -167,7 +168,7 @@
       <li><a href="{{ "/games/" | relLangURL }}" class="block px-4 py-3 rounded-xl font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 no-underline">{{ i18n "nav_games" }}</a></li>
       <li><a href="{{ "/store/" | relLangURL }}" class="block px-4 py-3 rounded-xl font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 no-underline">{{ i18n "nav_store" }}</a></li>
       <li><a href="/projects/" class="block px-4 py-3 rounded-xl font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 no-underline">{{ i18n "nav_projects" | default "Projects" }}</a></li>
-      <li><a href="/blog/" class="block px-4 py-3 rounded-xl font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 no-underline">{{ i18n "nav_blog" | default "Blog" }}</a></li>
+      <li><a href="{{ $blog }}" class="block px-4 py-3 rounded-xl font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 no-underline">{{ i18n "nav_blog" | default "Blog" }}</a></li>
       <li><a href="{{ "/designlab/" | relLangURL }}" class="block px-4 py-3 rounded-xl font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 no-underline">{{ i18n "nav_design" }}</a></li>
       <li><a href="{{ "/about-us/" | relLangURL }}" class="block px-4 py-3 rounded-xl font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 no-underline">{{ i18n "nav_about" }}</a></li>
       <li><a href="{{ "/faq/" | relLangURL }}" class="block px-4 py-3 rounded-xl font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/70 no-underline">{{ i18n "nav_faq" }}</a></li>

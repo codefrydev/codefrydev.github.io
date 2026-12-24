@@ -2,7 +2,7 @@
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>{{ .Site.Title }} Blog</title>
+    <title>{{ .Site.Title }} {{ i18n "blog_name" }}</title>
     <link>{{ .Permalink }}</link>
     <description>{{ .Description }}</description>
     <language>{{ site.Language.Locale | default "en-US" }}</language>
