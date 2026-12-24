@@ -5,7 +5,7 @@ date: 2026-06-15T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "Chain Reaction Online has no game server. One player's browser runs the match for everyone else. Here is how that works, what it can't do, and the rule that differs between our two versions."
-postType: "engineering"
+postType: "explained"
 topic: chain-reaction
 part: 9
 interactive: "Playable board"

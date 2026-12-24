@@ -5,7 +5,7 @@ date: 2026-06-20T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "Start a private Chain Reaction room, send one link, and play with up to eight friends on any device. No accounts, no ads. Plus the settings worth changing and what to do if someone drops out."
-postType: "announcement"
+postType: "tutorial"
 topic: chain-reaction
 part: 11
 coverAlt: "Two phones showing the same game board, joined by an arc of orbs"

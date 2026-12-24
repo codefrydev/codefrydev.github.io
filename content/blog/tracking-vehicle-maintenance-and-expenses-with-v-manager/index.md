@@ -5,7 +5,7 @@ date: 2026-07-22T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "Fuel is often only a third of what a delivery van or taxi costs to run. Put in your own figures to find your real cost per kilometre, then see which five things to write down."
-postType: "announcement"
+postType: "calculator"
 topic: business
 interactive: "Cost calculator"
 coverAlt: "A long road made of stacked coloured layers, with a small van driving along the top"

@@ -8,6 +8,7 @@ postType: "engineering"
 topic: "2048"
 part: 2
 lead: true
+pick: 4
 interactive: "Three puzzles"
 coverAlt: "A 2048 board whose numbers shrink with every step away from the 2048 tile in the bottom left corner"
 takeaways:

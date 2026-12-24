@@ -63,6 +63,7 @@
       <div class="b-prose">
         {{ partial "blog/body.html" (dict "page" $page) }}
       </div>
+      <div class="b-share-slot"></div>
 
       {{- with $page.Params.sources }}
       <section class="b-sources" aria-labelledby="sources-heading">

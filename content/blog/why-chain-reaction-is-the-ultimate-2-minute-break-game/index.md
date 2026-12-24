@@ -5,7 +5,7 @@ date: 2026-07-04T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "Most quick games aren't. A 6 × 4 Chain Reaction match ends in about 38 turns whether you play well or badly. What the research says about short breaks, and how to keep one short."
-postType: "announcement"
+postType: "engineering"
 topic: chain-reaction
 part: 10
 interactive: "Play here"

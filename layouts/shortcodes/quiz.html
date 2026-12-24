@@ -1,0 +1,59 @@
+{{- /*
+  A quiz. Each question is a block of "name: value" lines, with a blank line between blocks.
+    [[< quiz title="..." choices="Real | Scam" style="messages" share="I got {score} out of {total}." >]]
+    from: +91 98765 43210
+    ask: Your account will be blocked today.
+    answer: Scam
+    why: Banks don't text from an ordinary mobile number.
+
+    ask: Which robot can lift the most?
+    choices: Atlas | Digit | NEO
+    answer: NEO
+    why: Its maker says 70 kg.
+    [[< /quiz >]]
+  choices   = the same buttons for every question, unless a question brings its own.
+  style     = "messages" draws each question as a text message, with `from` above it.
+  via       = a word for how a message arrived, such as "Phone call". Defaults to "Text message".
+  share     = what the share button says. {score} and {total} are filled in.
+  verdicts  = what to say for a low, middle and top score, split with "|".
+  Without JavaScript the answers are simply shown.
+*/ -}}
+{{- .Page.Store.Set "demos" true -}}
+{{- .Page.Store.Add "postDemos" (slice "quiz") -}}
+{{- $shared := .Get "choices" -}}
+{{- $messages := eq (.Get "style") "messages" -}}
+{{- $total := 0 -}}
+<figure class="b-demo q" data-demo="quiz"{{ with .Get "share" }} data-share="{{ . }}"{{ end }}{{ with .Get "verdicts" }} data-verdicts="{{ . }}"{{ end }}>
+  <figcaption class="b-demo__head">
+    <strong>{{ .Get "title" }}</strong>
+    {{- with .Get "caption" }}<span>{{ . | markdownify }}</span>{{ end }}
+  </figcaption>
+  <ol class="q-list">
+    {{- range split (replaceRE `\n\s*\n+` "\n\n" (strings.TrimSpace .Inner)) "\n\n" }}
+    {{- $q := dict }}
+    {{- range split (strings.TrimSpace .) "\n" }}
+      {{- $at := split . ":" }}
+      {{- $name := strings.TrimSpace (index $at 0) }}
+      {{- $q = merge $q (dict $name (strings.TrimSpace (strings.TrimPrefix (printf "%s:" (index $at 0)) .))) }}
+    {{- end }}
+    {{- $total = add $total 1 }}
+    {{- if not (and $q.ask $q.answer $q.why) }}{{ errorf "quiz: question %d on %s needs ask, answer and why" $total $.Page.File.Path }}{{ end }}
+    {{- $options := slice }}
+    {{- range split ($q.choices | default $shared) "|" }}{{ $options = $options | append (strings.TrimSpace .) }}{{ end }}
+    {{- if not (in $options $q.answer) }}{{ errorf "quiz: the answer to question %d on %s isn't one of its choices" $total $.Page.File.Path }}{{ end }}
+    <li class="q-item" data-answer="{{ $q.answer }}" data-choices="{{ delimit $options "|" }}">
+      {{- if $messages }}
+      <div class="q-msg">
+        <p class="q-msg__from"><span>{{ $q.via | default "Text message" }}</span> <b>{{ $q.from }}</b></p>
+        <p class="q-msg__text">{{ $q.ask }}</p>
+      </div>
+      {{- else }}
+      <p class="q-ask">{{ $q.ask | markdownify }}</p>
+      {{- end }}
+      <p class="q-why"><b>{{ $q.answer }}.</b> {{ $q.why | markdownify }}</p>
+    </li>
+    {{- end }}
+  </ol>
+  <div class="q-end"></div>
+</figure>
+<span data-demo-end hidden></span>

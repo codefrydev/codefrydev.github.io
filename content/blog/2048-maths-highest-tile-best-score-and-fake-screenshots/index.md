@@ -4,7 +4,7 @@ linkTitle: "The maths: fakes, limits and scores"
 date: 2026-12-23T06:00:00Z
 draft: false
 description: "The picture on 2048's official page is a fake, and its own numbers prove it. What a score gives away, why no tile can pass 131,072, and how short a game can be."
-postType: "engineering"
+postType: "explained"
 topic: "2048"
 part: 3
 interactive: "Screenshot checker"

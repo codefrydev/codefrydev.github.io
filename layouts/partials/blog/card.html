@@ -6,7 +6,8 @@
 {{- $variant := .variant | default "std" -}}
 {{- $info := partialCached "blog/info.html" $page $page.RelPermalink -}}
 {{- $topic := $info.topic -}}
-<article class="b-card b-card--{{ $variant }}" data-topic="{{ $topic.key }}">
+{{- $kind := $info.kind -}}
+<article class="b-card b-card--{{ $variant }}" data-topic="{{ $topic.key }}" data-kind="{{ $kind.key }}">
   <div class="b-card__media">
     <img
       src="{{ cond (eq $variant "lead") $info.cover $info.coverSmall }}"
@@ -18,7 +19,7 @@
     {{- end }}
   </div>
   <div class="b-card__body">
-    <p class="b-card__kicker">{{ $topic.short }}{{ if and $topic.ordered $page.Params.part }} · Part {{ $page.Params.part }}{{ end }}</p>
+    <p class="b-card__kicker">{{ $topic.short }}{{ if and $topic.ordered $page.Params.part }} · Part {{ $page.Params.part }}{{ else }}{{ with $kind.label }} · {{ . }}{{ end }}{{ end }}</p>
     <h{{ $level }} class="b-card__title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h{{ $level }}>
     <p class="b-card__desc">{{ $page.Description }}</p>
     <p class="b-card__meta">{{ $page.ReadingTime }} min read</p>

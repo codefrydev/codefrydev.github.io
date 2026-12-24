@@ -5,7 +5,7 @@ date: 2025-01-10T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "Eight glasses isn't a rule, and tea and coffee count. What three health bodies advise, who needs more, and a planner that turns your target into reminders you won't switch off."
-postType: "tutorial"
+postType: "calculator"
 topic: software
 interactive: "Reminder planner"
 coverAlt: "Seven columns of water at different heights with a dashed line across them"

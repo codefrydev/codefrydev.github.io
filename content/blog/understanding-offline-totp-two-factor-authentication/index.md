@@ -5,9 +5,9 @@ date: 2026-07-12T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "Your phone makes a six-digit login code with no signal at all. See the whole sum running live, learn why a code can be rejected, and find out what codes can't protect you from."
-postType: "engineering"
+postType: "explained"
 topic: software
-pick: 3
+pick: 7
 interactive: "Live code generator"
 coverAlt: "Six large digits above a row of hexadecimal bytes with four of them highlighted"
 takeaways:

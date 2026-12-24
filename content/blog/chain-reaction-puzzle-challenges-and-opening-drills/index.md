@@ -5,7 +5,7 @@ date: 2026-07-08T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "Five playable Chain Reaction puzzles taken from real simulated matches, each with an answer proved by checking every legal move. The last one looks completely lost."
-postType: "devlog"
+postType: "quiz"
 topic: chain-reaction
 part: 4
 interactive: "Five puzzles"

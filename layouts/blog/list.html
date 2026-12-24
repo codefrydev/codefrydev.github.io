@@ -20,6 +20,20 @@
   </div>
 </section>
 
+<nav class="b-kinds" aria-labelledby="kinds-heading">
+  <h2 id="kinds-heading">What are you in the mood for?</h2>
+  <ul>
+    {{- range $kind := hugo.Data.blog_kinds }}
+    {{- with where $posts "Params.postType" $kind.key }}
+    <li>
+      <a href="#kind-{{ $kind.key }}">{{ $kind.name }} <span class="b-kinds__count">{{ len . }}</span></a>
+      <p>{{ $kind.blurb }}</p>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</nav>
+
 {{- range hugo.Data.blog_topics -}}
   {{- if .shelf -}}
     {{- $topic := . -}}
@@ -56,10 +70,23 @@
       <button type="button" class="b-filter-tab" data-topic-filter="{{ .key }}" aria-pressed="false">{{ .short }}</button>
       {{- end }}
     </div>
+    <div class="b-filters__tools">
+    <label class="b-select">
+      <span class="b-sr">Kind of article</span>
+      <select id="blog-kind-filter">
+        <option value="all">Any kind</option>
+        {{- range hugo.Data.blog_kinds }}
+        {{- if where $posts "Params.postType" .key }}
+        <option value="{{ .key }}">{{ .name }}</option>
+        {{- end }}
+        {{- end }}
+      </select>
+    </label>
     <label class="b-search-inline">
       <svg class="b-search-inline__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input type="search" id="blog-filter-input" class="b-search-inline__input" placeholder="Search articles" aria-label="Search articles">
     </label>
+    </div>
   </div>
 
   <div class="b-cards" id="blog-list">

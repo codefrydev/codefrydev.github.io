@@ -49,6 +49,11 @@
 {{- with .OutputFormats.Get "rss" -}}
 <link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} Feed" href="{{ .Permalink }}">
 {{- end -}}
+{{- if and .IsPage (eq .Section "blog") -}}
+  {{- with .CurrentSection.OutputFormats.Get "rss" -}}
+<link rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }} Blog" href="{{ .Permalink }}">
+  {{- end -}}
+{{- end -}}
 
 {{- /* LLM Discovery */ -}}
 <link rel="alternate" type="text/plain" href="{{ .Site.BaseURL }}llms.txt" title="llms.txt">

@@ -330,7 +330,7 @@
     {{- end -}}
     {{- $extra = dict "author" $author "wordCount" .WordCount "mainEntityOfPage" .Permalink -}}
     {{- if fileExists (printf "static/images/blog/%s.webp" $slug) -}}
-      {{- $extra = merge $extra (dict "image" (slice (printf "/images/blog/%s-og.jpg" $slug | absURL) (printf "/images/blog/%s.webp" $slug | absURL))) -}}
+      {{- $extra = merge $extra (dict "image" (slice (printf "/images/blog/%s.webp" $slug | absURL) (printf "/images/blog/%s-og.jpg" $slug | absURL))) -}}
     {{- end -}}
   {{- end -}}
   {{- $webPage := dict

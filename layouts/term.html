@@ -54,6 +54,7 @@
       {{- $isProject := eq .Section "projects" -}}
       {{- $badgeMod := .Params.postType | default "engineering" -}}
       {{- $badgeText := $badgeMod | title -}}
+      {{- range where hugo.Data.blog_kinds "key" $badgeMod }}{{ $badgeText = .label }}{{ end -}}
       {{- $slug := "" -}}
       {{- $projObj := "" -}}
 

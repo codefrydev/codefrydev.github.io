@@ -1,6 +1,8 @@
 /**
  * Blog, project and taxonomy pages: theme button, mobile menu, article helpers, list filters.
  */
+import { shareRow } from './share.js';
+
 (function () {
   'use strict';
 
@@ -100,6 +102,9 @@
       });
     });
 
+    var share = $('.b-share-slot');
+    if (share) share.append(shareRow($('.b-article__title').textContent.trim(), 'article'));
+
     var toc = $('.b-toc');
     var tocToggle = toc && $('.b-toc__toggle', toc);
     function openToc(open) {
@@ -137,13 +142,14 @@
     update();
   }
 
-  /* ---------- Article list: topic tabs + search box ---------- */
+  /* ---------- Article list: topic tabs, kind menu, search box ---------- */
   function initList() {
     var list = $('#blog-list');
     if (!list) return;
     var tabs = $$('[data-topic-filter]');
     var cards = $$('[data-topic]', list);
     var input = $('#blog-filter-input');
+    var kinds = $('#blog-kind-filter');
     var count = $('#blog-visible-count');
     var empty = $('#blog-empty-state');
     var ad = $('.b-ad', list);
@@ -153,7 +159,7 @@
       var q = (input ? input.value : '').trim().toLowerCase();
       var shown = 0;
       cards.forEach(function (card) {
-        var ok = (topic === 'all' || card.dataset.topic === topic) && (!q || card.textContent.toLowerCase().indexOf(q) !== -1);
+        var ok = (topic === 'all' || card.dataset.topic === topic) && (!kinds || kinds.value === 'all' || card.dataset.kind === kinds.value) && (!q || card.textContent.toLowerCase().indexOf(q) !== -1);
         card.hidden = !ok;
         if (ok) shown++;
       });
@@ -179,12 +185,18 @@
       });
     });
     if (input) input.addEventListener('input', apply);
+    if (kinds) kinds.addEventListener('change', apply);
 
     function fromHash(scroll) {
       var key = location.hash.slice(1);
       if (!key) return;
+      var kind = kinds && key.indexOf('kind-') === 0 ? key.slice(5) : '';
+      if (kind) {
+        kinds.value = kind;
+        if (kinds.selectedIndex === -1) kinds.value = 'all';
+      }
       choose(key);
-      if (scroll && topic !== 'all') $('#all-articles').scrollIntoView();
+      if (scroll && (kind || topic !== 'all')) $('#all-articles').scrollIntoView();
     }
     window.addEventListener('hashchange', function () { fromHash(true); });
     fromHash(true);

@@ -5,7 +5,7 @@ date: 2026-06-28T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "Add six more players and a Chain Reaction match still lasts about 95 turns. Here is what that does to your chances, when people get knocked out, and how to host a good game."
-postType: "tutorial"
+postType: "engineering"
 topic: chain-reaction
 part: 6
 coverAlt: "A crowded board with orbs in eight colours"

@@ -7,7 +7,7 @@ draft: false
 description: "Draw a black rectangle over text in a PDF and the words are still there to copy. See it happen, learn the ten-second test, and see which PDF jobs you can do without uploading a file."
 postType: "tutorial"
 topic: software
-pick: 1
+pick: 5
 interactive: "Try to copy it"
 coverAlt: "A page of text with black bars, one of which is lifting up to show the words underneath"
 takeaways:

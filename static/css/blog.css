@@ -293,9 +293,13 @@ body.cfd-blog-page {
   line-height: 1.4;
 }
 
+.b-badge--explained,
 .b-badge--engineering { background: var(--b-badge-eng-bg); color: var(--b-badge-eng-fg); border-color: var(--b-badge-eng-bd); }
+.b-badge--quiz,
 .b-badge--devlog      { background: var(--b-badge-dev-bg); color: var(--b-badge-dev-fg); border-color: var(--b-badge-dev-bd); }
+.b-badge--calculator,
 .b-badge--tutorial    { background: var(--b-badge-tut-bg); color: var(--b-badge-tut-fg); border-color: var(--b-badge-tut-bd); }
+.b-badge--list,
 .b-badge--announcement{ background: var(--b-badge-ann-bg); color: var(--b-badge-ann-fg); border-color: var(--b-badge-ann-bd); }
 
 /* ---------- Page intro ---------- */
@@ -440,6 +444,24 @@ body.cfd-blog-page {
 }
 
 .b-search-inline__input:focus-visible {
+  outline: 3px solid var(--b-accent);
+  outline-offset: 2px;
+}
+
+.b-select select {
+  min-height: 42px;
+  padding: 0.5rem 2.2rem 0.5rem 0.95rem;
+  border: 1px solid var(--b-chip-border);
+  border-radius: 999px;
+  appearance: none;
+  background: var(--b-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.8rem center / 14px;
+  color: var(--b-text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.b-select select:focus-visible {
   outline: 3px solid var(--b-accent);
   outline-offset: 2px;
 }
@@ -660,6 +682,79 @@ body.cfd-blog-page {
 .b-card--mini .b-card__desc,
 .b-card--mini .b-card__flag {
   display: none;
+}
+
+/* The kinds of article, as a short index */
+.b-kinds {
+  margin-bottom: 4rem;
+}
+
+.b-kinds h2 {
+  margin: 0 0 1.25rem;
+  font-family: var(--b-serif);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  letter-spacing: -0.015em;
+  color: var(--b-text);
+}
+
+.b-kinds ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(235px, 100%), 1fr));
+  gap: 1.5rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.b-kinds li {
+  position: relative;
+  padding-top: 0.85rem;
+  border-top: 2px solid var(--b-text);
+}
+
+.b-kinds a {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--b-text);
+  text-decoration: none;
+}
+
+.b-kinds a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.b-kinds li:hover a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--b-accent);
+  text-underline-offset: 4px;
+}
+
+.b-kinds a:focus-visible {
+  outline: none;
+}
+
+.b-kinds li:has(a:focus-visible) {
+  outline: 3px solid var(--b-accent);
+  outline-offset: 6px;
+  border-radius: 0.25rem;
+}
+
+.b-kinds__count {
+  margin-left: 0.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--b-muted);
+}
+
+.b-kinds p {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--b-muted);
 }
 
 /* A long series, shown as its running order */
@@ -1157,6 +1252,47 @@ body.cfd-blog-page {
   color: var(--b-accent);
 }
 
+/* Share links, after an article and after a quiz or planner result */
+.b-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.b-share-slot .b-share {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--b-border-strong);
+}
+
+.b-share-slot .b-share::before {
+  content: "Send this to someone";
+  flex-basis: 100%;
+  font-weight: 700;
+  color: var(--b-text);
+}
+
+.b-share__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--b-chip-border);
+  border-radius: 0.65rem;
+  background: var(--b-surface);
+  color: var(--b-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.b-share__btn:hover {
+  border-color: var(--b-accent);
+}
+
 /* Contents list: folds up on small screens, sits beside the text on large ones */
 .b-toc {
   border: 1px solid var(--b-border);
@@ -1518,6 +1654,58 @@ body.cfd-blog-page {
   margin: 2.25rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+/* ---------- Photos ---------- */
+.b-photo {
+  margin: 1.5rem 0 1.75rem;
+}
+
+.b-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.b-photo figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--b-text-body);
+}
+
+.b-photo__credit {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  color: var(--b-muted);
+}
+
+.b-photo__credit a {
+  color: inherit;
+}
+
+@media (min-width: 700px) {
+  .b-photo--side {
+    float: right;
+    width: 245px;
+    margin: 0.4rem 0 1.5rem 2rem;
+  }
+
+  /* A photo beside one section never reaches into the next, or into an ad. */
+  .b-prose > h2,
+  .b-prose > .b-ad {
+    clear: both;
+  }
+}
+
+@media (max-width: 699px) {
+  .b-photo--side img {
+    max-height: 420px;
+    object-fit: cover;
+    object-position: 50% 15%;
+  }
 }
 
 /* ---------- After the article ---------- */
@@ -1973,6 +2161,16 @@ body.cfd-blog-page {
   }
   .b-shelf__list {
     columns: 1;
+  }
+  .b-kinds ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+  .b-kinds li {
+    padding-bottom: 0.35rem;
+  }
+  .b-kinds p {
+    display: none;
   }
   .b-prose {
     font-size: 1.0625rem;

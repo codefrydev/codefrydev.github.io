@@ -1,9 +1,9 @@
 ---
 title: "Blog"
-seo_title: "CodeFryDev Blog: game strategy, 3D files, software explained"
+seo_title: "CodeFryDev Blog: quizzes, calculators and how things work"
 heading: "How things work, with the working shown"
-intro: "Articles you can play with. Try a move, drag a tolerance, check a sum. Everything here comes from tools and games we build, and we measured most of the numbers ourselves."
-description: "Playable articles on game strategy, 3D files, business sums and the software we build, with real measurements instead of opinions."
+intro: "Articles you can play with. Catch a rocket, plan your days off, spot a scam, beat a board game. We measure what we can ourselves, and link to the source for the rest."
+description: "Quizzes, calculators, top lists and explainers you can play with, on science, software, money and games, with real measurements instead of opinions."
 date: 2026-12-17T00:00:00Z
 outputs:
   - HTML

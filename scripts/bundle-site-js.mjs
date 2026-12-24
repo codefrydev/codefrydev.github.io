@@ -10,11 +10,12 @@
  *   blog.min.js           — blog, project and tag pages (consent, analytics, article helpers)
  *   demos.min.js          — interactive demos inside articles (only on posts that use one)
  *   demos-2048.min.js     — boards, bots and checkers for the 2048 articles
+ *   post-<name>.min.js    — one per file in static/js/posts/, for demos that belong to one article
  *
  * Run: npm run build:js
  */
 
-import { readFileSync, writeFileSync } from 'fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { transformSync, buildSync } from 'esbuild';
@@ -62,7 +63,8 @@ const BUNDLES = [
   },
   {
     out: 'blog.min.js',
-    files: ['cookie-consent.js', 'analytics.js', 'blog.js'],
+    files: ['blog-bundle.js'],
+    modules: true,
   },
   {
     out: 'demos.min.js',
@@ -75,6 +77,11 @@ const BUNDLES = [
     modules: true,
   },
 ];
+
+const postDir = resolve(jsDir, 'posts');
+for (const file of existsSync(postDir) ? readdirSync(postDir).filter((f) => f.endsWith('.js')) : []) {
+  BUNDLES.push({ out: `post-${file.slice(0, -3)}.min.js`, files: [`posts/${file}`], modules: true });
+}
 
 let totalIn = 0;
 let totalOut = 0;

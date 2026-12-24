@@ -5,7 +5,7 @@ date: 2026-07-06T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "We gave a strong bot one bad habit at a time and played it 4,000 matches against itself. Four habits lose games. Three that people warn you about don't."
-postType: "tutorial"
+postType: "list"
 topic: chain-reaction
 part: 3
 interactive: "Playable board"

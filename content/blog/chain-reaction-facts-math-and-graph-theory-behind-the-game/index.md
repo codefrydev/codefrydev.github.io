@@ -5,7 +5,7 @@ date: 2026-06-25T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "Somewhere on the board there is always a cell that has never burst. When the last one goes, the match is over. A short proof, 167,000 test games, and the physics of sandpiles."
-postType: "engineering"
+postType: "explained"
 topic: chain-reaction
 part: 8
 interactive: "Overload a board"

@@ -16,6 +16,12 @@
   {{- if $page.Store.Get "demos2048" }}
   <link rel="stylesheet" href="{{ partialCached "asset-url.html" "/css/demos-2048.css" "/css/demos-2048.css" }}">
   {{- end }}
+  {{- range $page.Store.Get "postDemos" | default slice | uniq }}
+  {{- $css := printf "/css/posts/%s.css" . }}
+  {{- if fileExists (printf "static%s" $css) }}
+  <link rel="stylesheet" href="{{ partialCached "asset-url.html" $css $css }}">
+  {{- end }}
+  {{- end }}
   {{- with $extraCss }}
   <link rel="stylesheet" href="{{ partialCached "asset-url.html" . . }}">
   {{- end }}

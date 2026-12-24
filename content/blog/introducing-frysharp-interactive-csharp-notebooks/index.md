@@ -5,7 +5,7 @@ date: 2026-09-25T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "Microsoft retired Polyglot Notebooks and .NET Interactive in spring 2026. A fair comparison of what is left: file-based apps, LINQPad, Jupyter and FrySharp, the one we make."
-postType: "engineering"
+postType: "explained"
 topic: software
 coverAlt: "Three notebook cells stacked, the last one showing a grid with a path traced through it"
 takeaways:

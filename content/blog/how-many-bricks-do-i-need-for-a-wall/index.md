@@ -7,9 +7,9 @@ draft: false
 aliases:
   - /blog/accessible-mobile-learning-with-abintudyog/
 description: "Work out bricks for any wall, with mortar, doors and breakage counted. Then see what Ek Number, Mitha, Goriya, Picket and Jhawa mean, from a working kiln in Bihar."
-postType: "tutorial"
+postType: "calculator"
 topic: business
-pick: 2
+pick: 6
 interactive: "Brick calculator"
 coverAlt: "A brick wall drawn in courses with one brick highlighted"
 takeaways:

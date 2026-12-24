@@ -1,0 +1,36 @@
+# Kinds of post on /blog/. Each post names one in its front matter: `postType: <key>`.
+# `label` goes on the card. `name` and `blurb` fill the list of kinds on the blog's front page.
+- key: explained
+  label: "Explained"
+  name: "Explained"
+  blurb: "How something in the news, or in your pocket, really works."
+
+- key: list
+  label: "Top list"
+  name: "Top lists"
+  blurb: "Ranked by something you can count, with the count shown."
+
+- key: calculator
+  label: "Calculator"
+  name: "Calculators"
+  blurb: "Put your own numbers in and get an answer you can use."
+
+- key: quiz
+  label: "Quiz"
+  name: "Quizzes"
+  blurb: "Guess first. The reasons come after."
+
+- key: tutorial
+  label: "How-to"
+  name: "How-to guides"
+  blurb: "One job, from start to finish."
+
+- key: engineering
+  label: "Tested"
+  name: "Tests"
+  blurb: "We tried it ourselves and kept count."
+
+- key: devlog
+  label: "Story"
+  name: "Stories"
+  blurb: "Who made it, why, and what they left out."

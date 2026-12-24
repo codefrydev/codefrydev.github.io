@@ -5,7 +5,7 @@ date: 2026-07-01T00:00:00Z
 lastmod: 2026-12-23T00:00:00Z
 draft: false
 description: "Count the borders between cells and you know how many turns a Chain Reaction match will last. Here is why, who each board size favours, and which one to pick."
-postType: "tutorial"
+postType: "engineering"
 topic: chain-reaction
 part: 5
 coverAlt: "Three boards of increasing size, each filled to the same proportion with orange and blue orbs"

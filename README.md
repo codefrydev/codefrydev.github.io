@@ -36,22 +36,42 @@ static/        Static assets and JS sources (bundled to static/js/*.min.js)
 
 ## Writing a blog post
 
-1. Create `content/blog/<slug>/index.md` and copy the front matter from a recent post. The templates read:
+Every post has a **topic** (what it's about) and a **kind** (how it's told). Readers can filter by both.
+
+| Kind | Good for | Seen in |
+| --- | --- | --- |
+| `explained` | The story behind something in the news | How to catch a rocket |
+| `list` | A top 10 with a rule you can count | Top 10 robots |
+| `calculator` | A question with a different answer for everyone | 2027 leave planner |
+| `quiz` | Something people think they know | Real or scam? |
+| `tutorial` | One job, start to finish | How to redact a PDF |
+| `engineering` | Something we tested ourselves | 2048 strategy |
+| `devlog` | Who made a thing, and why | Who made 2048? |
+
+Before writing about something in the news, find the one part only we would have: a thing to try, a number we worked out, a drawing. Google lists summaries that add nothing as a warning sign, and AdSense doesn't allow ads on them.
+
+1. Start from the template for the kind, for example `hugo new content --kind quiz blog/<slug>/index.md`. New posts are drafts until you set `draft: false`; `hugo server -D` shows them. The templates read:
 
    | Field | What it does |
    | --- | --- |
+   | `postType` | The kind of post. Kinds are listed in `data/blog_kinds.yaml` |
    | `topic`, `part` | Groups the post. Topics are listed in `data/blog_topics.yaml` |
    | `takeaways` | "The short version" box |
    | `sources` | The numbered list of links at the end |
    | `interactive` | The small label on the cover, such as "Brick calculator" |
    | `next` | Slugs to suggest under "Keep reading" |
-   | `lead: true`, `pick: 1` | Puts the post at the top of `/blog/` and on the homepage |
+   | `lead: true` | The big story on `/blog/`. The newest one wins |
+   | `pick: 1` | "Good places to start", and the first four are on the homepage |
    | `relatedProjects` | Links the post and a product page to each other |
 
-2. Add something to try. Each shortcode in `layouts/shortcodes/` starts with a usage note: `demo`, `board`, `bars`, `stats`, `screens`, `note`, `diagram`.
+2. Add something to try. Each shortcode in `layouts/shortcodes/` starts with a usage note: `quiz`, `demo`, `board`, `bars`, `curve`, `stats`, `timeline`, `photo`, `screens`, `note`, `diagram`. A `quiz` needs no code. A demo made for one post goes in `static/js/posts/<name>.js`, with styles in `static/css/posts/<name>.css`, and is used with `demo kind="<name>"`. Only that post loads it. Run `npm run build:js` after changing it.
 3. Draw a cover in `scripts/build-blog-covers.mjs` and run `npm run build:covers -- <slug>`. Without one the post uses the default cover. Restart `hugo server` afterwards.
 
 Product pages are in `content/projects/`. The `facts` list fills the "At a glance" panel, and `article` names the post whose cover the page borrows.
+
+The leave planner reads its dates from `data/holidays_2027.json`, and the robots in the top 10 come from `data/robots.json`.
+
+After each deploy, blog posts from the last three days are sent to Bing and other search engines through [IndexNow](https://www.indexnow.org/).
 
 ## Ads
 

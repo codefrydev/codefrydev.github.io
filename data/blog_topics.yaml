@@ -38,3 +38,15 @@
   short: "Game devlogs"
   ordered: false
   blurb: "Speeds, jump arcs and spawn gaps from the games we ship, with the sums that decide whether they feel fair."
+
+- key: science
+  name: "Science and machines"
+  short: "Science"
+  ordered: false
+  blurb: "Rockets, robots and rovers: what they can do, what they can't yet, and how anyone knows."
+
+- key: everyday
+  name: "Everyday numbers"
+  short: "Everyday numbers"
+  ordered: false
+  blurb: "Dates, days off and other sums that ordinary life runs on."

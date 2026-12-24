@@ -84,3 +84,28 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tells Bing, and the other search engines that share IndexNow, about blog posts from the last
+  # three days. The key is public: it only shows that the site is ours. If this fails, the site
+  # is still deployed.
+  announce:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 3
+    permissions: {}
+    env:
+      SITE: https://codefrydev.in
+      KEY: faa28d8f9d4845e4872ca79465351f43
+    steps:
+      - name: Send new posts to IndexNow
+        run: |
+          curl -sSf --retry 3 "$SITE/blog/index.json" > posts.json
+          jq --arg site "$SITE" --arg key "$KEY" --arg since "$(date -u -d '3 days ago' +%F)" \
+            '{host: ($site | ltrimstr("https://")), key: $key, urlList: [.[] | select(.date >= $since) | $site + .permalink]}' \
+            posts.json > new.json
+          jq -r '.urlList[]' new.json
+          if [ "$(jq '.urlList | length' new.json)" -gt 0 ]; then
+            curl -sS -o /dev/null -w 'IndexNow answered %{http_code}\n' \
+              -H 'Content-Type: application/json; charset=utf-8' -d @new.json https://api.indexnow.org/indexnow
+          fi
