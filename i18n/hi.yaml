@@ -590,6 +590,10 @@
   translation: "पिछले महीने"
 - id: history_later
   translation: "अगले महीने"
+- id: history_pause
+  translation: "टाइमलाइन रोकें"
+- id: history_play
+  translation: "टाइमलाइन चलाएँ"
 - id: history_quiet
   translation: "कोई लॉन्च नहीं"
 - id: history_scene_desk

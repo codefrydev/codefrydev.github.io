@@ -2,8 +2,8 @@
   The history page: a timeline that scrolls sideways, with one icon per entry piled on its month, and the
   same entries as a list. Both run from the latest month back to the first. A month with one launch, or none,
   shows what the developer was doing instead (see history-scene.html). static/js/history.js adds the small map
-  under the timeline, dragging, the filters, the search and the order button. Without it, the timeline still
-  scrolls and the list is complete.
+  under the timeline, dragging, the filters, the search and the order button, and lets the timeline roll by
+  itself like a train, round and round. Without it, the timeline still scrolls and the list is complete.
 */ -}}
 {{- $page := . -}}
 {{- $entries := partial "home/history-entries.html" . -}}
@@ -81,6 +81,9 @@
       </header>
       <div class="hy-arrows" data-history-arrows hidden>
         <button type="button" data-go="-1" aria-label="{{ i18n "history_later" }}">{{ partial "icon.html" (dict "name" "caret-left" "weight" "bold") }}</button>
+        <button type="button" data-roll data-pause="{{ i18n "history_pause" }}" data-play="{{ i18n "history_play" }}" aria-label="{{ i18n "history_play" }}">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path class="hy-play" d="M4.500 2.300v11.400a.8.8 0 0 0 1.200.7l9-5.700a.8.8 0 0 0 0-1.400l-9-5.700a.8.8 0 0 0-1.200.7Z"/><path class="hy-pause" d="M3.500 2h3v12h-3zM9.500 2h3v12h-3z"/></svg>
+        </button>
         <button type="button" data-go="1" aria-label="{{ i18n "history_earlier" }}">{{ partial "icon.html" (dict "name" "caret-right" "weight" "bold") }}</button>
       </div>
     </div>
@@ -126,7 +129,7 @@
         {{- range $months }}
         <i style="--h:{{ printf "%.3f" (div (float .count) $peak.count) }}"></i>
         {{- end }}
-        <b></b>
+        <b></b><b></b>
       </div>
       <ul class="hy-map-years" style="--columns:{{ len $months }}">
         {{- range $years }}

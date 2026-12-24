@@ -607,6 +607,10 @@
   translation: "Earlier months"
 - id: history_later
   translation: "Later months"
+- id: history_pause
+  translation: "Pause the timeline"
+- id: history_play
+  translation: "Let the timeline roll"
 - id: history_quiet
   translation: "No launches"
 - id: history_scene_desk

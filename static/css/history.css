@@ -58,9 +58,14 @@
 }
 
 .hy-arrows {
-  display: none;      /* a phone swipes */
+  position: relative;
+  z-index: 2;
+  display: flex;
   gap: 0.5rem;
+  margin: 0 0 calc(-46px - 1rem) auto;       /* on a phone, on the same line as the year */
 }
+
+.hy-arrows [data-go] { display: none; }      /* a phone swipes */
 
 .hy-arrows button {
   display: grid;
@@ -75,8 +80,9 @@
 }
 
 .hy-arrows button:hover { border-color: var(--text-tertiary); }
-.hy-arrows button:disabled { opacity: 0.35; cursor: default; }
 .hy-arrows svg { width: 1.1rem; height: 1.1rem; }
+.hy-arrows .is-rolling .hy-play,
+.hy-arrows :not(.is-rolling) > svg > .hy-pause { display: none; }
 
 /* ---------- Timeline ---------- */
 .hy-time {
@@ -138,8 +144,17 @@
   inset: 0 0 auto;
   height: 220px;
   background: color-mix(in srgb, var(--text-primary) 7%, transparent);
-  -webkit-mask: var(--clouds) 0 0 / 1270px 220px repeat-x;
-  mask: var(--clouds) 0 0 / 1270px 220px repeat-x;
+  -webkit-mask: var(--clouds) 0 0 / 1270px 220px round no-repeat;     /* whole clouds only, so the loop has no seam */
+  mask: var(--clouds) 0 0 / 1270px 220px round no-repeat;
+}
+
+/* The script puts a copy in front, so the first month follows the last. The space between them hides the
+   end of the story while the timeline stands at its start. */
+.hy-scroll.is-loop { display: flex; }
+
+.is-loop .hy-years {
+  flex: none;
+  padding-inline: 0 max(var(--col), var(--edge)) !important;
 }
 
 .hy-years > li {
@@ -290,12 +305,14 @@
 
 @media (min-width: 768px) {
   .hy-time { --col: 196px; --tile: 42px; }
-  .hy-arrows { display: flex; }
+  .hy-arrows { margin: 0; }
+  .hy-arrows [data-go] { display: grid; }
 }
 
 /* ---------- The map under the timeline ---------- */
 .hy-map {
   position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   align-items: end;

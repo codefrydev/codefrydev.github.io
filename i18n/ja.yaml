@@ -315,6 +315,10 @@
   translation: "前の月へ"
 - id: history_later
   translation: "次の月へ"
+- id: history_pause
+  translation: "タイムラインを一時停止"
+- id: history_play
+  translation: "タイムラインを動かす"
 - id: history_quiet
   translation: "公開なし"
 - id: history_scene_desk

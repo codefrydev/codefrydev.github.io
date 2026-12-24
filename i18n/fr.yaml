@@ -315,6 +315,10 @@
   translation: "Mois précédents"
 - id: history_later
   translation: "Mois suivants"
+- id: history_pause
+  translation: "Mettre la frise en pause"
+- id: history_play
+  translation: "Faire défiler la frise"
 - id: history_quiet
   translation: "Aucun lancement"
 - id: history_scene_desk
