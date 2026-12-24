@@ -1,8 +1,9 @@
 {{- /*
   The history page: a timeline that scrolls sideways, with one icon per entry piled on its month, and the
-  same entries as a list. A month with one launch, or none, shows what the developer was doing instead
-  (see history-scene.html). static/js/history.js adds the small map under the timeline, dragging, the
-  filters, the search and the order button. Without it, the timeline still scrolls and the list is complete.
+  same entries as a list. Both run from the latest month back to the first. A month with one launch, or none,
+  shows what the developer was doing instead (see history-scene.html). static/js/history.js adds the small map
+  under the timeline, dragging, the filters, the search and the order button. Without it, the timeline still
+  scrolls and the list is complete.
 */ -}}
 {{- $page := . -}}
 {{- $entries := partial "home/history-entries.html" . -}}
@@ -30,16 +31,12 @@
   {{- if gt $m.count $peak.count -}}{{- $peak = $m -}}{{- end -}}
 {{- end -}}
 
-{{- $years := slice -}}
-{{- range seq $first.time.Year $latest.time.Year -}}
-  {{- $in := where $months "year" . -}}
-  {{- $count := 0 -}}
-  {{- range $in -}}{{- $count = add $count .count -}}{{- end -}}
-  {{- $years = $years | append (dict "year" . "months" $in "columns" (len $in) "count" $count) -}}
-{{- end -}}
-
-{{- /* Quiet months take the next scene in line, so the longest gap reads as one story. */ -}}
-{{- $none := slice "desk" "hammock" "forest" "fire" "run" "back" -}}
+{{- /*
+  Quiet months take the next scene in line, so the longest gap reads as one story. They are handed out from
+  the oldest month on, so a new month never changes an old one. The timeline runs the other way, so $none
+  has the end of the story first.
+*/ -}}
+{{- $none := slice "back" "run" "fire" "forest" "hammock" "desk" -}}
 {{- $single := slice "coffee" "kite" "fish" "build" "nap" "rain" -}}
 {{- $scenes := dict $peak.key "flag" -}}
 {{- $n0 := 0 -}}{{- $n1 := 0 -}}
@@ -49,6 +46,16 @@
   {{- else if and (eq .count 1) (ne .key $peak.key) -}}
     {{- $scenes = merge $scenes (dict .key (index $single (mod $n1 (len $single)))) -}}{{- $n1 = add $n1 1 -}}
   {{- end -}}
+{{- end -}}
+
+{{- /* From here on, the latest comes first. */ -}}
+{{- $months = sort $months "at" "desc" -}}
+{{- $years := slice -}}
+{{- range seq $latest.time.Year $first.time.Year -}}
+  {{- $in := where $months "year" . -}}
+  {{- $count := 0 -}}
+  {{- range $in -}}{{- $count = add $count .count -}}{{- end -}}
+  {{- $years = $years | append (dict "year" . "months" $in "columns" (len $in) "count" $count) -}}
 {{- end -}}
 
 {{- $names := dict "site" (i18n "history_site") -}}
@@ -73,8 +80,8 @@
         {{- end }}
       </header>
       <div class="hy-arrows" data-history-arrows hidden>
-        <button type="button" data-go="-1" aria-label="{{ i18n "history_earlier" }}">{{ partial "icon.html" (dict "name" "caret-left" "weight" "bold") }}</button>
-        <button type="button" data-go="1" aria-label="{{ i18n "history_later" }}">{{ partial "icon.html" (dict "name" "caret-right" "weight" "bold") }}</button>
+        <button type="button" data-go="-1" aria-label="{{ i18n "history_later" }}">{{ partial "icon.html" (dict "name" "caret-left" "weight" "bold") }}</button>
+        <button type="button" data-go="1" aria-label="{{ i18n "history_earlier" }}">{{ partial "icon.html" (dict "name" "caret-right" "weight" "bold") }}</button>
       </div>
     </div>
   </div>
@@ -98,7 +105,7 @@
               {{- if .count }}
               <a href="#m-{{ .key }}" draggable="false" aria-label="{{ .time | time.Format $monthYear | strings.FirstUpper }}: {{ replace (cond (eq .count 1) $one $other) "{n}" (string .count) }}">
                 <span class="hy-heap">
-                  {{- range sort .items "n" }}
+                  {{- range .items }}
                   <span class="hy-tile" data-n="{{ .n }}">{{ partial "home/history-icon.html" (dict "entry" . "size" 42 "lazy" true) }}</span>
                   {{- end }}
                 </span>
@@ -154,13 +161,13 @@
     </div>
 
     <div class="hy-list" id="history-list" tabindex="-1">
-      {{- range sort $years "year" "desc" }}
+      {{- range $years }}
       <section class="hy-year" id="y-{{ .year }}" aria-labelledby="y-{{ .year }}-name">
         <header>
           <h2 id="y-{{ .year }}-name">{{ .year }}</h2>
           <p data-count>{{ replace (cond (eq .count 1) $one $other) "{n}" (string .count) }}</p>
         </header>
-        {{- range sort (where .months "count" "gt" 0) "at" "desc" }}
+        {{- range where .months "count" "gt" 0 }}
         <section class="hy-month" id="m-{{ .key }}" aria-labelledby="m-{{ .key }}-name">
           <header>
             <h3 id="m-{{ .key }}-name">{{ .time | time.Format (i18n "history_format_month") | strings.FirstUpper }}</h3>
