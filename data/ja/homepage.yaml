@@ -270,6 +270,11 @@ cta:
         - text: "GitHubでスターをつける"
           url: "https://github.com/codefrydev"
 
+shorts:
+  title: "1画面に、1つの話"
+  text: "数字、写真、クイズ。気になるポスターをタップするか、スワイプで順にどうぞ（英語）。"
+  link: "Shorts を開く"
+
 pick:
   title: "迷ったら、おまかせで。"
   text: "ボタンひとつで、{n}個の中からひとつ選びます。"

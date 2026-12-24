@@ -1,0 +1,26 @@
+{{- /* A matchbox label with posters from shorts.codefrydev.in. The posters are in data/shorts_posters.yaml, the words are `shorts` in homepage.yaml. */ -}}
+{{- $t := (partial "get-data.html" .).homepage.shorts -}}
+{{- $site := "https://shorts.codefrydev.in/" -}}
+{{- with $t }}
+<section id="shorts" data-section-label="Shorts" class="hs hs-shorts" aria-labelledby="shorts-heading">
+  <div class="hs__inner">
+    <div class="hs-label">
+      <div class="hs-label__text">
+        <h2 id="shorts-heading">{{ .title }}</h2>
+        <p>{{ .text }}</p>
+        <a href="{{ $site }}" class="hs-label__open" target="_blank" rel="noopener" hreflang="en" data-cfd-cta="home_shorts">{{ .link }}<span class="sr-only"> {{ i18n "tool_opens_new_tab" }}</span></a>
+      </div>
+      <ul class="hs-fan">
+        {{- range hugo.Data.shorts_posters }}
+        <li>
+          <a href="{{ $site }}{{ .id }}" target="_blank" rel="noopener" hreflang="en" data-cfd-cta="home_shorts_poster">
+            <img src="/images/shorts-posters/{{ .id }}.webp" width="240" height="320" alt="{{ .title }}" lang="en" loading="lazy" decoding="async">
+            <span class="sr-only"> {{ i18n "tool_opens_new_tab" }}</span>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+</section>
+{{- end }}

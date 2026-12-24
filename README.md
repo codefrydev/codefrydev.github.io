@@ -121,6 +121,10 @@ What a reader does is forgotten when they close the tab, unless they switch on "
 
 Single shorts are kept out of search results and the sitemap, because a page with 50 words on it looks thin. `/shorts/` itself is in both.
 
+## The Shorts label on the homepage
+
+The red label with five posters leads to [shorts.codefrydev.in](https://shorts.codefrydev.in), a site of its own (repository `PrashantUnity/CFDPoster`). It isn't the `/shorts/` section of this site. To show other posters, change the list in `data/shorts_posters.yaml` and run `npm run build:posters`, which draws them with that site's own preview page. The words are `shorts` in the four `homepage.yaml` files, and the layout is `layouts/partials/home/shorts.html`. If a post in the list is deleted there, its link says "Gone", so replace it here too.
+
 ## Adding to the history page
 
 Put the new entry at the top of `data/history.yaml`, and its translation at the top of the same file in `data/hi`, `data/ja` and `data/fr`. The timeline, the counts, the filters and the "busiest month" flag follow from it.

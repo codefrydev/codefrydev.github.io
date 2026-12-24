@@ -156,6 +156,126 @@
   outline-offset: 3px;
 }
 
+/* ---------- Shorts: a matchbox label with posters ----------
+   The colours are the ones of shorts.codefrydev.in and stay the same in every theme. */
+.hs-shorts { padding-block: clamp(1.5rem, 1rem + 2vw, 2.75rem); }
+
+.hs-label {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding: clamp(2rem, 1.2rem + 3vw, 3.5rem) clamp(1.75rem, 1rem + 3vw, 3.75rem);
+  border-radius: 1.75rem;
+  background: #c8202b;
+  color: #fff4df;
+}
+
+.hs-label::after {
+  content: "";
+  position: absolute;
+  inset: 0.7rem;
+  border: 2px solid #fff4df;
+  border-radius: 1.25rem;
+  pointer-events: none;
+}
+
+.hs .hs-label h2 {
+  color: inherit;
+  font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.25rem);
+  font-weight: 850;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.hs .hs-label p {
+  max-width: 34ch;
+  margin-top: 1rem;
+  color: inherit;
+  font-size: 1.125rem;
+}
+
+.hs-label__open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 99px;
+  background: #ffc93c;
+  color: #3a0d12;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hs-label__open:hover { background: #fff4df; }
+.hs .hs-label a:focus-visible { outline-color: #ffffff; }
+
+/* On a phone: a strip to swipe through. */
+.hs-fan {
+  /* On top of the label's line */
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 0.75rem;
+  margin: 0 calc(-1 * clamp(1.75rem, 1rem + 3vw, 3.75rem));
+  padding: 0.5rem clamp(1.75rem, 1rem + 3vw, 3.75rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.75rem;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.hs-fan::-webkit-scrollbar { display: none; }
+.hs-fan li { flex: 0 0 min(52vw, 13rem); scroll-snap-align: start; }
+.hs-fan a { display: block; border-radius: 0.9rem; }
+
+.hs-fan img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+}
+
+/* With room: a hand of cards. */
+@media (min-width: 64rem) {
+  .hs-label {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    align-items: center;
+  }
+
+  .hs-fan {
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 1.25rem 0;
+    overflow: visible;
+  }
+
+  .hs-fan li {
+    flex: 0 1 12rem;
+    min-width: 0;
+    margin-inline: -1.15rem;
+    transform: translateY(var(--drop)) rotate(var(--turn));
+  }
+
+  .hs-fan li:nth-child(1) { --turn: -9deg; --drop: 1.4rem; }
+  .hs-fan li:nth-child(2) { --turn: -4deg; --drop: 0.2rem; }
+  .hs-fan li:nth-child(3) { --turn: 1deg; --drop: -0.6rem; }
+  .hs-fan li:nth-child(4) { --turn: 5deg; --drop: 0.3rem; }
+  .hs-fan li:nth-child(5) { --turn: 10deg; --drop: 1.7rem; }
+  .hs-fan img { box-shadow: 0 0.6rem 1.6rem rgb(58 13 18 / 45%); }
+
+  .hs-fan li:is(:hover, :focus-within) {
+    z-index: 1;
+    transform: translateY(-1rem) scale(1.06);
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .hs-fan li { transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1); }
+}
+
 /* ---------- Pick a tool ---------- */
 .hs-pick {
   display: grid;

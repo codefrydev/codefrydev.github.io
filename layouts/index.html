@@ -25,6 +25,7 @@
     {{ partial "home/category-nav-rail.html" . }}
     {{ partial "home/favorites-section.html" . }}
     {{ partial "home/popular-tools-section.html" . }}
+    {{ partial "home/shorts.html" . }}
     {{- $data := partial "get-data.html" . -}}
     {{- range $data.home.categories -}}
       {{ partial "home/category-section.html" (dict "category" . "Site" $.Site) }}

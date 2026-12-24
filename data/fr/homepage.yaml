@@ -270,6 +270,11 @@ cta:
         - text: "Mettre une étoile sur GitHub"
           url: "https://github.com/codefrydev"
 
+shorts:
+  title: "Une idée par écran"
+  text: "Un nombre, une photo, une question. Touchez une affiche, ou faites-les toutes défiler. En anglais."
+  link: "Ouvrir Shorts"
+
 pick:
   title: "Vous hésitez ? On choisit pour vous."
   text: "Un clic, un outil ou un jeu parmi {n}."

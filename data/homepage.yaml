@@ -327,6 +327,11 @@ cta:
         - text: "Star us on GitHub"
           url: "https://github.com/codefrydev"
 
+shorts:
+  title: "One idea to a screen"
+  text: "A number, a photo, a question. Tap a poster, or swipe through them all."
+  link: "Open Shorts"
+
 pick:
   title: "Can't decide? Let us pick."
   text: "One press, one of {n} tools and games."

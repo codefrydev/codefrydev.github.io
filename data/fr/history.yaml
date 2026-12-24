@@ -1,4 +1,8 @@
 history:
+  - date: '2026-12-25'
+    title: CodeFryDev Shorts
+    description: "Shorts a désormais son propre site. Chaque publication remplit l’écran, et un nombre devient son propre dessin : 410 briques, ce sont 410 marques. En anglais."
+    link: "https://shorts.codefrydev.in/"
   - date: '2026-12-24'
     title: Shorts
     description: "Une chose à savoir par écran, chacune dans ses couleurs. La suite dépend de ce que vous lisez, et le calcul est affiché. En anglais."

@@ -6,6 +6,7 @@
     "build:js": "node ./scripts/bundle-site-js.mjs",
     "convert:hero": "node ./scripts/convert-hero-images.mjs",
     "build:covers": "node ./scripts/build-blog-covers.mjs",
+    "build:posters": "node ./scripts/build-shorts-posters.mjs",
     "build:model": "node ./scripts/build-shorts-model.mjs",
     "build": "npm run build:css && npm run build:js && npm run build:model",
     "simulate": "npm run build:model && node ./scripts/simulate-shorts.mjs",

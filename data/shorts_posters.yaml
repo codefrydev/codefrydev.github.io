@@ -1,0 +1,12 @@
+# The posters in the Shorts label on the homepage (layouts/partials/home/shorts.html), left to right.
+# id: the last part of its address on shorts.codefrydev.in. After a change: npm run build:posters
+- id: always-take-the-corners-is-weak-advice
+  title: "55%: what “always take the corners” really wins"
+- id: eight-glasses-of-water-isnt-a-rule
+  title: "8 glasses of water a day isn't a rule"
+- id: the-longest-drive-on-another-world
+  title: "45.22 km on Mars, the longest drive on another world"
+- id: your-2021-calendar-works-again-in-2027
+  title: "2027 = 2021: your old calendar works again"
+- id: the-winning-screenshot-on-2048s-page-is-fake
+  title: "12,328: the score that gives away a fake 2048 win"

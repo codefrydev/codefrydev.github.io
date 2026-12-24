@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="26" fill="#C8202B"/>
+  <!-- A match on a matchbox label, the mark of shorts.codefrydev.in -->
+  <rect x="10" y="10" width="100" height="100" rx="18" stroke="#FFF4DF" stroke-width="4.5"/>
+  <path d="M54.500 48h11v49h-11z" fill="#FFF4DF"/>
+  <ellipse cx="60" cy="40" rx="14" ry="19" fill="#FFC93C"/>
+</svg>

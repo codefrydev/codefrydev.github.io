@@ -1,4 +1,8 @@
 history:
+  - date: '2026-12-25'
+    title: CodeFryDev Shorts
+    description: "Shorts が独立したサイトになりました。1つの投稿が画面いっぱいに広がり、数字そのものが絵になります。レンガ410個なら、印も410個です（英語）。"
+    link: "https://shorts.codefrydev.in/"
   - date: '2026-12-24'
     title: Shorts
     description: "知っておきたいことを1画面に1つずつ、それぞれの色で。次に何が出るかは読み方で決まり、その計算も見られます（英語）。"

@@ -94,6 +94,25 @@ categories:
     - open source posts
     - seo
     - site audit
+  - name: CodeFryDev Shorts
+    icon: cfd-shorts
+    url: https://shorts.codefrydev.in/
+    description: "हर स्क्रीन पर एक बात: कोई संख्या, फ़ोटो या सवाल। हर संख्या ठीक उतने ही निशानों से बनी है, यानी 410 ईंटें मतलब 410 निशान। अंग्रेज़ी में।"
+    date: '2026-12-25'
+    phosphorIcon: article
+    featured: true
+    external: true
+    aliases:
+    - shorts
+    - facts
+    - trivia
+    - quiz
+    - posters
+    - swipe
+    - daily fact
+    - did you know
+    - one idea to a screen
+    - codefrydev shorts
   - name: SVG Engine
     icon: cfd-svgengine
     url: "/svgengine/"

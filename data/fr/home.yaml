@@ -94,6 +94,25 @@ categories:
     - open source posts
     - seo
     - site audit
+  - name: CodeFryDev Shorts
+    icon: cfd-shorts
+    url: https://shorts.codefrydev.in/
+    description: "Une idée par écran : un nombre, une photo, une question. Chaque nombre est dessiné exactement : 410 briques, ce sont 410 marques. En anglais."
+    date: '2026-12-25'
+    phosphorIcon: article
+    featured: true
+    external: true
+    aliases:
+    - shorts
+    - facts
+    - trivia
+    - quiz
+    - posters
+    - swipe
+    - daily fact
+    - did you know
+    - one idea to a screen
+    - codefrydev shorts
   - name: SVG Engine
     icon: cfd-svgengine
     url: "/svgengine/"
