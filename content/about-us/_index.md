@@ -11,7 +11,7 @@ keywords: ["CodeFryDev", "about us", "browser tools", "browser games", "Prashant
 
 CodeFryDev is Prashant and Abhijeet. We make small tools and games, and we put most of them on the web so that using one is as easy as opening a tab.
 
-It started with a dinner. The first entry in [our timeline](/history/), on 1 March 2024, is called "Crispy Launch, Dinner". A challenge app and a wallpaper app came next, then Chain Reaction, Wordle and Snake. The pile has been growing ever since.
+It started with a dinner. The first entry in [our timeline](/history/), on 1 March 2024, is called "Crispy Launch, Dinner". A challenge app and a wallpaper app came next, then Chain Reaction, Wordle and Snake. The pile has been growing ever since. Before the dinner there was [a page with a clock on it](/history/#before). It ran out in 2023, and it's still counting.
 
 ## How we work
 

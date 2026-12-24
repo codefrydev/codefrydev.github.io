@@ -1,0 +1,61 @@
+{{- /*
+  The end of the history page: our first website, from before the first entry. It isn't an entry, so it is in no count.
+  Its page has a clock that ran out on 31 December 2023 and was never stopped. The copy here shows the same numbers,
+  worked out the same way (static/js/history.js). The developer from the timeline has been waiting for it ever since.
+  The words are the history_before_ entries in i18n/. What is inside the window is the old page's own text, in English.
+*/ -}}
+{{- $old := "https://codefrydev.bss.design/soon.html" -}}
+{{- /* Until the script takes over: the numbers at the time of the build. */ -}}
+{{- $late := sub now.Unix (time.AsTime "2023-12-30T13:00:00Z").Unix -}}
+{{- $clock := slice
+  (dict "n" (div $late 86400) "unit" "Days")
+  (dict "n" (div (mod $late 86400) 3600) "unit" "Hours")
+  (dict "n" (div (mod $late 3600) 60) "unit" "Minutes")
+  (dict "n" (mod $late 60) "unit" "Seconds")
+-}}
+<section class="hy-before" id="before" aria-labelledby="before-title">
+  <header>
+    <p class="hy-before__year">2023</p>
+    <p>{{ i18n "history_before" }}</p>
+  </header>
+  <div class="hy-relic">
+    <div class="hy-relic__words">
+      <h2 id="before-title">{{ i18n "history_before_title" }}</h2>
+      <p>{{ i18n "history_before_text" }}</p>
+      <p class="hy-relic__name">{{ i18n "history_before_name" }} <q lang="en">Code, like a chef’s secret recipe, is the sizzle that turns a developer into a ‘Code Fry Dev’.</q></p>
+      <a class="hs-btn" href="{{ $old }}" target="_blank" rel="noopener noreferrer" data-cfd-cta="history_first_website">{{ i18n "history_before_visit" }}</a>
+    </div>
+
+    <a class="hy-old" href="{{ $old }}" target="_blank" rel="noopener noreferrer" data-cfd-cta="history_first_website" tabindex="-1" aria-hidden="true">
+      <svg class="hy-scene" viewBox="0 0 170 150" focusable="false">
+        <path class="s-jeans" d="M58 106h20l-3 24"/><path class="s-shoe" d="M75 134h7"/>
+        <path class="s-jeans" d="M60 106h30l1 26"/><path class="s-shoe" d="M91 136h7"/>
+        <path class="s-hood" d="M60 100l3-24"/>
+        {{ partial "home/history-head.html" (dict "x" 70 "y" 56 "turn" 20 "mood" "asleep") }}
+        <path class="hy-beard" d="M62 66c7 5 15 3 19-3 12 12 21 27 23 44 2 14-1 23-6 31-1-9-5-13-7-22-4-19-23-28-29-50Z"/>
+        <path class="hy-beard__strand" d="M74 72c11 11 19 26 21 44M81 70c9 11 15 25 17 41"/>
+        <path class="s-arm" d="M62 82l7 17 14 3"/><circle class="f-skin" cx="84" cy="102" r="4"/>
+        <g class="f-line m-z"><text x="98" y="46" font-size="13">z</text><text x="110" y="33" font-size="17">z</text><text x="125" y="17" font-size="22">z</text></g>
+      </svg>
+      <span class="hy-old__window" lang="en">
+        <span class="hy-old__bar"><i></i><i></i><i></i><span>codefrydev.bss.design</span></span>
+        <svg class="hy-old__web" viewBox="0 0 90 86" focusable="false"><path d="M90 0L17 35M90 0L45 68M61 0Q68 5 65 12Q73 15 75 23Q84 21 90 29M37 0Q49 9 45 22Q60 27 62 42Q78 39 90 52M11 0Q29 13 23 32Q45 39 49 63Q73 58 90 77"/></svg>
+        <svg class="hy-old__watch" viewBox="0 0 104 74" focusable="false">
+          <path fill="#f6a445" d="M34 15C22 12 12 16 6 8c-6 14 2 20 8 23-7 0-10 5-10 10 9-2 13 2 16 6-6 1-8 5-7 11 8-5 18 2 27 3Z"/>
+          <path fill="#ee6a50" d="M38 24c-8-1-13 1-18-3 0 8 5 11 9 12-4 1-7 3-7 7 7-1 10 2 12 5-3 1-4 3-3 7 5-2 9 0 13 1Z"/>
+          <path d="M62 11V5M55 4h14M82 19l5-5M42 19l-4-4"/>
+          <circle fill="#7ccccb" cx="62" cy="40" r="26"/><circle class="hy-old__face" cx="62" cy="40" r="17"/>
+          <path class="hy-old__hand" d="M62 40V28"/>
+        </svg>
+        <span class="hy-old__clock" data-overdue="2023/12/31">
+          {{- range $clock }}
+          <span><b>-{{ .n }}</b>{{ .unit }}</span>
+          {{- end }}
+        </span>
+        <strong>COMING SOON</strong>
+        <span class="hy-old__line">We are currently making some improvements to our website!</span>
+        <span class="hy-old__home">HOME</span>
+      </span>
+    </a>
+  </div>
+</section>

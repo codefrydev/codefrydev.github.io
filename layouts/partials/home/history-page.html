@@ -76,7 +76,7 @@
       <header class="hy-intro">
         <h1 id="history-heading">{{ .Params.heading | default .Title }}</h1>
         {{- with .Params.intro }}
-        <p>{{ replace . "{n}" (string $total) }}</p>
+        <p>{{ replace . "{n}" (string $total) }} <a href="#before">{{ i18n "history_before_jump" }}</a></p>
         {{- end }}
       </header>
       <div class="hy-arrows" data-history-arrows hidden>
@@ -197,6 +197,7 @@
         {{- end }}
       </section>
       {{- end }}
+      {{ partial "home/history-before.html" . }}
     </div>
   </div>
 </section>

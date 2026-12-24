@@ -574,6 +574,18 @@
   translation: "चार्ट छोड़ें"
 - id: history_peak
   translation: "{n} एंट्री, अब तक का सबसे व्यस्त महीना"
+- id: history_before
+  translation: "डिनर से पहले"
+- id: history_before_title
+  translation: "2023 से “Coming soon”"
+- id: history_before_text
+  translation: "हमारी पहली वेबसाइट पर एक पेज था, जिस पर 31 दिसंबर 2023 तक की उलटी गिनती चल रही थी। वह दिन आया और चला गया, पर पेज को किसी ने बताया ही नहीं। हमने उसे फिर कभी नहीं छेड़ा, इसलिए गिनती आज भी जारी है।"
+- id: history_before_name
+  translation: "उसके कोड में आज भी वह पंक्ति है जो हमारे नाम का मतलब बताती है:"
+- id: history_before_visit
+  translation: "उसे देखें"
+- id: history_before_jump
+  translation: "वैसे, डिनर से पहले भी कुछ था।"
 - id: history_first
   translation: "शुरुआत यहाँ से हुई"
 - id: history_about

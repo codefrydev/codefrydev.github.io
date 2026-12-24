@@ -11,7 +11,7 @@ keywords: ["CodeFryDev", "私たちについて", "ブラウザツール", "ブ�
 
 CodeFryDevは、PrashantとAbhijeetのふたりで作っています。小さなツールとゲームを作り、そのほとんどをウェブに置いています。タブを開けばすぐ使えるようにするためです。
 
-始まりは夕食でした。[沿革](/ja/history/)の最初の項目は、2024年3月1日の「Crispy Launch, Dinner」です。そのあとチャレンジアプリと壁紙アプリ、それからChain Reaction、Wordle、Snakeと続き、今も少しずつ増えています。
+始まりは夕食でした。[沿革](/ja/history/)の最初の項目は、2024年3月1日の「Crispy Launch, Dinner」です。そのあとチャレンジアプリと壁紙アプリ、それからChain Reaction、Wordle、Snakeと続き、今も少しずつ増えています。夕食の前には、[時計のあるページ](/ja/history/#before)がありました。2023年に時間切れになりましたが、今も数え続けています。
 
 ## 作るときに決めていること
 

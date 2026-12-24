@@ -299,6 +299,18 @@
   translation: "Passer le graphique"
 - id: history_peak
   translation: "{n} entrées, le mois le plus chargé à ce jour"
+- id: history_before
+  translation: "avant le dîner"
+- id: history_before_title
+  translation: "« Coming soon », depuis 2023"
+- id: history_before_text
+  translation: "Notre premier site avait une page avec une horloge, qui comptait les jours jusqu’au 31 décembre 2023. La date est passée, et personne n’a prévenu la page. Nous n’y avons plus jamais touché : elle compte encore."
+- id: history_before_name
+  translation: "Son code contient toujours la phrase qui explique notre nom :"
+- id: history_before_visit
+  translation: "La visiter"
+- id: history_before_jump
+  translation: "À vrai dire, il y avait déjà quelque chose avant le dîner."
 - id: history_first
   translation: "Là où tout a commencé"
 - id: history_about

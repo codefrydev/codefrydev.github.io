@@ -11,7 +11,7 @@ keywords: ["CodeFryDev", "à propos", "outils en ligne", "jeux en ligne"]
 
 CodeFryDev, c'est Prashant et Abhijeet. Nous faisons de petits outils et des jeux, presque tous sur le web, pour qu'il suffise d'ouvrir un onglet.
 
-Tout a commencé par un dîner. La première ligne de [notre historique](/fr/history/), le 1er mars 2024, s'appelle « Crispy Launch, Dinner ». Ensuite sont venues une application de défis et une autre de fonds d'écran, puis Chain Reaction, Wordle et Snake. Et la pile grandit toujours.
+Tout a commencé par un dîner. La première ligne de [notre historique](/fr/history/), le 1er mars 2024, s'appelle « Crispy Launch, Dinner ». Ensuite sont venues une application de défis et une autre de fonds d'écran, puis Chain Reaction, Wordle et Snake. Et la pile grandit toujours. Avant le dîner, il y avait [une page avec une horloge](/fr/history/#before). Le temps est écoulé depuis 2023, mais elle compte encore.
 
 ## Notre façon de travailler
 

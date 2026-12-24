@@ -299,6 +299,18 @@
   translation: "グラフを飛ばす"
 - id: history_peak
   translation: "{n}件。これまでで最も多い月です"
+- id: history_before
+  translation: "夕食の前"
+- id: history_before_title
+  translation: "2023年から「Coming soon」"
+- id: history_before_text
+  translation: "最初のウェブサイトには、2023年12月31日までをカウントダウンする時計のページがありました。その日は過ぎましたが、誰もページに知らせませんでした。それ以来手を加えていないので、今も数え続けています。"
+- id: history_before_name
+  translation: "そのコードには、私たちの名前を説明する一文が今も残っています："
+- id: history_before_visit
+  translation: "見てみる"
+- id: history_before_jump
+  translation: "実は、夕食の前にもひとつありました。"
 - id: history_first
   translation: "はじまり"
 - id: history_about

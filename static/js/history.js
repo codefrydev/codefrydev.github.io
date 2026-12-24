@@ -29,6 +29,10 @@
   const count = (n) => root.dataset[n === 1 ? 'countOne' : 'countMany'].replace('{n}', n);
   const plain = (text) => text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
 
+  /* Our first website, at the very beginning. It isn't an entry, but a search can find it. */
+  const relic = list.querySelector('.hy-before');
+  const relicText = plain(relic.textContent);
+
   const months = [...list.querySelectorAll('.hy-month')];
   const years = [...list.querySelectorAll('.hy-year')];
   const entries = months.flatMap((month) => {
@@ -59,7 +63,8 @@
       group.querySelector('[data-count]').textContent = count(n);
     }
     for (const button of typeButtons) button.setAttribute('aria-pressed', String(button.dataset.type === type));
-    none.hidden = total > 0;
+    relic.hidden = Boolean(type) || !words.every((word) => relicText.includes(word));
+    none.hidden = total > 0 || !relic.hidden;
     say(count(total));
   }
 
@@ -89,9 +94,25 @@
     flip(list, '.hy-year');
     years.forEach((year) => flip(year, '.hy-month'));
     months.forEach((month) => flip(month.querySelector('ol'), 'li'));
+    if (newestFirst) list.append(relic);      // the years now follow it, which is right the other way round
     say(newestFirst ? order.dataset.newest : order.dataset.oldest);
     order.textContent = newestFirst ? order.dataset.oldest : order.dataset.newest;
   });
+
+  /* The clock on that website ran out on 31 December 2023, and nobody stopped it. This is its own sum, with the slip
+     over time zones that comes with it, so the numbers are the same here and there. */
+  const clock = relic.querySelector('[data-overdue]');
+  const cells = [...clock.querySelectorAll('b')];
+  function countOn() {
+    const end = new Date(clock.dataset.overdue);
+    let left = end - Date.now() + end.getTimezoneOffset() * 6e4;
+    [864e5, 36e5, 6e4, 1e3].forEach((unit, i) => {
+      cells[i].textContent = String(Math.trunc(left / unit));
+      left %= unit;
+    });
+  }
+  countOn();
+  setInterval(countOn, 1000);
 
   /* ---------- Timeline ---------- */
   const SPEED = 40;     // pixels a second
@@ -293,6 +314,7 @@
       for (const { target, isIntersecting } of seen) target.classList.toggle('is-near', isIntersecting);
     });
     scroller.querySelectorAll('.has-scene').forEach((slot) => near.observe(slot));
+    near.observe(relic);
 
     new IntersectionObserver(([{ isIntersecting }]) => {
       onScreen = isIntersecting;

@@ -706,6 +706,18 @@
   translation: "Skip the chart"
 - id: history_peak
   translation: "{n} entries, the busiest month so far"
+- id: history_before
+  translation: "before the dinner"
+- id: history_before_title
+  translation: "“Coming soon”, since 2023"
+- id: history_before_text
+  translation: "Our first website had a page with a clock on it, counting down to 31 December 2023. The day came and went, and nobody told the page. We never touched it again, so it’s still counting."
+- id: history_before_name
+  translation: "Its code still carries the line that explains our name:"
+- id: history_before_visit
+  translation: "Visit it"
+- id: history_before_jump
+  translation: "Well, there was something before the dinner."
 - id: history_first
   translation: "Where it started"
 - id: history_about
