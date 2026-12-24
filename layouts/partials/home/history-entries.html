@@ -1,0 +1,57 @@
+{{- /*
+  Every entry in data/history.yaml, newest first, ready for the history page to draw:
+    n       its number, counted from the very first entry, so it never changes
+    time, title, description, link
+    type    tools, creative, games or site
+    icon    an image, or
+    glyph   a symbol from icons-sprite.html (the "fill" set)
+
+  The type and the icon come from the tool lists (games, home, designlab, ai and store), matched by link,
+  so a new entry for a listed tool needs neither. `type`, `icon` and `glyph` on an entry win over the lists.
+  An entry that is in no list is a change to the site itself.
+*/ -}}
+{{- $lists := slice (dict "dir" "games" "type" "games" "items" hugo.Data.games.data) -}}
+{{- $sections := dict "tools-utilities" "tools" "creative-assets" "creative" "games-fun" "games" -}}
+{{- range hugo.Data.home.categories -}}
+  {{- $lists = $lists | append (dict "dir" "home" "type" (index $sections .slug | default "") "items" .items) -}}
+{{- end -}}
+{{- $lists = $lists | append
+  (dict "dir" "designlab" "type" "creative" "items" hugo.Data.designlab.data)
+  (dict "dir" "ai" "type" "tools" "items" hugo.Data.ai.data)
+  (dict "dir" "store" "type" "tools" "items" hugo.Data.store.data)
+-}}
+
+{{- $known := dict -}}
+{{- range $list := $lists -}}
+  {{- range $list.items -}}
+    {{- $key := partial "home/history-key.html" .url -}}
+    {{- $old := index $known $key | default dict -}}
+    {{- $icon := .imageUrl | default .icon | default "" -}}
+    {{- if and $icon (not (hasPrefix $icon "/")) -}}{{- $icon = printf "/images/%s/%s.svg" $list.dir $icon -}}{{- end -}}
+    {{- $known = merge $known (dict $key (dict "type" ($old.type | default $list.type) "icon" ($old.icon | default $icon))) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $all := (partial "get-data.html" .).history.history -}}
+{{- $total := len $all -}}
+{{- $out := slice -}}
+{{- range $i, $e := $all -}}
+  {{- $match := dict -}}
+  {{- with .link -}}{{- $match = index $known (partial "home/history-key.html" .) | default dict -}}{{- end -}}
+  {{- /* Dates are "2026-06-01" or "1 June 2026". Hugo reads the second kind only as "01 Jun 2026". */ -}}
+  {{- $date := replaceRE `^(\d{1,2}) ([A-Za-z]{3})[a-z]* ` "$1 $2 " (string .date) | replaceRE `^(\d) ` "0$1 " -}}
+  {{- $link := strings.TrimPrefix "https://codefrydev.in" (partial "home/ensure-trailing-slash.html" .link) -}}
+  {{- if and .link (not $link) -}}{{- $link = "/" -}}{{- end -}}
+  {{- $icon := .icon | default (cond (isset . "glyph") "" ($match.icon | default "")) -}}
+  {{- $out = $out | append (dict
+    "n" (sub $total $i)
+    "time" (time.AsTime $date)
+    "title" .title
+    "description" .description
+    "link" $link
+    "type" (.type | default $match.type | default "site")
+    "icon" $icon
+    "glyph" (.glyph | default "rocket")
+  ) -}}
+{{- end -}}
+{{- return $out -}}

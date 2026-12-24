@@ -273,3 +273,41 @@
   translation: "ブログ"
 - id: footer_projects
   translation: "プロジェクト（英語）"
+- id: history_all
+  translation: "すべて"
+- id: history_site
+  translation: "サイトの変更"
+- id: history_one
+  translation: "{n}件"
+- id: history_other
+  translation: "{n}件"
+- id: history_search
+  translation: "年表を検索"
+- id: history_filter
+  translation: "表示"
+- id: history_oldest
+  translation: "古い順"
+- id: history_newest
+  translation: "新しい順"
+- id: history_none
+  translation: "一致するものはありません。"
+- id: history_reset
+  translation: "すべて表示"
+- id: history_jump
+  translation: "月へ移動"
+- id: history_skip
+  translation: "グラフを飛ばす"
+- id: history_peak
+  translation: "{n}件。これまでで最も多い月です"
+- id: history_first
+  translation: "はじまり"
+- id: history_about
+  translation: "現在の取り組み方"
+- id: history_format_month_year
+  translation: "2006年1月"
+- id: history_format_month
+  translation: "1月"
+- id: history_format_day
+  translation: "1月2日"
+- id: history_date
+  translation: "{year}年{day}"   # over the chart: 2 January 2026

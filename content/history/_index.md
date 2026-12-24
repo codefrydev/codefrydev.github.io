@@ -1,9 +1,9 @@
 ---
 translationKey: "history"
 title: "History"
+heading: "Everything we’ve made, in order"
+intro: "It began with a dinner in March 2024. {n} launches and changes later, here they all are, each one stacked on the month it happened."   # {n} is the number of entries
 date: 2024-03-01T00:00:00Z
-description: "CodeFryDev history, timeline, and milestones. Updates and additions to our free tools, games, and AI apps since 2024."
-keywords: ["CodeFryDev history", "timeline", "milestones", "updates", "company history"]
+description: "Every tool, game and site change we've launched since March 2024, month by month, with a link to each one."
+keywords: ["CodeFryDev history", "timeline", "milestones", "updates", "launches"]
 ---
-
-A timeline of CodeFryDev history and milestones—updates and new tools, games, and AI apps we've added over time.

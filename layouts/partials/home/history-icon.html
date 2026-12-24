@@ -1,0 +1,8 @@
+{{- /* The picture for one entry. Dict: entry (from history-entries.html), size, lazy */ -}}
+{{- with .entry -}}
+{{- if .icon -}}
+<img src="{{ .icon }}" alt="" width="{{ $.size }}" height="{{ $.size }}" decoding="async"{{ if $.lazy }} loading="lazy"{{ end }}>
+{{- else -}}
+{{ partial "icon.html" (dict "name" .glyph "weight" "fill") }}
+{{- end -}}
+{{- end -}}

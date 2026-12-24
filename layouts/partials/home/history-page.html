@@ -1,27 +1,155 @@
+{{- /*
+  The history page: a chart with one icon per entry, stacked by month, and the same entries as a list.
+  static/js/history.js adds the filters, the search, the order button and the labels on the chart.
+  Without it, the chart still links to the months and the list is complete.
+*/ -}}
 {{- $page := . -}}
-{{ partial "home/modern-page-start.html" (dict "page" $page "navActive" "" "headExtra" `<link rel="stylesheet" href="/css/history.css">`) }}
-    <section class="pt-8 pb-16 max-w-6xl mx-auto px-4 w-full page-history">
-      <header class="mb-10">
-        <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4 m-0">{{ $page.Title }}</h1>
-        {{- if $page.Content -}}
-        <div class="prose prose-slate max-w-none text-slate-600 m-0">
-          {{ $page.Content }}
-        </div>
-        {{- end -}}
+{{- $entries := partial "home/history-entries.html" . -}}
+{{- $total := len $entries -}}
+{{- $first := index $entries (sub $total 1) -}}
+{{- $latest := index $entries 0 -}}
+{{- $monthYear := i18n "history_format_month_year" -}}
+{{- $day := i18n "history_format_day" -}}
+{{- $one := i18n "history_one" -}}
+{{- $other := i18n "history_other" -}}
+
+{{- /* Every month from the first entry to the latest, the empty ones too. */ -}}
+{{- $start := add (mul $first.time.Year 12) (int $first.time.Month) -}}
+{{- $end := add (mul $latest.time.Year 12) (int $latest.time.Month) -}}
+{{- $months := slice -}}
+{{- $peak := dict "count" 0 -}}
+{{- range seq $start $end -}}
+  {{- $year := div (sub . 1) 12 -}}
+  {{- $month := add (mod (sub . 1) 12) 1 -}}
+  {{- $key := printf "%d-%02d" $year $month -}}
+  {{- $items := slice -}}
+  {{- range $entries -}}{{- if eq (.time.Format "2006-01") $key -}}{{- $items = $items | append . -}}{{- end -}}{{- end -}}
+  {{- $m := dict "key" $key "year" $year "time" (time.AsTime (printf "%s-01" $key)) "items" $items "count" (len $items) "at" (sub . $start) -}}
+  {{- $months = $months | append $m -}}
+  {{- if gt $m.count $peak.count -}}{{- $peak = $m -}}{{- end -}}
+{{- end -}}
+{{- $columns := len $months -}}
+
+{{- $years := slice -}}
+{{- range seq $first.time.Year $latest.time.Year -}}
+  {{- $in := where $months "year" . -}}
+  {{- $count := 0 -}}
+  {{- range $in -}}{{- $count = add $count .count -}}{{- end -}}
+  {{- $years = $years | append (dict "year" . "months" $in "columns" (len $in) "count" $count) -}}
+{{- end -}}
+
+{{- /* The heading sits over the quiet early months, as long as they stay low enough to leave it room. */ -}}
+{{- $low := 0 -}}
+{{- range first (int (mul $columns 0.62)) $months -}}{{- $low = math.Max $low .count -}}{{- end -}}
+{{- $tucked := ge (sub $peak.count $low) 9 -}}
+
+{{- $names := dict "site" (i18n "history_site") -}}
+{{- $sections := dict "tools-utilities" "tools" "creative-assets" "creative" "games-fun" "games" -}}
+{{- range (partial "get-data.html" .).home.categories -}}
+  {{- $name := .name -}}
+  {{- with index $sections .slug -}}{{- $names = merge $names (dict . $name) -}}{{- end -}}
+{{- end -}}
+
+{{- $css := printf `<link rel="stylesheet" href="%s">` (partialCached "asset-url.html" "/css/history.css" "/css/history.css") -}}
+{{ partial "home/modern-page-start.html" (dict "page" $page "navActive" "" "headExtra" $css) }}
+{{- .Scratch.Set "breadcrumbsAtTop" true }}
+<section class="hs hy" aria-labelledby="history-heading" data-history data-count-one="{{ $one }}" data-count-many="{{ $other }}" data-date="{{ i18n "history_date" }}">
+  <div class="hs__inner">
+    {{ partial "home/breadcrumbs.html" (dict "page" . "label" .Title) }}
+
+    <div class="hy-top{{ if $tucked }} is-tucked{{ end }}">
+      <header class="hy-intro">
+        <h1 id="history-heading">{{ .Params.heading | default .Title }}</h1>
+        {{- with .Params.intro }}
+        <p>{{ replace . "{n}" (string $total) }}</p>
+        {{- end }}
       </header>
-      <ul class="history-timeline" role="list">
-        {{- $data := partial "get-data.html" . -}}
-        {{- range $data.history.history -}}
-        {{- $info := partial "home/history-month-info.html" .date -}}
-        {{- $inlineStyle := printf "--accent-color: %s; --accent-mid: %s; --accent-glow: %s;" $info.color $info.mid $info.glow -}}
-        <li style="{{ $inlineStyle | safeCSS }}" role="listitem">
-          {{ if .link }}<a href="{{ partial "home/ensure-trailing-slash.html" .link }}" class="history-item-link group" aria-label="History item: {{ .title }}">{{ else }}<div class="history-item-link">{{ end }}
-            <div class="date">{{ .date }}</div>
-            <div class="title">{{ .title }}</div>
-            <div class="descr">{{ .description }}</div>
-          {{ if .link }}</a>{{ else }}</div>{{ end }}
-        </li>
-        {{- end -}}
-      </ul>
-    </section>
+
+      <nav class="hy-pile" aria-label="{{ i18n "history_jump" }}" style="--columns:{{ $columns }}" data-pile>
+        <a class="hy-skip" href="#history-list">{{ i18n "history_skip" }}</a>
+        <ol class="hy-pile__months">
+          {{- range $months }}
+          <li style="--at:{{ .at }}">
+            {{- if .count }}
+            <a href="#m-{{ .key }}" aria-label="{{ .time | time.Format $monthYear | strings.FirstUpper }}: {{ replace (cond (eq .count 1) $one $other) "{n}" (string .count) }}">
+              {{- range .items }}
+              <span class="hy-tile" data-n="{{ .n }}">{{ partial "home/history-icon.html" (dict "entry" . "size" 26) }}</span>
+              {{- end }}
+            </a>
+            {{- if eq .key $peak.key }}
+            <p class="hy-peak{{ if gt .at (mul $columns 0.8) }} is-left{{ end }}" aria-hidden="true"><strong>{{ .time | time.Format $monthYear | strings.FirstUpper }}</strong> {{ replace (i18n "history_peak") "{n}" (string .count) }}</p>
+            {{- end }}
+            {{- end }}
+          </li>
+          {{- end }}
+        </ol>
+        <ol class="hy-pile__years">
+          {{- range $years }}
+          <li style="grid-column:span {{ .columns }}"><a href="#y-{{ .year }}"><strong>{{ .year }}</strong> <span>{{ replace (cond (eq .count 1) $one $other) "{n}" (string .count) }}</span></a></li>
+          {{- end }}
+        </ol>
+        <p class="hy-label" aria-hidden="true" data-pile-label hidden></p>
+      </nav>
+    </div>
+
+    <div class="hy-tools" data-history-tools hidden>
+      <div class="hy-types" role="group" aria-label="{{ i18n "history_filter" }}">
+        <button type="button" aria-pressed="true" data-type="">{{ i18n "history_all" }} <span>{{ $total }}</span></button>
+        {{- range slice "tools" "creative" "games" "site" }}
+        <button type="button" aria-pressed="false" data-type="{{ . }}">{{ index $names . }} <span>{{ len (where $entries "type" .) }}</span></button>
+        {{- end }}
+      </div>
+      <div class="hy-find">
+        <label class="hy-search">
+          {{ partial "icon.html" (dict "name" "magnifying-glass" "weight" "bold") }}
+          <span class="sr-only">{{ i18n "history_search" }}</span>
+          <input type="search" placeholder="{{ i18n "history_search" }}" autocomplete="off" spellcheck="false">
+        </label>
+        <button type="button" class="hy-order" data-newest="{{ i18n "history_newest" }}" data-oldest="{{ i18n "history_oldest" }}">{{ i18n "history_oldest" }}</button>
+      </div>
+    </div>
+    <p class="sr-only" role="status" data-history-status></p>
+    <div class="hy-none" data-history-none hidden>
+      <p>{{ i18n "history_none" }}</p>
+      <button type="button" class="hs-btn hs-btn--plain">{{ i18n "history_reset" }}</button>
+    </div>
+
+    <div class="hy-list" id="history-list" tabindex="-1">
+      {{- range sort $years "year" "desc" }}
+      <section class="hy-year" id="y-{{ .year }}" aria-labelledby="y-{{ .year }}-name">
+        <header>
+          <h2 id="y-{{ .year }}-name">{{ .year }}</h2>
+          <p data-count>{{ replace (cond (eq .count 1) $one $other) "{n}" (string .count) }}</p>
+        </header>
+        {{- range sort (where .months "count" "gt" 0) "at" "desc" }}
+        <section class="hy-month" id="m-{{ .key }}" aria-labelledby="m-{{ .key }}-name">
+          <header>
+            <h3 id="m-{{ .key }}-name">{{ .time | time.Format (i18n "history_format_month") | strings.FirstUpper }}</h3>
+            <p data-count>{{ replace (cond (eq .count 1) $one $other) "{n}" (string .count) }}</p>
+          </header>
+          <ol>
+            {{- range .items }}
+            {{- $out := hasPrefix .link "http" }}
+            <li id="n{{ .n }}" data-n="{{ .n }}" data-type="{{ .type }}"{{ if eq .n 1 }} class="is-first"{{ end }}>
+              <span class="hy-icon" aria-hidden="true">{{ partial "home/history-icon.html" (dict "entry" . "size" 44 "lazy" true) }}</span>
+              {{- if eq .n 1 }}
+              <p class="hy-first">{{ i18n "history_first" }}</p>
+              {{- end }}
+              <h4>{{ if .link }}<a href="{{ .link }}"{{ if $out }} target="_blank" rel="noopener noreferrer"{{ end }} data-cfd-cta="history_entry">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h4>
+              <time datetime="{{ .time.Format "2006-01-02" }}">{{ .time | time.Format $day }}</time>
+              <p class="hy-text">{{ .description }}</p>
+              {{- if eq .n 1 }}
+              <a href="{{ "/about-us/" | relLangURL }}" class="hs-more">{{ i18n "history_about" }}</a>
+              {{- end }}
+            </li>
+            {{- end }}
+          </ol>
+        </section>
+        {{- end }}
+      </section>
+      {{- end }}
+    </div>
+  </div>
+</section>
+<script src="{{ partialCached "asset-url.html" "/js/history.min.js" "/js/history.min.js" }}" defer></script>
 {{ partial "home/modern-page-end.html" (dict "page" $page) }}

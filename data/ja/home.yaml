@@ -933,21 +933,20 @@ categories:
     - away screen
   - name: Commit
     icon: cfd-git
-    url: "/CodeSnippt/"
-    description: コミットメッセージとコードスニペットを生成。
+    url: "/git/"
+    description: Gitコミットの日時を設定できます。
     date: '2026-02-23'
     phosphorIcon: git-branch
     featured: false
     external: false
     aliases:
-    - commit message
+    - commit date
     - git commit
-    - code snippet
     - github
   - name: Snippt
     icon: cfd-snippt
     url: "/CodeSnippt/"
-    description: ブラウザでコードスニペットを保存・整理。
+    description: "C#、SQL、Git、Docker、Linuxのコマンドをコピーしてすぐ使えます。"
     date: '2026-03-28'
     phosphorIcon: scissors
     featured: false
@@ -955,7 +954,7 @@ categories:
     aliases:
     - code snippet
     - snippets
-    - save code
+    - cheat sheet
     - clipboard
 - name: ゲーム & ファン
   slug: games-fun

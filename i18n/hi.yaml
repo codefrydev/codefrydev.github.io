@@ -548,3 +548,41 @@
   translation: "- {when} ({length}), लीव: {days}"
 - id: js_leave_share
   translation: "2027 में मेरी {leave} की लीव से {total} की छुट्टी बन रही है। अपना हिसाब यहाँ लगाएँ:"
+- id: history_all
+  translation: "सभी"
+- id: history_site
+  translation: "साइट के बदलाव"
+- id: history_one
+  translation: "{n} एंट्री"
+- id: history_other
+  translation: "{n} एंट्री"
+- id: history_search
+  translation: "टाइमलाइन में खोजें"
+- id: history_filter
+  translation: "दिखाएँ"
+- id: history_oldest
+  translation: "पुराने पहले"
+- id: history_newest
+  translation: "नए पहले"
+- id: history_none
+  translation: "इससे मेल खाता कुछ नहीं मिला।"
+- id: history_reset
+  translation: "सब दिखाएँ"
+- id: history_jump
+  translation: "किसी महीने पर जाएँ"
+- id: history_skip
+  translation: "चार्ट छोड़ें"
+- id: history_peak
+  translation: "{n} एंट्री, अब तक का सबसे व्यस्त महीना"
+- id: history_first
+  translation: "शुरुआत यहाँ से हुई"
+- id: history_about
+  translation: "अब हम कैसे काम करते हैं"
+- id: history_format_month_year
+  translation: "January 2006"
+- id: history_format_month
+  translation: "January"
+- id: history_format_day
+  translation: "2 Jan"
+- id: history_date
+  translation: "{day} {year}"   # over the chart: 2 January 2026

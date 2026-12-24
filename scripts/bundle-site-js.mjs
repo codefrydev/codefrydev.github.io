@@ -7,6 +7,7 @@
  *   ladybug.min.js        — ladybug easter egg (homepage only, lazy-loaded)
  *   search-palette.min.js — search palette (after inline window.CFD_SEARCH)
  *   cfddc.min.js          — CFDDC year pages only
+ *   history.min.js        — filters, search and chart labels on the history page
  *   blog.min.js           — blog, project and tag pages (consent, analytics, article helpers)
  *   demos.min.js          — interactive demos inside articles (only on posts that use one)
  *   demos-2048.min.js     — boards, bots and checkers for the 2048 articles
@@ -60,6 +61,10 @@ const BUNDLES = [
   {
     out: 'cfddc.min.js',
     files: ['cfddc.js'],
+  },
+  {
+    out: 'history.min.js',
+    files: ['history.js'],
   },
   {
     out: 'random-theme.min.js',

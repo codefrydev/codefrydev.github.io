@@ -840,36 +840,6 @@
   color: rgb(125 211 252);
 }
 
-/* —— History page (when using page-history class on main) —— */
-[data-theme="dark"] body.home-page.page-history,
-[data-theme="dark"] body.home-page .page-history {
-  --history-card-bg: #1e293b;
-  --history-line: #475569;
-  --history-shadow: rgba(0, 0, 0, 0.35);
-}
-
-[data-theme="dark"] body.home-page .page-history .history-timeline li .title {
-  color: #f1f5f9;
-  border-color: #334155;
-  background: var(--history-card-bg);
-}
-
-[data-theme="dark"] body.home-page .page-history .history-timeline li .descr {
-  color: #94a3b8;
-  border-color: #334155;
-  background: var(--history-card-bg);
-}
-
-[data-theme="dark"] body.home-page .page-history .history-timeline li .date::after {
-  background: #1e293b;
-  box-shadow: 0 0 0 4px #1e293b;
-}
-
-[data-theme="dark"] body.home-page .page-history .history-timeline li .title,
-[data-theme="dark"] body.home-page .page-history .history-timeline li .descr {
-  border-inline-color: #334155;
-}
-
 /* —— Site footer (match slate-900 page + nav/search palette) —— */
 [data-theme="dark"] body.home-page .site-footer {
   background-color: rgb(15 23 42) !important;

@@ -1,9 +1,9 @@
 ---
 translationKey: "history"
-title: "History"
+title: "इतिहास"
+heading: "हमने जो कुछ बनाया, क्रम से"
+intro: "शुरुआत मार्च 2024 में एक डिनर से हुई। तब से अब तक के {n} लॉन्च और बदलाव यहाँ हैं, हर एक अपने महीने के ऊपर।"   # {n} is the number of entries
 date: 2024-03-01T00:00:00Z
-description: "CodeFryDev history, timeline, and milestones. Updates and additions to our free tools, games, and AI apps since 2024."
-keywords: ["CodeFryDev history", "timeline", "milestones", "updates", "company history"]
+description: "मार्च 2024 से अब तक के हमारे सभी टूल, गेम और साइट के बदलाव, महीने के हिसाब से, हर एक के लिंक के साथ।"
+keywords: ["CodeFryDev इतिहास", "टाइमलाइन", "अपडेट", "लॉन्च"]
 ---
-
-A timeline of CodeFryDev history and milestones—updates and new tools, games, and AI apps we've added over time.

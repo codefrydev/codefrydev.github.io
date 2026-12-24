@@ -86,6 +86,19 @@ A Hindi post goes in `content-hi/blog/<slug>/index.md`, with the slug of the Eng
 
 `npm run build:covers -- <slug>` also makes the link preview with the Hindi title. `/hi/blog/` shows plain cards until it has six posts, then the full front page. Quizzes and the leave planner work in Hindi. The older demos (`board`, `totp`, `bricks` and so on) still have English words in their scripts.
 
+## Adding to the history page
+
+Put the new entry at the top of `data/history.yaml`, and its translation at the top of the same file in `data/hi`, `data/ja` and `data/fr`. The chart, the counts, the filters and the "busiest month" label follow from it.
+
+```yaml
+  - date: "20 December 2026"
+    title: "House"
+    description: "One or two short sentences on what it does."
+    link: "/House/"
+```
+
+The icon and the filter come from the tool lists (`home.yaml`, `games.yaml` and so on), matched by the link. For something that isn't in a list, add `type` (`tools`, `creative`, `games` or `site`), and `icon` (an image) or `glyph` (a name from the "fill" set in `scripts/build-icon-sprite.mjs`). With neither, it counts as a change to the site and gets a rocket.
+
 ## Ads
 
 Ads load only on blog pages, English and Hindi, and only in a production build. Before a blog in another language shows them, add it to the privacy policy's list of pages with ads, and to the pages that AdSense's Auto ads skip. Until then, switch them off with `[languages.<code>.params.ads]` and `enabled = false` in `hugo.toml`. Paste the slot IDs from AdSense into `[params.ads.slots]` in `hugo.toml`. An empty slot shows nothing on the live site, and a dashed outline on `hugo server`.

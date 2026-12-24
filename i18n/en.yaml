@@ -565,3 +565,41 @@
   translation: "- {when} ({length}): take {days}"
 - id: js_leave_share
   translation: "I can turn {leave} of leave into {total} off in 2027. Work out yours:"
+- id: history_all
+  translation: "All"
+- id: history_site
+  translation: "The site itself"
+- id: history_one
+  translation: "{n} entry"
+- id: history_other
+  translation: "{n} entries"
+- id: history_search
+  translation: "Search the timeline"
+- id: history_filter
+  translation: "Show"
+- id: history_oldest
+  translation: "Oldest first"
+- id: history_newest
+  translation: "Newest first"
+- id: history_none
+  translation: "Nothing matches that."
+- id: history_reset
+  translation: "Show everything"
+- id: history_jump
+  translation: "Jump to a month"
+- id: history_skip
+  translation: "Skip the chart"
+- id: history_peak
+  translation: "{n} entries, the busiest month so far"
+- id: history_first
+  translation: "Where it started"
+- id: history_about
+  translation: "How we work now"
+- id: history_format_month_year
+  translation: "January 2006"
+- id: history_format_month
+  translation: "January"
+- id: history_format_day
+  translation: "2 Jan"
+- id: history_date
+  translation: "{day} {year}"   # over the chart: 2 January 2026

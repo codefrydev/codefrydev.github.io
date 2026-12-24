@@ -56,7 +56,7 @@
       {{- range . }}
       {{- $out := hasPrefix .url "http" }}
       {{- $icon := .phosphorIcon | default "link" }}
-      <a href="{{ if or $out (eq .url "/CodefrydevUserDataGenerator/") }}{{ .url }}{{ else }}{{ .url | relLangURL }}{{ end }}" class="about-connect-card group no-underline"{{ if $out }} target="_blank" rel="noopener noreferrer"{{ end }}>
+      <a href="{{ if $out }}{{ .url }}{{ else }}{{ .url | relLangURL }}{{ end }}" class="about-connect-card group no-underline"{{ if $out }} target="_blank" rel="noopener noreferrer"{{ end }}>
         <span class="about-connect-card__icon" style="--about-accent: {{ .accent_color | default "#0284c7" | safeCSS }};" aria-hidden="true">
           {{ partial "icon.html" (dict "name" $icon "weight" "fill" "class" "about-connect-card__glyph") }}
         </span>

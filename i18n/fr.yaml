@@ -273,3 +273,41 @@
   translation: "Blog"
 - id: footer_projects
   translation: "Projets (en anglais)"
+- id: history_all
+  translation: "Tout"
+- id: history_site
+  translation: "Le site lui-même"
+- id: history_one
+  translation: "{n} entrée"
+- id: history_other
+  translation: "{n} entrées"
+- id: history_search
+  translation: "Chercher une entrée"
+- id: history_filter
+  translation: "Afficher"
+- id: history_oldest
+  translation: "Plus anciennes d'abord"
+- id: history_newest
+  translation: "Plus récentes d'abord"
+- id: history_none
+  translation: "Aucun résultat."
+- id: history_reset
+  translation: "Tout afficher"
+- id: history_jump
+  translation: "Aller à un mois"
+- id: history_skip
+  translation: "Passer le graphique"
+- id: history_peak
+  translation: "{n} entrées, le mois le plus chargé à ce jour"
+- id: history_first
+  translation: "Là où tout a commencé"
+- id: history_about
+  translation: "Notre façon de travailler"
+- id: history_format_month_year
+  translation: "January 2006"
+- id: history_format_month
+  translation: "January"
+- id: history_format_day
+  translation: "2 Jan"
+- id: history_date
+  translation: "{day} {year}"   # over the chart: 2 January 2026

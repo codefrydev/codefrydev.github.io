@@ -638,22 +638,22 @@ categories:
         aliases: [brb, be right back, stream overlay, away screen]
       - name: Commit
         icon: cfd-git
-        url: /CodeSnippt/
-        description: Generate commit messages and code snippets.
+        url: /git/
+        description: Set the date and time on a Git commit.
         date: "2026-02-23"
         phosphorIcon: git-branch
         featured: false
         external: false
-        aliases: [commit message, git commit, code snippet, github]
+        aliases: [commit date, git commit, github]
       - name: Snippt
         icon: cfd-snippt
         url: /CodeSnippt/
-        description: Save and organize code snippets in the browser.
+        description: "Copy-paste commands for C#, SQL, Git, Docker and Linux."
         date: "2026-03-28"
         phosphorIcon: scissors
         featured: false
         external: false
-        aliases: [code snippet, snippets, save code, clipboard]
+        aliases: [code snippet, snippets, cheat sheet, clipboard]
   - name: Games & Fun
     slug: games-fun
     subtitle: Play in your browser

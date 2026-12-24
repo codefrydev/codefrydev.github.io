@@ -1,0 +1,2 @@
+{{- /* One spelling for a link, so "/House/", "/house" and "https://codefrydev.in/House/" all match. */ -}}
+{{- return (. | default "" | lower | strings.TrimPrefix "https://codefrydev.in" | strings.TrimSuffix "/" | default "/") -}}

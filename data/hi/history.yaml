@@ -1,11 +1,11 @@
 history:
   - date: '2026-12-20'
     title: Online3D Converter
-    description: "codefrydev.in/Online3DConverter/ पर Online3D Converter लॉन्च किया गया — OpenCascade WASM और Three.js द्वारा संचालित ऑफ़लाइन-सक्षम, 100% क्लाइंट-साइड 3D CAD (STEP, IGES, BREP) और मेश (STL, OBJ, PLY, GLB, glTF, 3MF, OFF, DXF) व्यूअर और बैच कन्वर्टर; होम पेज पर टूल & यूटिलिटी में जोड़ा गया।"
+    description: "codefrydev.in/Online3DConverter/ पर Online3D Converter लॉन्च किया गया — OpenCascade WASM और Three.js द्वारा संचालित ऑफ़लाइन-सक्षम, 100% क्लाइंट-साइड 3D CAD (STEP, IGES, BREP) और मेश (STL, OBJ, PLY, GLB, glTF, 3MF, OFF, DXF) व्यूअर और बैच कन्वर्टर।"
     link: "https://codefrydev.in/Online3DConverter/"
   - date: '2026-12-20'
     title: House
-    description: "codefrydev.in/House/ पर House लॉन्च किया गया — Three.js आधारित इंटरएक्टिव 3D होम वॉकथ्रू, 16-चरण निर्माण टाइमलाइन, 2D SVG फ्लोर प्लान, लागत अनुमानक और STL/OBJ/GLB एक्सपोर्ट स्टूडियो; होम पेज पर टूल & यूटिलिटी में जोड़ा गया।"
+    description: "codefrydev.in/House/ पर House लॉन्च किया गया — Three.js आधारित इंटरएक्टिव 3D होम वॉकथ्रू, 16-चरण निर्माण टाइमलाइन, 2D SVG फ्लोर प्लान, लागत अनुमानक और STL/OBJ/GLB एक्सपोर्ट स्टूडियो।"
     link: "https://codefrydev.in/House/"
   - date: '2026-11-04'
     title: Office Circus
@@ -13,15 +13,15 @@ history:
     link: "https://play.google.com/store/apps/details?id=com.codefrydev.officecircus"
   - date: '2026-10-25'
     title: FryCircuit
-    description: "FryCircuit Studio लॉन्च किया गया — ब्राउज़र में इंटरएक्टिव MNA सॉल्विंग के साथ रियल-टाइम SPICE सर्किट सिमुलेशन और स्कीमेटिक कैप्चर स्टूडियो; होम पेज पर टूल & यूटिलिटी में जोड़ा गया।"
+    description: "FryCircuit Studio लॉन्च किया गया — ब्राउज़र में इंटरएक्टिव MNA सॉल्विंग के साथ रियल-टाइम SPICE सर्किट सिमुलेशन और स्कीमेटिक कैप्चर स्टूडियो।"
     link: "https://codefrydev.in/FryCircuit/"
   - date: '2026-10-25'
     title: FryMath
-    description: "FryMath Studio लॉन्च किया गया — इंटरएक्टिव मैथमेटिक्स, कंप्यूटर अलजेब्रा सिस्टम (CAS) और विज़ुअल फ़िज़िक्स वर्कस्पेस; होम पेज पर टूल & यूटिलिटी में जोड़ा गया।"
+    description: "FryMath Studio लॉन्च किया गया — इंटरएक्टिव मैथमेटिक्स, कंप्यूटर अलजेब्रा सिस्टम (CAS) और विज़ुअल फ़िज़िक्स वर्कस्पेस।"
     link: "https://codefrydev.in/FryMath/"
   - date: '2026-10-25'
     title: Shopfloor Calc
-    description: "Shopfloor Calc लॉन्च किया गया — साइकिल टाइम, टैक्ट टाइम, OEE, लाइन बैलेंसिंग, मशीन स्पीड्स और फीड्स, Cp/Cpk और प्रोडक्शन प्लानिंग के लिए मुफ़्त इंजीनियरिंग व मैन्युफैक्चरिंग कैलकुलेटर; होम पेज पर टूल & यूटिलिटी में जोड़ा गया।"
+    description: "Shopfloor Calc लॉन्च किया गया — साइकिल टाइम, टैक्ट टाइम, OEE, लाइन बैलेंसिंग, मशीन स्पीड्स और फीड्स, Cp/Cpk और प्रोडक्शन प्लानिंग के लिए मुफ़्त इंजीनियरिंग व मैन्युफैक्चरिंग कैलकुलेटर।"
     link: "https://codefrydev.in/shopfloorcalc/"
   - date: '2026-10-04'
     title: Little SVG
@@ -35,6 +35,7 @@ history:
     title: FrySharp
     description: "FrySharp लॉन्च किया गया — एक इंटरएक्टिव C# कोड स्टूडियो और नोटबुक प्लेग्राउंड, Jupyter और LINQPad के समान, C#, Python, C++, Rust, Go, JavaScript, Java, SQL सपोर्ट के साथ। Microsoft Store और वेब पर उपलब्ध।"
     link: "https://apps.microsoft.com/detail/9mx55lk7c843?hl=en-US&gl=IN"
+    type: tools
   - date: '2026-08-31'
     title: FryPDF
     description: "Avalonia UI और QuestPDF के साथ निर्मित एक प्राइवेसी-फर्स्ट, प्रोफेशनल डेस्कटॉप PDF क्रिएटर और एडिटर स्टूडियो (वर्तमान में प्रारंभिक विकास चरण में)।"
@@ -61,47 +62,44 @@ history:
     link: "/SqLiteTable/"
   - date: "22 July 2026"
     title: "Draw"
-    description: "मुफ़्त ऑनलाइन ड्रॉइंग कैनवास और डिजिटल स्केचपैड—अपने ब्राउज़र में codefrydev.in/Draw/ पर चित्र बनाएं, स्केच बनाएं, डिज़ाइन करें और उन्हें निर्यात करें; होम पेज पर क्रिएटिव & एसेट में जोड़ा गया।"
+    description: "मुफ़्त ऑनलाइन ड्रॉइंग कैनवास और डिजिटल स्केचपैड—अपने ब्राउज़र में codefrydev.in/Draw/ पर चित्र बनाएं, स्केच बनाएं, डिज़ाइन करें और उन्हें निर्यात करें।"
     link: "/Draw/"
   - date: "18 July 2026"
-    title: "Qr Code"
+    title: "QR Code"
     description: "सूचनाओं तक त्वरित एक्सेस के लिए QR कोड उत्पन्न करें और स्कैन करें।"
     link: "/QrCode/"
   - date: 21 June 2026
     title: Site Audit
-    description: /SEO/ पर डेवलपर-अनुकूल SEO क्रॉल और ऑडिट — सेल्फ-होस्टेड साइट क्रॉल, Lighthouse और एक्सेसिबिलिटी जाँच, Search Console & GA4 इंटीग्रेशन, IDE एजेंट के लिए MCP टूल; होम पेज पर Tools & Utilities में जोड़ा गया।
+    description: "/SEO/ पर डेवलपर-अनुकूल SEO क्रॉल और ऑडिट — सेल्फ-होस्टेड साइट क्रॉल, Lighthouse और एक्सेसिबिलिटी जाँच, Search Console & GA4 इंटीग्रेशन, IDE एजेंट के लिए MCP टूल।"
     link: "/SEO/"
   - date: 18 June 2026
     title: CFD blog
-    description: CFD ब्लॉग codefrydev.in/blog/ पर लॉन्च — अपडेट, ओपन-सोर्स प्रोजेक्ट और इंजीनियरिंग नोट्स; होम पेज पर Creative & Assets और Site & External Links में जोड़ा गया।
+    description: "CFD ब्लॉग codefrydev.in/blog/ पर लॉन्च — अपडेट, ओपन-सोर्स प्रोजेक्ट और इंजीनियरिंग नोट्स।"
     link: https://codefrydev.in/blog/
+    type: site
   - date: 11 June 2026
     title: Connect
-    description: रैंडम टेक्स्ट और वीडियो चैट — connect.codefrydev.in पर ब्राउज़र में नए लोगों से मिलें; होम पेज पर Creative & Assets और Games & Fun में जोड़ा गया।
+    description: "रैंडम टेक्स्ट और वीडियो चैट — connect.codefrydev.in पर ब्राउज़र में नए लोगों से मिलें।"
     link: https://connect.codefrydev.in/
   - date: 11 June 2026
     title: Online Games
-    description: ब्राउज़र गेम संग्रह — onlinegames.codefrydev.in पर पहेलियाँ, क्लासिक और आर्केड; होम पेज पर Creative & Assets और Games & Fun में जोड़ा गया।
+    description: "ब्राउज़र गेम संग्रह — onlinegames.codefrydev.in पर पहेलियाँ, क्लासिक और आर्केड।"
     link: https://onlinegames.codefrydev.in/
   - date: 11 June 2026
     title: Chess
-    description: मुफ्त ऑनलाइन 2-प्लेयर शतरंज — chess.codefrydev.in पर ब्राउज़र में खेलें; होम पेज पर Creative & Assets और Games & Fun में जोड़ा गया।
+    description: "मुफ्त ऑनलाइन 2-प्लेयर शतरंज — chess.codefrydev.in पर ब्राउज़र में खेलें।"
     link: https://chess.codefrydev.in/
   - date: 29 May 2026
     title: SVG CSS Color Filter Generator
-    description: >-
-      img टैग से लोड किए गए काले SVG आइकन को रंग बदलने के लिए CSS फ़िल्टर — /ColoringImageUsingCss/ पर; होम टूल & यूटिलिटी में।
+    description: "img टैग से लोड किए गए काले SVG आइकन को रंग बदलने के लिए CSS फ़िल्टर — /ColoringImageUsingCss/ पर।"
     link: "/ColoringImageUsingCss/"
   - date: 24 May 2026
     title: Chain Reaction Online
-    description: ऑनलाइन मल्टीप्लेयर Chain Reaction — रियल टाइम में दोस्तों के साथ, ऑर्ब कैप्चर करें; क्रिएटिव & एसेट और गेम
-      & फ़न में।
+    description: "ऑनलाइन मल्टीप्लेयर Chain Reaction — रियल टाइम में दोस्तों के साथ, ऑर्ब कैप्चर करें।"
     link: https://chainreaction.codefrydev.in/
   - date: 23 May 2026
     title: ColorTools
-    description: >-
-      मुफ़्त ऑनलाइन कलर सुइट — पैलेट बनाएँ, रंग समायोजित करें, छवियों से रंग निकालें, HEX, RGB, HSL, HSV रूपांतरण; होम पेज के
-      टूल & यूटिलिटी में।
+    description: "मुफ़्त ऑनलाइन कलर सुइट — पैलेट बनाएँ, रंग समायोजित करें, छवियों से रंग निकालें, HEX, RGB, HSL, HSV रूपांतरण।"
     link: "/ColorTools/"
   - date: 17 May 2026
     title: कंटेनर & पैकेज
@@ -109,35 +107,33 @@ history:
       नया होमपेज और आधिकारिक वितरण श्रेणी — Docker Hub पर Website Profiling (codefrydev/website-profiling) और npm पर @codefrydev/svg-engine
       — /browse/containers-packages/ पर।
     link: "/browse/containers-packages/"
+    glyph: package
   - date: 17 May 2026
     title: होमपेज रीडिज़ाइन और लेगेसी माइग्रेशन
     description: >-
       नया CodeFryDev होमपेज लॉन्च — आधुनिक लेआउट, बेहतर नेविगेशन, खोज पैलेट, नया फ़ुटर। पुराना डिज़ाइन archived.codefrydev.in
       (फ़ुटर में Legacy) पर उपलब्ध।
     link: "/"
+    glyph: app-window
   - date: 13 May 2026
     title: Website Resolution Tester
-    description: "/WebsiteResolutionTester/ से सामान्य viewport चौड़ाई पर लेआउट प्रीव्यू; होम टूल & यूटिलिटी में।"
+    description: "/WebsiteResolutionTester/ से सामान्य viewport चौड़ाई पर लेआउट प्रीव्यू।"
     link: "/WebsiteResolutionTester/"
   - date: '09 May 2026'
     title: SVG Engine
-    description: शुरू से बनाया कस्टम SVG Engine — अपरंपरागत एडिटर फ़्लो; /svgengine/ पर उपलब्ध, क्रिएटिव & एसेट में सूचीबद्ध।
+    description: "शुरू से बनाया कस्टम SVG Engine — अपरंपरागत एडिटर फ़्लो।"
     link: "/svgengine/"
   - date: 28 April 2026
     title: Know Your Size
-    description: "/KnowYourSize/ में टेक्स्ट आकार, वर्ण संख्या, फ़ाइलें आदि की तुलना — सरल साइड-बाय-साइड दृश्य; होम टूल ग्रिड
-      में।"
+    description: "/KnowYourSize/ में टेक्स्ट आकार, वर्ण संख्या, फ़ाइलें आदि की तुलना — सरल साइड-बाय-साइड दृश्य।"
     link: "/KnowYourSize/"
   - date: 27 April 2026
     title: Tier List Maker
-    description: >-
-      ब्राउज़र में रैंक की गई टियर सूचियाँ बनाएँ और क्रम बदलें — /TierListMaker/ से निर्यात या साझा; होम टूल ग्रिड में सूचीबद्ध।
+    description: "ब्राउज़र में रैंक की गई टियर सूचियाँ बनाएँ और क्रम बदलें — /TierListMaker/ से निर्यात या साझा।"
     link: "/TierListMaker/"
   - date: 26 April 2026
     title: CIN
-    description: >-
-      Company Identification Number हेल्पर — 21-अक्षर CIN प्रारूप सत्यापित करें, लिस्टिंग प्रकार, उद्योग, वर्ष, राज्य और पंजीकरण
-      घटकों में विभाजित करें; होम टूल ग्रिड से।
+    description: "Company Identification Number हेल्पर — 21-अक्षर CIN प्रारूप सत्यापित करें, लिस्टिंग प्रकार, उद्योग, वर्ष, राज्य और पंजीकरण घटकों में विभाजित करें।"
     link: "/CIN/"
   - date: 25 April 2026
     title: होमपेज ladybug easter egg
@@ -145,6 +141,7 @@ history:
       होमपेज पर इंटरैक्टिव ladybug: घूमती है, डरती है, उड़ती है, क्रोधित हो सकती है; कर्सर-खाने का क्षण; हेडर लोगो पर बैठती
       है, भूख लगने पर मुख्य शीर्षक कुतरती है — namespaced स्टाइल और स्क्रिप्ट।
     link: "/"
+    glyph: smiley
   - date: 24 April 2026
     title: JS LIDE
     description: ब्राउज़र JavaScript वर्कस्पेस — फ़ाइल एक्सप्लोरर, एडिटर और कंसोल आउटपुट।
@@ -164,7 +161,7 @@ history:
     link: "/SocialMedia/"
   - date: '08 April 2026'
     title: इंटरनेट स्पीड टेस्ट
-    description: ping, डाउनलोड और अपलोड के लिए ब्राउज़र-आधारित स्पीड टेस्ट (Cloudflare edge) — टूल & यूटिलिटी में जोड़ा गया।
+    description: "ping, डाउनलोड और अपलोड के लिए ब्राउज़र-आधारित स्पीड टेस्ट (Cloudflare edge)।"
     link: "/Wifi-Speed-Test/"
   - date: 28 March 2026
     title: Code Snippet
@@ -175,36 +172,38 @@ history:
     description: Size Explorer — preset, कस्टम आइटम और zoom के साथ संख्याओं के पैमाने की दृश्य तुलना।
     link: "/SizeMatters/"
   - date: 18 March 2026
-    title: DSA Animaiton Hard Ways
+    title: DSA Animation Hard Ways
     description: डेटा संरचना में फ़्लो चरण-दर-चरण देखें
     link: "/AnimateDatastructure/"
   - date: 16 March 2026
-    title: Sql Practice
-    description: Practice Sql On Browser
+    title: "SQL Practice"
+    description: "ब्राउज़र में SQL का अभ्यास करें।"
     link: "/SqLite/"
   - date: 16 March 2026
     title: Website Profiling
-    description: वेबसाइट SEO, प्रदर्शन, Web Vitals विश्लेषण के लिए Python आधारित सरल टूल …/SQLite/
+    description: वेबसाइट SEO, प्रदर्शन, Web Vitals विश्लेषण के लिए Python आधारित सरल टूल
     link: "/WebsiteProfiling/"
   - date: 15 March 2026
-    title: Json Visual Mapper Experiment
+    title: JSON Visual Mapper Experiment
     description: JSON mapper प्रयोग — इनपुट/आउटपुट JSON और इंटरैक्टिव UI से विज़ुअल मैपिंग
     link: "/VisualMapper/"
   - date: 15 March 2026
     title: PI
-    description: Just Pi Day Application
+    description: "Pi Day के लिए एक छोटा ऐप।"
     link: "/PI/"
+    type: creative
   - date: 15 March 2026
     title: RL
     description: Reinforcement Learning का सीखने का path और अभ्यास। सामग्री इंटरनेट और AI-जनित से एकत्र; सीखते हुए fine-tune
       हो रही है
     link: "/Reinforcement/"
+    type: creative
   - date: 14 March 2026
     title: Text Minification
     description: न्यूनतम टेक्स्ट मिनify/prettify ऐप। कोई सर्वर नहीं — गोपनीयता और सुरक्षा के लिए सब कुछ ब्राउज़र में।
     link: "/Mifier/"
   - date: 14 March 2026
-    title: Text TextDifference
+    title: "Text Difference"
     description: न्यूनतम टेक्स्ट अंतर ऐप। कोई सर्वर नहीं — गोपनीयता और सुरक्षा के लिए सब कुछ ब्राउज़र में।
     link: "/TextDifference/"
   - date: 11 March 2026
@@ -285,9 +284,12 @@ history:
     title: Day vs Night
     description: लाइट और डार्क मोड के बीच स्विच करने की सुविधा जोड़ी गई।
     link: https://codefrydev.in
+    glyph: cloud-sun
   - date: 04 January 2026
-    title: White Board Collabration
+    title: Whiteboard Collaboration
     description: विचारों पर सहयोग के लिए साझा किया जा सकने वाला व्हाइटबोर्ड — सामान्य कैनवास या बोर्ड साझा करके
+    type: creative
+    glyph: presentation
   - date: 29 December 2025
     title: Blue Screen of Death :)
     description: स्क्रीन सेवर और ठोस पृष्ठभूमि के लिए ब्लू स्क्रीन।
@@ -296,6 +298,8 @@ history:
     title: 2026 के जन्म का उत्सव!
     description: 2026 को जन्मदिन मुबारक! हर सेकंड बढ़ते रहो।
     link: https://happy.codefrydev.in/
+    type: games
+    glyph: sparkle
   - date: 29 December 2025
     title: Muraly
     description: augmented reality से वास्तविक स्थानों में mural और wall art देखें। विश्वास के साथ बनाएँ, प्रीव्यू और डिज़ाइन
@@ -318,14 +322,18 @@ history:
     title: Text Hub
     description: Text Tools सेक्शन को Text Hub में अपडेट — अधिक सुविधाएँ और आधुनिक UI।
     link: "/"
+    glyph: text-aa
   - date: 1 August 2025
     title: Visual Note AI
     description: अपनी दुनिया कैप्चर करें, स्मार्ट नोट्स में बदलें। आपकी विज़ुअल मेमोरी, नए रूप में।
     link: https://visualnote.codefrydev.in/
+    type: tools
+    icon: "/images/ai/cfd-vnote.svg"
   - date: 19 July 2025
     title: To Svg
     description: बेहतर प्रदर्शन और अनुकूलन के लिए फ़ॉन्ट आइकन से SVG आइकन पर स्विच।
     link: "/"
+    glyph: pen-nib
   - date: 14 July 2025
     title: Aurora 3D
     description: कस्टम लाइटिंग और संगीत-प्रतिक्रियाशील ध्वनि के साथ 3D मॉडल देखें।
@@ -353,7 +361,7 @@ history:
   - date: 24 June 2025
     title: SocialSnap Ai
     description: सोशल मीडिया पोस्ट लिखने और स्नैपशॉट बनाने में मदद करने वाला AI टूल।
-    link: https://summarize.codefrydev.in/
+    link: "https://socialsnap.codefrydev.in/"
   - date: 24 June 2025
     title: Website Summarizer Ai
     description: कोई भी वेब पेज पढ़कर सारांश देने वाला AI टूल।
@@ -374,6 +382,8 @@ history:
     title: Profiled Ai
     description: विभिन्न AI व्यक्तित्व और प्रोफ़ाइल बनाएँ और चैट करें।
     link: "/ProfiledAi/"
+    type: tools
+    glyph: user
   - date: 18 June 2025
     title: Design Lab
     description: अपने डिज़ाइन कार्य बनाने और साझा करने की जगह।
@@ -382,6 +392,7 @@ history:
     title: Agurutwa Pathsala
     description: सभी के लिए मुफ़्त और सुलभ शिक्षा देने का हमारा पहला प्रोजेक्ट।
     link: https://agurutwa.github.io
+    type: creative
   - date: 10 May 2025
     title: Model View
     description: आपके 3D मॉडल के लिए लाइव प्रीव्यूअर।
@@ -402,10 +413,13 @@ history:
     title: योगदानकर्ता सूची
     description: इस प्रोजेक्ट में योगदान देने वाले सभी अद्भुत लोगों की सूची।
     link: "/about/users/"
+    glyph: users
   - date: 01 August 2024
     title: Text Tools
     description: टेक्स्ट को फ़ॉर्मेट और संपादित करने के उपयोगी टूल का संग्रह।
     link: "/TextTools"
+    type: tools
+    icon: "/images/home/cfd-texttools.svg"
   - date: 26 July 2024
     title: डिज़ाइन
     description: वेबसाइट का नया डिज़ाइन सेक्शन लॉन्च।
@@ -414,6 +428,7 @@ history:
     title: Code Fry Dev
     description: वेबसाइट अब Hugo स्थिर साइट जनरेटर से बनाई जाती है।
     link: https://gohugo.io/
+    glyph: code
   - date: '08 June 2024'
     title: Snake Game
     description: क्लासिक Snake गेम का मज़ेदार और अराजक संस्करण।
@@ -442,3 +457,4 @@ history:
     title: "Crispy Launch, Dinner \U0001F37B"
     description: वेबसाइट का पहला संस्करण लॉन्च।
     link: "/"
+    glyph: rocket

@@ -929,21 +929,20 @@ categories:
     - away screen
   - name: Commit
     icon: cfd-git
-    url: "/CodeSnippt/"
-    description: Générez des messages de commit et des extraits de code.
+    url: "/git/"
+    description: "Choisissez la date et l'heure d'un commit Git."
     date: '2026-02-23'
     phosphorIcon: git-branch
     featured: false
     external: false
     aliases:
-    - commit message
+    - commit date
     - git commit
-    - code snippet
     - github
   - name: Snippt
     icon: cfd-snippt
     url: "/CodeSnippt/"
-    description: Enregistrez et organisez des extraits de code dans le navigateur.
+    description: "Des commandes à copier-coller pour C#, SQL, Git, Docker et Linux."
     date: '2026-03-28'
     phosphorIcon: scissors
     featured: false
@@ -951,7 +950,7 @@ categories:
     aliases:
     - code snippet
     - snippets
-    - save code
+    - cheat sheet
     - clipboard
 - name: Jeux & Fun
   slug: games-fun

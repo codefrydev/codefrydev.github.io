@@ -24,15 +24,3 @@ cards:
     content: "This site is built with Hugo—fast, static, and version-controlled."
     phosphorIcon: code
     url: "https://gohugo.io/"
-
-  - accent_color: "#4facfe"
-    title: "MarkBoots"
-    content: "Layout inspiration from creative work on CodePen."
-    phosphorIcon: palette
-    url: "https://codepen.io/MarkBoots"
-
-  - accent_color: "#43e97b"
-    title: "Profile generator"
-    content: "Generate contributor profile YAML for new team pages."
-    phosphorIcon: user-plus
-    url: "/CodefrydevUserDataGenerator/"
