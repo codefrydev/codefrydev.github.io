@@ -603,3 +603,33 @@
   translation: "2 Jan"
 - id: history_date
   translation: "{day} {year}"   # over the chart: 2 January 2026
+- id: history_earlier
+  translation: "Earlier months"
+- id: history_later
+  translation: "Later months"
+- id: history_quiet
+  translation: "No launches"
+- id: history_scene_desk
+  translation: "Asleep at the desk."
+- id: history_scene_hammock
+  translation: "Still asleep, further from the desk."
+- id: history_scene_forest
+  translation: "Lost in the forest. No signal."
+- id: history_scene_fire
+  translation: "The laptop overheated. Marshmallows."
+- id: history_scene_run
+  translation: "Found a bug. It found us too."
+- id: history_scene_back
+  translation: "Back at the desk. Where were we?"
+- id: history_scene_coffee
+  translation: "One launch, one long coffee."
+- id: history_scene_kite
+  translation: "Testing something in the wind."
+- id: history_scene_fish
+  translation: "Fishing for a missing semicolon."
+- id: history_scene_build
+  translation: "Waiting for the build."
+- id: history_scene_nap
+  translation: "Just resting our eyes."
+- id: history_scene_rain
+  translation: "Moved to the cloud. It rained."

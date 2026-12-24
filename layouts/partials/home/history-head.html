@@ -1,0 +1,11 @@
+{{- /* The developer's head, looking right. Dict: x, y, turn (degrees), mood (open, asleep, happy or scared) */ -}}
+<g transform="translate({{ .x }} {{ .y }}) rotate({{ .turn | default 0 }})">
+<circle class="f-skin" r="12"/>
+<path class="f-hair" d="M-11 6c-6-13 3-24 14-22 9 1 13 8 9 13C7-7 1-8-4-3c-1 4-4 6-7 9Z"/>
+<path class="s-phones" stroke-width="3" d="M-3-3c-3-8-1-13 4-15"/><rect class="f-phones" x="-8" y="-5" width="8" height="12" rx="4"/>
+{{- if eq .mood "asleep" }}<path class="s-face" d="M3 1q2.5 2.500 5 0M6 7h2"/>
+{{- else if eq .mood "happy" }}<path class="s-face" d="M3.500-1q2.500-3 5 0M4 4q3 4 6 0"/>
+{{- else if eq .mood "scared" }}<circle fill="#fff" cx="6" cy="-2" r="4"/><circle class="f-face" cx="7.500" cy="-2" r="1.700"/><ellipse class="f-face" cx="7" cy="6.500" rx="2" ry="3"/>
+{{- else }}<circle class="f-face" cx="6" cy="-1" r="1.700"/><path class="s-face" d="M5 5.500h4"/>{{ end -}}
+</g>
+{{- /* end */ -}}

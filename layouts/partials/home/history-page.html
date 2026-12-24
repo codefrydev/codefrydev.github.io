@@ -1,7 +1,8 @@
 {{- /*
-  The history page: a chart with one icon per entry, stacked by month, and the same entries as a list.
-  static/js/history.js adds the filters, the search, the order button and the labels on the chart.
-  Without it, the chart still links to the months and the list is complete.
+  The history page: a timeline that scrolls sideways, with one icon per entry piled on its month, and the
+  same entries as a list. A month with one launch, or none, shows what the developer was doing instead
+  (see history-scene.html). static/js/history.js adds the small map under the timeline, dragging, the
+  filters, the search and the order button. Without it, the timeline still scrolls and the list is complete.
 */ -}}
 {{- $page := . -}}
 {{- $entries := partial "home/history-entries.html" . -}}
@@ -28,7 +29,6 @@
   {{- $months = $months | append $m -}}
   {{- if gt $m.count $peak.count -}}{{- $peak = $m -}}{{- end -}}
 {{- end -}}
-{{- $columns := len $months -}}
 
 {{- $years := slice -}}
 {{- range seq $first.time.Year $latest.time.Year -}}
@@ -38,10 +38,18 @@
   {{- $years = $years | append (dict "year" . "months" $in "columns" (len $in) "count" $count) -}}
 {{- end -}}
 
-{{- /* The heading sits over the quiet early months, as long as they stay low enough to leave it room. */ -}}
-{{- $low := 0 -}}
-{{- range first (int (mul $columns 0.62)) $months -}}{{- $low = math.Max $low .count -}}{{- end -}}
-{{- $tucked := ge (sub $peak.count $low) 9 -}}
+{{- /* Quiet months take the next scene in line, so the longest gap reads as one story. */ -}}
+{{- $none := slice "desk" "hammock" "forest" "fire" "run" "back" -}}
+{{- $single := slice "coffee" "kite" "fish" "build" "nap" "rain" -}}
+{{- $scenes := dict $peak.key "flag" -}}
+{{- $n0 := 0 -}}{{- $n1 := 0 -}}
+{{- range $months -}}
+  {{- if eq .count 0 -}}
+    {{- $scenes = merge $scenes (dict .key (index $none (mod $n0 (len $none)))) -}}{{- $n0 = add $n0 1 -}}
+  {{- else if and (eq .count 1) (ne .key $peak.key) -}}
+    {{- $scenes = merge $scenes (dict .key (index $single (mod $n1 (len $single)))) -}}{{- $n1 = add $n1 1 -}}
+  {{- end -}}
+{{- end -}}
 
 {{- $names := dict "site" (i18n "history_site") -}}
 {{- $sections := dict "tools-utilities" "tools" "creative-assets" "creative" "games-fun" "games" -}}
@@ -57,41 +65,72 @@
   <div class="hs__inner">
     {{ partial "home/breadcrumbs.html" (dict "page" . "label" .Title) }}
 
-    <div class="hy-top{{ if $tucked }} is-tucked{{ end }}">
+    <div class="hy-top">
       <header class="hy-intro">
         <h1 id="history-heading">{{ .Params.heading | default .Title }}</h1>
         {{- with .Params.intro }}
         <p>{{ replace . "{n}" (string $total) }}</p>
         {{- end }}
       </header>
-
-      <nav class="hy-pile" aria-label="{{ i18n "history_jump" }}" style="--columns:{{ $columns }}" data-pile>
-        <a class="hy-skip" href="#history-list">{{ i18n "history_skip" }}</a>
-        <ol class="hy-pile__months">
-          {{- range $months }}
-          <li style="--at:{{ .at }}">
-            {{- if .count }}
-            <a href="#m-{{ .key }}" aria-label="{{ .time | time.Format $monthYear | strings.FirstUpper }}: {{ replace (cond (eq .count 1) $one $other) "{n}" (string .count) }}">
-              {{- range .items }}
-              <span class="hy-tile" data-n="{{ .n }}">{{ partial "home/history-icon.html" (dict "entry" . "size" 26) }}</span>
-              {{- end }}
-            </a>
-            {{- if eq .key $peak.key }}
-            <p class="hy-peak{{ if gt .at (mul $columns 0.8) }} is-left{{ end }}" aria-hidden="true"><strong>{{ .time | time.Format $monthYear | strings.FirstUpper }}</strong> {{ replace (i18n "history_peak") "{n}" (string .count) }}</p>
-            {{- end }}
-            {{- end }}
-          </li>
-          {{- end }}
-        </ol>
-        <ol class="hy-pile__years">
-          {{- range $years }}
-          <li style="grid-column:span {{ .columns }}"><a href="#y-{{ .year }}"><strong>{{ .year }}</strong> <span>{{ replace (cond (eq .count 1) $one $other) "{n}" (string .count) }}</span></a></li>
-          {{- end }}
-        </ol>
-        <p class="hy-label" aria-hidden="true" data-pile-label hidden></p>
-      </nav>
+      <div class="hy-arrows" data-history-arrows hidden>
+        <button type="button" data-go="-1" aria-label="{{ i18n "history_earlier" }}">{{ partial "icon.html" (dict "name" "caret-left" "weight" "bold") }}</button>
+        <button type="button" data-go="1" aria-label="{{ i18n "history_later" }}">{{ partial "icon.html" (dict "name" "caret-right" "weight" "bold") }}</button>
+      </div>
     </div>
+  </div>
 
+  <nav class="hy-time" aria-label="{{ i18n "history_jump" }}" data-pile>
+    <a class="hy-skip" href="#history-list">{{ i18n "history_skip" }}</a>
+    <div class="hy-scroll" data-pile-scroll>
+      <ol class="hy-years">
+        {{- range $years }}
+        <li id="t-{{ .year }}" data-year="{{ .year }}">
+          <p class="hy-when"><strong>{{ .year }}</strong> {{ replace (cond (eq .count 1) $one $other) "{n}" (string .count) }}</p>
+          <ol>
+            {{- range .months }}
+            {{- $scene := index $scenes .key }}
+            {{- $name := .time | time.Format (i18n "history_format_month") | strings.FirstUpper }}
+            <li{{ if $scene }} class="has-scene"{{ end }}>
+              {{- with $scene }}
+              <p class="hy-caption">{{ if eq . "flag" }}{{ replace (i18n "history_peak") "{n}" (string $peak.count) }}{{ else }}{{ i18n (printf "history_scene_%s" .) }}{{ end }}</p>
+              {{ partial "home/history-scene.html" . }}
+              {{- end }}
+              {{- if .count }}
+              <a href="#m-{{ .key }}" draggable="false" aria-label="{{ .time | time.Format $monthYear | strings.FirstUpper }}: {{ replace (cond (eq .count 1) $one $other) "{n}" (string .count) }}">
+                <span class="hy-heap">
+                  {{- range sort .items "n" }}
+                  <span class="hy-tile" data-n="{{ .n }}">{{ partial "home/history-icon.html" (dict "entry" . "size" 42 "lazy" true) }}</span>
+                  {{- end }}
+                </span>
+                <span class="hy-month-name"><strong>{{ $name }}</strong> {{ replace (cond (eq .count 1) $one $other) "{n}" (string .count) }}</span>
+              </a>
+              {{- else }}
+              <p class="hy-month-name"><strong>{{ $name }}</strong> {{ i18n "history_quiet" }}</p>
+              {{- end }}
+            </li>
+            {{- end }}
+          </ol>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+    <div class="hs__inner" data-history-map hidden>
+      <div class="hy-map" style="--columns:{{ len $months }}" aria-hidden="true">
+        {{- range $months }}
+        <i style="--h:{{ printf "%.3f" (div (float .count) $peak.count) }}"></i>
+        {{- end }}
+        <b></b>
+      </div>
+      <ul class="hy-map-years" style="--columns:{{ len $months }}">
+        {{- range $years }}
+        <li style="grid-column:span {{ .columns }}"><a href="#t-{{ .year }}">{{ .year }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+    <p class="hy-label" aria-hidden="true" data-pile-label hidden></p>
+  </nav>
+
+  <div class="hs__inner">
     <div class="hy-tools" data-history-tools hidden>
       <div class="hy-types" role="group" aria-label="{{ i18n "history_filter" }}">
         <button type="button" aria-pressed="true" data-type="">{{ i18n "history_all" }} <span>{{ $total }}</span></button>

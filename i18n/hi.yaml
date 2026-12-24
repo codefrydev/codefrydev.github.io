@@ -586,3 +586,33 @@
   translation: "2 Jan"
 - id: history_date
   translation: "{day} {year}"   # over the chart: 2 January 2026
+- id: history_earlier
+  translation: "पिछले महीने"
+- id: history_later
+  translation: "अगले महीने"
+- id: history_quiet
+  translation: "कोई लॉन्च नहीं"
+- id: history_scene_desk
+  translation: "डेस्क पर ही नींद आ गई।"
+- id: history_scene_hammock
+  translation: "अब भी सो रहे हैं, बस डेस्क से थोड़ा दूर।"
+- id: history_scene_forest
+  translation: "जंगल में खो गए। सिग्नल भी नहीं।"
+- id: history_scene_fire
+  translation: "लैपटॉप गरम हो गया। मार्शमैलो सेंक लिए।"
+- id: history_scene_run
+  translation: "बग मिला। बग को हम भी मिल गए।"
+- id: history_scene_back
+  translation: "डेस्क पर वापसी। हम कहाँ थे?"
+- id: history_scene_coffee
+  translation: "एक लॉन्च, एक लंबी कॉफ़ी।"
+- id: history_scene_kite
+  translation: "हवा में कुछ टेस्ट कर रहे हैं।"
+- id: history_scene_fish
+  translation: "खोए हुए सेमीकोलन की तलाश में।"
+- id: history_scene_build
+  translation: "बिल्ड पूरा होने का इंतज़ार।"
+- id: history_scene_nap
+  translation: "बस ज़रा आँखें बंद की थीं।"
+- id: history_scene_rain
+  translation: "क्लाउड पर गए। बारिश हो गई।"

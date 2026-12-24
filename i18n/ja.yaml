@@ -311,3 +311,33 @@
   translation: "1月2日"
 - id: history_date
   translation: "{year}年{day}"   # over the chart: 2 January 2026
+- id: history_earlier
+  translation: "前の月へ"
+- id: history_later
+  translation: "次の月へ"
+- id: history_quiet
+  translation: "公開なし"
+- id: history_scene_desk
+  translation: "机で寝落ち。"
+- id: history_scene_hammock
+  translation: "まだ寝ています。机からは離れました。"
+- id: history_scene_forest
+  translation: "森で迷子。電波もなし。"
+- id: history_scene_fire
+  translation: "ノートPCが過熱。マシュマロが焼けました。"
+- id: history_scene_run
+  translation: "バグを発見。向こうにも発見されました。"
+- id: history_scene_back
+  translation: "机に復帰。どこまでやったっけ？"
+- id: history_scene_coffee
+  translation: "公開1件、長めのコーヒー1杯。"
+- id: history_scene_kite
+  translation: "風の中でテスト中。"
+- id: history_scene_fish
+  translation: "行方不明のセミコロンを釣っています。"
+- id: history_scene_build
+  translation: "ビルド待ち。"
+- id: history_scene_nap
+  translation: "目を休めているだけです。"
+- id: history_scene_rain
+  translation: "クラウドに移行したら、雨でした。"

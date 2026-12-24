@@ -81,7 +81,108 @@
     order.textContent = newestFirst ? order.dataset.oldest : order.dataset.newest;
   });
 
-  /* ---------- Chart ---------- */
+  /* ---------- Timeline ---------- */
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const behavior = () => (still.matches ? 'auto' : 'smooth');
+  const scroller = root.querySelector('[data-pile-scroll]');
+  const mapBox = root.querySelector('[data-history-map]');
+  const map = mapBox.querySelector('.hy-map');
+  const view = map.querySelector('b');
+  const arrows = root.querySelector('[data-history-arrows]');
+  const slots = [...scroller.querySelectorAll('.hy-years ol li')];
+  mapBox.hidden = false;
+  arrows.hidden = false;
+  scroller.classList.add('has-map');
+
+  /* The months only, without the margin at each end, so the map and the timeline share one scale. */
+  const span = () => {
+    const left = slots[0].offsetLeft;
+    const last = slots[slots.length - 1];
+    return { left, width: last.offsetLeft + last.offsetWidth - left };
+  };
+  function sync() {
+    const { left, width } = span();
+    const from = Math.max(0, (scroller.scrollLeft - left) / width);
+    const to = Math.min(1, (scroller.scrollLeft + scroller.clientWidth - left) / width);
+    view.style.left = `${from * 100}%`;
+    view.style.width = `${(to - from) * 100}%`;
+    const end = scroller.scrollWidth - scroller.clientWidth;
+    arrows.querySelector('[data-go="-1"]').disabled = scroller.scrollLeft < 2;
+    arrows.querySelector('[data-go="1"]').disabled = scroller.scrollLeft > end - 2;
+  }
+  let queued = false;
+  scroller.addEventListener('scroll', () => {
+    hideLabel();
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; sync(); });
+  }, { passive: true });
+  addEventListener('resize', sync);
+  sync();
+
+  arrows.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-go]');
+    if (!button) return;
+    const step = slots[0].offsetWidth;
+    const months = Math.max(1, Math.floor(scroller.clientWidth / step) - 1);
+    scroller.scrollBy({ left: button.dataset.go * months * step, behavior: behavior() });
+  });
+
+  /* Drag the timeline with a mouse. A finger or a trackpad already scrolls it. */
+  let drag;
+  scroller.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { x: event.clientX, from: scroller.scrollLeft, moved: false };
+  });
+  addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    const by = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(by) < 6) return;
+    drag.moved = true;
+    scroller.classList.add('is-dragging');
+    scroller.scrollLeft = drag.from - by;
+  });
+  const drop = () => {
+    if (!drag) return;
+    const { moved } = drag;
+    drag = null;
+    if (moved) requestAnimationFrame(() => scroller.classList.remove('is-dragging'));
+  };
+  addEventListener('pointerup', drop);
+  addEventListener('pointercancel', drop);
+  scroller.addEventListener('dragstart', (event) => event.preventDefault());
+
+  /* The map: press anywhere, or slide the window along. */
+  let grip = null;
+  function slide(event) {
+    const box = map.getBoundingClientRect();
+    const { left, width } = span();
+    scroller.scrollLeft = left + ((event.clientX - box.left - grip) / box.width) * width;
+  }
+  map.addEventListener('pointerdown', (event) => {
+    const box = view.getBoundingClientRect();
+    grip = event.target === view ? event.clientX - box.left : box.width / 2;
+    map.setPointerCapture(event.pointerId);
+    slide(event);
+  });
+  map.addEventListener('pointermove', (event) => { if (grip !== null) slide(event); });
+  map.addEventListener('lostpointercapture', () => { grip = null; });
+  mapBox.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    event.preventDefault();
+    const year = scroller.querySelector(link.hash);
+    scroller.scrollTo({ left: year.offsetLeft - slots[0].offsetLeft, behavior: behavior() });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver((seen) => {
+      for (const { target, isIntersecting } of seen) target.classList.toggle('is-near', isIntersecting);
+    });
+    scroller.querySelectorAll('.has-scene').forEach((slot) => near.observe(slot));
+  }
+
+  /* ---------- Names over the icons ---------- */
   function showLabel(target, title, text) {
     label.textContent = '';
     const strong = document.createElement('strong');
@@ -91,30 +192,23 @@
     const at = target.getBoundingClientRect();
     const box = pile.getBoundingClientRect();
     const left = at.left - box.left + at.width / 2 - label.offsetWidth / 2;
-    label.style.left = `${Math.max(0, Math.min(left, box.width - label.offsetWidth))}px`;
+    label.style.left = `${Math.max(8, Math.min(left, box.width - label.offsetWidth - 8))}px`;
     label.style.top = `${at.top - box.top - label.offsetHeight - 10}px`;
   }
-  const hideLabel = () => { label.hidden = true; };
+  function hideLabel() { label.hidden = true; }
 
-  pile.addEventListener('pointerover', (event) => {
+  scroller.addEventListener('pointerover', (event) => {
     const tile = event.target.closest('[data-n]');
-    if (!tile) return hideLabel();
+    if (!tile || drag?.moved || event.pointerType === 'touch') return hideLabel();
     const entry = document.getElementById(`n${tile.dataset.n}`);
     const year = entry.closest('.hy-year').querySelector('h2').textContent;
     const day = entry.querySelector('time').textContent;
     showLabel(tile, entry.querySelector('h4').textContent, root.dataset.date.replace('{day}', day).replace('{year}', year));
   });
-  pile.addEventListener('pointerleave', hideLabel);
-  pile.addEventListener('focusin', (event) => {
-    const month = event.target.closest('.hy-pile__months a');
-    if (!month || !month.matches(':focus-visible')) return hideLabel();
-    const [title, text] = month.getAttribute('aria-label').split(': ');
-    showLabel(month, title, text);
-  });
-  pile.addEventListener('focusout', hideLabel);
+  scroller.addEventListener('pointerleave', hideLabel);
 
   let found;
-  pile.addEventListener('click', (event) => {
+  scroller.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
     if (document.querySelector(link.hash)?.hidden) reset();
@@ -127,8 +221,7 @@
     found?.classList.remove('is-found');
     found = entry;
     entry.classList.add('is-found');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    entry.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+    entry.scrollIntoView({ behavior: behavior(), block: 'center', inline: 'nearest' });
     entry.querySelector('a')?.focus({ preventScroll: true });
     history.replaceState(null, '', `#${entry.id}`);
   });

@@ -88,7 +88,7 @@ A Hindi post goes in `content-hi/blog/<slug>/index.md`, with the slug of the Eng
 
 ## Adding to the history page
 
-Put the new entry at the top of `data/history.yaml`, and its translation at the top of the same file in `data/hi`, `data/ja` and `data/fr`. The chart, the counts, the filters and the "busiest month" label follow from it.
+Put the new entry at the top of `data/history.yaml`, and its translation at the top of the same file in `data/hi`, `data/ja` and `data/fr`. The timeline, the counts, the filters and the "busiest month" flag follow from it.
 
 ```yaml
   - date: "20 December 2026"
@@ -98,6 +98,8 @@ Put the new entry at the top of `data/history.yaml`, and its translation at the 
 ```
 
 The icon and the filter come from the tool lists (`home.yaml`, `games.yaml` and so on), matched by the link. For something that isn't in a list, add `type` (`tools`, `creative`, `games` or `site`), and `icon` (an image) or `glyph` (a name from the "fill" set in `scripts/build-icon-sprite.mjs`). With neither, it counts as a change to the site and gets a rocket.
+
+A month with one launch, or none, shows the cartoon developer. The scenes are drawn in `layouts/partials/home/history-scene.html` and handed out in order, so nobody has to pick one. To add another, draw it there, add its name to the `$none` or `$single` list in `history-page.html`, and write its caption as `history_scene_<name>` in the four `i18n` files.
 
 ## Ads
 

@@ -1,4 +1,4 @@
-/* The history page: a chart of icons, one per entry, then the entries by year and month.
+/* The history page: a timeline that scrolls sideways, with one icon per entry, then the entries by year and month.
    Colours are the shared tokens in theme-tokens.css. The markup is in partials/home/history-page.html. */
 
 .hy {
@@ -19,17 +19,21 @@
   list-style: none;
 }
 
-/* ---------- Heading and chart ---------- */
-.hy-intro {
+/* ---------- Heading ---------- */
+.hy-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
   margin-top: 1.5rem;
 }
 
 .hy-intro h1 {
-  max-width: 13ch;
   margin: 0;
-  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.9rem);
+  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.4rem);
   font-weight: 750;
-  line-height: 1.04;
+  line-height: 1.06;
   letter-spacing: -0.03em;
   word-spacing: 0.06em;
   color: var(--text-primary);
@@ -37,37 +41,65 @@
 }
 
 :lang(ja) .hy-intro h1 {
-  max-width: none;
   letter-spacing: 0;
   line-height: 1.25;
   word-break: auto-phrase;
 }
 
 :lang(hi) .hy-intro h1 {
-  max-width: 16ch;
   letter-spacing: 0;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .hy-intro p {
-  max-width: 46ch;
-  margin-top: 1rem;
+  max-width: 64ch;
+  margin-top: 0.75rem;
   font-size: 1.125rem;
 }
 
-.hy-pile {
+.hy-arrows {
+  display: none;      /* a phone swipes */
+  gap: 0.5rem;
+}
+
+.hy-arrows button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border-medium);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.hy-arrows button:hover { border-color: var(--text-tertiary); }
+.hy-arrows button:disabled { opacity: 0.35; cursor: default; }
+.hy-arrows svg { width: 1.1rem; height: 1.1rem; }
+
+/* ---------- Timeline ---------- */
+.hy-time {
+  --col: 160px;
+  --tile: 34px;
+  --ground: 58px;                                             /* the strip of month names */
+  --edge: max(1rem, calc((100vw - 80rem) / 2 + 1rem));        /* lines up with the text above */
+  --clouds: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1270 220'%3E%3Cpath d='M250 112a19 19 0 0 1 20-27 30 30 0 0 1 56-4 23 23 0 0 1 28 31ZM548 176a13 13 0 0 1 14-18 20 20 0 0 1 37-3 15 15 0 0 1 19 21ZM742 74a16 16 0 0 1 17-22 25 25 0 0 1 47-3 19 19 0 0 1 24 25ZM1010 150a22 22 0 0 1 23-31 34 34 0 0 1 64-5 26 26 0 0 1 32 36ZM60 196a11 11 0 0 1 12-16 17 17 0 0 1 32-2 13 13 0 0 1 16 18Z'/%3E%3C/svg%3E");
   position: relative;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
 }
 
 .hy-skip {
   position: absolute;
   z-index: 3;
+  left: var(--edge);
   padding: 0.5rem 0.9rem;
   border-radius: 0.6rem;
-  background: var(--link-color);
-  color: var(--bg-secondary);
+  background: var(--text-primary);
+  color: var(--bg-card);
 }
+
+[data-theme="glass"] .hy-skip { color: #ffffff; }
 
 .hy-skip:not(:focus) {
   width: 1px;
@@ -77,35 +109,102 @@
   clip-path: inset(50%);
 }
 
-.hy-pile__months,
-.hy-pile__years {
-  display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+.hy-scroll {
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--edge);
+  background: linear-gradient(var(--text-primary) 0 0) 0 calc(100% - var(--ground)) / 100% 2px no-repeat;
 }
 
-.hy-pile__months {
-  align-items: end;
-  border-bottom: 2px solid var(--text-primary);
-}
+/* The map does the scrollbar's job. Without the script there is no map, so the bar stays. */
+.hy-scroll.has-map { scrollbar-width: none; cursor: grab; }
+.hy-scroll.has-map::-webkit-scrollbar { display: none; }
+.hy-scroll.is-dragging { cursor: grabbing; user-select: none; }
+.hy-scroll.is-dragging a { pointer-events: none; }
 
-.hy-pile__months li {
+.hy-years {
   position: relative;
+  isolation: isolate;
+  display: flex;
+  width: max-content;
+  padding-inline: var(--edge) !important;
 }
 
-.hy-pile__months a {
+/* A few clouds, so the sky over the quiet months isn't empty. */
+.hy-years::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 220px;
+  background: color-mix(in srgb, var(--text-primary) 7%, transparent);
+  -webkit-mask: var(--clouds) 0 0 / 1270px 220px repeat-x;
+  mask: var(--clouds) 0 0 / 1270px 220px repeat-x;
+}
+
+.hy-years > li {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-inline-start: 0;
+}
+
+/* The year stays in view until the next one pushes it out. */
+.hs .hy-when {
+  position: sticky;
+  left: var(--edge);
+  z-index: 1;
+  width: max-content;
+  padding-right: 2rem;
+  color: var(--text-secondary);
+}
+
+.hy-when strong {
+  margin-right: 0.4rem;
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.hy-years ol {
+  display: flex;
+  flex: 1;
+  align-items: end;
+}
+
+.hy-years ol li {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
-  padding: 0.5rem 0 3px;
-  text-decoration: none;
+  width: var(--col);
 }
+
+.hy-years ol a {
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+  -webkit-user-drag: none;
+}
+
+.hs .hy-years a:focus-visible { outline-offset: -3px; }
+
+.hy-heap {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: 4px;
+  justify-content: center;
+  width: calc(var(--tile) * 4 + 12px);
+  margin-inline: auto;
+  padding-bottom: 4px;
+}
+
+.hy-years ol li:not(.has-scene) .hy-heap { padding-top: 1rem; }
 
 .hy-tile {
   display: grid;
   place-items: center;
-  width: min(100% - 1px, 26px);
-  aspect-ratio: 1;
+  width: var(--tile);
+  height: var(--tile);
   overflow: hidden;
   border-radius: 22%;
   background: var(--bg-card);
@@ -117,49 +216,49 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  -webkit-user-drag: none;
 }
 
 .hy-tile svg {
-  width: 66%;
-  height: 66%;
+  width: 60%;
+  height: 60%;
 }
 
-.hy-tile.is-off {
-  opacity: 0.13;
-}
+.hy-tile.is-off { opacity: 0.13; }
 
-.hy-pile__years li {
-  min-width: 0;
-  border-left: 1px solid var(--border-medium);
-}
-
-.hy-pile__years a {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.6rem;
-  min-height: 44px;
-  padding: 0.55rem 0 0 0.6rem;
+.hs .hy-month-name {
+  display: block;
+  height: var(--ground);
+  padding: 0.6rem 0.25rem 0;
   font-size: 0.875rem;
   line-height: 1.35;
-  color: var(--text-secondary);
-  text-decoration: none;
+  text-align: center;
+  color: var(--text-tertiary);
+  white-space: nowrap;
 }
 
-.hy-pile__years strong {
-  font-size: 1.0625rem;
+.hy-month-name strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 650;
   color: var(--text-primary);
 }
 
-.hy-pile__years a:hover strong {
+.hy-years a:hover .hy-month-name strong {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.hs .hy-peak {
-  display: none;
+.hs .hy-caption {
+  max-width: calc(var(--col) - 1rem);
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
 }
 
+/* A name over the icon being pointed at. */
 .hs .hy-label {
   position: absolute;
   z-index: 4;
@@ -182,64 +281,183 @@
   color: #f8fafc;
 }
 
-/* On a phone the columns are too narrow to tap. The years below them do that job. */
-@media (max-width: 767px) {
-  .hy-pile__months a { pointer-events: none; }
+@media (hover: hover) {
+  .hy-tile:hover {
+    scale: 1.18;
+    box-shadow: 0 0 0 2px var(--link-color);
+  }
 }
 
 @media (min-width: 768px) {
-  .hy-pile__months a { gap: 3px; padding-bottom: 5px; }
-  .hy-tile { width: min(100% - 3px, 26px); }
-
-  .hy-pile__months a:hover .hy-tile:hover {
-    scale: 1.35;
-    box-shadow: 0 0 0 2px var(--link-color);
-  }
-
-  .hs .hy-peak {
-    position: absolute;
-    top: 0.35rem;
-    left: calc(100% + 0.6rem);
-    display: block;
-    width: max-content;
-    max-width: 13rem;
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-
-  .hs .hy-peak.is-left {
-    right: calc(100% + 0.6rem);
-    left: auto;
-    text-align: right;
-  }
-
-  .hy-peak strong {
-    display: block;
-    color: var(--text-primary);
-  }
+  .hy-time { --col: 196px; --tile: 42px; }
+  .hy-arrows { display: flex; }
 }
 
-@media (min-width: 1024px) {
-  .hy-top.is-tucked { display: grid; }
-  .hy-top.is-tucked > * { grid-area: 1 / 1; min-width: 0; }
-
-  .hy-top.is-tucked .hy-intro {
-    z-index: 1;
-    align-self: start;
-    justify-self: start;
-    max-width: 62%;
-  }
+/* ---------- The map under the timeline ---------- */
+.hy-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  align-items: end;
+  height: 52px;
+  margin-top: 0.75rem;
+  padding-block: 6px;
+  border-radius: 0.6rem;
+  background: var(--bg-secondary);
+  box-shadow: inset 0 0 0 1px var(--border-medium);
+  cursor: pointer;
+  touch-action: none;
 }
 
+.hy-map i {
+  height: max(2px, calc(var(--h) * 100%));
+  margin-inline: 12%;
+  border-radius: 2px;
+  background: var(--text-tertiary);
+}
+
+.hy-map b {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 20%;
+  border: 2px solid var(--link-color);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--link-color) 16%, transparent);
+  cursor: grab;
+}
+
+.hy-map-years {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hy-map-years a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.hy-map-years a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- The developer ---------- */
+.hy-scene {
+  --sc-skin: #e9a97f;
+  --sc-hair: #8a4a26;
+  --sc-hood: #ff7a45;
+  --sc-arm: #ea6431;
+  --sc-jeans: #5b7cfa;
+  --sc-leaf: #2f9e6e;
+  --sc-pine: #237a56;
+  --sc-wood: #a0673c;
+  --sc-gold: #f7b733;
+  --sc-teal: #22b8a6;
+  --sc-red: #ef4d56;
+  --sc-face: #1e1b2e;
+  --sc-line: #94a3b8;
+  --sc-bug: #64748b;
+  --sc-cloud: #94a3b8;
+  --sc-drop: #60a5fa;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="light"] .hy-scene,
+[data-theme="glass"] .hy-scene {
+  --sc-line: #64748b;
+  --sc-bug: #334155;
+}
+
+.f-skin { fill: var(--sc-skin); }
+.f-hair { fill: var(--sc-hair); }
+.f-hood { fill: var(--sc-hood); }
+.f-leaf { fill: var(--sc-leaf); }
+.f-pine { fill: var(--sc-pine); }
+.f-wood { fill: var(--sc-wood); }
+.f-gold { fill: var(--sc-gold); }
+.f-phones { fill: var(--sc-teal); }
+.f-red { fill: var(--sc-red); }
+.f-face { fill: var(--sc-face); }
+.f-line { fill: var(--sc-line); }
+.f-bug { fill: var(--sc-bug); }
+.f-cloud { fill: var(--sc-cloud); }
+.f-screen { fill: #67e8f9; }
+.f-glow { fill: #67e8f9; opacity: 0.28; }
+.f-mallow { fill: #fff7ed; stroke: #e7c9a5; stroke-width: 1; }
+.f-shade { fill: var(--sc-line); opacity: 0.35; }
+.s-line { stroke: var(--sc-line); }
+.s-wood { stroke: var(--sc-wood); }
+.s-gold { stroke: var(--sc-gold); }
+.s-red { stroke: var(--sc-red); }
+.s-phones { stroke: var(--sc-teal); }
+.s-bug { stroke: var(--sc-bug); stroke-width: 5; }
+.s-drop { stroke: var(--sc-drop); stroke-width: 3; }
+.s-face { stroke: var(--sc-face); stroke-width: 1.7; }
+.s-hood { stroke: var(--sc-hood); stroke-width: 20; }
+.s-arm { stroke: var(--sc-arm); stroke-width: 7.5; }
+.s-jeans { stroke: var(--sc-jeans); stroke-width: 9; }
+.s-shoe { stroke: var(--sc-gold); stroke-width: 7; }
+.hy-scene text { font-family: ui-rounded, system-ui, sans-serif; font-weight: 800; }
+.m-b { opacity: 0; }
+
+/* They move only while they are on screen. */
 @media (prefers-reduced-motion: no-preference) {
-  .hy-pile__months a {
-    animation: hy-land 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
-    animation-delay: calc(var(--at) * 22ms);
-  }
+  .hy-scene :is([class*="m-"], .m-z text) { animation: 2s ease-in-out infinite paused; }
+  .is-near .hy-scene :is([class*="m-"], .m-z text) { animation-play-state: running; }
 
-  @keyframes hy-land {
-    from { opacity: 0.18; transform: translateY(-14px); }   /* never blank, in case the page is captured early */
-  }
+  .hy-scene .m-z { animation: none; }
+  .hy-scene .m-z text { animation-name: sc-z; animation-duration: 3.2s; }
+  .hy-scene .m-z text:nth-child(2) { animation-delay: 0.35s; }
+  .hy-scene .m-z text:nth-child(3) { animation-delay: 0.7s; }
+  .hy-scene .m-swing { animation-name: sc-swing; animation-duration: 4s; transform-origin: 95px 40px; }
+  .hy-scene .m-walk { animation-name: sc-walk; transform-origin: 87px 128px; }
+  .hy-scene .m-blink { animation-name: sc-blink; animation-duration: 4.5s; transform-origin: 166px 62px; }
+  .hy-scene .m-flame { animation-name: sc-flame; animation-duration: 0.7s; transform-origin: 129px 126px; }
+  .hy-scene .m-a { animation: sc-frame 0.36s steps(1) infinite paused; }
+  .hy-scene .m-b { animation: sc-frame 0.36s steps(1) -0.18s infinite paused; }
+  .is-near .hy-scene :is(.m-a, .m-b) { animation-play-state: running; }
+  .hy-scene .m-bob { animation-name: sc-bob; animation-duration: 0.36s; }
+  .hy-scene .m-chase { animation-name: sc-chase; animation-duration: 0.72s; transform-origin: 44px 120px; }
+  .hy-scene .m-type { animation-name: sc-bob; animation-duration: 0.3s; }
+  .hy-scene .m-steam { animation-name: sc-steam; animation-duration: 2.6s; }
+  .hy-scene .m-kite { animation-name: sc-kite; animation-duration: 3.4s; transform-origin: 116px 62px; }
+  .hy-scene .m-dip { animation-name: sc-dip; }
+  .hy-scene .m-float { animation-name: sc-float; animation-duration: 3s; }
+  .hy-scene .m-spin { animation-name: sc-spin; animation-duration: 1.1s; animation-timing-function: linear; transform-origin: 97px 22px; }
+  .hy-scene .m-rain { animation-name: sc-rain; animation-duration: 0.7s; animation-timing-function: linear; }
+  .hy-scene .m-flag { animation-name: sc-flag; animation-duration: 1.8s; transform-origin: 118px 47px; }
+
+  @keyframes sc-z { 0%, 100% { opacity: 0.25; transform: translateY(4px); } 50% { opacity: 1; transform: translateY(-3px); } }
+  @keyframes sc-swing { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+  @keyframes sc-walk { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes sc-blink { 0%, 90%, 100% { transform: none; } 95% { transform: scaleY(0.1); } }
+  @keyframes sc-flame { 0%, 100% { transform: none; } 50% { transform: scale(0.94, 1.12); } }
+  @keyframes sc-frame { 0% { opacity: 1; } 50% { opacity: 0; } }
+  @keyframes sc-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-2.5px); } }
+  @keyframes sc-chase { 0%, 100% { transform: rotate(-2deg); } 50% { transform: translateX(5px) rotate(3deg); } }
+  @keyframes sc-steam { 0%, 100% { opacity: 0.25; transform: translateY(3px); } 50% { opacity: 1; transform: translateY(-2px); } }
+  @keyframes sc-kite { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(5deg); } }
+  @keyframes sc-dip { 0%, 100% { transform: none; } 50% { transform: translateY(5px); } }
+  @keyframes sc-float { 0%, 100% { transform: none; } 50% { transform: translateY(-6px); } }
+  @keyframes sc-spin { to { transform: rotate(360deg); } }
+  @keyframes sc-rain { from { opacity: 1; transform: translate(2px, -6px); } to { opacity: 0.1; transform: translate(-4px, 11px); } }
+  @keyframes sc-flag { 0%, 100% { transform: none; } 50% { transform: skewY(5deg) scaleX(0.94); } }
 }
 
 /* ---------- Filters ---------- */

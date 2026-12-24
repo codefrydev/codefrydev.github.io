@@ -311,3 +311,33 @@
   translation: "2 Jan"
 - id: history_date
   translation: "{day} {year}"   # over the chart: 2 January 2026
+- id: history_earlier
+  translation: "Mois précédents"
+- id: history_later
+  translation: "Mois suivants"
+- id: history_quiet
+  translation: "Aucun lancement"
+- id: history_scene_desk
+  translation: "Endormi au bureau."
+- id: history_scene_hammock
+  translation: "Toujours endormi, plus loin du bureau."
+- id: history_scene_forest
+  translation: "Perdu en forêt. Pas de réseau."
+- id: history_scene_fire
+  translation: "Le portable a surchauffé. Guimauves."
+- id: history_scene_run
+  translation: "On a trouvé un bug. Lui aussi nous a trouvés."
+- id: history_scene_back
+  translation: "Retour au bureau. On en était où ?"
+- id: history_scene_coffee
+  translation: "Un lancement, un long café."
+- id: history_scene_kite
+  translation: "Un test en plein vent."
+- id: history_scene_fish
+  translation: "À la pêche au point-virgule."
+- id: history_scene_build
+  translation: "On attend la fin du build."
+- id: history_scene_nap
+  translation: "On repose juste nos yeux."
+- id: history_scene_rain
+  translation: "Passage au cloud. Il a plu."

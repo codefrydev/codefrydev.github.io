@@ -1,0 +1,132 @@
+{{- /*
+  What the developer was up to in a quiet month. Takes the scene's name.
+  Every scene is 190 wide and stands on the line at 130. $top is where its drawing starts, so the caption sits close.
+  The colours (f- to fill, s- to draw a line)
+  and the movement (m-) are in static/css/history.css. The captions are the history_scene_ entries in i18n/.
+
+  Months with no launch:  desk, hammock, forest, fire, run, back (one story, in that order)
+  Months with one:        coffee, kite, fish, build, nap, rain (standing on the entry's icon, which is 42 wide)
+  The busiest month:      flag
+*/ -}}
+{{- $head := "home/history-head.html" -}}
+{{- $top := index (dict "desk" 2 "hammock" 12 "forest" 0 "fire" 44 "run" 14 "back" 32 "coffee" 52 "kite" 0 "fish" 54 "build" 6 "nap" 44 "rain" 0 "flag" 28) . -}}
+<svg class="hy-scene" viewBox="0 {{ $top }} 190 {{ sub 130 $top }}" aria-hidden="true" focusable="false">
+{{- if eq . "desk" }}
+<path class="s-line" stroke-width="4" d="M44 106h30M59 106v22M48 128h22"/>
+<path class="s-jeans" d="M60 98h23l1 24"/><path class="s-shoe" d="M84 126.500h7"/>
+<path class="s-line" stroke-width="5" d="M76 82h106M100 82v48M172 82v48"/>
+<path class="s-line" stroke-width="4" d="M126 78h34l12-28"/><path class="f-glow" d="m157 76 11-25-34 18Z"/>
+<path class="s-hood" d="M58 92l18-20"/>
+{{ partial $head (dict "x" 97 "y" 67 "turn" 42 "mood" "asleep") }}
+<path class="s-arm" d="M78 72l12 6h20"/><circle class="f-skin" cx="113" cy="77" r="4"/>
+<g class="f-line m-z"><text x="108" y="48" font-size="12">z</text><text x="119" y="36" font-size="16">z</text><text x="132" y="21" font-size="21">z</text></g>
+{{- else if eq . "hammock" }}
+<path class="s-wood" stroke-width="8" d="M18 130V60M172 130V60"/>
+<g class="f-leaf"><circle cx="18" cy="40" r="19"/><circle cx="8" cy="57" r="13"/><circle cx="30" cy="58" r="13"/><circle cx="172" cy="34" r="19"/><circle cx="161" cy="53" r="14"/><circle cx="183" cy="54" r="12"/></g>
+<g class="m-swing">
+<path class="s-jeans" d="M104 102l18-18 18 14"/><path class="s-shoe" d="M142 96l5-6"/>
+<path class="s-hood" d="M72 98l30 6"/>
+{{ partial $head (dict "x" 58 "y" 84 "turn" -58 "mood" "asleep") }}
+<path class="f-gold" d="M20 70c26 40 124 40 150 0-14 60-136 60-150 0Z"/>
+</g>
+<g class="f-line m-z"><text x="70" y="62" font-size="12">z</text><text x="81" y="49" font-size="16">z</text><text x="94" y="33" font-size="21">z</text></g>
+{{- else if eq . "forest" }}
+<path class="s-wood" stroke-width="6" d="M22 130v-12M166 130v-12M50 130v-8"/>
+<path class="f-pine" d="m50 58 12 22h-6l10 20h-7l11 24H30l11-24h-7l10-20h-6Z"/>
+<path class="f-leaf" d="m22 18 16 32h-8l13 30h-9l15 40H-5l15-40H1l13-30H6ZM166 8l17 35h-8l14 32h-9l16 45h-60l16-45h-9l14-32h-8Z"/>
+<g class="m-blink"><circle class="f-gold" cx="160" cy="62" r="5"/><circle class="f-gold" cx="172" cy="62" r="5"/><circle class="f-face" cx="159" cy="62" r="2"/><circle class="f-face" cx="171" cy="62" r="2"/></g>
+<g class="m-walk">
+<path class="s-jeans" d="M86 94l-10 14-8 14M86 94l11 14 3 14"/><path class="s-shoe" d="M66 126.500h7M101 126.500h7"/>
+<path class="s-arm" d="M86 76L74 88l6 10"/><path class="s-hood" d="M86 90l1-17"/>
+{{ partial $head (dict "x" 90 "y" 54 "turn" -14 "mood" "open") }}
+<path class="s-arm" d="M89 76l16-8 7-18"/><circle class="f-skin" cx="113" cy="47" r="4"/>
+<rect class="f-line" x="109" y="26" width="11" height="18" rx="2.500"/><rect class="f-screen" x="111" y="28.500" width="7" height="12" rx="1"/>
+</g>
+<path class="s-line" stroke-width="3.500" d="M126 28v-4M132 28v-8M138 28V16"/><path class="s-red" stroke-width="3" d="M125 15l8-8M133 15l-8-8"/>
+{{- else if eq . "fire" }}
+<rect class="f-wood" x="30" y="113" width="50" height="17" rx="8.500"/><ellipse class="f-gold" cx="75" cy="121.500" rx="4" ry="6"/>
+<path class="s-jeans" d="M54 106h26l5 16"/><path class="s-shoe" d="M85 126.500h7"/>
+<path class="s-hood" d="M54 101l2-18"/>
+{{ partial $head (dict "x" 60 "y" 64 "turn" 4 "mood" "happy") }}
+<path class="s-line" stroke-width="4" d="M108 128h42l12-30"/>
+<g class="m-flame"><path class="f-hood" d="M128 126c-17 0-20-16-10-27 1 7 4 9 7 9-3-12 2-23 10-29-1 13 13 17 13 31 0 10-8 16-20 16Z"/><path class="f-gold" d="M130 126c-9 0-11-8-5-14 1 3 2 4 4 4-1-6 1-10 5-13 0 7 6 9 6 15 0 5-4 8-10 8Z"/></g>
+<path class="s-wood" stroke-width="2.500" d="M80 90l40-8"/><rect class="f-mallow" x="112" y="76" width="13" height="11" rx="3.500" transform="rotate(-11 118 82)"/>
+<path class="s-arm" d="M58 88l12 8 12-6"/><circle class="f-skin" cx="83" cy="89.500" r="4"/>
+{{- else if eq . "run" }}
+<g class="m-chase">
+<g class="m-a"><path class="s-bug" d="M22 112l-8 16M44 116v13M64 112l9 16"/></g><g class="m-b"><path class="s-bug" d="M24 112l2 16M44 116l-8 12M62 112l-2 16"/></g>
+<path class="s-bug" stroke-width="3" d="M80 84q2-14 12-16M86 88q8-8 16-6"/><circle class="f-bug" cx="78" cy="98" r="15"/>
+<path class="f-red" d="M6 104a36 34 0 0 1 72 0q0 14-10 14H16q-10 0-10-14Z"/><path class="s-bug" stroke-width="3" d="M40 71q-6 22-3 47"/>
+<circle class="f-bug" cx="24" cy="92" r="6"/><circle class="f-bug" cx="22" cy="109" r="4.500"/><circle class="f-bug" cx="55" cy="86" r="6"/><circle class="f-bug" cx="58" cy="106" r="5"/>
+<circle fill="#fff" cx="84" cy="95" r="5"/><circle class="f-face" cx="86" cy="96" r="2.200"/><path class="s-red" stroke-width="3" d="M78 86l11 4"/><path fill="#fff" d="M80 104l12-2-2 5-3-2-2 4-3-3Z"/>
+</g>
+<path class="s-line" stroke-width="2.500" d="M100 62h16M96 74h14M102 118h10"/>
+<g class="m-bob">
+<g class="m-a"><path class="s-jeans" d="M142 90l-15 11-13-4M142 90l18 6 3 18"/><path class="s-shoe" d="M111 95l-1-6M164 118h7"/></g>
+<g class="m-b"><path class="s-jeans" d="M142 90l-2 17-14 9M142 90l8 14-4 18"/><path class="s-shoe" d="M122 117l-3-6M147 126h7"/></g>
+<path class="s-arm" d="M150 70l-15-8-3-15"/><circle class="f-skin" cx="132" cy="44" r="4"/>
+<path class="s-hood" d="M142 86l7-16"/>
+{{ partial $head (dict "x" 156 "y" 50 "turn" 6 "mood" "scared") }}
+<path class="s-arm" d="M151 71l17-3 8-15"/><circle class="f-skin" cx="177" cy="50" r="4"/>
+<path class="s-drop" d="M138 34l-6-5M144 27l-3-7"/>
+</g>
+{{- else if eq . "back" }}
+<path class="s-line" stroke-width="4" d="M42 108h30M57 108v20M46 128h22"/>
+<path class="s-jeans" d="M58 100h25l3 22"/><path class="s-shoe" d="M86 126.500h7"/>
+<path class="s-line" stroke-width="5" d="M78 88h104M100 88v42M172 88v42"/>
+<path class="s-line" stroke-width="4" d="M104 84h32l11-28"/><path class="f-glow" d="m133 82 10-25-34 16Z"/>
+<rect class="f-red" x="157" y="73" width="13" height="12" rx="2.500"/><rect class="f-phones" x="159" y="60" width="13" height="12" rx="2.500"/><rect class="f-gold" x="156" y="47" width="13" height="12" rx="2.500"/>
+<path class="s-line" stroke-width="2.500" d="M170 76h4v6h-4M172 63h4v6h-4M169 50h4v6h-4"/>
+<path class="s-hood" d="M58 95l5-21"/>
+{{ partial $head (dict "x" 69 "y" 55 "turn" 6 "mood" "happy") }}
+<path class="s-arm m-type" d="M65 78l15 11 26-9"/><circle class="f-skin m-type" cx="109" cy="79" r="4"/>
+{{- else if eq . "coffee" }}
+<path class="s-jeans" d="M95 120l-20 2 20 4M95 120l20 2-20 4"/><path class="s-shoe" d="M98 126.500h8M92 126.500h-8"/>
+<path class="s-arm" d="M94 97l-13 10 3 10"/><path class="s-hood" d="M95 114V94"/>
+{{ partial $head (dict "x" 98 "y" 75 "turn" 0 "mood" "happy") }}
+<path class="s-arm" d="M97 98l14 8 8-10"/><rect class="f-gold" x="115" y="82" width="12" height="13" rx="2.500"/><path class="s-gold" stroke-width="2.500" d="M127 85h4v7h-4"/><circle class="f-skin" cx="119" cy="96" r="4"/>
+<path class="s-line m-steam" stroke-width="2.500" d="M118 77c-4-5 4-7 0-13M125 77c-4-5 4-7 0-13"/>
+{{- else if eq . "kite" }}
+<g class="m-kite"><path class="s-line" stroke-width="1.500" d="M116 62q36 6 42-22"/><path class="s-gold" stroke-width="2.500" d="M158 40q-8 8 0 15t-2 15"/><path class="f-red" d="m162 2 13 17-17 21-11-20Z"/><path class="f-gold" d="m162 2 13 17-14 1Z"/></g>
+<path class="s-jeans" d="M95 104l-6 18M95 104l8 18"/><path class="s-shoe" d="M88 126.500h7M103 126.500h7"/>
+<path class="s-arm" d="M94 86l-10 11 3 10"/><path class="s-hood" d="M95 100V82"/>
+{{ partial $head (dict "x" 98 "y" 63 "turn" -16 "mood" "happy") }}
+<path class="s-arm" d="M97 86l13-8 5-13"/><circle class="f-skin" cx="116" cy="63" r="4"/>
+{{- else if eq . "fish" }}
+<path class="s-jeans" d="M92 121h28l2 21"/><path class="s-shoe" d="M122 146.500h7"/>
+<path class="s-hood" d="M91 115l1-20"/>
+{{ partial $head (dict "x" 95 "y" 76 "turn" 8 "mood" "open") }}
+<path class="s-wood" stroke-width="3" d="M108 108l52-42"/>
+<path class="s-arm" d="M94 99l12 11 9-7"/><circle class="f-skin" cx="116" cy="102" r="4"/>
+<g class="m-dip"><path class="s-line" stroke-width="1.500" d="M160 66v76"/><text class="f-phones" x="154" y="164" font-size="30">;</text></g>
+{{- else if eq . "build" }}
+<ellipse class="f-shade" cx="95" cy="128" rx="19" ry="2.500"/>
+<g class="m-float">
+<path class="s-jeans" d="M95 104l-21 3 21 4M95 104l21 3-21 4"/><path class="s-shoe" d="M98 111.500h8M92 111.500h-8"/>
+<path class="s-hood" d="M95 98V79"/><path class="s-arm" d="M93 82l-16 10-3 9M97 82l16 10 3 9"/><circle class="f-skin" cx="74" cy="101" r="4"/><circle class="f-skin" cx="116" cy="101" r="4"/>
+{{ partial $head (dict "x" 97 "y" 60 "turn" 0 "mood" "asleep") }}
+</g>
+<g class="m-spin"><circle class="s-line" stroke-width="4" opacity=".35" cx="97" cy="22" r="11"/><path class="s-phones" stroke-width="4" d="M97 11a11 11 0 0 1 11 11"/></g>
+{{- else if eq . "nap" }}
+<path class="s-jeans" d="M80 119L64 105l-10 18"/><path class="s-shoe" d="M51 126l-6-3"/>
+<path class="s-hood" d="M82 118h24"/>
+{{ partial $head (dict "x" 124 "y" 113 "turn" -72 "mood" "asleep") }}
+<path class="s-arm" d="M106 116l-6-10-14 4"/><circle class="f-skin" cx="85" cy="110.500" r="4"/>
+<g class="f-line m-z"><text x="132" y="90" font-size="12">z</text><text x="143" y="78" font-size="16">z</text><text x="156" y="63" font-size="21">z</text></g>
+{{- else if eq . "rain" }}
+<path class="s-drop m-rain" d="M62 40l-5 14M56 74l-5 14M66 98l-5 14M158 40l-5 14M166 72l-5 14M152 98l-5 14"/>
+<path class="f-cloud" d="M78 26a13 13 0 0 1 14-20 18 18 0 0 1 33 1 13 13 0 0 1 11 19Z"/>
+<path class="s-jeans" d="M91 104l-6 18M91 104l8 18"/><path class="s-shoe" d="M84 126.500h7M99 126.500h7"/>
+<path class="s-hood" d="M91 100V84"/>
+{{ partial $head (dict "x" 93 "y" 67 "turn" 0 "mood" "open") }}
+<path class="s-line" stroke-width="3" d="M110 98V40"/><path class="f-red" d="M72 54c4-32 72-32 76 0-8-6-17-6-25 0-8-6-18-6-26 0-8-6-17-6-25 0Z"/>
+<path class="s-arm" d="M92 88l9 9 8-6"/><circle class="f-skin" cx="110" cy="90" r="4"/>
+{{- else if eq . "flag" }}
+<path class="s-line" stroke-width="3.500" d="M116 130V34"/><path class="f-phones m-flag" d="M118 34h46l-10 13 10 13h-46Z"/>
+<path class="s-jeans" d="M90 104l-6 18M90 104l8 18"/><path class="s-shoe" d="M83 126.500h7M98 126.500h7"/>
+<path class="s-arm" d="M89 87l-15-9-4-16"/><circle class="f-skin" cx="70" cy="60" r="4"/><path class="s-hood" d="M90 100V84"/>
+{{ partial $head (dict "x" 92 "y" 66 "turn" -6 "mood" "happy") }}
+<path class="s-arm" d="M92 88l12 6 10-6"/><circle class="f-skin" cx="115" cy="87" r="4"/>
+{{- end }}
+</svg>
+{{- /* end */ -}}
