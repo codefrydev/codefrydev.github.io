@@ -1,0 +1,140 @@
+/* 2027 leave planner: static/js/posts/leave.js */
+.lv-place label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--b-text-body);
+}
+
+.lv-place select {
+  width: min(100%, 24rem);
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--b-chip-border);
+  border-radius: 0.6rem;
+  background: var(--b-bg);
+  color: var(--b-text);
+  font: inherit;
+}
+
+[data-theme="glass"] .lv-place select { background: var(--b-surface); }
+
+.lv-place select:focus-visible {
+  outline: 3px solid var(--b-accent);
+  outline-offset: 1px;
+}
+
+.lv-holidays { margin-top: 1.1rem; }
+
+.lv-holidays summary {
+  width: fit-content;
+  padding: 0.35rem 0;
+  font-weight: 600;
+  color: var(--b-accent-text);
+  cursor: pointer;
+}
+
+.lv-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 0.6rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.lv-boxes div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.lv-boxes input {
+  width: 20px;
+  height: 20px;
+  margin: 0.15rem 0 0;
+  accent-color: var(--b-accent);
+}
+
+.lv-boxes label { font-weight: 600; color: var(--b-text); cursor: pointer; }
+.lv-boxes span { display: block; font-size: 0.875rem; font-weight: 400; color: var(--b-muted); }
+
+.lv-out {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 2px solid var(--b-text);
+}
+
+.lv-list {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.b-prose .lv-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  margin: 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--b-border);
+}
+
+.lv-list b { color: var(--b-text); }
+.lv-list__n { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--b-text); }
+.lv-list__take { grid-column: 1; }
+.lv-list__why { grid-column: 1; font-size: 0.9rem; color: var(--b-muted); }
+
+.lv-year {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 1.4rem 1.6rem;
+  margin-top: 1.75rem;
+}
+
+.lv-year b {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--b-text);
+}
+
+.lv-month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 2px;
+}
+
+.lv-month i {
+  display: grid;
+  place-items: center;
+  height: 22px;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--b-text-body);
+}
+
+.lv-month .is-weekend { color: var(--b-muted); }
+.lv-month .is-break { background: var(--d-step-2); color: var(--b-text); }
+.lv-month .is-holiday { font-weight: 800; color: var(--b-text); box-shadow: inset 0 0 0 1.5px var(--d-blue); border-radius: 4px; }
+.lv-month .is-leave { border-radius: 4px; background: var(--b-text); color: var(--b-inverse-fg); font-weight: 700; }
+
+.b-demo .lv-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 1.1rem 0 0;
+  font-size: 0.875rem;
+  color: var(--b-muted);
+}
+
+.lv-key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.lv-key span::before { content: ""; width: 15px; height: 15px; border-radius: 4px; }
+.lv-key .is-leave::before { background: var(--b-text); }
+.lv-key .is-holiday::before { box-shadow: inset 0 0 0 1.5px var(--d-blue); }
+.lv-key .is-break::before { border-radius: 0; background: var(--d-step-2); }
+
+@media (max-width: 560px) {
+  .lv-year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+  .lv-month i { font-size: 0.68rem; }
+}

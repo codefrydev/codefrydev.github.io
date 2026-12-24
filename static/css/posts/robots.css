@@ -1,0 +1,36 @@
+/* Robots drawn to scale: static/js/posts/robots.js */
+:root {
+  --rb-body: #7f93ad;
+  --rb-dark: #2b3648;
+  --rb-light: #c3cedb;
+  --rb-skin: #c9a888;
+  --rb-glow: #38bdf8;
+  --rb-yellow: #f2b71f;
+}
+
+[data-theme="dark"] {
+  --rb-body: #8da2bd;
+  --rb-dark: #47566d;
+  --rb-light: #dbe3ec;
+  --rb-skin: #cdb096;
+}
+
+.rb-scroll { overflow-x: auto; }
+.rb-scroll:focus-visible { outline: 3px solid var(--b-accent); outline-offset: 3px; }
+.rb-scroll svg { display: block; width: 100%; min-width: 720px; height: auto; }
+
+.rb-rule line { stroke: var(--b-border-strong); stroke-width: 1.5; }
+.rb-rule:not(:first-child) line { stroke-dasharray: 4 8; }
+.rb-rule text { fill: var(--b-muted); font-size: 17px; }
+
+.rb-name { fill: var(--b-text); font-size: 18px; font-weight: 650; text-anchor: middle; }
+.rb-limit { fill: var(--b-muted); font-size: 18px; text-anchor: middle; }
+.rb-one.is-in .rb-limit { fill: var(--d-good); font-weight: 700; }
+.rb-one.is-out > g { opacity: 0.3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rb-one > g { transition: opacity 0.2s ease; }
+}
+
+.b-demo .rb-thing { margin: 0.1rem 0 0; color: var(--b-muted); }
+.b-demo .rb-small { margin: 0.6rem 0 0; font-size: 0.875rem; color: var(--b-muted); }

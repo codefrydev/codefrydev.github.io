@@ -15,6 +15,7 @@ import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
 import { Match, chooseMove, createBoard } from '../static/js/demos/chain-reaction-engine.js';
+import { SHAPES } from '../static/js/demos/robot-shapes.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = resolve(root, 'static/images/blog');
@@ -341,6 +342,40 @@ const covers = {
       + rect(500, 286, 200, 62, '#ffffff', 10) + text('150 px', 600, 334, 52, '#e4572e', { textAnchor: 'middle' })
       + rect(306, ad, 588, 168, '#ffd166', 16) + text('Ad', 600, ad + 112, 84, ink, { textAnchor: 'middle' })
       + bar(306, 612, 588) + bar(306, 644, 420));
+  },
+  'real-or-scam-message-quiz'() {
+    // Two addresses, one character apart.
+    const mono = { fontFamily: 'Menlo, Consolas, monospace', fontWeight: 700 };
+    const line2 = (y, sep, fill, tone) => rect(92, y, 1016, 196, fill, 30) + text('…', 150, y + 126, 104, tone, mono) + rect(248, y + 38, 92, 120, tone, 18) + text(sep, 262, y + 128, 104, fill, mono) + text('bank.in', 362, y + 126, 104, tone, mono)
+      + disc(1010, y + 98, 46, tone);
+    const tick = path('M989 236l15 16l28 -33', { stroke: '#d9f5e4', strokeWidth: 13, strokeLinecap: 'round', strokeLinejoin: 'round' });
+    const cross = path('M991 452l38 38M1029 452l-38 38', { stroke: '#ffe1da', strokeWidth: 13, strokeLinecap: 'round' });
+    return page('#1f2a44', line2(138, '.', '#d9f5e4', '#0b6b46') + tick + line2(373, '-', '#ffe1da', '#b3321f') + cross);
+  },
+  '2027-leave-planner-long-weekends'() {
+    // Four real weeks from the planner: India's Holi week and Japan's spring holidays, joined up by leave.
+    const s = 132; const gap = 12; const x = (c) => 98 + c * (s + gap); const y = (r) => 66 + r * (s + gap);
+    const rows = [[15, 16, 17, 18, 19, 20, 21], [22, 23, 24, 25, 26, 27, 28], [29, 30, 31, 1, 2, 3, 4], [5, 6, 7, 8, 9, 10, 11]];
+    const off = new Set(['0-5', '0-6', '1-1', '1-4', '1-5', '1-6']); const leave = new Set(['1-0', '1-2', '1-3']);
+    return page('#f6ecd9', rect(x(5) - 14, y(0) - 14, 2 * s + gap + 28, s + gap + 14, '#f2a65e', 28) + rect(x(0) - 14, y(1) - 14, 7 * s + 6 * gap + 28, s + 28, '#f2a65e', 28)
+      + rows.map((row, r) => row.map((n, c) => { const k = `${r}-${c}`; const on = leave.has(k); return rect(x(c), y(r), s, s, on ? '#1f2a44' : off.has(k) ? '#fff6e6' : '#eadcc2', 20) + text(String(n), x(c) + s / 2, y(r) + s / 2 + 20, 56, on ? '#ffffff' : off.has(k) ? '#1f2a44' : '#a8977a', { textAnchor: 'middle' }); }).join('')).join(''));
+  },
+  'how-spacex-catches-a-rocket-starship-landing-explained'() {
+    const sky = '<defs><linearGradient id="dusk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16224c"/><stop offset="0.42" stop-color="#5a4076"/><stop offset="0.72" stop-color="#b85f63"/><stop offset="1" stop-color="#f2a65e"/></linearGradient></defs>' + rect(0, 0, W, H, 'url(#dusk)');
+    const r = seeded(5);
+    const stars = Array.from({ length: 46 }, () => disc((r() * W).toFixed(0), (r() * 210).toFixed(0), (r() * 2.2 + 0.8).toFixed(1), '#ffffff', { opacity: (0.25 + r() * 0.6).toFixed(2) })).join('');
+    const ink = '#0b1220'; const half = 92;
+    const frame = path(`M${600 - half} 60V640M${600 + half} 60V640M${600 - half} 60H${600 + half}` + Array.from({ length: 5 }, (_, i) => `M${600 - half} ${60 + i * 116}L${600 + half} ${176 + i * 116}M${600 + half} ${60 + i * 116}L${600 - half} ${176 + i * 116}`).join(''), { stroke: ink, strokeWidth: 15 });
+    const arm = (s) => path(`M${600 + s * 420} 366L${600 + s * 118} 374V402L${600 + s * 420} 424Z`, { fill: ink, stroke: '#f4c542', strokeWidth: 5 });
+    const booster = path('M556 490L600 672L644 490Z', { fill: '#ff9d3c' }) + path('M577 490L600 600L623 490Z', { fill: '#fff3cf' }) + rect(558, 84, 84, 410, '#d5dce6', 10) + rect(612, 84, 30, 410, ink, 0, { opacity: 0.16 }) + rect(558, 440, 84, 54, '#39424f') + rect(494, 126, 64, 38, '#39424f') + rect(642, 126, 64, 38, '#39424f') + rect(530, 196, 28, 18, '#f4c542') + rect(642, 196, 28, 18, '#f4c542');
+    return page('#16224c', sky + stars + frame + rect(0, 636, W, 60, ink) + booster + arm(-1) + arm(1));
+  },
+  'top-10-robots-in-the-world'() {
+    const ink = { body: '#8da9c4', dark: '#22304a', light: '#e4ebf2', skin: '#e3bd94', glow: '#5fd0ff', yellow: '#f4c542', you: '#ff9f5a' };
+    const k = 2.3; const floor = 588;
+    const put = (key, x, turn = 1) => g(SHAPES[key](ink), { transform: `translate(${x} ${floor}) scale(${k * turn} ${k})` });
+    const marks = [1, 2].map((m) => line(0, floor - m * 100 * k, W, floor - m * 100 * k, '#ffffff', 3, { opacity: 0.22, strokeDasharray: '4 16' })).join('');
+    return page('#2f6f73', marks + rect(0, floor, W, H - floor, '#24575b') + put('perseverance', 166) + put('atlas', 642) + put('digit', 822) + put('person', 972) + put('spot', 1186, -1));
   },
   default() {
     const steam = (x, h) => path(`M${x} 262q-26 -34 0 -68t0 -${h}`, { stroke: INK.cream, strokeWidth: 14, strokeLinecap: 'round' });

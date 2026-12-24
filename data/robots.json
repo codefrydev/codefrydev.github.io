@@ -1,0 +1,15 @@
+{
+  "note": "Makers' own published figures, checked 24 December 2026. tall in cm, weights in kg. once = the most it can lift, steady = what it can keep lifting or carrying. null = not published, or it doesn't carry things.",
+  "robots": [
+    { "key": "atlas", "name": "Atlas", "tall": 190, "wide": 78, "weight": 90, "once": 50, "steady": 30 },
+    { "key": "ameca", "name": "Ameca", "tall": 187, "wide": 104, "weight": null, "once": null, "steady": null },
+    { "key": "digit", "name": "Digit 5", "tall": 181, "wide": 72, "weight": 129, "once": 22.7, "steady": 22.7 },
+    { "key": "optimus", "name": "Optimus", "tall": 173, "wide": 66, "weight": 57, "once": null, "steady": null },
+    { "key": "figure", "name": "Figure 03", "tall": 173, "wide": 62, "weight": 61, "once": 20, "steady": 20 },
+    { "key": "neo", "name": "NEO", "tall": 168, "wide": 60, "weight": 30, "once": 70, "steady": 25 },
+    { "key": "person", "name": "You, roughly", "tall": 165, "wide": 58, "weight": null, "once": null, "steady": null },
+    { "key": "g1", "name": "G1", "tall": 132, "wide": 52, "weight": 35, "once": 2, "steady": 2 },
+    { "key": "spot", "name": "Spot", "tall": 61, "wide": 112, "weight": 33.8, "once": 20.4, "steady": 20.4 },
+    { "key": "perseverance", "name": "Perseverance", "tall": 220, "wide": 300, "weight": 1025, "once": null, "steady": null }
+  ]
+}

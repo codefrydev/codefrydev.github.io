@@ -1,0 +1,143 @@
+{
+  "note": "Public holidays for the 2027 leave planner. Read by static/js/demos/leave-engine.js. The days after 31 December are there so a break can run into the new year.",
+  "places": [
+    {
+      "key": "IN",
+      "name": "India (central government list)",
+      "zones": ["Asia/Kolkata", "Asia/Calcutta"],
+      "days": [
+        ["2027-01-26", "Republic Day"],
+        ["2027-03-10", "Id-ul-Fitr", "moon"],
+        ["2027-03-23", "Holi"],
+        ["2027-03-26", "Good Friday"],
+        ["2027-04-15", "Ram Navami"],
+        ["2027-04-19", "Mahavir Jayanti"],
+        ["2027-05-17", "Id-ul-Zuha (Bakrid)", "moon"],
+        ["2027-05-20", "Buddha Purnima"],
+        ["2027-06-16", "Muharram", "moon"],
+        ["2027-08-15", "Independence Day and Id-e-Milad"],
+        ["2027-08-25", "Janmashtami"],
+        ["2027-10-02", "Gandhi Jayanti"],
+        ["2027-10-09", "Dussehra"],
+        ["2027-10-29", "Diwali"],
+        ["2027-11-14", "Guru Nanak's Birthday"],
+        ["2027-12-25", "Christmas Day"]
+      ]
+    },
+    {
+      "key": "US",
+      "name": "United States (federal)",
+      "zones": ["America/New_York", "America/Detroit", "America/Chicago", "America/Denver", "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu", "America/Indiana/Indianapolis"],
+      "days": [
+        ["2027-01-01", "New Year's Day"],
+        ["2027-01-18", "Martin Luther King Jr. Day"],
+        ["2027-02-15", "Washington's Birthday"],
+        ["2027-05-31", "Memorial Day"],
+        ["2027-06-18", "Juneteenth (observed)"],
+        ["2027-07-05", "Independence Day (observed)"],
+        ["2027-09-06", "Labor Day"],
+        ["2027-10-11", "Columbus Day"],
+        ["2027-11-11", "Veterans Day"],
+        ["2027-11-25", "Thanksgiving"],
+        ["2027-12-24", "Christmas Day (observed)"],
+        ["2027-12-31", "New Year's Day 2028 (observed)"]
+      ]
+    },
+    {
+      "key": "EW",
+      "name": "England and Wales",
+      "zones": ["Europe/London"],
+      "days": [
+        ["2027-01-01", "New Year's Day"],
+        ["2027-03-26", "Good Friday"],
+        ["2027-03-29", "Easter Monday"],
+        ["2027-05-03", "Early May bank holiday"],
+        ["2027-05-31", "Spring bank holiday"],
+        ["2027-08-30", "Summer bank holiday"],
+        ["2027-12-27", "Christmas Day (substitute)"],
+        ["2027-12-28", "Boxing Day (substitute)"],
+        ["2028-01-03", "New Year's Day (substitute)"]
+      ]
+    },
+    {
+      "key": "SC",
+      "name": "Scotland",
+      "zones": [],
+      "days": [
+        ["2027-01-01", "New Year's Day"],
+        ["2027-01-04", "2nd January (substitute)"],
+        ["2027-03-26", "Good Friday"],
+        ["2027-05-03", "Early May bank holiday"],
+        ["2027-05-31", "Spring bank holiday"],
+        ["2027-08-02", "Summer bank holiday"],
+        ["2027-11-30", "St Andrew's Day"],
+        ["2027-12-27", "Christmas Day (substitute)"],
+        ["2027-12-28", "Boxing Day (substitute)"],
+        ["2028-01-03", "New Year's Day (substitute)"],
+        ["2028-01-04", "2nd January (substitute)"]
+      ]
+    },
+    {
+      "key": "NI",
+      "name": "Northern Ireland",
+      "zones": ["Europe/Belfast"],
+      "days": [
+        ["2027-01-01", "New Year's Day"],
+        ["2027-03-17", "St Patrick's Day"],
+        ["2027-03-26", "Good Friday"],
+        ["2027-03-29", "Easter Monday"],
+        ["2027-05-03", "Early May bank holiday"],
+        ["2027-05-31", "Spring bank holiday"],
+        ["2027-07-12", "Battle of the Boyne"],
+        ["2027-08-30", "Summer bank holiday"],
+        ["2027-12-27", "Christmas Day (substitute)"],
+        ["2027-12-28", "Boxing Day (substitute)"],
+        ["2028-01-03", "New Year's Day (substitute)"]
+      ]
+    },
+    {
+      "key": "JP",
+      "name": "Japan",
+      "zones": ["Asia/Tokyo"],
+      "days": [
+        ["2027-01-01", "New Year's Day"],
+        ["2027-01-11", "Coming of Age Day"],
+        ["2027-02-11", "National Foundation Day"],
+        ["2027-02-23", "Emperor's Birthday"],
+        ["2027-03-21", "Vernal Equinox Day"],
+        ["2027-03-22", "Substitute holiday"],
+        ["2027-04-29", "Showa Day"],
+        ["2027-05-03", "Constitution Day"],
+        ["2027-05-04", "Greenery Day"],
+        ["2027-05-05", "Children's Day"],
+        ["2027-07-19", "Marine Day"],
+        ["2027-08-11", "Mountain Day"],
+        ["2027-09-20", "Respect for the Aged Day"],
+        ["2027-09-23", "Autumnal Equinox Day"],
+        ["2027-10-11", "Sports Day"],
+        ["2027-11-03", "Culture Day"],
+        ["2027-11-23", "Labour Thanksgiving Day"],
+        ["2028-01-01", "New Year's Day"]
+      ]
+    },
+    {
+      "key": "FR",
+      "name": "France",
+      "zones": ["Europe/Paris"],
+      "days": [
+        ["2027-01-01", "New Year's Day"],
+        ["2027-03-29", "Easter Monday"],
+        ["2027-05-01", "Labour Day"],
+        ["2027-05-06", "Ascension Day"],
+        ["2027-05-08", "Victory in Europe Day"],
+        ["2027-05-17", "Whit Monday"],
+        ["2027-07-14", "Bastille Day"],
+        ["2027-08-15", "Assumption Day"],
+        ["2027-11-01", "All Saints' Day"],
+        ["2027-11-11", "Armistice Day"],
+        ["2027-12-25", "Christmas Day"],
+        ["2028-01-01", "New Year's Day"]
+      ]
+    }
+  ]
+}
