@@ -1,0 +1,23 @@
+{{- /*
+  The credit under a photo somebody else took. Params: by, url, licence, changed, where (named if something is missing).
+  Used by the photo shortcode and by shorts. The build stops if a photo has no owner, link or licence.
+*/ -}}
+{{- $licences := dict
+  "CC0" "https://creativecommons.org/publicdomain/zero/1.0/"
+  "CC BY 2.0" "https://creativecommons.org/licenses/by/2.0/"
+  "CC BY 3.0" "https://creativecommons.org/licenses/by/3.0/"
+  "CC BY 4.0" "https://creativecommons.org/licenses/by/4.0/"
+  "CC BY-SA 2.0" "https://creativecommons.org/licenses/by-sa/2.0/"
+  "CC BY-SA 3.0" "https://creativecommons.org/licenses/by-sa/3.0/"
+  "CC BY-SA 4.0" "https://creativecommons.org/licenses/by-sa/4.0/"
+  "public domain" ""
+  "courtesy" ""
+-}}
+{{- $licence := .licence | default "" -}}
+{{- if or (not .by) (not .url) (not (isset $licences $licence)) -}}
+  {{- errorf "photo: %s needs by, url and a licence from the list in layouts/partials/blog/photo-credit.html" .where -}}
+{{- end -}}
+<span class="b-photo__credit">Photo: <a href="{{ .url }}" rel="noopener noreferrer" target="_blank">{{ .by }}</a>
+      {{- if ne $licence "courtesy" }}, {{ with index $licences $licence }}<a href="{{ . }}" rel="license noopener noreferrer" target="_blank">{{ $licence }}</a>{{ else }}{{ $licence }}{{ end }}{{ end }}
+      {{- with .changed }}, {{ . }}{{ end }}</span>
+{{- /* */ -}}

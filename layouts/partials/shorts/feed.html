@@ -1,0 +1,65 @@
+{{- /*
+  The feed: one short to a screen, then the end. Params:
+    page    the page being built
+    shorts  the shorts to show, in the order a new reader gets them
+    single  true on a short's own page, where the first one is the page's subject
+    older, newer  addresses of the next and previous pages of the list, if there are any
+*/ -}}
+{{- $page := .page -}}
+{{- $shorts := .shorts -}}
+{{- $single := .single | default false -}}
+{{- $home := $page.FirstSection -}}
+{{- $first := partialCached "shorts/info.html" (index $shorts 0) (index $shorts 0).RelPermalink -}}
+{{- $every := 5 -}}
+{{- $saved := printf `<p class="s-count" aria-hidden="true" hidden><b>1</b>/%d</p><button type="button" class="b-icon-btn s-saved-btn" popovertarget="s-saved" aria-label="%s">%s<span class="s-saved-btn__n" hidden></span></button>` (len $shorts) (i18n "shorts_saved") (partial "shorts/icon.html" "save") -}}
+{{ partial "blog/shell-start.html" (dict
+  "page" $page "navActive" "shorts" "brandTag" $home.Title "brandHref" $home.RelPermalink "extraCss" "/css/shorts.css"
+  "bodyClass" "s-page" "bodyAttr" (printf `data-tone="%s" data-single="%t" style="%s"` $first.tone $single $first.colours) "headerExtra" ($saved | safeHTML)
+) }}
+
+{{- /* The header's colours follow the posters by script. Without it, the header stays at the top. */}}
+<noscript><style>.s-page .b-header { position: static; height: auto; background: var(--g); } .s-page { --bar: 0px; }</style></noscript>
+
+<div class="s-feed" data-feed>
+  {{- if not $single }}
+  <h1 class="b-sr">{{ i18n "shorts_h1" }}</h1>
+  {{- end }}
+  {{- with partial "ads/slot.html" (dict "position" "shorts-top") | strings.TrimSpace }}
+  <div class="s-top">{{ . | safeHTML }}</div>
+  {{- end }}
+
+  {{- range $i, $short := $shorts }}
+  {{ partial "shorts/slot.html" (dict "page" $short "level" (cond (and $single (eq $i 0)) 1 2) "eager" (eq $i 0) "ad" (and (gt $i 0) (eq (mod $i $every) 0))) }}
+  {{- end }}
+
+  {{ partial "shorts/end.html" (dict "page" $page "shorts" $shorts "single" $single "older" .older "newer" .newer) }}
+</div>
+
+<nav class="s-rail" aria-label="{{ i18n "shorts_rail" }}" data-rail hidden>
+  <button type="button" class="s-round" data-up aria-label="{{ i18n "shorts_up" }}">{{ partial "shorts/icon.html" "up" }}</button>
+  <ol class="s-ticks"></ol>
+  <button type="button" class="s-round" data-down aria-label="{{ i18n "shorts_down" }}">{{ partial "shorts/icon.html" "down" }}</button>
+</nav>
+
+<div popover id="s-saved" class="s-sheet" role="dialog" aria-labelledby="s-saved-title">
+  <button type="button" class="s-round s-sheet__close" popovertarget="s-saved" popovertargetaction="hide" aria-label="{{ i18n "shorts_close" }}">{{ partial "shorts/icon.html" "close" }}</button>
+  <h2 class="s-sheet__title" id="s-saved-title">{{ i18n "shorts_saved" }}</h2>
+  <p data-saved-none>{{ i18n "shorts_saved_none" }}</p>
+  <ul class="s-list" data-saved-list hidden></ul>
+  <p class="s-sheet__note">{{ i18n "shorts_saved_where" }}</p>
+</div>
+
+<div popover id="s-why" class="s-sheet" role="dialog" aria-labelledby="s-why-title">
+  <button type="button" class="s-round s-sheet__close" popovertarget="s-why" popovertargetaction="hide" aria-label="{{ i18n "shorts_close" }}">{{ partial "shorts/icon.html" "close" }}</button>
+  <h2 class="s-sheet__title" id="s-why-title">{{ i18n "shorts_why" }}</h2>
+  <p>{{ i18n "shorts_why_lead" }}</p>
+  <table class="s-sums"><tbody data-sums></tbody></table>
+  <p class="s-sheet__note">{{ i18n "shorts_why_where" }}</p>
+  <div class="s-bar">
+    <button type="button" class="s-quiet" role="switch" aria-checked="false" data-remember>{{ i18n "shorts_remember" }}</button>
+    <button type="button" class="s-quiet" data-forget>{{ i18n "shorts_forget" }}</button>
+  </div>
+</div>
+
+{{ partial "shorts/data.html" (dict "page" $page "shorts" $shorts) }}
+{{ partial "blog/shell-end.html" (dict "page" $page "extraJs" "/js/shorts.min.js") }}

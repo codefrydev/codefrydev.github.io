@@ -38,7 +38,8 @@
   {{- $robots = .Params.robots -}}
 {{- end -}}
 <meta name="robots" content="{{ $robots }}">
-<link rel="canonical" href="{{ .Permalink | absURL }}">
+{{- /* Page 2 of a list gives its own address (layouts/shorts/list.html). */}}
+<link rel="canonical" href="{{ .Store.Get "canonical" | default (.Permalink | absURL) }}">
 
 {{- /* RSS Auto-Discovery */ -}}
 {{- with .OutputFormats.Get "rss" -}}
@@ -75,6 +76,11 @@
   {{- end -}}
 {{- else if and .IsPage (eq .Section "blog") (partialCached "blog/info.html" . .RelPermalink).og -}}
   {{- $ogImage = (partialCached "blog/info.html" . .RelPermalink).og | absURL -}}
+{{- else if and .IsPage (eq .Section "shorts") -}}
+  {{- /* The picture alone: the article's own preview has the article's title drawn on it. */ -}}
+  {{- with resources.Get (partialCached "shorts/info.html" . .RelPermalink).image -}}
+    {{- $ogImage = (.Fill "1200x630 center jpg q82").Permalink -}}
+  {{- end -}}
 {{- else if and .IsPage (eq .Section "projects") .Params.article (fileExists (printf "static/images/blog/%s-og.jpg" .Params.article)) -}}
   {{- $ogImage = printf "/images/blog/%s-og.jpg" .Params.article | absURL -}}
 {{- else if .Site.Params.default_og_image -}}

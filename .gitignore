@@ -15,3 +15,6 @@ static/css/site.min.css
 # Generated JS bundles (built by npm run build:js before hugo)
 static/js/*.min.js
 !static/js/smartform.min.js
+
+# Generated from the articles and shorts (built by npm run build:model before hugo)
+data/shorts_model.json

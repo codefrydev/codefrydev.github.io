@@ -285,6 +285,8 @@
   translation: "Blog navigation"
 - id: blog_nav_articles
   translation: "Articles"
+- id: blog_nav_shorts
+  translation: "Shorts"
 - id: blog_nav_projects
   translation: "Projects"
 - id: blog_nav_categories
@@ -379,6 +381,119 @@
   translation: "Next"
 - id: blog_all_parts
   translation: "See all {{ .Count }} parts"
+
+# Shorts: /shorts/ and the page for each one
+- id: shorts_h1
+  translation: "Shorts: one thing worth knowing at a time"
+- id: shorts_read
+  translation: "Read the full story"
+- id: shorts_more
+  translation: "More"
+- id: shorts_save
+  translation: "Save"
+- id: shorts_share
+  translation: "Share"
+- id: shorts_close
+  translation: "Close"
+- id: shorts_sources
+  translation:
+    one: "The article names its source."
+    other: "The article lists its {{ .Count }} sources."
+- id: shorts_dated
+  translation: "Written on {{ . }}."
+- id: shorts_rail
+  translation: "Move between shorts"
+- id: shorts_up
+  translation: "Previous short"
+- id: shorts_down
+  translation: "Next short"
+- id: shorts_saved
+  translation: "Saved"
+- id: shorts_saved_none
+  translation: "Nothing here yet. Tap the bookmark on a short to keep it."
+- id: shorts_saved_where
+  translation: "Your list is kept in this browser and nowhere else."
+- id: shorts_why
+  translation: "Why this one?"
+- id: shorts_why_lead
+  translation: "Every short you haven't seen gets a score out of 100. The highest goes next. This is how this one got there."
+- id: shorts_why_where
+  translation: "The sums are done in your browser and stay there. They're forgotten when you leave, unless you say otherwise."
+- id: shorts_remember
+  translation: "Remember for next time"
+- id: shorts_forget
+  translation: "Start again"
+- id: shorts_end
+  translation: "That's all {{ . }}."
+- id: shorts_end_single
+  translation: "There are more like that."
+- id: shorts_all
+  translation: "See all shorts"
+- id: shorts_older
+  translation: "Older shorts"
+- id: shorts_newer
+  translation: "Newer shorts"
+- id: shorts_next
+  translation: "Read next"
+- id: shorts_back
+  translation: "Go back to one"
+
+- id: js_shorts_because_read
+  translation: "because you read about {about}"
+- id: js_shorts_because_points
+  translation: "because you looked into {about}"
+- id: js_shorts_because_opened
+  translation: "because you opened {about}"
+- id: js_shorts_because_shared
+  translation: "because you shared {about}"
+- id: js_shorts_because_saved
+  translation: "because you saved {about}"
+- id: js_shorts_change
+  translation: "for a change"
+- id: js_shorts_why
+  translation: "Why this one?"
+- id: js_shorts_sum_start
+  translation: "Every short starts with"
+- id: js_shorts_sum_list
+  translation: "We put it near the top"
+- id: js_shorts_sum_here
+  translation: "It's about where you seem to be"
+- id: js_shorts_sum_away
+  translation: "It's about another country"
+- id: js_shorts_sum_read
+  translation: "You read about {about}"
+- id: js_shorts_sum_skipped
+  translation: "You skipped {about}"
+- id: js_shorts_sum_points
+  translation: "You looked into {about}"
+- id: js_shorts_sum_opened
+  translation: "You opened {about}"
+- id: js_shorts_sum_shared
+  translation: "You shared {about}"
+- id: js_shorts_sum_saved
+  translation: "You saved {about}"
+- id: js_shorts_sum_less
+  translation: "You liked {about} less than we guessed"
+- id: js_shorts_sum_more
+  translation: "You liked {about} more than we guessed"
+- id: js_shorts_sum_same
+  translation: "It's a bit like the last few"
+- id: js_shorts_sum_luck
+  translation: "A little luck, and the small change"
+- id: js_shorts_sum_total
+  translation: "Total"
+- id: js_shorts_saved
+  translation: "Saved"
+- id: js_shorts_unsaved
+  translation: "Removed"
+- id: js_shorts_remove
+  translation: "Remove: {title}"
+- id: js_shorts_will_remember
+  translation: "Kept in this browser"
+- id: js_shorts_wont_remember
+  translation: "Forgotten when you leave"
+- id: js_shorts_forgotten
+  translation: "Starting again"
 
 - id: blog_table
   translation: "Table, scrolls sideways on small screens"

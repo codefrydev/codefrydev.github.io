@@ -14,6 +14,21 @@ function button(tag, label, props) {
   return el;
 }
 
+/** Opens the phone's share sheet, or copies the link where there isn't one. Answers "native", "copy" or, if nothing was shared, null. */
+export async function shareLink(text, url, place) {
+  const used = (method) => { window.cfdTrack?.('share', { method, content_type: place, item_id: new URL(url).pathname }); return method; };
+  try {
+    if (navigator.share) {
+      await navigator.share({ text, url });
+      return used('native');
+    }
+    await navigator.clipboard.writeText(`${text} ${url}`);
+    return used('copy');
+  } catch (e) {
+    return null;   // closed without sharing, or not allowed
+  }
+}
+
 /** text: what goes with the link. place: where the row sits, for the usage count. */
 export function shareRow(text, place) {
   const url = pageUrl();

@@ -1,0 +1,70 @@
+{{- /*
+  One screen of the feed. Params: page, level (heading level, default 2), eager (the first picture), ad (true: an ad above the poster).
+  The screen stays where it is; the poster inside it can be swapped for another (static/js/shorts.js).
+  That is why the ad belongs to the screen: moving an ad would load it again.
+*/ -}}
+{{- $page := .page -}}
+{{- $level := .level | default 2 -}}
+{{- $info := partialCached "shorts/info.html" $page $page.RelPermalink -}}
+{{- $slug := $page.File.ContentBaseName -}}
+{{- $points := printf "%s-points" $slug -}}
+{{- $go := $page.Params.more | default (i18n "shorts_read") -}}
+{{- $figure := $page.Params.figure | default "" -}}
+{{- $ad := "" -}}
+{{- if .ad }}{{ $ad = partial "ads/slot.html" (dict "position" "shorts") | strings.TrimSpace }}{{ end -}}
+<section class="s-slot{{ if $ad }} s-slot--ad{{ end }}" data-tone="{{ $info.tone }}" style="{{ $info.colours | safeCSS }}">
+  {{- with $ad }}
+  {{ . | safeHTML }}
+  {{- end }}
+  <article class="s-poster{{ if $info.scene }} s-poster--scene{{ end }}{{ if $info.fade }} s-poster--fade{{ end }}{{ if $info.photo }} s-poster--photo{{ end }}" id="{{ $slug }}" data-short="{{ $slug }}" data-words="{{ $info.words }}">
+    <div class="s-poster__art">
+      <img
+        src="{{ $info.image }}"
+        {{- with $info.small }}
+        srcset="{{ . }} 900w, {{ $info.image }} {{ $info.width }}w"
+        sizes="{{ if $info.scene }}(min-width: 900px) 178vh, 120vw{{ else }}(min-width: 900px) 52vw, 92vw{{ end }}"
+        {{- end }}
+        width="{{ $info.width }}" height="{{ $info.height }}" alt="{{ $info.alt }}" decoding="async"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}{{ with $info.focus }} style="object-position:{{ . | safeCSS }}"{{ end }}>
+      {{- with $page.Params.photo }}
+      {{ partial "blog/photo-credit.html" (dict "by" .by "url" .url "licence" .licence "changed" .changed "where" (printf "%s on %s" .src $page.File.Path)) }}
+      {{- end }}
+    </div>
+    <div class="s-poster__copy">
+      <p class="s-poster__topic" data-topic>{{ $info.topic.short }}</p>
+      {{- if $figure }}
+      {{- /* The number leads, sized to fill the line: narrow characters count for less. */ -}}
+      {{- $rest := strings.TrimPrefix $figure $page.Title }}
+      {{- $length := sub (strings.RuneCount $figure) (mul 0.55 (len (findRE `[ .,:]` $figure))) }}
+      <h{{ $level }} class="s-poster__title has-figure"><span class="s-figure" style="--n:{{ $length }}">{{ $figure }}</span>{{ if hasPrefix $rest ":" }}<span class="b-sr">:</span>{{ end }} {{ strings.TrimLeft ": " $rest | markdownify }}</h{{ $level }}>
+      {{- else }}
+      <h{{ $level }} class="s-poster__title">{{ $page.Title | markdownify }}</h{{ $level }}>
+      {{- end }}
+      <div class="s-poster__text">
+        {{- $more := printf ` <button type="button" class="s-more" popovertarget="%s">%s<span class="b-sr">: %s</span></button></p>` $points (i18n "shorts_more") $page.Params.about }}
+        {{- cond (gt (len ($info.article.Params.takeaways | default slice)) 0) (replaceRE `</p>\s*$` $more $page.Content) $page.Content | safeHTML -}}
+      </div>
+      <div class="s-bar">
+        <a class="s-go" href="{{ $info.article.RelPermalink }}" data-open>{{ $go }}<span class="b-sr">: {{ $info.article.LinkTitle }}</span>{{ partial "shorts/icon.html" "arrow" }}</a>
+        <button type="button" class="s-round" data-save aria-pressed="false" aria-label="{{ i18n "shorts_save" }}" hidden>{{ partial "shorts/icon.html" "save" }}</button>
+        <button type="button" class="s-round" data-share data-url="{{ $page.Permalink }}" data-title="{{ $page.Title }}" aria-label="{{ i18n "shorts_share" }}" hidden>{{ partial "shorts/icon.html" "share" }}</button>
+      </div>
+    </div>
+
+    {{- with $info.article.Params.takeaways }}
+    <div popover id="{{ $points }}" class="s-sheet" role="dialog" aria-labelledby="{{ $points }}-title" data-points>
+      <button type="button" class="s-round s-sheet__close" popovertarget="{{ $points }}" popovertargetaction="hide" aria-label="{{ i18n "shorts_close" }}">{{ partial "shorts/icon.html" "close" }}</button>
+      <h3 class="s-sheet__title" id="{{ $points }}-title">{{ $info.article.Title }}</h3>
+      <ul class="s-points">
+        {{- range . }}
+        <li>{{ . | markdownify }}</li>
+        {{- end }}
+      </ul>
+      <p class="s-sheet__go"><a class="s-go" href="{{ $info.article.RelPermalink }}" data-open>{{ $go }}{{ partial "shorts/icon.html" "arrow" }}</a></p>
+      <p class="s-sheet__note">
+        {{- with $info.article.Params.sources }}{{ i18n "shorts_sources" (len .) }} {{ end }}
+        {{- i18n "shorts_dated" ($page.Date | time.Format "2 January 2006") -}}
+      </p>
+    </div>
+    {{- end }}
+  </article>
+</section>

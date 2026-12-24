@@ -7,11 +7,17 @@
  *   <slug>-og.jpg    1200 x 630  link previews, with the title set on it
  *   <slug>-og-hi.jpg             the same with the Hindi title, if the post is in content-hi/blog/ too
  *
+ * And for posts that have a short in content/shorts/, in static/images/shorts/:
+ *   <slug>.webp      2000 wide  the drawing as a poster, on wide screens
+ *   <slug>-900.webp   900 wide  the same, on phones
+ * The poster's colours go into data/shorts_art.json. See `posters` below.
+ *
  * Run: npm run build:covers            (all posts)
  *      npm run build:covers -- slug    (posts whose folder name contains "slug")
+ *      npm run build:covers -- --shorts   (only the posters)
  * A post without a drawing here uses default.webp.
  */
-import { readFileSync, readdirSync, existsSync, mkdirSync } from 'fs';
+import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
@@ -242,6 +248,7 @@ const covers = {
     return page('#7a2e1a', disc(230, 150, 62, '#f4a259') + out + dash + van);
   },
   'how-many-bricks-do-i-need-for-a-wall'() {
+    // The last mortar line is at y = 601. The poster ends there, so the wall stands on the colour below it.
     const bw = 236; const bh = 92; const gap = 13; const r = seeded(4); let out = '';
     for (let y = 0; y < 7; y++) for (let x = -1; x < 6; x++) {
       const px = x * (bw + gap) + (y % 2 ? (bw + gap) / 2 : 0) - 40; const py = y * (bh + gap) - 22; const lit = y === 3 && x === 2;
@@ -326,10 +333,11 @@ const covers = {
       + g(rect(at[0] - lens, at[1] - lens, lens * 2, lens * 2, '#dca50c') + text('2048', at[0], at[1] + 44, 124, FRYING.ink, { textAnchor: 'middle' }), { clipPath: 'url(#lens)' })
       + rect(842, 246, 318, 184, FRYING.slot, 22) + text('12328', 1001, 374, 100, FRYING.cream, { textAnchor: 'middle' }) + line(866, 396, 1136, 282, '#f1664a', 18));
   },
-  'who-made-2048-history-threes-1024-and-a-weekend'() {
+  'who-made-2048-history-threes-1024-and-a-weekend'(poster) {
     // A copy of a copy: each one bigger and brighter than the last.
     const lift = (x, y, s, n, fill) => rect(x + 14, y + 18, s, s, '#000000', s * 0.09, { opacity: 0.28 }) + tile(x, y, s, n, { fill });
-    return page(FRYING.page, Array.from({ length: 5 }, (_, r) => Array.from({ length: 8 }, (_, c) => slot(8 + c * 150, -30 + r * 150, 136)).join('')).join('')
+    const empty = Array.from({ length: 5 }, (_, r) => Array.from({ length: 8 }, (_, c) => slot(8 + c * 150, -30 + r * 150, 136)).join('')).join('');
+    return page(FRYING.page, (poster ? '' : empty)
       + lift(54, 330, 218, 3, '#d9d2c8') + lift(226, 200, 340, 1024, '#e9cf86') + lift(574, 58, 556, 2048, '#ecb91f'));
   },
   'how-to-add-ads-to-your-website-with-google-adsense'() {
@@ -406,10 +414,10 @@ const covers = {
     };
     return page(bg, line(40, floor + 6, 1160, floor + 6, '#8d2f43', 5) + pile('doomsday', '2025', 90, '#f4c542') + pile('endgame', '2019', 642, '#f7ead8'));
   },
-  'how-far-can-you-zoom-before-numbers-run-out'() {
+  'how-far-can-you-zoom-before-numbers-run-out'(poster) {
     // The DNA slide, stored as distances from the Earth (left) and from its own middle (right). Real arithmetic, not a sketch.
     const strand = (move, x) => g(drawing('dna').map((s) => path(pathOf(s, move), { stroke: s.line, strokeWidth: s.w, strokeLinecap: 'round', strokeLinejoin: 'round' })).join(''), { transform: `translate(${x} ${H / 2}) scale(0.86)` });
-    return page('#f6d9cc', rect(600, 0, 600, H, '#dcebe6') + strand(onOneRuler(6), 300) + strand(nested, 900) + line(600, 0, 600, H, '#1b2430', 10));
+    return page('#f6d9cc', (poster ? '' : rect(600, 0, 600, H, '#dcebe6')) + strand(onOneRuler(6), 300) + strand(nested, 900) + (poster ? '' : line(600, 0, 600, H, '#1b2430', 10)));
   },
   'how-to-make-a-zooming-presentation-free'() {
     // Four slides, each inside a box on the one before, and the camera's way down through them.
@@ -425,6 +433,38 @@ const covers = {
     const steam = (x, h) => path(`M${x} 262q-26 -34 0 -68t0 -${h}`, { stroke: INK.cream, strokeWidth: 14, strokeLinecap: 'round' });
     return page(INK.navy, steam(540, 62) + steam(604, 92) + steam(668, 62) + el('path', { d: 'M386 330H814C814 470 728 548 600 548S386 470 386 330Z', fill: INK.cream }) + rect(520, 560, 160, 26, INK.cream, 13));
   },
+};
+
+/**
+ * A short fills the whole screen with its article's drawing and takes its colours from it.
+ *   ground  the colour behind the words. Without it: the drawing's bottom left corner
+ *   accent  the big number, and other small touches
+ *   view    x, y, width, height: a wider or closer look than the cover's 0 0 1200 675, so nothing is cut off in mid-air
+ *   scene   true if the drawing should fill its space to the edges. The others float on their own colour
+ *   focus   which part of a scene stays in sight when there isn't room for all of it
+ *   fade    true if a scene's bottom edge isn't the ground colour, so it has to melt into it
+ * A post that isn't listed here gets its cover as it is.
+ */
+const posters = {
+  '2027-leave-planner-long-weekends': { ground: '#f6ecd9', accent: '#b4531a', view: [60, 30, 1080, 610] },
+  '2048-maths-highest-tile-best-score-and-fake-screenshots': { ground: FRYING.page, accent: '#f5b942', view: [30, -76, 1160, 830] },
+  'avengers-doomsday-vs-endgame-tickets-sold': { ground: '#5c1626', accent: '#f4c542', view: [30, 10, 1140, 660] },
+  'batch-converting-3d-meshes-to-glb-gltf-obj-offline': { ground: '#0d3f45', accent: '#ffb454', view: [30, 24, 1140, 626] },
+  'building-daily-hydration-habits-with-water-reminder': { ground: '#0a4672', accent: '#8fe0ff', view: [50, 60, 1100, 570] },
+  'building-office-circus-android-arcade-game': { ground: '#b7cbc6', accent: '#a03a18', scene: true, fade: true },
+  'chain-reaction-winning-strategies-corners-edges-and-cascades': { ground: INK.navy, accent: INK.orange, view: [50, 50, 1100, 576] },
+  'converting-step-iges-cad-files-to-stl-3mf-in-browser': { ground: '#0d3f45', accent: '#ffb454', view: [-60, 86, 1320, 504] },
+  'getting-started-with-frypdf-desktop-studio': { ground: '#bb3d29', accent: '#ffffff', view: [222, 0, 756, 590] },
+  'how-far-can-you-zoom-before-numbers-run-out': { ground: '#f6d9cc', accent: '#a51f56', view: [0, -120, 1200, 915] },
+  'how-many-bricks-do-i-need-for-a-wall': { ground: '#e9d6c3', accent: '#a5401f', view: [0, 0, 1200, 601], scene: true },
+  'how-spacex-catches-a-rocket-starship-landing-explained': { ground: '#0b1220', accent: '#ffa64d', scene: true },
+  'inside-house-38-threejs-coordination-audit-and-stl-pipeline': { ground: '#164aa3', accent: '#ffb27d', view: [120, -130, 960, 840] },
+  'real-or-scam-message-quiz': { ground: '#1f2a44', accent: '#8fe3b8', view: [70, 116, 1060, 475] },
+  'tracking-vehicle-maintenance-and-expenses-with-v-manager': { ground: '#a14a22', accent: '#ffd08a', scene: true, focus: '80% 50%' },
+  'understanding-offline-totp-two-factor-authentication': { ground: '#0b2a20', accent: '#7ff0b4', view: [40, 80, 1120, 560] },
+  'who-made-2048-history-threes-1024-and-a-weekend': { ground: FRYING.page, accent: '#f5c02a', view: [30, 34, 1130, 610] },
+  'why-fog-cancels-flights-and-slows-trains': { ground: '#38424d', accent: '#ffe9a8', scene: true, fade: true },
+  'top-10-robots-in-the-world': { ground: '#24575b', accent: '#ffb27d', scene: true },
 };
 
 /** A large pile of sand dropped on one square and left to settle: an exact picture, not an illustration. */
@@ -451,6 +491,28 @@ async function render(slug) {
   const hindi = resolve(root, `content-hi/blog/${slug}/index.md`);
   if (existsSync(hindi)) await preview(base, readFileSync(hindi, 'utf8'), `${slug}-og-hi.jpg`, { font: 'Kohinoor Devanagari, Nirmala UI, Noto Sans Devanagari, sans-serif', leading: 1.36, home: 'codefrydev.in/hi/blog' });
 }
+const shortsDir = resolve(root, 'content/shorts');
+const withShort = new Set(readdirSync(shortsDir).map((f) => readFileSync(resolve(shortsDir, f), 'utf8').match(/^article: "?([^"\n]+)/m)?.[1]).filter(Boolean));
+const artFile = resolve(root, 'data/shorts_art.json');
+const shortsArt = existsSync(artFile) ? JSON.parse(readFileSync(artFile, 'utf8')) : {};
+
+async function poster(slug) {
+  const { view = [0, 0, W, H], ground, accent, scene = !posters[slug], focus, fade } = posters[slug] || {};
+  // Drawings that float on their own colour are saved without it, so there is no edge to see.
+  const drawn = covers[slug](true);
+  const art = scene || drawn.raster ? drawn : drawn.replace(/^<rect[^>]*><\/rect>/, '');
+  const [x, y, w, h] = view;
+  const width = 2000; const height = Math.round((width * h) / w);
+  const big = art.raster
+    ? sharp(await art.raster).resize(width, height)
+    : sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${view.join(' ')}">${scene && ground ? rect(x, y, w, h, ground) : ''}${art}</svg>`));
+  const base = await big.png().toBuffer();
+  await sharp(base).webp({ quality: 80 }).toFile(resolve(root, `static/images/shorts/${slug}.webp`));
+  await sharp(base).resize(900).webp({ quality: 80 }).toFile(resolve(root, `static/images/shorts/${slug}-900.webp`));
+  const corner = async (top) => '#' + [...await sharp(base).extract({ left: 2, top, width: 1, height: 1 }).removeAlpha().raw().toBuffer()].map((v) => v.toString(16).padStart(2, '0')).join('');
+  const below = ground || await corner(height - 3);
+  shortsArt[slug] = { ground: below, sky: scene ? await corner(2) : below, ...(accent && { accent }), ...(scene && { scene }), ...(focus && { focus }), ...(fade && { fade }), width, height };
+}
 async function preview(base, post, file, { font, leading, home }) {
   const title = post.match(/^title: "(.+)"$/m)[1];
   const lines = wrap(title, 34); const size = lines.length > 2 ? 58 : 66; const lh = size * leading; const boxH = lines.length * lh + 118; const top = 630 - boxH;
@@ -458,10 +520,15 @@ async function preview(base, post, file, { font, leading, home }) {
   await sharp(base).resize(1200, 675).extract({ left: 0, top: 22, width: 1200, height: 630 }).composite([{ input: Buffer.from(overlay) }]).jpeg({ quality: 84 }).toFile(resolve(outDir, file));
 }
 
-if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
+for (const dir of [outDir, resolve(root, 'static/images/shorts')]) mkdirSync(dir, { recursive: true });
 const only = process.argv[2];
 const posts = readdirSync(resolve(root, 'content/blog')).filter((d) => existsSync(resolve(root, `content/blog/${d}/index.md`)));
 const missing = posts.filter((p) => !covers[p]);
-for (const slug of Object.keys(covers)) if ((!only || slug.includes(only)) && (slug === 'default' || posts.includes(slug))) await render(slug);
+for (const slug of Object.keys(covers)) {
+  if (only && only !== '--shorts' && !slug.includes(only)) continue;
+  if (only !== '--shorts' && (slug === 'default' || posts.includes(slug))) await render(slug);
+  if (withShort.has(slug)) await poster(slug);
+}
+writeFileSync(artFile, `${JSON.stringify(Object.fromEntries(Object.entries(shortsArt).filter(([slug]) => withShort.has(slug)).sort()), null, 2)}\n`);
 if (missing.length) console.log(`No drawing yet, using default.webp: ${missing.join(', ')}`);
-console.log('Covers written to static/images/blog/');
+console.log(`Covers written to static/images/blog/, and ${withShort.size} posters to static/images/shorts/`);

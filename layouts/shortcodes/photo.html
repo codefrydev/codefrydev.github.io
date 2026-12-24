@@ -1,31 +1,14 @@
 {{- /*
   A photo somebody else took, with the credit its licence asks for. Files go in static/images/blog/.
     [[< photo src="robots/atlas.webp" alt="..." by="Damian B Oh" licence="CC BY-SA 4.0" url="https://commons.wikimedia.org/..." side="true" >]]Caption.[[< /photo >]]
-  licence = one of the names below. Only use photos whose owner allows it, and never hotlink.
+  licence = one of the names in partials/blog/photo-credit.html. Only use photos whose owner allows it, and never hotlink.
   changed = what we did to it, such as "cropped". The CC BY licences ask us to say so.
   side    = "true" puts a tall photo beside the text on wide screens.
 */ -}}
-{{- $licences := dict
-  "CC0" "https://creativecommons.org/publicdomain/zero/1.0/"
-  "CC BY 2.0" "https://creativecommons.org/licenses/by/2.0/"
-  "CC BY 3.0" "https://creativecommons.org/licenses/by/3.0/"
-  "CC BY 4.0" "https://creativecommons.org/licenses/by/4.0/"
-  "CC BY-SA 2.0" "https://creativecommons.org/licenses/by-sa/2.0/"
-  "CC BY-SA 3.0" "https://creativecommons.org/licenses/by-sa/3.0/"
-  "CC BY-SA 4.0" "https://creativecommons.org/licenses/by-sa/4.0/"
-  "public domain" ""
-  "courtesy" ""
--}}
-{{- $licence := .Get "licence" -}}
-{{- if or (not (.Get "by")) (not (.Get "url")) (not (isset $licences $licence)) -}}
-  {{- errorf "photo: %s on %s needs by, url and a licence from the list in layouts/shortcodes/photo.html" (.Get "src") .Page.File.Path -}}
-{{- end -}}
 {{- $src := printf "images/blog/%s" (.Get "src") -}}
 {{- $size := images.Config (printf "/static/%s" $src) -}}
 <figure class="b-photo{{ if eq (.Get "side") "true" }} b-photo--side{{ end }}">
   <img src="/{{ $src }}" alt="{{ .Get "alt" }}" width="{{ $size.Width }}" height="{{ $size.Height }}" loading="lazy" decoding="async">
   <figcaption>{{ .Inner | strings.TrimSpace | markdownify }}
-    <span class="b-photo__credit">Photo: <a href="{{ .Get "url" }}" rel="noopener noreferrer" target="_blank">{{ .Get "by" }}</a>
-      {{- if ne $licence "courtesy" }}, {{ with index $licences $licence }}<a href="{{ . }}" rel="license noopener noreferrer" target="_blank">{{ $licence }}</a>{{ else }}{{ $licence }}{{ end }}{{ end }}
-      {{- with .Get "changed" }}, {{ . }}{{ end }}</span></figcaption>
+    {{ partial "blog/photo-credit.html" (dict "by" (.Get "by") "url" (.Get "url") "licence" (.Get "licence") "changed" (.Get "changed") "where" (printf "%s on %s" (.Get "src") .Page.File.Path)) }}</figcaption>
 </figure>

@@ -1,0 +1,144 @@
+{
+  "2027-leave-planner-long-weekends": {
+    "ground": "#f6ecd9",
+    "sky": "#f6ecd9",
+    "accent": "#b4531a",
+    "width": 2000,
+    "height": 1130
+  },
+  "2048-maths-highest-tile-best-score-and-fake-screenshots": {
+    "ground": "#2b211a",
+    "sky": "#2b211a",
+    "accent": "#f5b942",
+    "width": 2000,
+    "height": 1431
+  },
+  "avengers-doomsday-vs-endgame-tickets-sold": {
+    "ground": "#5c1626",
+    "sky": "#5c1626",
+    "accent": "#f4c542",
+    "width": 2000,
+    "height": 1158
+  },
+  "batch-converting-3d-meshes-to-glb-gltf-obj-offline": {
+    "ground": "#0d3f45",
+    "sky": "#0d3f45",
+    "accent": "#ffb454",
+    "width": 2000,
+    "height": 1098
+  },
+  "building-daily-hydration-habits-with-water-reminder": {
+    "ground": "#0a4672",
+    "sky": "#0a4672",
+    "accent": "#8fe0ff",
+    "width": 2000,
+    "height": 1036
+  },
+  "building-office-circus-android-arcade-game": {
+    "ground": "#b7cbc6",
+    "sky": "#f8fbfb",
+    "accent": "#a03a18",
+    "scene": true,
+    "fade": true,
+    "width": 2000,
+    "height": 1125
+  },
+  "chain-reaction-winning-strategies-corners-edges-and-cascades": {
+    "ground": "#151b3d",
+    "sky": "#151b3d",
+    "accent": "#f28c33",
+    "width": 2000,
+    "height": 1047
+  },
+  "converting-step-iges-cad-files-to-stl-3mf-in-browser": {
+    "ground": "#0d3f45",
+    "sky": "#0d3f45",
+    "accent": "#ffb454",
+    "width": 2000,
+    "height": 764
+  },
+  "getting-started-with-frypdf-desktop-studio": {
+    "ground": "#bb3d29",
+    "sky": "#bb3d29",
+    "accent": "#ffffff",
+    "width": 2000,
+    "height": 1561
+  },
+  "how-far-can-you-zoom-before-numbers-run-out": {
+    "ground": "#f6d9cc",
+    "sky": "#f6d9cc",
+    "accent": "#a51f56",
+    "width": 2000,
+    "height": 1525
+  },
+  "how-many-bricks-do-i-need-for-a-wall": {
+    "ground": "#e9d6c3",
+    "sky": "#b95b3b",
+    "accent": "#a5401f",
+    "scene": true,
+    "width": 2000,
+    "height": 1002
+  },
+  "how-spacex-catches-a-rocket-starship-landing-explained": {
+    "ground": "#0b1220",
+    "sky": "#17224c",
+    "accent": "#ffa64d",
+    "scene": true,
+    "width": 2000,
+    "height": 1125
+  },
+  "inside-house-38-threejs-coordination-audit-and-stl-pipeline": {
+    "ground": "#164aa3",
+    "sky": "#164aa3",
+    "accent": "#ffb27d",
+    "width": 2000,
+    "height": 1750
+  },
+  "real-or-scam-message-quiz": {
+    "ground": "#1f2a44",
+    "sky": "#1f2a44",
+    "accent": "#8fe3b8",
+    "width": 2000,
+    "height": 896
+  },
+  "top-10-robots-in-the-world": {
+    "ground": "#24575b",
+    "sky": "#2f6f73",
+    "accent": "#ffb27d",
+    "scene": true,
+    "width": 2000,
+    "height": 1125
+  },
+  "tracking-vehicle-maintenance-and-expenses-with-v-manager": {
+    "ground": "#a14a22",
+    "sky": "#7a2e1a",
+    "accent": "#ffd08a",
+    "scene": true,
+    "focus": "80% 50%",
+    "width": 2000,
+    "height": 1125
+  },
+  "understanding-offline-totp-two-factor-authentication": {
+    "ground": "#0b2a20",
+    "sky": "#0b2a20",
+    "accent": "#7ff0b4",
+    "width": 2000,
+    "height": 1000
+  },
+  "who-made-2048-history-threes-1024-and-a-weekend": {
+    "ground": "#2b211a",
+    "sky": "#2b211a",
+    "accent": "#f5c02a",
+    "width": 2000,
+    "height": 1080
+  },
+  "why-fog-cancels-flights-and-slows-trains": {
+    "ground": "#38424d",
+    "sky": "#505f73",
+    "accent": "#ffe9a8",
+    "scene": true,
+    "fade": true,
+    "width": 2000,
+    "height": 1125
+  }
+}

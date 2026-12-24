@@ -1,6 +1,12 @@
-{{- /* Loads AdSense on blog pages of the live site only, never on `hugo server`. */ -}}
+{{- /*
+  Loads AdSense on the blog and on shorts, on the live site only, never on `hugo server`.
+  Shorts wait until they have a slot ID. Loading the script is enough to let Google's Auto ads in,
+  so do the other steps first (README, "Ads").
+*/ -}}
 {{- $ads := site.Params.ads -}}
-{{- if and $ads.enabled $ads.client hugo.IsProduction (eq .Section "blog") }}
+{{- $slots := $ads.slots | default dict -}}
+{{- $shorts := and (eq .Section "shorts") (or (index $slots "shorts-top") (index $slots "shorts")) -}}
+{{- if and $ads.enabled $ads.client hugo.IsProduction (or (eq .Section "blog") $shorts) }}
 <script>
   // A visitor who declined cookies gets non-personalised ads.
   try {
@@ -10,4 +16,12 @@
   } catch (e) {}
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ $ads.client }}" crossorigin="anonymous"></script>
+{{- if $shorts }}
+<style>
+  /* Exact sizes, set the way AdSense allows: support.google.com/adsense/answer/9183363 */
+  .b-ad__banner { display: inline-block; width: 320px; height: 100px; }
+  @media (min-width: 520px) { .b-ad__banner { width: 468px; height: 60px; } }
+  @media (min-width: 800px) { .b-ad__banner { width: 728px; height: 90px; } }
+</style>
+{{- end }}
 {{- end -}}

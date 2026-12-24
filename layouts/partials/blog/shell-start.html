@@ -4,6 +4,9 @@
 {{- $brandTag := .brandTag | default (i18n "blog_name") -}}
 {{- $brandHref := .brandHref | default $blog -}}
 {{- $extraCss := .extraCss | default "" -}}
+{{- /* For shorts: a class and colours for the body, and buttons to put before the others in the header. */ -}}
+{{- $bodyClass := .bodyClass | default "" -}}
+{{- $bodyAttr := .bodyAttr | default "" -}}
 {{- /* Render the body first, so shortcodes can flag which demos this page needs. */ -}}
 {{- $noop := $page.Content -}}
 <!DOCTYPE html>
@@ -35,7 +38,7 @@
     })();
   </script>
 </head>
-<body class="cfd-blog-page">
+<body class="cfd-blog-page{{ with $bodyClass }} {{ . }}{{ end }}"{{ with $bodyAttr }} {{ . | safeHTMLAttr }}{{ end }}>
   {{ partial "skip-link.html" $page }}
   {{ partial "icons-sprite.html" $page }}
   <header class="b-header">
@@ -49,6 +52,9 @@
       <nav class="b-nav" aria-label="{{ i18n "blog_nav" }}">
         <ul id="b-nav-menu" class="b-nav__list">
           <li><a href="{{ $blog }}" class="b-nav__link{{ if eq $navActive "blog" }} is-active{{ end }}"{{ if eq $navActive "blog" }} aria-current="page"{{ end }}>{{ i18n "blog_nav_articles" }}</a></li>
+          {{- with site.GetPage "/shorts" }}
+          <li><a href="{{ .RelPermalink }}" class="b-nav__link{{ if eq $navActive "shorts" }} is-active{{ end }}"{{ if eq $navActive "shorts" }} aria-current="page"{{ end }}>{{ i18n "blog_nav_shorts" }}</a></li>
+          {{- end }}
           <li><a href="/projects/" class="b-nav__link{{ if eq $navActive "projects" }} is-active{{ end }}"{{ if eq $navActive "projects" }} aria-current="page"{{ end }}>{{ i18n "blog_nav_projects" }}</a></li>
           <li><a href="{{ "/categories/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "categories" }} is-active{{ end }}"{{ if eq $navActive "categories" }} aria-current="page"{{ end }}>{{ i18n "blog_nav_categories" }}</a></li>
           <li><a href="{{ "/tags/" | relLangURL }}" class="b-nav__link{{ if eq $navActive "tags" }} is-active{{ end }}"{{ if eq $navActive "tags" }} aria-current="page"{{ end }}>{{ i18n "blog_nav_tags" }}</a></li>
@@ -57,6 +63,7 @@
       </nav>
 
       <div class="b-header__actions">
+        {{- .headerExtra }}
         <button type="button" class="b-icon-btn" data-search-open aria-label="{{ i18n "blog_search" }}">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>

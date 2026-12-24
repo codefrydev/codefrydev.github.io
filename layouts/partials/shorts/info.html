@@ -1,0 +1,61 @@
+{{- /*
+  What a poster needs from its short and from the article behind it. Also checks the short, and stops the build if it's wrong.
+  The picture and its colours come from data/shorts_art.json (npm run build:covers -- <article>).
+  A short with a photo of its own (photo: src, alt, by, url, licence, ground, accent) uses that instead.
+*/ -}}
+{{- $page := . -}}
+{{- $where := $page.File.Path -}}
+{{- $words := $page.Content | plainify | countwords -}}
+{{- if or (lt $words 30) (gt $words 55) -}}
+  {{- errorf "%s has %d words. A short needs between 30 and 55, or it won't fit on a phone's screen" $where $words -}}
+{{- end -}}
+{{- $figure := $page.Params.figure | default "" -}}
+{{- if and $figure (not (hasPrefix $page.Title $figure)) -}}
+  {{- errorf "%s: the title has to start with its figure, %q" $where $figure -}}
+{{- end -}}
+{{- if not (in (slice "useful" "surprising" "playful") $page.Params.feel) -}}
+  {{- errorf "%s needs `feel`: useful, surprising or playful" $where -}}
+{{- end -}}
+{{- if not $page.Params.about -}}
+  {{- errorf "%s needs `about`: its subject in two to four words, such as \"rocket landings\"" $where -}}
+{{- end -}}
+{{- if gt (strings.RuneCount ($page.Params.more | default "")) 19 -}}
+  {{- warnf "%s: %q may not fit on one line of its button on a small phone. Try 19 characters or fewer" $where $page.Params.more -}}
+{{- end -}}
+{{- $article := site.GetPage (printf "/blog/%s" ($page.Params.article | default "-")) -}}
+{{- if not $article -}}
+  {{- errorf "%s needs `article`: the folder name of a post in content/blog/" $where -}}
+{{- end -}}
+{{- $post := partialCached "blog/info.html" $article $article.RelPermalink -}}
+
+{{- $art := dict "ground" "#151b3d" "accent" "#f28c33" "scene" true "width" 1200 "height" 675 -}}
+{{- $image := $post.cover -}}
+{{- $small := $post.coverSmall -}}
+{{- $alt := $article.Params.coverAlt | default "" -}}
+{{- with index (hugo.Data.shorts_art | default dict) $page.Params.article -}}
+  {{- $art = . -}}
+  {{- $image = printf "/images/shorts/%s.webp" $page.Params.article -}}
+  {{- $small = printf "/images/shorts/%s-900.webp" $page.Params.article -}}
+{{- end -}}
+{{- with $page.Params.photo -}}
+  {{- if or (not .src) (not .alt) (not .ground) -}}{{- errorf "%s: its photo needs src, alt and ground, the colour behind the words" $where -}}{{- end -}}
+  {{- $image = printf "/images/blog/%s" .src -}}
+  {{- $small = "" -}}
+  {{- $alt = .alt -}}
+  {{- $size := images.Config (printf "/static%s" $image) -}}
+  {{- $art = dict "ground" .ground "accent" .accent "focus" .focus "scene" true "fade" true "photo" true "width" $size.Width "height" $size.Height -}}
+{{- end -}}
+
+{{- /* Dark or light ground: decides between light and dark words. */ -}}
+{{- $hex := $art.ground -}}
+{{- $r := int (printf "0x%s" (slicestr $hex 1 3)) -}}
+{{- $g := int (printf "0x%s" (slicestr $hex 3 5)) -}}
+{{- $b := int (printf "0x%s" (slicestr $hex 5 7)) -}}
+{{- $bright := div (add (mul 299 $r) (mul 587 $g) (mul 114 $b)) 1000 -}}
+{{- $tone := cond (gt $bright 150) "light" "dark" -}}
+{{- $colours := printf "--g:%s;--sky:%s;--a:%s" $art.ground ($art.sky | default $art.ground) ($art.accent | default (cond (eq $tone "dark") "#ffffff" "#111111")) -}}
+{{- return dict
+  "article" $article "topic" $post.topic "image" $image "small" $small "alt" $alt "words" $words
+  "width" $art.width "height" $art.height "scene" ($art.scene | default false) "fade" ($art.fade | default false) "photo" ($art.photo | default false) "focus" ($art.focus | default "")
+  "tone" $tone "colours" $colours
+-}}

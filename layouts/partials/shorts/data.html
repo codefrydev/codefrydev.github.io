@@ -1,0 +1,8 @@
+{{- /* What the suggestion model needs to know about each short. The likenesses come from scripts/build-shorts-model.mjs. */ -}}
+{{- $items := dict -}}
+{{- range $i, $p := .shorts -}}
+  {{- $items = merge $items (dict $p.File.ContentBaseName (dict "about" $p.Params.about "place" ($p.Params.place | default slice) "date" ($p.Date.Format "2006-01-02"))) -}}
+{{- end -}}
+{{- $model := hugo.Data.shorts_model -}}
+{{- if not $model }}{{ warnf "data/shorts_model.json isn't there, so shorts won't suggest anything. Run npm run build:model" }}{{ end }}
+<script type="application/json" id="s-data">{{ dict "shorts" $items "model" $model | jsonify | safeJS }}</script>

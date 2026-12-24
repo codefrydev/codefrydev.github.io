@@ -57,7 +57,7 @@ enableMissingTranslationPlaceholders = false
     twitter = "codefrydev"
     github = "codefrydev"
 
-  # Blog ads (AdSense). Create each unit in AdSense > Ads > By ad unit, then paste its
+  # Ads on the blog and on shorts (AdSense). Create each unit in AdSense > Ads > By ad unit, then paste its
   # data-ad-slot number here. A position with no ID renders nothing on the live site.
   # Run `npm run dev` to see where each position sits.
   [params.ads]
@@ -70,6 +70,9 @@ enableMissingTranslationPlaceholders = false
       rail = "3832082454"         # Display ad, vertical: beside the post, wide screens only
       end = "4159385515"          # Display ad, horizontal: after the post
       feed = "1758930371"         # Display ad, horizontal: between cards on /blog/
+      # Shorts: read "Ads" in the README before filling these in.
+      shorts-top = ""             # Display ad, horizontal: above the first short
+      shorts = ""                 # Display ad, horizontal: after every fifth short, and after the last
   
   [assets]
     favicon = "favicon.ico"

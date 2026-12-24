@@ -8,6 +8,9 @@
       <p class="b-footer__copy">© {{ now.Format "2006" }} CodeFryDev</p>
       <nav class="b-footer__links" aria-label="{{ i18n "blog_footer" }}">
         <a href="{{ $blog }}">{{ i18n "blog_footer_all" }}</a>
+        {{- with site.GetPage "/shorts" }}
+        <a href="{{ .RelPermalink }}">{{ i18n "blog_nav_shorts" }}</a>
+        {{- end }}
         <a href="/projects/">{{ i18n "blog_footer_projects" }}</a>
         <a href="{{ "/categories/" | relLangURL }}">{{ i18n "blog_nav_categories" }}</a>
         <a href="{{ "/tags/" | relLangURL }}">{{ i18n "blog_nav_tags" }}</a>
@@ -25,6 +28,9 @@
   <script type="application/json" id="b-text">{{ . | jsonify | safeJS }}</script>
   {{- end }}
   <script src="{{ partialCached "asset-url.html" "/js/blog.min.js" "/js/blog.min.js" }}" defer></script>
+  {{- with .extraJs }}
+  <script src="{{ partialCached "asset-url.html" . . }}" defer></script>
+  {{- end }}
   {{- if $page.Store.Get "demosJs" }}
   <script src="{{ partialCached "asset-url.html" "/js/demos.min.js" "/js/demos.min.js" }}" defer></script>
   {{- end }}

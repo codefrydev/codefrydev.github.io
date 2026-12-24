@@ -27,7 +27,7 @@ content/       Markdown pages and front matter
 data/          YAML/JSON data files
 layouts/       Hugo templates and partials
 assets/css/    Tailwind and theme CSS sources (bundled to static/css/site.min.css)
-scripts/       Build scripts for CSS, JS, blog covers and images
+scripts/       Build scripts for CSS, JS, blog covers, images and the suggestions on /shorts/
 static/        Static assets and JS sources (bundled to static/js/*.min.js)
 ```
 
@@ -86,6 +86,41 @@ A Hindi post goes in `content-hi/blog/<slug>/index.md`, with the slug of the Eng
 
 `npm run build:covers -- <slug>` also makes the link preview with the Hindi title. `/hi/blog/` shows plain cards until it has six posts, then the full front page. Quizzes and the leave planner work in Hindi. The older demos (`board`, `totp`, `bricks` and so on) still have English words in their scripts.
 
+## Writing a short
+
+A short is one fact from an article, in 30 to 55 words, on a screen of its own. `/shorts/` shows them one to a swipe. Each also has a page for sharing, which opens on that short and carries on with others.
+
+```bash
+hugo new content shorts/<slug>.md
+```
+
+| Field | What it does |
+| --- | --- |
+| `article` | The folder name of the post it comes from. The short borrows its drawing and topic, and links to it. The post's `takeaways` open under "More" |
+| `figure` | Optional. The number that proves the point, set as big as the screen allows. The title has to start with it: `410` and `410 bricks for a 10 by 10 foot wall` |
+| `more` | The words on the button, up to 19 characters, such as "Move the fog slider". Without it: "Read the full story" |
+| `about` | Its subject in two to four words, for lines such as "because you read about *rocket landings*" |
+| `feel` | `useful`, `surprising` or `playful` |
+| `level` | 1 for anyone, 2 for people with some interest, 3 if it's technical |
+| `place` | Optional. Country codes, if it only matters there: `[IN]` |
+| `photo` | A photo to use instead of the drawing. The template lists what it needs |
+
+Write it so that it makes sense without the article, and take the numbers from the article. Don't retell other people's news: AdSense doesn't allow ads on that. The build stops if something is missing or too long. When an article's numbers change, change its shorts too: `grep -rl "<slug>" content/shorts`.
+
+**The picture sets the colours.** `npm run build:covers -- <article>` draws the article's cover again as a poster, into `static/images/shorts/`, and writes its colours to `data/shorts_art.json`. The colours and the crop are in the `posters` list in `scripts/build-blog-covers.mjs`. An article that isn't on that list gets its cover as it is.
+
+**What comes next is worked out for each reader,** in their own browser. Every short is a score that the reader never typed in: skipped is near 0, read to the end about 0.57, opened or saved close to 1. `static/js/suggest.js` spreads those scores to the unread ones by how alike they are (Gaussian process regression) and picks the best, with some points off for being like the last few. "Why this one?" on each short shows the sums. The likeness comes from `scripts/build-shorts-model.mjs`, which compares the text and the fields above, and runs as part of `npm run build`.
+
+| Command | What it does |
+| --- | --- |
+| `npm run build:model -- --explain` | Prints the nearest neighbours of every short. Look here first if a suggestion seems odd |
+| `npm run simulate` | Tries the suggestions on made-up readers, next to a fixed order, chance and a perfect learner |
+| `npm run simulate -- --tune` | The same, with other values for each number in `TUNING` |
+
+What a reader does is forgotten when they close the tab, unless they switch on "Remember for next time". Saved shorts stay in their browser. Neither is sent anywhere, but readers who accept cookies are counted in Google Analytics: `short_view`, `short_save` and `share`.
+
+Single shorts are kept out of search results and the sitemap, because a page with 50 words on it looks thin. `/shorts/` itself is in both.
+
 ## Adding to the history page
 
 Put the new entry at the top of `data/history.yaml`, and its translation at the top of the same file in `data/hi`, `data/ja` and `data/fr`. The timeline, the counts, the filters and the "busiest month" flag follow from it.
@@ -103,7 +138,13 @@ A month with one launch, or none, shows the cartoon developer. The scenes are dr
 
 ## Ads
 
-Ads load only on blog pages, English and Hindi, and only in a production build. Before a blog in another language shows them, add it to the privacy policy's list of pages with ads, and to the pages that AdSense's Auto ads skip. Until then, switch them off with `[languages.<code>.params.ads]` and `enabled = false` in `hugo.toml`. Paste the slot IDs from AdSense into `[params.ads.slots]` in `hugo.toml`. An empty slot shows nothing on the live site, and a dashed outline on `hugo server`.
+Ads load only on blog pages, English and Hindi, and on shorts once they have slot IDs, and only in a production build. Before a blog in another language shows them, add it to the privacy policy's list of pages with ads, and to the pages that AdSense's Auto ads skip. Until then, switch them off with `[languages.<code>.params.ads]` and `enabled = false` in `hugo.toml`. Paste the slot IDs from AdSense into `[params.ads.slots]` in `hugo.toml`. An empty slot shows nothing on the live site, and a dashed outline on `hugo server`.
+
+Shorts have two positions of their own: `shorts-top`, above the first one, and `shorts`, above every fifth one after that and at the end. Both are empty for now. An ad belongs to its screen, never to a short, so nothing the suggestions do can load it again. The AdSense script stays off `/shorts/` until one of them has an ID, because the script alone lets Auto ads in. So do these in order:
+
+1. Add `/shorts/` to the privacy policy's lists of pages with ads, and to the cookie banner, which says the ads are on the blog (`cookie_` entries in `i18n/`).
+2. In AdSense, add `codefrydev.in/shorts/` to the pages that Auto ads skip, as "All pages under this section".
+3. Create two display ad units and paste their IDs into `hugo.toml`.
 
 ## License
 

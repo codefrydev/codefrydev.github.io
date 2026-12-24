@@ -1,5 +1,11 @@
 history:
   - date: '2026-12-24'
+    title: Shorts
+    description: "Une chose à savoir par écran, chacune dans ses couleurs. La suite dépend de ce que vous lisez, et le calcul est affiché. En anglais."
+    link: "https://codefrydev.in/shorts/"
+    type: site
+    glyph: article
+  - date: '2026-12-24'
     title: ZUI Canvas
     description: "Un éditeur de présentations où les diapositives s’emboîtent les unes dans les autres et où l’on se déplace en zoomant. Il fonctionne dans le navigateur, sans compte, et exporte un seul fichier HTML lisible hors ligne."
     link: "https://codefrydev.in/Present/"

@@ -1,5 +1,11 @@
 history:
   - date: "24 December 2026"
+    title: "Shorts"
+    description: "One thing worth knowing to a screen, each in its own colours. What comes next depends on what you read, and you can see the sums."
+    link: "https://codefrydev.in/shorts/"
+    type: site
+    glyph: article
+  - date: "24 December 2026"
     title: "ZUI Canvas"
     description: "A presentation editor where slides sit inside other slides and you fly between them. It saves in your browser, and exports a deck as one web page that plays offline."
     link: "https://codefrydev.in/Present/"

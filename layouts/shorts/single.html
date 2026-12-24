@@ -1,0 +1,6 @@
+{{- /* The page somebody shares: this short, then the ones that follow it in the feed, going back to the newest after the oldest. */ -}}
+{{- $all := .CurrentSection.RegularPages.ByDate.Reverse -}}
+{{- $at := 0 -}}
+{{- range $i, $p := $all }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $at = $i }}{{ end }}{{ end -}}
+{{- $rest := first 9 (append (first $at $all) (after (add $at 1) $all)) -}}
+{{ partial "shorts/feed.html" (dict "page" . "single" true "shorts" (append $rest (slice .))) }}

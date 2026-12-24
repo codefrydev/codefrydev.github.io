@@ -1,0 +1,51 @@
+{{- /* The last screen: what to read next, and the way back to every short on the page. Params as in feed.html. */ -}}
+{{- $page := .page -}}
+{{- $home := $page.FirstSection -}}
+{{- $posts := where site.RegularPages "Section" "blog" -}}
+{{- $picks := first 3 (sort (where $posts "Params.pick" "ne" nil) "Params.pick") -}}
+<section class="s-end" data-end data-tone="dark">
+  <div class="s-end__in">
+    <h2 class="s-end__title">{{ if .single }}{{ i18n "shorts_end_single" }}{{ else }}{{ i18n "shorts_end" (len .shorts) }}{{ end }}</h2>
+    <div class="s-bar">
+      {{- if .single }}
+      <a class="s-go" href="{{ $home.RelPermalink }}">{{ i18n "shorts_all" }}{{ partial "shorts/icon.html" "arrow" }}</a>
+      {{- end }}
+      {{- with .older }}
+      <a class="s-go" href="{{ . }}" rel="next">{{ i18n "shorts_older" }}{{ partial "shorts/icon.html" "arrow" }}</a>
+      {{- end }}
+      {{- with .newer }}
+      <a class="s-quiet" href="{{ . }}" rel="prev">{{ i18n "shorts_newer" }}</a>
+      {{- end }}
+    </div>
+
+    <div class="s-end__cols">
+      <section aria-labelledby="s-next">
+        <h3 id="s-next" class="s-end__label">{{ i18n "shorts_next" }}</h3>
+        {{- /* Every article is here. Three show; shorts.js changes which, once it knows the reader a little. */}}
+        <ul class="s-rows" data-next>
+          {{- range (append (complement $picks $posts) $picks) }}
+          {{- $post := partialCached "blog/info.html" . .RelPermalink }}
+          <li data-article="{{ path.Base .File.Dir }}"{{ if not (in $picks .) }} hidden{{ end }}>
+            <a class="s-row" href="{{ .RelPermalink }}">
+              <img class="s-chip" src="{{ $post.coverSmall }}" width="640" height="360" alt="" loading="lazy" decoding="async">
+              <span><b>{{ .LinkTitle }}</b><small>{{ $post.topic.short }}, {{ i18n "blog_minutes" .ReadingTime }}</small></span>
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+      </section>
+
+      <section aria-labelledby="s-back">
+        <h3 id="s-back" class="s-end__label">{{ i18n "shorts_back" }}</h3>
+        <ol class="s-list">
+          {{- range .shorts }}
+          {{- $info := partialCached "shorts/info.html" . .RelPermalink }}
+          <li><a href="#{{ .File.ContentBaseName }}" data-tone="{{ $info.tone }}" style="{{ $info.colours | safeCSS }}">{{ .Title | markdownify }}</a></li>
+          {{- end }}
+        </ol>
+      </section>
+    </div>
+
+    {{ partial "ads/slot.html" (dict "position" "shorts") }}
+  </div>
+</section>

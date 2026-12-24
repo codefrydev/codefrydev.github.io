@@ -1,0 +1,5 @@
+{{- $pager := .Paginate .RegularPages.ByDate.Reverse 20 -}}
+{{- .Store.Set "canonical" ($pager.URL | absURL) -}}
+{{- $older := "" }}{{ with $pager.Next }}{{ $older = .URL }}{{ end -}}
+{{- $newer := "" }}{{ with $pager.Prev }}{{ $newer = .URL }}{{ end -}}
+{{ partial "shorts/feed.html" (dict "page" . "shorts" $pager.Pages "older" $older "newer" $newer) }}

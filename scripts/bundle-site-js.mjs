@@ -11,6 +11,7 @@
  *   blog.min.js           — blog, project and tag pages (consent, analytics, article helpers)
  *   demos.min.js          — interactive demos inside articles (only on posts that use one)
  *   demos-2048.min.js     — boards, bots and checkers for the 2048 articles
+ *   shorts.min.js         — the feed on /shorts/ and the model behind it
  *   post-<name>.min.js    — one per file in static/js/posts/, for demos that belong to one article
  *
  * The English words in the blog's scripts come from i18n/en.yaml: the entries whose id starts with "js_".
@@ -85,6 +86,12 @@ const BUNDLES = [
     files: ['demos/2048.js'],
     modules: true,
   },
+  {
+    out: 'shorts.min.js',
+    files: ['shorts.js'],
+    modules: true,
+    post: 'shorts',
+  },
 ];
 
 const postDir = resolve(jsDir, 'posts');
@@ -93,12 +100,13 @@ for (const post of posts) {
   BUNDLES.push({ out: `post-${post}.min.js`, files: [`posts/${post}.js`], modules: true, post });
 }
 
-/** The English words for one bundle: the shared ones, plus its own if it belongs to a post ("js_quiz_..."). */
+/** The English words for one bundle: the shared ones, plus its own if it has any ("js_quiz_...", "js_shorts_..."). */
+const owners = [...posts, 'shorts'];
 const english = parse(readFileSync(resolve(__dir, '../i18n/en.yaml'), 'utf8')).filter(({ id }) => id.startsWith('js_'));
 const wordsFor = (own) =>
   Object.fromEntries(
     english
-      .filter(({ id }) => !posts.some((post) => post !== own && id.startsWith(`js_${post}_`)))
+      .filter(({ id }) => !owners.some((owner) => owner !== own && id.startsWith(`js_${owner}_`)))
       .map(({ id, translation }) => [id.slice(3), translation])
   );
 

@@ -1,0 +1,898 @@
+/* ==========================================================================
+   Shorts: one poster to a screen, and the picture sets the colour of everything.
+   Loaded after blog.css.
+
+   Each screen brings   --g    ground, the colour behind the words
+                        --sky  the colour above a scene (the same as --g for the others)
+                        --a    accent: the big number and small touches
+   and data-tone, dark or light, from which the colour of the words (--i) follows.
+   The body carries the colours of the screen on show, for the header and the page behind.
+   ========================================================================== */
+
+.s-page,
+.s-slot,
+.s-end,
+.s-list a {
+  --i: #fffaf2;
+  --line: rgba(255, 250, 242, 0.32);
+  --sheet: #fffaf2;
+  --sheet-ink: #1a1512;
+}
+
+:is(.s-page, .s-slot, .s-list a)[data-tone="light"] {
+  --i: #17120e;
+  --line: rgba(23, 18, 14, 0.3);
+  --sheet: #17120e;
+  --sheet-ink: #fffaf2;
+}
+
+@supports (color: color-mix(in oklab, red, blue)) {
+  .s-page,
+  .s-slot,
+  .s-end,
+  .s-list a {
+    --i: color-mix(in oklab, var(--g) 5%, #fffaf2);
+    --sheet: color-mix(in oklab, var(--g) 8%, #fffaf2);
+    --sheet-ink: color-mix(in oklab, var(--g) 45%, #0d0a08);
+  }
+
+  :is(.s-page, .s-slot, .s-list a)[data-tone="light"] {
+    --i: color-mix(in oklab, var(--g) 12%, #14100c);
+    --sheet: color-mix(in oklab, var(--g) 12%, #14100c);
+    --sheet-ink: color-mix(in oklab, var(--g) 40%, #fffaf2);
+  }
+}
+
+/* ---------- The page around the posters ---------- */
+body.s-page {
+  --bar: 60px;
+  --peek: 18px;
+  --edge: 1.25rem;
+  --b-bg: var(--g);
+  --b-surface: var(--g);
+  --b-surface-2: var(--line);
+  --b-border: var(--line);
+  --b-border-strong: var(--line);
+  --b-text: var(--i);
+  --b-text-body: var(--i);
+  --b-muted: var(--i);
+  --b-accent: var(--a);
+  --b-accent-soft: var(--line);
+  --b-accent-text: var(--i);
+  --b-inverse-fg: var(--g);
+  --focus-ring: var(--a);
+  background: var(--sky);   /* phones colour the strip behind the clock with this */
+  color: var(--i);
+  transition: background-color 0.35s ease;
+}
+
+.s-page .skip-link:not(:focus) { top: -80px; }
+
+.s-page .b-main { padding: 0; }
+
+.s-page .b-main > .b-container {
+  max-width: none;
+  padding: 0;
+}
+
+/* The header floats over the poster and wears its colours.
+   It is really a sliver along the top edge, with the logo and buttons hanging below it. On an iPhone the page runs on
+   behind the clock, where the end of the last poster would show. Safari paints over that with the background colour
+   of whatever is fixed to the top edge, if it's thick enough: 4px isn't, 10px is (Safari 26). */
+.s-page .b-header {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 10px;
+  min-height: 0;
+  background: var(--sky);
+  border: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.s-page .b-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--bar);
+  background: var(--g);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.s-page[data-at="end"] .b-header::before { opacity: 1; }
+
+.s-page .b-header__inner {
+  position: relative;
+  max-width: none;
+  height: var(--bar);
+  min-height: 0;
+  padding-inline: var(--edge);
+  pointer-events: none;   /* only its links and buttons take a tap; the rest is the poster's */
+}
+
+.s-page :is(.b-brand, .b-nav, .b-header__actions > *) { pointer-events: auto; }
+
+.s-page :is(.b-brand, .b-icon-btn, .b-nav__link, .s-count) {
+  color: var(--i);
+  transition: color 0.3s ease;
+}
+
+.s-page .b-brand img { filter: none; }
+.s-page[data-tone="dark"] .b-brand img { filter: invert(1) brightness(1.1); }
+
+.s-page .b-icon-btn {
+  width: 44px;
+  height: 44px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.s-page .b-icon-btn:hover { background: var(--line); }
+
+.s-page .b-header__actions { gap: 0.1rem; }
+
+/* The posters bring their own colours, so there is no theme to choose here. */
+.s-page #blog-theme-toggle { display: none; }
+
+.s-count {
+  margin: 0 0.4rem 0 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.s-saved-btn { position: relative; }
+
+.s-saved-btn__n {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--a);
+  color: var(--g);
+  font-size: 0.6875rem;
+  font-weight: 750;
+  line-height: 18px;
+  text-align: center;
+}
+
+.s-page :focus-visible {
+  outline: 3px solid var(--a);
+  outline-offset: 3px;
+}
+
+/* ---------- One screen ---------- */
+.s-slot {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: calc(100vh - var(--peek));
+  min-height: calc(100svh - var(--peek));   /* the next poster's colour always shows at the bottom */
+  overflow: clip;
+  background: var(--g);
+  color: var(--i);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  view-timeline: --slot block;
+}
+
+.s-slot--ad { grid-template-rows: auto minmax(0, 1fr); }
+
+.s-slot--ad > .s-poster { grid-row: 2; }
+
+/* The ad's strip already clears the header, unless Google had no ad for it and it isn't there. */
+.s-slot--ad:not(:has(ins[data-ad-status="unfilled"])) > .s-poster { --bar: 0.25rem; }
+
+.s-poster {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+.s-poster__art {
+  position: relative;
+  min-height: 0;
+  container-type: size;
+}
+
+.s-poster__art img {
+  position: absolute;
+  inset: var(--bar) var(--edge) 0.5rem;
+  width: calc(100% - 2 * var(--edge));
+  height: calc(100% - var(--bar) - 0.5rem);
+  object-fit: contain;
+}
+
+/* A scene runs to the edges, under the header. */
+.s-poster--scene .s-poster__art img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.s-poster--fade .s-poster__art img,
+.s-poster--fade .s-poster__art::after {
+  -webkit-mask-image: linear-gradient(#000 68%, transparent);
+  mask-image: linear-gradient(#000 68%, transparent);
+}
+
+/* A veil in the scene's own top colour, so the header stays readable over it. */
+.s-poster--scene .s-poster__art::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--bar) * 1.8);
+  background: linear-gradient(var(--sky) 20%, transparent);
+  opacity: 0.8;
+}
+
+.s-poster--photo .s-poster__art::after { opacity: 1; }
+
+.s-poster__art .b-photo__credit {
+  position: absolute;
+  right: var(--edge);
+  bottom: 0;
+  margin: 0;
+  font-size: 0.6875rem;
+  color: var(--i);
+}
+
+/* Too little room for a picture, as on a small phone with an ad above: the words manage alone. */
+@container (max-height: 128px) {
+  .s-poster:not(.s-poster--scene) .s-poster__art img { display: none; }
+}
+
+@container (max-height: 80px) {
+  .s-poster__art > * { display: none; }
+}
+
+.s-poster__copy {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 0.75rem var(--edge) 1.1rem;
+}
+
+.s-poster__topic {
+  margin: 0 0 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.s-poster__title {
+  margin: 0 0 0.6rem;
+  font-family: var(--b-serif);
+  font-size: clamp(1.8rem, 8.6cqi, 3.5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--i);
+  text-wrap: balance;
+}
+
+.s-poster__title.has-figure {
+  font-size: clamp(1.3rem, 5.9cqi, 2.1rem);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+}
+
+/* The number is as big as the line allows. --n is roughly how many digits wide it is. */
+.s-figure {
+  display: block;
+  margin: 0 0 0.08em -0.04em;
+  font-size: min(6.4rem, 15svh, calc(100cqi / (var(--n) * 0.6)));
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums;
+  color: var(--a);
+}
+
+.s-poster__text {
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+  line-height: 1.5;
+  color: var(--i);
+  text-wrap: pretty;
+}
+
+.s-poster__text p { margin: 0; }
+
+.s-more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--a);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+@supports not selector(:popover-open) {
+  .s-more,
+  .s-saved-btn { display: none; }
+}
+
+/* ---------- Buttons ---------- */
+.s-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.s-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 50px;
+  padding: 0.5rem 1rem 0.5rem 1.25rem;
+  border-radius: 999px;
+  background: var(--i);
+  color: var(--g);
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.s-poster .s-poster__copy .s-go { flex: 1; }
+
+.s-go .s-icon { transition: translate 0.2s ease; }
+.s-go:hover .s-icon { translate: 4px 0; }
+
+.s-round,
+.s-quiet {
+  display: inline-grid;
+  place-items: center;
+  min-width: 50px;
+  min-height: 50px;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--i);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.s-round[hidden] { display: none; }
+
+.s-round:hover,
+.s-quiet:hover { border-color: currentColor; }
+
+.s-round[aria-pressed="true"] {
+  border-color: var(--a);
+  background: var(--a);
+  color: var(--g);
+}
+
+.s-round[aria-pressed="true"] .s-icon { fill: currentColor; }
+
+.s-quiet { padding: 0.5rem 1.2rem; }
+
+.s-quiet[aria-checked]::before {
+  content: "";
+  display: none;
+}
+
+.s-quiet[aria-checked="true"] {
+  border-color: var(--i);
+  background: var(--i);
+  color: var(--g);
+}
+
+/* ---------- Sheets: key points, saved, why this one ---------- */
+.s-sheet {
+  --g: var(--sheet);
+  --i: var(--sheet-ink);
+  --line: rgba(127, 120, 112, 0.42);
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 84vh;
+  max-height: 84svh;
+  margin: 0;
+  padding: 1.5rem var(--edge, 1.25rem) calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--g);
+  color: var(--i);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.s-sheet::backdrop { background: rgba(10, 8, 6, 0.5); }
+
+.s-sheet__close {
+  float: right;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -0.35rem -0.25rem 0.5rem 1rem;
+}
+
+.s-sheet__title {
+  margin: 0 0 1rem;
+  font-family: var(--b-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  color: var(--i);
+}
+
+/* The title may run alongside the close button. Nothing else does. */
+.s-sheet__title ~ * { clear: both; }
+
+.s-sheet__note {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+}
+
+.s-sheet__go { margin: 1.35rem 0 0; }
+
+.s-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-points li {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.s-points a { color: inherit; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .s-sheet {
+    translate: 0 100%;
+    transition: translate 0.36s cubic-bezier(0.2, 0.8, 0.2, 1), overlay 0.36s allow-discrete, display 0.36s allow-discrete;
+  }
+
+  .s-sheet:popover-open { translate: 0 0; }
+
+  @starting-style {
+    .s-sheet:popover-open { translate: 0 100%; }
+  }
+}
+
+/* ---------- Lists of shorts, as strips of their own colours ---------- */
+.s-rows,
+.s-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-list li { display: flex; }
+
+.s-list a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0.55rem 1.1rem;
+  background: var(--g);
+  color: var(--i);
+  font-family: var(--b-serif);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: padding-left 0.2s ease;
+}
+
+/* On the saved list each strip has a button at its end. Colours come from the row there. */
+.s-list button {
+  width: 52px;
+  border: 0;
+  background: var(--g);
+  color: #fffaf2;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.s-list a[data-tone="light"] + button { color: #17120e; }
+.s-list li:first-child button { border-radius: 0 1rem 0 0; }
+.s-list li:last-child button { border-radius: 0 0 1rem; }
+.s-list li:only-child button { border-radius: 0 1rem 1rem 0; }
+.s-list li:first-child a:not(:last-child) { border-radius: 1rem 0 0; }
+.s-list li:last-child a:not(:last-child) { border-radius: 0 0 0 1rem; }
+.s-list li:only-child a:not(:last-child) { border-radius: 1rem 0 0 1rem; }
+
+.s-list a:hover { padding-left: 1.6rem; }
+.s-list li:first-child a { border-radius: 1rem 1rem 0 0; }
+.s-list li:last-child a { border-radius: 0 0 1rem 1rem; }
+.s-list li:only-child a { border-radius: 1rem; }
+
+.s-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.65rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.s-row:hover b { text-decoration: underline; text-decoration-color: var(--a); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+.s-rows li + li { border-top: 1px solid var(--line); }
+
+.s-chip {
+  flex: none;
+  width: 96px;
+  height: 54px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.s-row b,
+.s-row small { display: block; }
+
+.s-row b {
+  font-family: var(--b-serif);
+  font-size: 1.0625rem;
+  line-height: 1.22;
+}
+
+.s-row small {
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+}
+
+/* ---------- Why this one ---------- */
+.s-why {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.s-why span {
+  font-weight: 450;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.s-sums {
+  width: 100%;
+  margin: 1rem 0 0;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.s-sums :is(th, td) {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+  font-weight: 450;
+  text-align: left;
+}
+
+.s-sums td {
+  padding-left: 1rem;
+  font-weight: 650;
+  text-align: right;
+}
+
+.s-sums tr:last-child :is(th, td) {
+  border-top: 2px solid var(--i);
+  font-family: var(--b-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* ---------- A word in passing ---------- */
+.s-toast {
+  position: fixed;
+  bottom: calc(var(--peek) + 5.5rem);
+  left: 50%;
+  z-index: 60;
+  margin: 0;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  background: var(--i);
+  color: var(--g);
+  font-weight: 650;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 12px;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+
+.s-toast.is-on {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+/* ---------- The end ---------- */
+.s-end,
+.s-page .b-footer {
+  --g: #151b3d;
+  --sky: #151b3d;
+  --a: #f28c33;
+  background: var(--g);
+  color: var(--i);
+}
+
+.s-end {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--bar) + 1.25rem) var(--edge) 3rem;
+  scroll-snap-align: start;
+}
+
+.s-end__in {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.s-end__title {
+  margin: 0;
+  font-family: var(--b-serif);
+  font-size: clamp(2.4rem, 1.6rem + 4vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--i);
+}
+
+.s-end__cols {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.s-end__label {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--i);
+}
+
+.s-page .b-footer {
+  position: relative;
+  border-color: rgba(255, 250, 242, 0.2);
+  scroll-snap-align: end;
+}
+
+.s-page .b-footer :is(a, p) { color: #e9e2d8; }
+
+/* ---------- Ads ----------
+   A strip as tall as the banner and its label, in space of its own: never over a poster, never beside a button. */
+.b-ad--shorts,
+.b-ad--shorts-top {
+  min-height: 130px;
+  margin: 0;
+  padding: 0.35rem 0 0.4rem;
+  border: 0;
+}
+
+.b-ad--shorts .b-ad__label,
+.b-ad--shorts-top .b-ad__label { margin-bottom: 0.3rem; }
+
+.s-end .b-ad--shorts { margin-top: 3.5rem; }
+
+/* The strip starts under the header and continues the poster's sky. */
+.s-top,
+.s-slot--ad > .b-ad {
+  padding-top: calc(var(--bar) + 0.35rem);
+  background: var(--sky);
+}
+
+.s-top { scroll-snap-align: start; }
+.s-top:has(ins[data-ad-status="unfilled"]) { display: none; }
+.s-top .b-ad { padding-top: 0; }
+
+@media (min-width: 520px) {
+  .b-ad--shorts,
+  .b-ad--shorts-top { min-height: 92px; }
+}
+
+@media (min-width: 800px) {
+  .b-ad--shorts,
+  .b-ad--shorts-top { min-height: 122px; }
+}
+
+/* ---------- Side by side on wide screens ---------- */
+.s-rail { display: none; }
+
+@media (min-width: 900px) and (min-height: 540px) {
+  body.s-page {
+    --bar: 68px;
+    --edge: 1.75rem;
+  }
+
+  .s-page .b-header { background: none; }
+
+  .s-poster { grid-template: minmax(0, 1fr) / minmax(0, 1.18fr) minmax(0, 1fr); }
+
+  .s-poster__art img {
+    inset: var(--bar) 0 2rem clamp(1.75rem, 4vw, 4rem);
+    width: calc(100% - clamp(1.75rem, 4vw, 4rem));
+    height: calc(100% - var(--bar) - 2rem);
+  }
+
+  .s-poster__copy {
+    align-self: center;
+    max-width: 46rem;
+    margin-inline: 0;
+    padding: var(--bar) clamp(5.5rem, 9vw, 10rem) 1.5rem clamp(2rem, 4.5vw, 5rem);
+  }
+
+  .s-figure { font-size: min(13rem, 27svh, calc(100cqi / (var(--n) * 0.6))); }
+  .s-poster__title.has-figure { font-size: clamp(1.5rem, 6.2cqi, 2.4rem); }
+  .s-poster__title { font-size: clamp(2rem, 10cqi, 4rem); }
+  .s-poster__text { font-size: clamp(1.0625rem, 0.75rem + 0.55vw, 1.375rem); }
+  .s-poster .s-poster__copy .s-go { flex: none; }
+  .s-bar { margin-top: 1.5rem; }
+
+  .s-poster--fade .s-poster__art img,
+  .s-poster--fade .s-poster__art::after {
+    -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
+    mask-image: linear-gradient(90deg, #000 82%, transparent);
+  }
+
+  .s-poster__art .b-photo__credit { right: auto; bottom: 1rem; left: 1.75rem; }
+
+  /* Above both halves, each in its own colour */
+  .s-top,
+  .s-slot--ad > .b-ad { background: linear-gradient(90deg, var(--sky) 46%, var(--g) 54.1%); }
+
+  .s-end__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
+
+  .s-rail:not([hidden]) {
+    position: fixed;
+    top: 50%;
+    right: 1.5rem;
+    z-index: 30;
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    color: var(--i);
+    translate: 0 -50%;
+    transition: opacity 0.25s ease, color 0.3s ease;
+  }
+
+  .s-page[data-at="end"] .s-rail { opacity: 0; pointer-events: none; }
+
+  .s-rail .s-round { transition: color 0.3s ease; }
+  .s-rail .s-round:disabled { opacity: 0.35; cursor: default; }
+
+  .s-ticks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .s-ticks button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 13px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .s-ticks button::before {
+    content: "";
+    width: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.5;
+    transition: width 0.2s ease, opacity 0.2s ease;
+  }
+
+  .s-ticks button:hover::before { width: 20px; opacity: 0.9; }
+
+  .s-ticks button[aria-current]::before {
+    width: 28px;
+    height: 4px;
+    opacity: 1;
+  }
+
+  .s-sheet {
+    inset: 0 0 0 auto;
+    width: min(480px, 44vw);
+    height: 100%;
+    max-height: none;
+    padding: 2rem;
+    border-radius: 1.75rem 0 0 1.75rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .s-sheet { translate: 100% 0; }
+
+    @starting-style {
+      .s-sheet:popover-open { translate: 100% 0; }
+    }
+  }
+}
+
+/* A phone on its side: picture and words share the width, and the page scrolls freely. */
+@media (max-height: 539px) and (min-width: 600px) {
+  .s-page .b-header { background: none; }
+  .s-poster { grid-template: minmax(0, 1fr) / minmax(0, 0.8fr) minmax(0, 1fr); }
+  .s-poster__copy { align-self: center; padding-top: var(--bar); }
+}
+
+@media (max-width: 480px), (min-width: 769px) and (max-width: 960px) {
+  .s-page .b-brand__name { display: none; }
+}
+
+.s-page .b-brand__tag {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--b-serif);
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+/* ---------- Scrolling ---------- */
+html:has(body.s-page) {
+  scroll-padding-top: 0;
+  scrollbar-width: none;
+}
+
+html:has(body.s-page)::-webkit-scrollbar { display: none; }
+
+/* Set by shorts.js once it has checked that every poster fits its screen. */
+html.s-snap { scroll-snap-type: y mandatory; }
+html.s-near { scroll-snap-type: y proximity; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .s-poster__art img {
+      animation: s-arrive linear both;
+      animation-timeline: --slot;
+      animation-range: entry 0% entry 72%;
+    }
+
+    .s-poster__art {
+      animation: s-leave linear both;
+      animation-timeline: --slot;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes s-arrive {
+  from { scale: 0.86; }
+}
+
+@keyframes s-leave {
+  to { translate: 0 22%; }
+}
+
+@media (forced-colors: active) {
+  .s-go,
+  .s-list a { border: 1px solid; }
+}
