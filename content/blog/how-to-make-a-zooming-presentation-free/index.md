@@ -93,7 +93,7 @@ Between two close-ups, the camera pulls back, moves across and drops in again. *
 
 Low flights skim across the canvas, and the audience sees a blur. High ones show the whole room on the way, so people know where they're going.
 
-You might expect the higher flight to take longer. It doesn't. Between these two slides, every setting takes between 1.4 and 1.6 seconds, because crossing is quicker from further away. So choose the height for what it shows. When two slides are far apart, go past the middle until both fit on the screen at once.
+You might expect the higher flight to take longer. It doesn't. Between these two slides, every setting takes between 2.0 and 2.2 seconds, because crossing is quicker from further away. So choose the height for what it shows. When two slides are far apart, go past the middle until both fit on the screen at once.
 
 The setting it starts at isn't ours. The two researchers who worked out this path in 2003 gave 26 people a slider and asked them to set it to what felt right. The average was 1.42, so that's what the app uses until you change it. But the answers varied a lot, more than the researchers expected.
 

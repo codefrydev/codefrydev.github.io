@@ -28,7 +28,7 @@ export function flight(arc, a = view(FROM), b = view(TO)) {
     const gone = (a.w / r2) * (Math.cosh(r0) * Math.tanh(z) - Math.sinh(r0));
     return { x: a.x + (dx * gone) / d, y: a.y + (dy * gone) / d, w: (a.w * Math.cosh(r0)) / Math.cosh(z), gone };
   };
-  return { length, d, at, seconds: Math.min(4.2, Math.max(0.5, 0.45 + length * 0.34)) };
+  return { length, d, at, seconds: Math.min(4.5, Math.max(0.9, 0.8 + length * 0.42)) };
 }
 
 const inside = (cam, s) => Math.abs(s.x - cam.x) + s.w / 2 <= cam.w / 2 && Math.abs(s.y - cam.y) + (s.w * 9) / 32 <= (cam.w * 9) / 32;
