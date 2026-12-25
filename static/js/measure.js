@@ -1,5 +1,5 @@
 /**
- * Google Analytics for the tools and games that are sites of their own. One line in the page:
+ * Google Analytics and Microsoft Clarity for the tools and games that are sites of their own. One line in the page:
  *
  *   <script src="https://codefrydev.in/js/measure.min.js" data-app="Size Matters" defer></script>
  *
@@ -10,7 +10,10 @@
  * Anything else, from the page:
  *   window.cfdMeasure?.('tool_action', { action_name: 'share' })
  *   <a data-measure="tool_action" data-measure-name="online_game" href="...">
- * The name in data-app becomes the "Content group" in the reports.
+ * The name in data-app becomes the "Content group" in the reports of Google, and a tag called "app" in Clarity. The events
+ * are in both, so in Clarity one can watch the recordings in which, say, a match_end happened.
+ *
+ * Clarity films the page. Whatever may show names, messages or pictures of people needs data-clarity-mask="true".
  *
  * data-hide="join,uid" keeps these parts of the address (?join=...&uid=...) out of everything that is sent.
  * data-load="now" loads Google at once. Without it, it waits for the first touch, or five seconds.
@@ -22,6 +25,7 @@
 (function () {
   'use strict';
   var ID = 'G-VM01Q3R43D';
+  var CLARITY = 'mxr4hxioh4';
   var script = document.currentScript;
   var app = (script && script.dataset.app) || document.title;
   var now = script && script.dataset.load === 'now';
@@ -65,18 +69,28 @@
   window.gtag('js', new Date());
   window.gtag('config', ID, config);
 
+  window.clarity =
+    window.clarity ||
+    function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+  window.clarity('set', 'app', app);
+
   var loaded = false;
   function load() {
     if (loaded) return;
     loaded = true;
-    var tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-    document.head.appendChild(tag);
+    ['https://www.googletagmanager.com/gtag/js?id=' + ID, 'https://www.clarity.ms/tag/' + CLARITY].forEach(function (address) {
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = address;
+      document.head.appendChild(tag);
+    });
   }
 
   function send(name, params) {
     window.gtag('event', name, Object.assign({ content_group: app }, hide.length ? { page_location: address() } : {}, params));
+    window.clarity('event', name);
   }
   window.cfdMeasure = send;
 
