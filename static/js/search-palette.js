@@ -363,7 +363,10 @@ import Fuse from 'fuse.js';
       });
   }
 
-  function loadRemoteSources(sources) {
+  /* The lists of the blog, Updates and the course are more than 1 MB together. They are fetched when somebody is about
+     to search, not on every page view. */
+  function loadRemoteSources() {
+    var sources = window.CFD_SEARCH && window.CFD_SEARCH.remoteSources;
     if (!sources || !sources.length || remoteLoadStarted) return;
     remoteLoadStarted = true;
 
@@ -374,6 +377,7 @@ import Fuse from 'fuse.js';
           return itemFromCache(raw);
         })
       );
+      return;
     }
 
     Promise.all(
@@ -784,6 +788,7 @@ import Fuse from 'fuse.js';
     }
 
     mountPaletteToBody();
+    loadRemoteSources();
 
     if (isOpen && isPaletteVisible()) {
       if (input) {
@@ -908,6 +913,17 @@ import Fuse from 'fuse.js';
       true
     );
 
+    /* A pointer or the keyboard on the search button: get the lists a moment before the click */
+    ['pointerover', 'focusin'].forEach(function (type) {
+      document.addEventListener(
+        type,
+        function (e) {
+          if (initialized && e.target.closest && e.target.closest('[data-search-open]')) loadRemoteSources();
+        },
+        { passive: true }
+      );
+    });
+
     /* Direct bind — fallback when delegated capture is blocked by overlays */
     document.querySelectorAll('[data-search-open]').forEach(function (btn) {
       if (btn.dataset.searchOpenBound === 'true') return;
@@ -985,8 +1001,6 @@ import Fuse from 'fuse.js';
       indexByUrl = new Map();
       fuse = null;
     }
-
-    loadRemoteSources(window.CFD_SEARCH && window.CFD_SEARCH.remoteSources);
 
     mountPaletteToBody();
     initialized = true;

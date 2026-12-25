@@ -1,12 +1,11 @@
+{{- /* The page is shown at once in the font of the device, and changes to this one when it is there. The style sheet for Japanese alone is 119 kB, and it used to hold up everything. */ -}}
 {{- $lang := .Site.Language.Lang | default "en" -}}
-{{- if eq $lang "ja" -}}
+{{- $family := index (dict "ja" "Noto Sans JP" "hi" "Noto Sans Devanagari") $lang -}}
+{{- with $family -}}
+{{- $url := printf "https://fonts.googleapis.com/css2?family=%s:wght@400;500;600;700&display=swap" (replace . " " "+") -}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>html[lang="ja"] body{font-family:"Noto Sans JP",ui-sans-serif,system-ui,sans-serif}</style>
-{{- else if eq $lang "hi" -}}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>html[lang="hi"] body{font-family:"Noto Sans Devanagari",ui-sans-serif,system-ui,sans-serif}</style>
+<link href="{{ $url | safeURL }}" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="{{ $url | safeURL }}" rel="stylesheet"></noscript>
+<style>html[lang="{{ $lang }}"] body{font-family:"{{ . | safeCSS }}",ui-sans-serif,system-ui,sans-serif}</style>
 {{- end -}}
