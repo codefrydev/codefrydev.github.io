@@ -2,8 +2,8 @@
 translationKey: "store"
 title: "Store"
 date: 2025-07-07T00:00:00Z
-lastmod: 2026-12-23
-description: "Android, Windows and Mac apps from CodeFryDev: login codes, PDFs, C# notebooks, books for small businesses, and three games. All free except one."
+lastmod: 2026-12-25
+description: "Android, Windows and Mac apps from CodeFryDev: login codes, PDFs, C# notebooks, books for small businesses, one idea to a screen, and three games. All free except one."
 keywords: ["CodeFryDev apps", "Android apps", "Windows apps", "PDF editor", "authenticator app", "C# notebook", "construction ledger app"]
 guide: true   # shows the text below under the list
 ---
@@ -20,6 +20,7 @@ guide: true   # shows the text below under the list
 | **Have PDFs you would rather not upload** | [FryPDF](/projects/frypdf/) |
 | **Write C#** | [FrySharp](/projects/frysharp/) |
 | **Forget to drink water** | [Water Reminder](/projects/water-reminder/) |
+| **Like a new fact, or want a wallpaper in your own words** | [Shorts](/projects/shorts/) |
 | **Have ten minutes to lose** | [Office Circus](/projects/office-circus/) or [Galactic Gunner](/projects/galactic-gunner/) |
 | **Want something quiet** | [Tiny Fish](/projects/tiny-fish/) |
 

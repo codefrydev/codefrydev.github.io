@@ -27,6 +27,8 @@
   {{- range $i, $page := $projects }}
   {{- $slug := path.Base .File.Dir }}
   {{- $cover := printf "/images/blog/%s-640.webp" (.Params.article | default "default") }}
+  {{- $own := printf "/images/projects/%s/cover.webp" $slug }}
+  {{- if fileExists (printf "static%s" $own) }}{{ $cover = $own }}{{ end }}
   <article class="b-card p-card" data-project-group="{{ index $groupOf .Params.projectType }}">
     <div class="b-card__media">
       <img src="{{ $cover }}" width="640" height="360" alt="" decoding="async"{{ if ge $i 6 }} loading="lazy"{{ end }}>

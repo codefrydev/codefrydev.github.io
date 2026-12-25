@@ -1,5 +1,9 @@
 history:
   - date: '2026-12-25'
+    title: Shorts pour Android
+    description: "Les affiches de CodeFryDev Shorts dans une application. Faites-les défiler, gardez-en une en widget ou en fond d’écran, ou écrivez la vôtre. Sur Google Play, en anglais."
+    link: "https://play.google.com/store/apps/details?id=in.codefrydev.shorts"
+  - date: '2026-12-25'
     title: CodeFryDev Shorts
     description: "Shorts a désormais son propre site. Chaque publication remplit l’écran, et un nombre devient son propre dessin : 410 briques, ce sont 410 marques. En anglais."
     link: "https://shorts.codefrydev.in/"

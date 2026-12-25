@@ -1,5 +1,9 @@
 history:
   - date: "25 December 2026"
+    title: "Shorts for Android"
+    description: "The posters of CodeFryDev Shorts as an app. Swipe through them, put one on a widget or a wallpaper, or write your own. On Google Play."
+    link: "https://play.google.com/store/apps/details?id=in.codefrydev.shorts"
+  - date: "25 December 2026"
     title: "CodeFryDev Shorts"
     description: "Shorts got a site of their own. Every post fills the screen, and a number is its own picture: 410 bricks are 410 marks."
     link: "https://shorts.codefrydev.in/"

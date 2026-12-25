@@ -1,5 +1,15 @@
 # Apps that are installed rather than opened in a tab. Shown on /store/.
 data:
+  - name: "Shorts"
+    icon: /images/projects/shorts/icon.webp
+    imageRounded: true
+    url: "https://play.google.com/store/apps/details?id=in.codefrydev.shorts"
+    description: "1画面に、1つの話。ウィジェットや壁紙にしたり、自分の言葉で作ったりできます（英語）。"
+    date: "2026-12-25"
+    phosphorIcon: article
+    featured: true
+    external: true
+    aliases: ["android", "shorts", "facts", "quiz", "widget", "wallpaper", "lock screen", "posters"]
   - name: "Office Circus"
     icon: /images/projects/office-circus/icon.webp
     imageRounded: true

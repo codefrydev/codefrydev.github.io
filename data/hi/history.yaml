@@ -1,5 +1,9 @@
 history:
   - date: '2026-12-25'
+    title: Shorts for Android
+    description: "CodeFryDev Shorts के पोस्टर अब ऐप में। स्वाइप करके देखें, किसी को विजेट या वॉलपेपर बनाएँ, या अपना पोस्टर लिखें। Google Play पर, अंग्रेज़ी में।"
+    link: "https://play.google.com/store/apps/details?id=in.codefrydev.shorts"
+  - date: '2026-12-25'
     title: CodeFryDev Shorts
     description: "Shorts की अपनी वेबसाइट। हर पोस्ट पूरी स्क्रीन पर खुलती है, और संख्या ही उसकी तस्वीर है: 410 ईंटें मतलब 410 निशान। अंग्रेज़ी में।"
     link: "https://shorts.codefrydev.in/"

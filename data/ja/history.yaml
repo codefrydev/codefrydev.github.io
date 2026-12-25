@@ -1,5 +1,9 @@
 history:
   - date: '2026-12-25'
+    title: Shorts for Android
+    description: "CodeFryDev Shorts のポスターがアプリになりました。スワイプで読み、ウィジェットや壁紙にしたり、自分の言葉で作ったりできます。Google Play で公開中（英語）。"
+    link: "https://play.google.com/store/apps/details?id=in.codefrydev.shorts"
+  - date: '2026-12-25'
     title: CodeFryDev Shorts
     description: "Shorts が独立したサイトになりました。1つの投稿が画面いっぱいに広がり、数字そのものが絵になります。レンガ410個なら、印も410個です（英語）。"
     link: "https://shorts.codefrydev.in/"

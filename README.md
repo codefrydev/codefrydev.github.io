@@ -67,7 +67,7 @@ Before writing about something in the news, find the one part only we would have
 2. Add something to try. Each shortcode in `layouts/shortcodes/` starts with a usage note: `quiz`, `demo`, `board`, `bars`, `curve`, `stats`, `timeline`, `photo`, `screens`, `note`, `diagram`. A `quiz` needs no code. A demo made for one post goes in `static/js/posts/<name>.js`, with styles in `static/css/posts/<name>.css`, and is used with `demo kind="<name>"`. Only that post loads it. Run `npm run build:js` after changing it.
 3. Draw a cover in `scripts/build-blog-covers.mjs` and run `npm run build:covers -- <slug>`. Without one the post uses the default cover. Restart `hugo server` afterwards.
 
-Product pages are in `content/projects/`. The `facts` list fills the "At a glance" panel, and `article` names the post whose cover the page borrows.
+Product pages are in `content/projects/`. The `facts` list fills the "At a glance" panel, and `article` names the post whose cover the page borrows. A product without a post can have its own: `static/images/projects/<slug>/cover.webp` (640 by 360) for its card, and `og_image` for the link preview.
 
 The leave planner reads its dates from `data/holidays_2027.json`, and the robots in the top 10 come from `data/robots.json`. The ticket calculator reads its films and ticket prices from `data/box_office.json`. The average price for 2026 comes out in February 2027: add it there, then update the figures in the article.
 
