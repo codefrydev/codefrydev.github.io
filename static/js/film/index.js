@@ -1,20 +1,52 @@
 /**
- * Plays the short film (story.js) on the page, over the cards and the title. The crew (js/crew/) fetches this file when
- * the film begins, and sits and watches it. Everything it breaks is put back at the end, or at once when somebody
+ * The cinema: plays a short film on the page, over the cards and the title. The crew (js/crew/) fetches this file when
+ * the button is pressed, and sits and watches. Everything a film breaks is put back at the end, or at once when somebody
  * presses Skip.
+ *
+ * The films are in films/. Each of them throws dice for who comes, what they say and how it ends, and all of them have
+ * been on before one is shown again.
  */
-import { clamp, mix, ramp, TAU } from '../crew/puppet.js';
+import { clamp, mix, oneOf, ramp, TAU } from '../crew/puppet.js';
+import { CAST } from './cast.js';
+import * as copyPaste from './films/copy-paste.js';
+import * as gravity from './films/gravity.js';
+import * as oneLine from './films/one-line.js';
+import * as titleFight from './films/title-fight.js';
+import * as twoHoles from './films/two-holes.js';
+import { createMoves, wait } from './moves.js';
+import { arrow, drawBefore, drawBehind, FONT, text as write } from './props.js';
 import { createStick } from './stick.js';
-import { CAST, story } from './story.js';
 import { createWreck } from './wreck.js';
 
 const TICK_MS = 1000 / 60;
-const FONT = 'ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif';
+const FILMS = { 'one-line': oneLine, 'copy-paste': copyPaste, gravity, 'two-holes': twoHoles, 'title-fight': titleFight };
+const SEEN = 'cfd-films-seen';
+
+/** The next film: one that has not been on yet. Once all of them have, it starts over, but not with the last one. */
+function choose() {
+  const names = Object.keys(FILMS);
+  let seen = [];
+  try {
+    seen = JSON.parse(localStorage.getItem(SEEN)) || [];
+  } catch (e) { /* then it is their first */ }
+  let left = names.filter((name) => !seen.includes(name));
+  if (!left.length) {
+    left = names.filter((name) => name !== seen[seen.length - 1]);
+    seen = [];
+  } else if (!seen.length) left = [names[0]]; // how it all began
+  const name = oneOf(left);
+  try {
+    localStorage.setItem(SEEN, JSON.stringify([...seen, name]));
+  } catch (e) { /* no matter */ }
+  return name;
+}
 
 let film = null;
 
-function play(crew, done) {
+/** name: one of FILMS, or nothing for the next one. */
+function play(crew, done, name) {
   if (film) return;
+  const show = FILMS[name] || FILMS[choose()];
   const { stage } = crew;
   const canvas = document.createElement('canvas');
   canvas.className = 'crew-film';
@@ -35,9 +67,11 @@ function play(crew, done) {
   /** What the figures and the story know of the world. */
   const world = {
     now: 0,
+    pull: 1, // gravity: 1 is down, -1 is up, and 0 is none
     floor: () => stage.floor.box.top,
+    roof: () => stage.sky,
     // Not into the seats
-    walls: () => (stage.w < 640 ? [10, stage.w - 10] : [stage.w * 0.18, stage.w * 0.82]),
+    walls: () => [crew.wings[0] - 18, crew.wings[1] + 18],
     dust(x, y, n) {
       for (let i = 0; i < n; i++) chips.push({ x, y, vx: (Math.random() - 0.5) * 5, vy: -Math.random() * 1.6, r: 3 + Math.random() * 4, life: 26 + Math.random() * 14, t: 0, dust: true });
     },
@@ -52,13 +86,22 @@ function play(crew, done) {
     ring: (x, y) => rings.push({ x, y, t: 0 }),
   };
 
-  const scale = stage.w < 640 ? 0.72 : 0.98;
+  const scale = stage.h < 480 ? 0.7 : crew.small ? 0.84 : 0.98;
   const sticks = {};
-  Object.keys(CAST).forEach((name) => (sticks[name] = createStick(world, CAST[name], scale)));
+  Object.keys(CAST).forEach((key) => (sticks[key] = createStick(world, CAST[key], scale)));
+  const actors = Object.values(sticks);
 
   film = {
     stage, crew, world, sticks, scale,
-    wreck: createWreck(stage),
+    cast: CAST,
+    all: () => actors,
+    /** One more, who looks like this. */
+    extra(look) {
+      const one = createStick(world, look, scale);
+      actors.push(one);
+      return one;
+    },
+    wreck: createWreck(stage, world),
     caption: crew.caption,
     dim: (much) => (dim.goal = much),
     speed: (much) => (speed = much),
@@ -85,15 +128,26 @@ function play(crew, done) {
     },
   };
   const me = film;
-  const script = story(film);
+  const script = (function* () {
+    film.caption(show.title);
+    // They look at whoever moves most
+    crew.watch(() => {
+      const here = actors.filter((who) => !who.away);
+      const one = here[Math.floor(world.now / 90) % Math.max(1, here.length)];
+      return one ? one.middle() : null;
+    });
+    yield* wait(70);
+    yield* show.play(me, createMoves(me));
+  })();
 
   function tick() {
     world.now += 1;
+    if (world.now % 6 === 0) crew.progress(Math.min(0.99, world.now / show.length));
     const due = later.filter((l) => l.at <= world.now);
     later = later.filter((l) => l.at > world.now);
     due.forEach((l) => l.what());
     const end = script.next().done;
-    Object.values(sticks).forEach((who) => who.tick());
+    actors.forEach((who) => who.tick());
     me.wreck.tick();
     dim.now += (dim.goal - dim.now) * 0.08;
     shaking = Math.max(0, shaking - 1);
@@ -101,7 +155,7 @@ function play(crew, done) {
       list.forEach((c) => (c.t += 1));
     });
     chips.forEach((c) => {
-      c.vy += c.dust ? -0.02 : 0.3;
+      c.vy += c.dust ? -0.02 : 0.3 * world.pull;
       c.vx *= 0.97;
       c.x += c.vx;
       c.y += c.vy;
@@ -148,6 +202,7 @@ function play(crew, done) {
       g.stroke();
     });
 
+    drawBehind(g, me, night);
     if (me.rope) {
       const p = me.rope.who.at(6);
       line(me.rope.x, me.rope.y, mix(p.dx, p.x, part), mix(p.dy, p.y, part), night);
@@ -158,7 +213,7 @@ function play(crew, done) {
       line(p.x, p.y, q.x, q.y, night);
     }
 
-    Object.values(sticks).forEach((who) => who.draw(g, part, night));
+    actors.forEach((who) => who.draw(g, part, night));
     if (sticks.doodle.drawn < 1 && sticks.doodle.pen) pencil(sticks.doodle.pen);
 
     chips.forEach((c) => {
@@ -190,6 +245,7 @@ function play(crew, done) {
       g.restore();
     }
     if (me.frame) handles(me.frame, night);
+    drawBefore(g, me, night);
 
     words.forEach((k) => {
       const t = k.t + part;
@@ -199,14 +255,14 @@ function play(crew, done) {
       g.translate(k.x, k.y - t * 0.3);
       g.rotate(k.a);
       g.scale(s, s);
-      text(k.text.toUpperCase(), 0, 0, `900 ${stage.w < 640 ? 22 : 30}px ${FONT}`, '#ffd23f', '#1b2036', 7);
+      write(g, k.text.toUpperCase(), 0, 0, `900 ${stage.w < 640 ? 22 : 30}px ${FONT}`, '#ffd23f', '#1b2036', 7);
       g.restore();
     });
-    Object.values(sticks).forEach((who) => speech(who, part));
+    actors.forEach((who) => speech(who, part));
     if (rewinding) {
       g.fillStyle = 'rgba(120, 170, 255, .1)';
       for (let y = (world.now * 7) % 26; y < h; y += 26) g.fillRect(0, y, w, 9);
-      text('◀◀', w / 2, (stage.sky + world.floor()) / 2, `900 64px ${FONT}`, '#ffffff', '#1b2036', 9);
+      write(g, '◀◀', w / 2, (stage.sky + world.floor()) / 2, `900 64px ${FONT}`, '#ffffff', '#1b2036', 9);
     }
   }
 
@@ -241,21 +297,9 @@ function play(crew, done) {
     g.restore();
   }
 
-  function text(words2, x, y, font, colour, edge, wide) {
-    g.font = font;
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.lineJoin = 'round';
-    g.strokeStyle = edge;
-    g.lineWidth = wide;
-    g.strokeText(words2, x, y);
-    g.fillStyle = colour;
-    g.fillText(words2, x, y);
-  }
-
   function speech(who, part) {
     const say = who.words;
-    if (!say || who.away || world.now > say.until) return;
+    if (!say || !say.text || who.away || world.now > say.until) return;
     const t = world.now + part;
     const s = Math.min(ramp(t, say.from - 1, say.from + 6), 1 - ramp(t, say.until - 6, say.until));
     if (s <= 0) return;
@@ -302,24 +346,15 @@ function play(crew, done) {
       g.fillRect(x - 4, y - 4, 8, 8);
       g.strokeRect(x - 4, y - 4, 8, 8);
     });
-    g.save();
-    g.translate(r + 2, t + 2);
-    g.beginPath();
-    [[0, 0], [0, 17], [4.4, 13], [7.4, 19.6], [10.4, 18.2], [7.4, 12], [13, 11.6]].forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
-    g.closePath();
-    g.fillStyle = night ? '#ffffff' : '#111827';
-    g.strokeStyle = night ? '#111827' : '#ffffff';
-    g.lineWidth = 1.6;
-    g.fill();
-    g.stroke();
-    g.restore();
+    arrow(g, r + 2, t + 2, night);
   }
 
   let last = 0;
   let owed = 0;
   function frame(at) {
     if (me.over) return;
-    owed = Math.min(owed + ((at - last) / TICK_MS) * speed, 5);
+    // It waits while a menu or the search is open over it
+    if (!stage.covered()) owed = Math.min(owed + ((at - last) / TICK_MS) * speed, 5);
     last = at;
     while (owed >= 1 && !me.over) {
       tick();
@@ -340,4 +375,4 @@ function keep(list, test) {
   for (let i = list.length - 1; i >= 0; i--) if (!test(list[i])) list.splice(i, 1);
 }
 
-window.cfdFilm = { play, stop: () => film && film.stop() };
+window.cfdFilm = { play, films: Object.keys(FILMS), stop: () => film && film.stop() };

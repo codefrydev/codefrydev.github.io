@@ -5,7 +5,7 @@
  * A mind is a generator that is asked for one step in every tick, so "walk there, then jump" is written just so.
  */
 import { clamp, mix, toward, TAU } from './puppet.js';
-import { inside } from './stage.js';
+import { inside, layerOf } from './stage.js';
 
 const GRAVITY = 0.32; // pixels, in a tick, in a tick
 const FLOAT = 2.5; // how fast one sinks under an umbrella
@@ -72,7 +72,7 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
   };
 
   me.stand = (ledge, off) => {
-    me.into(ledge.el ? 'page' : 'screen');
+    me.into(layerOf(ledge));
     me.ledge = ledge;
     me.off = off;
     me.air = null;
@@ -102,7 +102,7 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
     const over = clear || 20 + Math.abs(x - me.x) * 0.07;
     const up = Math.max(0, me.y - y) + over;
     const down = Math.max(0, y - me.y) + over;
-    me.into(ledge.el ? 'page' : 'screen');
+    me.into(layerOf(ledge));
     if (Math.abs(x - me.x) > 4) me.dir = x > me.x ? 1 : -1;
     me.air = { kind: 'arc', ledge, off, x: me.x, y: me.y, t: 0, lasts: Math.sqrt((2 * up) / GRAVITY) + Math.sqrt((2 * down) / GRAVITY), high: (Math.sqrt(up) + Math.sqrt(down)) ** 2 / 4, grow: me.grow };
     me.ledge = null;
@@ -111,7 +111,7 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
 
   /** To a ledge under an umbrella: down to it, or up past it and then down. */
   me.sail = (ledge, off, vy = 0) => {
-    me.into(ledge.el ? 'page' : 'screen');
+    me.into(layerOf(ledge));
     me.air = { kind: 'float', ledge, off, vy, t: 0, up: stage.look(ledge).top < me.y };
     me.ledge = null;
     me.be(vy < 0 ? 'air' : 'umbrella', 8);
@@ -148,7 +148,7 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
     }
     if (air.ledge) {
       const box = stage.look(air.ledge);
-      if (!box || air.off > box.right - box.left || (air.kind === 'float' && air.ledge.el && !stage.inView(air.ledge))) {
+      if (!box || air.off > box.right - box.left || (air.kind === 'float' && layerOf(air.ledge) === 'page' && !stage.inView(air.ledge))) {
         if (kind === 'person' || air.kind === 'float') me.sail(stage.floor, clamp(me.x, 30, stage.w - 30), 1);
         else me.fall(0, 0);
         return;
@@ -328,7 +328,7 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
       let from = clamp(x - here.left, 14, wide - 14);
       if (Math.abs(here.left + from - x) < 30) from = from > wide / 2 ? from - 46 : from + 46;
       yield* me.walk(clamp(from, 14, wide - 14), Math.abs(from - me.off) > 220 ? me.pace.run : pace);
-      if (me.ledge && stage.look(spot.ledge) && (spot.ledge.floor || stage.inView(spot.ledge))) yield* me.leap(spot.ledge, spot.off);
+      if (me.ledge && stage.look(spot.ledge) && (layerOf(spot.ledge) === 'screen' || stage.inView(spot.ledge))) yield* me.leap(spot.ledge, spot.off);
     } else {
       yield* me.walk(spot.off, Math.abs(spot.off - me.off) > 320 ? me.pace.run : pace);
     }

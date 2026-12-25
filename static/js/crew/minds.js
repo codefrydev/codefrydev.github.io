@@ -415,7 +415,7 @@ export function createMinds(stage) {
   // ---------- The film ----------
 
   /** In the seats at the side, until it is over. */
-  function* audience(me, x) {
+  function* audience(me, seat) {
     me.free = false;
     me.goal = null;
     const look = () => (stage.show ? stage.show.at() : null);
@@ -424,10 +424,10 @@ export function createMinds(stage) {
       if (at) me.dir = at.x > me.x ? 1 : -1;
     };
     if (me.kind === 'robot') {
-      yield* me.soar({ x: x < stage.w / 2 ? 46 : stage.w - 46, y: stage.sky + (stage.floor.box.top - stage.sky) * 0.45 }, 5, 6);
+      yield* me.soar({ x: seat.off < stage.w / 2 ? 46 : stage.w - 46, y: stage.sky + (stage.floor.box.top - stage.sky) * 0.45 }, 5, 6);
     } else {
       while (me.air) yield;
-      yield* me.go({ ledge: stage.floor, off: x }, me.pace.run);
+      yield* me.go(seat, me.pace.run);
     }
     me.gaze = look;
     let seen = stage.show ? stage.show.cheers : 0;
@@ -464,6 +464,17 @@ export function createMinds(stage) {
     if (stage.show) yield* audience(me, seat);
   }
 
+  /** Up to the film button, to point it out. x: beside it. */
+  function* invite(me, x) {
+    me.free = false;
+    while (me.air) yield;
+    if (!(yield* me.go({ ledge: stage.floor, off: x }, me.pace.walk * 1.5))) return;
+    me.dir = 1;
+    me.say('a film?', 120);
+    yield* me.act('point', 130);
+    yield* me.act('cheer', 50);
+  }
+
   // ---------- For all of them ----------
 
   const life = { person, dog, robot };
@@ -473,6 +484,7 @@ export function createMinds(stage) {
     live: (me) => life[me.kind](me),
     audience,
     artist,
+    invite,
 
     /** Somebody clicked it. */
     *poked(me) {
@@ -617,7 +629,7 @@ export function createMinds(stage) {
       yield* wait(11);
       // Beside the others, not on top of them
       const free = (off) => Math.min(60, ...others(me, (w) => (w.goal || w).ledge === stage.floor).map((w) => Math.abs((w.goal || w).off - off)));
-      const places = Array.from({ length: 12 }, () => clamp(me.x + between(-150, 150), 34, stage.w - 34));
+      const places = Array.from({ length: 12 }, () => clamp(me.x + between(-150, 150), 34, stage.w - (stage.bar ? 34 : 104)));
       const off = places.reduce((best, x) => (free(x) > free(best) ? x : best));
       me.goal = { ledge: stage.floor, off };
       me.jump(stage.floor, off, 60);

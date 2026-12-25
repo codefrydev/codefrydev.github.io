@@ -3,6 +3,9 @@
   that button and its greeting would cover the page, so tawk.to stays hidden there and the round button beside
   the bar opens it. It loads when that is tapped, or right away if the visitor used the chat in this tab, so
   that an answer isn't missed.
+
+  While the seven from the hero picture are out on the home page (js/crew/), their play button has the corner of the
+  chat. On a wide screen the chat hides until they are gone, unless somebody is chatting: then the button moves aside.
 */ -}}
 {{- $propertyId := .Site.Params.tawk_property_id | default "65e349c48d261e1b5f67a15f" -}}
 {{- $widgetId := .Site.Params.tawk_widget_id | default "1hnvtgaht" -}}
@@ -12,7 +15,7 @@
   var button = document.querySelector('[data-chat-open]');
   var hasBar = button && window.matchMedia('(max-width: 1023.98px)').matches;
   var USED = 'cfd-chat-used';
-  var isLoading = false, isReady = false, isWanted = false;
+  var isLoading = false, isReady = false, isWanted = false, isCrewOut = false;
 
   function load() {
     if (isLoading) return;
@@ -30,6 +33,9 @@
         badge.textContent = count;
         badge.hidden = !count;
       };
+    } else {
+      api.onLoad = function () { isReady = true; makeRoom(); };
+      api.onUnreadCountChanged = api.onChatStarted = api.onChatEnded = makeRoom;
     }
     var script = document.createElement('script');
     script.async = true;
@@ -39,6 +45,20 @@
     script.onerror = giveUp;
     document.head.appendChild(script);
   }
+
+  var unread = 0;
+  function makeRoom(count) {
+    var api = window.Tawk_API;
+    if (hasBar || !isReady) return;
+    if (typeof count === 'number') unread = count;
+    var isChatting = unread > 0 || (api.isChatOngoing && api.isChatOngoing());
+    if (isCrewOut && !isChatting) api.hideWidget(); else api.showWidget();
+    document.documentElement.classList.toggle('chat-stays', !!(isCrewOut && isChatting));
+  }
+  document.addEventListener('cfd:crew', function (event) {
+    isCrewOut = event.detail.out;
+    makeRoom();
+  });
 
   // Blocked, offline or too slow: then the button is a link to the contact page, as without JavaScript
   function giveUp() {

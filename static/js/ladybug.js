@@ -762,7 +762,7 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
             var dy = y - fromY;
             if (!isLadybugGateHidden() && isIdle() && Math.sqrt(dx * dx + dy * dy) < far) takeOff(fromX, fromY);
         },
-        /** The film needs the letters of the title: she does not eat them while it is on. */
+        /** While a film is on she watches from the logo, and leaves the title alone: the film needs its letters. */
         fast: function (on) {
             fasting = on;
             var h1 = getH1BiteTarget();
@@ -915,7 +915,7 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         stateTimer--;
         if (logoSub === 'sit') {
             settle(px, py, Math.PI);
-            if (stateTimer > 0) return;
+            if (stateTimer > 0 || fasting) return;
             if (Math.random() < 0.5) {
                 logoSub = 'scratch';
                 stateTimer = 110 + Math.floor(Math.random() * 100);
@@ -1049,6 +1049,7 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
                 }
             }
         }
+        if (fasting && isIdle() && !isScared) visitLogo();
         if (isDarkTheme() && isIdle() && !isScared) {
             if (awake > 0) awake--;
             else beginHibernateFromTheme();

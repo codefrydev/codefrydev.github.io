@@ -59,6 +59,13 @@ const POSES = {
   tied: (t) => ({ ...STAND, n1: 0.05, n2: 0.02, f1: -0.05, f2: 0.02, nx: -1.5, fx: 1.5, lean: wave(t, 0.35, 0.09), nod: wave(t, 0.35, 0.1, 1) }),
   bag: () => ({ ...STAND, f1: 0.12, f2: 0.05 }),
   splat: () => ({ ...STAND, hy: -36, n1: -2, n2: 0.35, f1: 2, f2: 0.35, nx: -19, ny: -2, fx: 19, fy: -2 }),
+  reel: () => ({ ...STAND, hx: -5, hy: -36, lean: -0.38, nod: -0.4, n1: 0.5, n2: 0.9, f1: 0.9, f2: 0.6, nx: -14, fx: 10 }),
+  lever: (t) => ({ ...STAND, hx: 2, hy: -34, lean: 0.34 + ramp(t, 8, 18) * 0.2, n1: 1.15 - ramp(t, 8, 18) * 0.5, n2: 0.25, f1: 1.3 - ramp(t, 8, 18) * 0.5, f2: 0.2, nx: -11, fx: 9 }),
+  sneeze: () => ({ ...STAND, hx: -7, hy: -31, lean: 0.95, nod: 0.5, n1: 1.5, n2: 1.6, f1: 0.2, f2: 0.1, nx: -12, fx: 10 }),
+  dance(t) {
+    const side = Math.sin(t * 0.17);
+    return { ...STAND, hx: side * 6, hy: -37 + Math.abs(side) * 3, lean: -side * 0.14, nod: side * 0.2, n1: -2.1 - side * 0.5, n2: 0.6, f1: 2.1 - side * 0.5, f2: 0.6, nx: -9, ny: -Math.max(0, side) * 8, fx: 9, fy: -Math.max(0, -side) * 8 };
+  },
   sit: () => ({ ...STAND, hy: -5, lean: -0.1, nx: 26, ny: 0, fx: 31, fy: -2, n1: -0.5, n2: 0.1, f1: 0.6, f2: 0.4 }),
 };
 
@@ -118,11 +125,21 @@ export function createStick(world, look, scale) {
   }
 
   /** Puts it somewhere at once, in its pose. */
-  me.put = (x, y, dir = me.dir) => {
-    Object.assign(me, { x, y, dir, limp: false, grip: 1, away: false, roll: 0, lastX: x, lastY: y });
+  me.put = (x, y, dir = me.dir, roll = 0) => {
+    Object.assign(me, { x, y, dir, roll, limp: false, grip: 1, away: false, lastX: x, lastY: y });
     turn = dir;
     goals().forEach((q, i) => Object.assign(points[i], { x: q.x, y: q.y, ox: q.x, oy: q.y, dx: q.x, dy: q.y }));
     cape.forEach((c) => Object.assign(c, { x: points[NECK].x, y: points[NECK].y, ox: points[NECK].x, oy: points[NECK].y, dx: points[NECK].x, dy: points[NECK].y }));
+  };
+
+  /** To another place at once, in the middle of whatever it is doing. */
+  me.shift = (dx, dy) => {
+    me.x = me.lastX = me.x + dx;
+    me.y = me.lastY = me.y + dy;
+    points.concat(cape).forEach((p) => {
+      ['x', 'ox', 'dx'].forEach((k) => (p[k] += dx));
+      ['y', 'oy', 'dy'].forEach((k) => (p[k] += dy));
+    });
   };
 
   /** Something hit it: it is off its feet, with this speed. spin: how much faster the head goes than the feet. */
@@ -152,6 +169,8 @@ export function createStick(world, look, scale) {
 
   function fall() {
     const ground = world.floor();
+    const roof = world.roof();
+    const wall = world.walls();
     const s = px();
     points.forEach((p) => {
       const vx = (p.x - p.ox) * 0.995;
@@ -159,7 +178,7 @@ export function createStick(world, look, scale) {
       p.ox = p.x;
       p.oy = p.y;
       p.x += vx;
-      p.y += vy + GRAVITY;
+      p.y += vy + GRAVITY * world.pull;
     });
     for (let k = 0; k < 8; k++) {
       BONES.forEach(([a, b, length]) => hold(points[a], points[b], length * s));
@@ -175,8 +194,14 @@ export function createStick(world, look, scale) {
           p.ox += (p.x - p.ox) * 0.22;
           p.oy = p.y + (p.y - p.oy) * 0.28;
         }
-        const wall = world.walls();
-        if (wall && (p.x < wall[0] || p.x > wall[1])) {
+        // With gravity the wrong way round, or gone, there is a ceiling
+        const top = roof + (i === HEAD ? ROUND * s : 1);
+        if (world.pull <= 0 && p.y < top) {
+          p.y = top;
+          p.ox += (p.x - p.ox) * (world.pull ? 0.22 : 0);
+          p.oy = p.y + (p.y - p.oy) * (world.pull ? 0.28 : 0.9);
+        }
+        if (p.x < wall[0] || p.x > wall[1]) {
           p.x = clamp(p.x, wall[0], wall[1]);
           p.ox = p.x + (p.x - p.ox) * 0.4;
         }
@@ -228,7 +253,7 @@ export function createStick(world, look, scale) {
       c.ox = c.x;
       c.oy = c.y;
       c.x += vx + back * 0.1 + Math.sin(world.now * 0.13 + i) * 0.12;
-      c.y += vy + GRAVITY * 0.7;
+      c.y += vy + GRAVITY * 0.7 * world.pull;
     });
     for (let k = 0; k < 4; k++) {
       cape[0].x = n.x;

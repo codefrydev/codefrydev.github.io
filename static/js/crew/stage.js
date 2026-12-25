@@ -2,8 +2,8 @@
  * Where the crew can be: the ledges they stand on, and the two layers they are drawn in.
  *
  * Whoever stands on a card is drawn in a layer that scrolls with the page, so that they stay on it. The floor is the
- * bottom of the window (on a phone the top of the bar there), and whoever is on it, or in the air above it, is drawn
- * in a layer that stays still. All positions elsewhere are measured from the top left corner of the window.
+ * bottom of the window (on a phone the top of the bar there, until the film begins and the bar goes), and whoever is on
+ * it, or in the air above it, is drawn in a layer that stays still. All positions elsewhere are measured from the top left corner of the window.
  */
 import { between, clamp } from './puppet.js';
 
@@ -24,15 +24,39 @@ const STYLE = `
 .crew-bit { position: absolute; left: 0; top: 0; font: 700 15px/1 system-ui, sans-serif; will-change: transform, opacity; }
 .crew-bit--dust { width: 9px; height: 9px; border-radius: 50%; background: #c3cbdc; }
 
-/* The film: its canvas, and one line under the header for the captions and the button */
+/* The film button. It has the corner of the chat: in the bar on a phone, by itself on a wide screen */
+.crew-play { position: relative; display: grid; place-content: center; justify-items: center; gap: 2px; flex: none; width: 58px; min-height: 56px; padding: 0; border: 0; border-radius: 20px; background: #ffc83d; color: #1b2036; font: 600 10px/1 system-ui, sans-serif; cursor: pointer; touch-action: manipulation; box-shadow: 0 10px 28px -6px rgba(190, 130, 0, .55); -webkit-tap-highlight-color: transparent; transition: transform .15s ease, background-color .3s ease, color .3s ease; }
+.crew-play:active { transform: scale(.94); }
+.crew-play:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.crew-play > svg { width: 22px; height: 22px; }
+.crew-play::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(255, 200, 61, .7); }
+.crew-play.is-new::after { animation: crew-ask 1.6s ease-out 4; }
+@keyframes crew-ask { to { box-shadow: 0 0 0 16px rgba(255, 200, 61, 0); } }
+body > .crew-play { position: fixed; right: 20px; bottom: 20px; z-index: 33; height: 58px; }
+.chat-stays body > .crew-play { right: 100px; }
+.crew-play .crew-play__line { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.crew-show .crew-play { background: #10152a; color: #fff; box-shadow: 0 6px 20px -6px rgba(0, 0, 0, .5); }
+.crew-show .crew-play__line { opacity: 1; }
+
+/* The chat waits behind it, except with an answer nobody has read yet */
+.crew-out #cfd-mobile-dock [data-chat-open]:not(:has([data-chat-count]:not([hidden]))),
+.crew-show #cfd-mobile-dock [data-chat-open] { display: none; }
+
+/* The cinema: the lights go down on the page, the bar goes away, and there is one line for the captions */
 .crew-film { position: fixed; left: 0; top: 0; z-index: 31; pointer-events: none; }
-.crew-strip { position: fixed; left: 0; right: 0; z-index: 32; min-height: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 6px 12px; pointer-events: none; }
-.crew-strip.is-on { background: rgba(8, 11, 24, .92); }
-.crew-strip p { flex: 1; margin: 0 0 0 76px; text-align: center; color: #fff; font: 600 15px/1.3 system-ui, sans-serif; }
-.crew-strip button { flex: none; min-width: 66px; min-height: 32px; padding: 0 13px; border: 0; border-radius: 999px; background: #1b2036; color: #fff; font: 600 13px/1 system-ui, sans-serif; cursor: pointer; pointer-events: auto; box-shadow: 0 0 0 1px rgba(255, 255, 255, .28); }
-.crew-strip.is-on button { background: rgba(255, 255, 255, .16); }
-.crew-strip button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
-@media (max-width: 639.98px) { .crew-strip p { margin-left: 0; text-align: left; font-size: 14px; } }
+.crew-dusk { position: fixed; inset: 0; z-index: 27; pointer-events: none; opacity: 0; background: #eef2f8; transition: opacity .8s ease; }
+[data-theme="dark"] .crew-dusk { background: #0c1322; }
+.crew-show .crew-dusk { opacity: .66; }
+.crew-strip { position: fixed; left: 0; right: 0; z-index: 32; display: grid; place-items: center; height: 38px; margin: 0; padding: 0 14px; background: #080b18; color: #fff; text-align: center; font: 600 15px/1.2 system-ui, sans-serif; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+.crew-show .crew-strip { opacity: 1; }
+#cfd-mobile-dock .cfd-mobile-dock__inner { transition: opacity .35s ease, transform .35s ease, visibility .35s; }
+.crew-show #cfd-cat-rail-wrap { opacity: 0; visibility: hidden; }
+.crew-show #cfd-mobile-dock { max-width: none; }
+.crew-show #cfd-mobile-dock .cfd-mobile-dock__inner { opacity: 0; visibility: hidden; transform: translateY(24px); }
+@media (max-width: 639.98px) { .crew-strip { height: 34px; font-size: 14px; } }
+
+/* When a film shakes the page, it must not get wider than the window */
+.crew-out main { overflow-x: clip; }
 
 /* While they are out, the picture they came from is gone, and so is what turns the pictures over */
 #hero .home-hero__bg { transition: opacity 1.3s ease .3s; }
@@ -73,6 +97,8 @@ export function createStage() {
     cast: [],
     show: null, // while the film is on: { at: what to look at, cheers: how often there was something to cheer }
     floor: { el: null, box: { left: 0, right: 0, top: 0 }, floor: true },
+    ground: 0, // where the floor is on its way to
+    bar: null, // the bar at the bottom, where there is one
 
     /** Once in every tick, before anybody moves. */
     tick() {
@@ -86,19 +112,34 @@ export function createStage() {
       scroll.still = scroll.dy || scroll.dx ? 0 : scroll.still + 1;
       if (stage.now % 30 === 1) stage.scan();
       else if (scroll.still === 0 && stage.now % 6 === 0) stage.scan();
+      // When the bar goes, they ride down with the floor
+      const { box } = stage.floor;
+      box.top = Math.abs(stage.ground - box.top) < 0.6 || !box.top ? stage.ground : box.top + (stage.ground - box.top) * 0.13;
     },
 
+    /** A menu or the search lies over the page. The bar is hidden then, but the floor should stay where it is. */
+    covered: () => /mobile-menu-open|search-palette-open/.test(document.body.className),
+
     scan() {
+      if (stage.w && stage.covered()) return;
       stage.w = document.documentElement.clientWidth;
       stage.h = window.innerHeight;
       stage.sky = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
-      if (rail && rail.classList.contains('is-visible')) stage.sky = Math.max(stage.sky, rail.getBoundingClientRect().bottom);
+      // In the film the line with the captions lies over the rail
+      if (stage.show) stage.sky += stage.w < 640 ? 34 : 38;
+      else if (rail && rail.classList.contains('is-visible')) stage.sky = Math.max(stage.sky, rail.getBoundingClientRect().bottom);
       let ground = stage.h - 3;
-      [dock, cookies].forEach((el) => {
-        const r = el && el.getBoundingClientRect();
-        if (r && r.height > 10 && r.top > stage.h * 0.5) ground = Math.min(ground, r.top + 2);
-      });
-      stage.floor.box = { left: 0, right: stage.w, top: ground };
+      const paper = cookies && cookies.getBoundingClientRect();
+      if (paper && paper.height > 10 && paper.top > stage.h * 0.5) ground = Math.min(ground, paper.top + 2);
+      const bar = dock && dock.getBoundingClientRect();
+      stage.bar = bar && bar.height > 10 ? bar : null;
+      if (stage.bar) {
+        // A narrow bar in the middle of a wide window is no floor: they walk behind it
+        stage.bar.wide = bar.width > stage.w * 0.75;
+        ground = Math.min(ground, stage.bar.wide && !stage.show ? bar.top + 2 : bar.bottom + 8);
+      }
+      stage.ground = ground;
+      stage.floor.box.right = stage.w;
       layer.page.style.height = `${Math.floor(document.body.getBoundingClientRect().height)}px`;
 
       stage.ledges = [];
@@ -115,6 +156,12 @@ export function createStage() {
       ledge.seen = stage.now;
       ledge.box = measure(ledge.el);
       return ledge.box;
+    },
+
+    /** On the floor, but behind the bar or a button, where nobody would see them. */
+    behind(x) {
+      if (stage.bar && !stage.bar.wide && !stage.show) return x > stage.bar.left - 16 && x < stage.bar.right + 16;
+      return !stage.bar && x > stage.w - 100;
     },
 
     /** There is room to stand on it below the header, and it is above the floor. */
@@ -156,7 +203,7 @@ export function createStage() {
         if (wide < edge * 2) continue;
         const off = between(edge, wide - edge);
         const x = ledge.box.left + off;
-        if (x < 24 || x > stage.w - 24) continue;
+        if (x < 24 || x > stage.w - 24 || (ledge.floor && stage.behind(x))) continue;
         const taken = stage.cast.some((who) => {
           if (who === me || who.away) return false;
           const at = who.goal || who;
@@ -216,5 +263,8 @@ function measure(el) {
   r = words[0];
   return { left: Math.min(...line.map((w) => w.left)) - 4, right: Math.max(...line.map((w) => w.right)) + 4, top: r.top + r.height * 0.14, bottom: r.bottom };
 }
+
+/** What is fixed to the window is in the layer that stays still, and so is whoever stands on it. */
+export const layerOf = (ledge) => (ledge.el && !ledge.fixed ? 'page' : 'screen');
 
 export const inside = (ledge, off) => clamp(off, CORNER, ledge.box.right - ledge.box.left - CORNER);

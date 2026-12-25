@@ -36,7 +36,7 @@ function cut(w, h, points) {
   });
 }
 
-export function createWreck(stage) {
+export function createWreck(stage, world) {
   const broken = [];
   const holes = [];
   let back = -1; // ticks since undo() began
@@ -52,7 +52,7 @@ export function createWreck(stage) {
     },
 
     /** Cracks a thing where it was struck. It stays up until it is let go. */
-    crack(el, x, y) {
+    crack(el, x, y, whole = false) {
       let item = broken.find((b) => b.el === el);
       if (item) return item;
       const r = el.getBoundingClientRect();
@@ -60,7 +60,7 @@ export function createWreck(stage) {
       const hy = clamp(y - r.top, 0, r.height);
       const word = el.classList.contains('ladybug-h1-word');
       const points = [];
-      if (word) points.push([r.width / 2, r.height / 2]);
+      if (word || whole) points.push([r.width / 2, r.height / 2]);
       else {
         const cols = clamp(Math.round(r.width / 95), 2, 5);
         const rows = r.height > 90 ? 2 : 1;
@@ -69,7 +69,7 @@ export function createWreck(stage) {
         for (let i = 0; i < 4; i++) points.push([clamp(hx + rnd(-42, 42), 1, r.width - 1), clamp(hy + rnd(-30, 30), 1, r.height - 1)]);
       }
       const look = getComputedStyle(el);
-      item = { el, was: el.style.visibility, loose: false, floor: 0, pieces: [] };
+      item = { el, whole, was: el.style.visibility, loose: false, floor: 0, roof: 0, pieces: [] };
       cut(r.width, r.height, points).forEach((shape) => {
         if (shape.length < 3) return;
         const cx = shape.reduce((sum, p) => sum + p[0], 0) / shape.length;
@@ -91,14 +91,14 @@ export function createWreck(stage) {
           transformOrigin: `${cx}px ${cy}px`, willChange: 'transform', whiteSpace: look.whiteSpace,
         });
         edge.style.cssText = skin.style.cssText = 'width:100%;height:100%';
-        if (!word) edge.style.filter = 'drop-shadow(0 0 1px rgba(30,41,70,.75))';
-        if (!word) skin.style.clipPath = `polygon(${shape.map(([a, b]) => `${a.toFixed(1)}px ${b.toFixed(1)}px`).join(',')})`;
+        if (!word && !whole) edge.style.filter = 'drop-shadow(0 0 1px rgba(30,41,70,.75))';
+        if (!word && !whole) skin.style.clipPath = `polygon(${shape.map(([a, b]) => `${a.toFixed(1)}px ${b.toFixed(1)}px`).join(',')})`;
         skin.appendChild(copy);
         edge.appendChild(skin);
         box.appendChild(edge);
         const half = (k, c) => Math.max(...shape.map((p) => Math.abs(p[k] - c)));
         stage.layer.page.prepend(box);
-        item.pieces.push({ box, cx: r.left + stage.scroll.x + cx, cy: r.top + stage.scroll.y + cy, hw: half(0, cx) * 0.92, hh: half(1, cy) * (word ? 0.62 : 0.86), x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, px: 0, py: 0, pa: 0, gap: rnd(0.955, 0.985) });
+        item.pieces.push({ box, cx: r.left + stage.scroll.x + cx, cy: r.top + stage.scroll.y + cy, hw: half(0, cx) * 0.92, hh: half(1, cy) * (word ? 0.8 : 0.86), x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, px: 0, py: 0, pa: 0, gap: whole ? 1 : rnd(0.955, 0.985) });
       });
       el.style.visibility = 'hidden';
       broken.push(item);
@@ -107,13 +107,21 @@ export function createWreck(stage) {
 
     /** Lets it fall to pieces. x, y: where the blow came from. */
     shatter(el, x, y, force = 7) {
-      const item = wreck.crack(el, x, y);
+      let item = broken.find((b) => b.el === el);
+      if (item && item.whole) {
+        // It came loose in one piece before. Now it breaks, where it lies.
+        const [p] = item.pieces;
+        p.box.remove();
+        broken.splice(broken.indexOf(item), 1);
+        el.style.visibility = item.was;
+        item = wreck.crack(el, x - p.x, y - p.y);
+        item.pieces.forEach((q) => Object.assign(q, { x: p.x, y: p.y, px: p.x, py: p.y }));
+      } else item = wreck.crack(el, x, y);
       if (item.loose) return;
-      item.loose = true;
-      item.floor = stage.floor.box.top + stage.scroll.y;
+      wreck.let(item);
       item.pieces.forEach((p) => {
-        const dx = p.cx - stage.scroll.x - x;
-        const dy = p.cy - stage.scroll.y - y;
+        const dx = p.cx + p.x - stage.scroll.x - x;
+        const dy = p.cy + p.y - stage.scroll.y - y;
         const d = Math.hypot(dx, dy) + 30;
         p.vx = (dx / d) * force * rnd(0.6, 1.3);
         p.vy = (dy / d) * force * rnd(0.5, 1.1) - rnd(0.5, 3);
@@ -121,8 +129,41 @@ export function createWreck(stage) {
       });
     },
 
-    /** Opens a hole. shape: white SVG around 0,0 for a hole of that form; without it, a torn round one. */
-    hole(x, y, r, shape) {
+    let(item) {
+      item.loose = true;
+      item.floor = stage.floor.box.top + stage.scroll.y;
+      item.roof = stage.sky + stage.scroll.y;
+    },
+
+    /** Takes it off the page in one piece. */
+    loosen(el) {
+      const item = wreck.crack(el, 0, 0, true);
+      if (!item.loose) wreck.let(item);
+      item.pieces.forEach((p) => (p.va = rnd(-0.012, 0.012)));
+    },
+
+    /** Where the middle of a loose thing is now. */
+    where(el) {
+      const item = broken.find((b) => b.el === el);
+      const p = item && item.pieces[0];
+      return p && { x: p.cx + p.x - stage.scroll.x, y: p.cy + p.y - stage.scroll.y };
+    },
+
+    /** Gravity has changed: whatever lies still moves again. */
+    wake(push = 0) {
+      broken.forEach((item) => item.pieces.forEach((p) => {
+        p.still = false;
+        p.vx += rnd(-1, 1) * push;
+        p.vy += rnd(-1, 1) * push;
+        p.va += rnd(-0.02, 0.02) * push;
+      }));
+    },
+
+    /**
+     * Opens a hole. shape: white SVG around 0,0 for a hole of that form; without it, a torn round one.
+     * glow: the colour of its edge, for the kind that leads somewhere.
+     */
+    hole(x, y, r, shape, glow) {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       const id = `film-hole-${holes.length}-${stage.now}`;
       const edge = Array.from({ length: 23 }, (_, i) => {
@@ -147,7 +188,7 @@ export function createWreck(stage) {
       svg.innerHTML = `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="${-r * 1.2}" y="${-r * 1.2}" width="${r * 2.4}" height="${r * 2.4}">${shape || `<path d="${torn}" fill="#fff"/>`}</mask></defs>
         <path d="${cracks}" fill="none" stroke="#7b87a6" stroke-width="1.6" stroke-linejoin="round"/>
         <g transform="translate(-2 -3)"><rect x="${-r * 1.2}" y="${-r * 1.2}" width="${r * 2.4}" height="${r * 2.4}" fill="#f8fafc" mask="url(#${id})"/></g>
-        <g mask="url(#${id})"><rect x="${-r * 1.2}" y="${-r * 1.2}" width="${r * 2.4}" height="${r * 2.4}" fill="#0a0f1f"/><g font-family="ui-monospace, Menlo, monospace" font-size="12.5" opacity=".9">${code}</g></g>`;
+        <g mask="url(#${id})"><rect x="${-r * 1.2}" y="${-r * 1.2}" width="${r * 2.4}" height="${r * 2.4}" fill="#0a0f1f"/><g font-family="ui-monospace, Menlo, monospace" font-size="12.5" opacity="${glow ? 0.35 : 0.9}">${code}</g></g>${glow ? `<path d="${torn}" fill="none" stroke="${glow}" stroke-width="11" stroke-opacity=".28" stroke-linejoin="round"/><path d="${torn}" fill="none" stroke="${glow}" stroke-width="4" stroke-linejoin="round"/>` : ''}`;
       Object.assign(svg.style, { position: 'absolute', left: `${x + stage.scroll.x}px`, top: `${y + stage.scroll.y}px`, width: '1px', height: '1px', overflow: 'visible' });
       stage.layer.page.prepend(svg);
       holes.push({ svg, size: 0.3 });
@@ -161,19 +202,27 @@ export function createWreck(stage) {
         item.pieces.forEach((p) => {
           Object.assign(p, { px: p.x, py: p.y, pa: p.a });
           if (p.still) return;
-          p.vy += 0.42;
+          p.vy += 0.42 * world.pull;
           p.x += p.vx;
           p.y += p.vy;
           p.a += p.va;
           // How far it reaches down depends on how it is turned. On the floor it tips over until it lies flat.
-          const low = item.floor - p.cy - Math.abs(Math.sin(p.a)) * p.hw - Math.abs(Math.cos(p.a)) * p.hh;
+          const reach = Math.abs(Math.sin(p.a)) * p.hw + Math.abs(Math.cos(p.a)) * p.hh;
+          const low = item.floor - p.cy - reach;
+          const high = item.roof + reach - p.cy;
+          if (world.pull <= 0 && p.y < high) {
+            p.y = high;
+            p.vy *= world.pull ? -0.3 : -0.9;
+            p.vx *= world.pull ? 0.72 : 1;
+            if (world.pull) p.va = p.va * 0.7 - Math.sin(2 * p.a) * (p.hw > p.hh ? 0.022 : -0.022);
+          }
           if (p.y > low) {
             p.y = low;
             p.vy *= -0.3;
             p.vx *= 0.72;
             const tilt = Math.sin(2 * p.a) * (p.hw > p.hh ? 1 : -1);
             p.va = p.va * 0.7 - tilt * 0.022;
-            p.still = Math.abs(p.vy) < 0.8 && Math.abs(p.vx) < 0.2 && Math.abs(p.va) < 0.006 && Math.abs(tilt) < 0.12;
+            p.still = world.pull > 0 && Math.abs(p.vy) < 0.8 && Math.abs(p.vx) < 0.2 && Math.abs(p.va) < 0.006 && Math.abs(tilt) < 0.12;
           }
         });
       });
