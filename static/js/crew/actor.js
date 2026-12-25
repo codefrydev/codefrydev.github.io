@@ -90,6 +90,7 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
     words.textContent = text;
     mark.setAttribute('d', `M${-w} -34 Q${-w} -40 ${-w + 7} -40 L${w - 7} -40 Q${w} -40 ${w} -34 L${w} -7 Q${w} 0 ${w - 7} 0 L6 0 L0 9 L-5 0 L${-w + 7} 0 Q${-w} 0 ${-w} -7 Z`);
     said = stage.now + ticks;
+    if (stage.show && stage.show.heard) stage.show.heard(name, text, me.x);
   };
 
   // ---------- Off the ground ----------
@@ -363,6 +364,7 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
       vy += clamp((dy / d) * speed - vy, -0.16, 0.16);
       me.x += vx;
       me.y += vy;
+      me.grow += (1 - me.grow) * 0.07; // it may come straight out of the picture
       if (Math.abs(vx) > 0.5) me.dir = vx > 0 ? 1 : -1;
       me.spin = mix(me.spin, clamp(vx * 0.07, -0.45, 0.45), 0.1);
       me.be(Math.hypot(vx, vy) > 2.6 ? 'fast' : 'fly', 16);

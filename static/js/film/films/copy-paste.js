@@ -45,6 +45,7 @@ export function* play(film, go) {
     const one = film.extra(film.cast.doodle);
     one.put(from.x, floor(), x > from.x ? 1 : -1);
     world.burst(from.x, floor() - 46 * S, 5);
+    world.sound.pop(from.x);
     all.push(one);
     return one;
   }
@@ -265,6 +266,7 @@ export function* play(film, go) {
     film.dialog = film.box = null;
     for (const one of shuffled(here.filter((o) => o !== doodle))) {
       world.burst(one.x, floor() - 46 * S, 5);
+      world.sound.pop(one.x);
       one.away = true;
       yield* wait(3);
     }

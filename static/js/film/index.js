@@ -3,6 +3,8 @@
  * the button is pressed, and sits and watches. Everything a film breaks is put back at the end, or at once when somebody
  * presses Skip.
  *
+ * All of the sound is made in sound/, while the film runs.
+ *
  * The films are in films/. Each of them throws dice for who comes, what they say and how it ends, and all of them have
  * been on before one is shown again.
  */
@@ -15,6 +17,7 @@ import * as titleFight from './films/title-fight.js';
 import * as twoHoles from './films/two-holes.js';
 import { createMoves, wait } from './moves.js';
 import { arrow, drawBefore, drawBehind, FONT, text as write } from './props.js';
+import { createSound } from './sound/index.js';
 import { createStick } from './stick.js';
 import { createWreck } from './wreck.js';
 
@@ -46,7 +49,8 @@ let film = null;
 /** name: one of FILMS, or nothing for the next one. */
 function play(crew, done, name) {
   if (film) return;
-  const show = FILMS[name] || FILMS[choose()];
+  const key = FILMS[name] ? name : choose();
+  const show = FILMS[key];
   const { stage } = crew;
   const canvas = document.createElement('canvas');
   canvas.className = 'crew-film';
@@ -82,31 +86,46 @@ function play(crew, done, name) {
         chips.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, r: 2 + Math.random() * 4, a, life: 40 + Math.random() * 30, t: 0 });
       }
     },
-    pow: (x, y, text) => words.push({ x: clamp(x, 50, stage.w - 50), y: Math.max(stage.sky + 30, y), text, t: 0, a: (Math.random() - 0.5) * 0.4 }),
-    ring: (x, y) => rings.push({ x, y, t: 0 }),
+    sound: createSound(null),
+    pow(x, y, text) {
+      world.sound.pow(text, x);
+      words.push({ x: clamp(x, 50, stage.w - 50), y: Math.max(stage.sky + 30, y), text, t: 0, a: (Math.random() - 0.5) * 0.4 });
+    },
+    ring(x, y) {
+      world.sound.ring();
+      rings.push({ x, y, t: 0 });
+    },
   };
 
   const scale = stage.h < 480 ? 0.7 : crew.small ? 0.84 : 0.98;
   const sticks = {};
-  Object.keys(CAST).forEach((key) => (sticks[key] = createStick(world, CAST[key], scale)));
+  Object.keys(CAST).forEach((who) => (sticks[who] = createStick(world, CAST[who], scale)));
   const actors = Object.values(sticks);
 
   film = {
-    stage, crew, world, sticks, scale,
+    stage, world, sticks, scale,
+    crew: { ...crew, react: (big) => (world.sound.react(big), crew.react(big)) },
     cast: CAST,
     all: () => actors,
     /** One more, who looks like this. */
     extra(look) {
       const one = createStick(world, look, scale);
+      one.pitch = 0.8 + Math.random() * 0.45;
       actors.push(one);
       return one;
     },
     wreck: createWreck(stage, world),
-    caption: crew.caption,
-    dim: (much) => (dim.goal = much),
+    caption(words2) {
+      crew.caption(words2);
+      world.sound.caption(words2);
+    },
+    dim(much) {
+      dim.goal = much;
+      film.isDim = much > 0;
+    },
     speed: (much) => (speed = much),
     later: (ticks, what) => later.push({ at: world.now + ticks, what }),
-    rewind: (on) => (rewinding = on),
+    rewind: (on) => (film.isRewinding = rewinding = on),
     shake(much) {
       shaking = 14 * much;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -118,8 +137,9 @@ function play(crew, done, name) {
         el.animate([{ translate: '0 0' }, { translate: `${d}px ${-d}px` }, { translate: `${-d}px ${d}px` }, { translate: `${d / 2}px ${d / 2}px` }, { translate: '0 0' }], { duration: 340 });
       });
     },
-    stop() {
+    stop(ended) {
       film.over = true;
+      world.sound.stop(ended);
       film.wreck.clear();
       crew.caption('');
       canvas.remove();
@@ -128,6 +148,16 @@ function play(crew, done, name) {
     },
   };
   const me = film;
+  world.sound = createSound(crew.audio, film, key);
+  /** Sound on or off while it runs. audio: only needed if it was off from the start. */
+  me.hear = (on, audio) => {
+    if (on && !me.sounds) {
+      world.sound = createSound(audio, film, key);
+      me.sounds = !!audio;
+      if (audio) world.sound.join();
+    } else world.sound.loud(on);
+  };
+  me.sounds = !!crew.audio;
   const script = (function* () {
     film.caption(show.title);
     // They look at whoever moves most
@@ -164,10 +194,11 @@ function play(crew, done, name) {
         c.vy *= -0.4;
       }
     });
+    world.sound.tick();
     keep(chips, (c) => c.t < c.life);
     keep(words, (w) => w.t < 44);
     keep(rings, (r) => r.t < 40);
-    if (end) me.stop();
+    if (end) me.stop(true);
   }
 
   // ---------- The picture ----------
@@ -354,7 +385,11 @@ function play(crew, done, name) {
   function frame(at) {
     if (me.over) return;
     // It waits while a menu or the search is open over it
-    if (!stage.covered()) owed = Math.min(owed + ((at - last) / TICK_MS) * speed, 5);
+    const waits = stage.covered();
+    if (waits !== me.waits) crew.hold(waits);
+    me.waits = waits;
+    world.sound.frame(speed);
+    if (!waits) owed = Math.min(owed + ((at - last) / TICK_MS) * speed, 5);
     last = at;
     while (owed >= 1 && !me.over) {
       tick();
@@ -375,4 +410,4 @@ function keep(list, test) {
   for (let i = list.length - 1; i >= 0; i--) if (!test(list[i])) list.splice(i, 1);
 }
 
-window.cfdFilm = { play, films: Object.keys(FILMS), stop: () => film && film.stop() };
+window.cfdFilm = { play, films: Object.keys(FILMS), stop: () => film && film.stop(), hear: (on, audio) => film && film.hear(on, audio), seat: (...who) => film && film.world.sound.seat(...who) };

@@ -47,8 +47,12 @@ body > .crew-play { position: fixed; right: 20px; bottom: 20px; z-index: 33; hei
 .crew-dusk { position: fixed; inset: 0; z-index: 27; pointer-events: none; opacity: 0; background: #eef2f8; transition: opacity .8s ease; }
 [data-theme="dark"] .crew-dusk { background: #0c1322; }
 .crew-show .crew-dusk { opacity: .66; }
-.crew-strip { position: fixed; left: 0; right: 0; z-index: 32; display: grid; place-items: center; height: 38px; margin: 0; padding: 0 14px; background: #080b18; color: #fff; text-align: center; font: 600 15px/1.2 system-ui, sans-serif; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
-.crew-show .crew-strip { opacity: 1; }
+.crew-strip { position: fixed; left: 0; right: 0; z-index: 32; display: grid; place-items: center; height: 38px; margin: 0; padding: 0 14px; background: #080b18; color: #fff; text-align: center; font: 600 15px/1.2 system-ui, sans-serif; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s; }
+.crew-show .crew-strip { opacity: 1; visibility: visible; }
+.crew-strip span { padding: 0 34px; }
+.crew-strip button { position: absolute; right: 4px; top: 50%; width: 44px; height: 44px; margin-top: -22px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.crew-strip button:focus-visible { outline: 2px solid #38bdf8; outline-offset: -8px; border-radius: 14px; }
+.crew-strip svg { width: 20px; height: 20px; }
 #cfd-mobile-dock .cfd-mobile-dock__inner { transition: opacity .35s ease, transform .35s ease, visibility .35s; }
 .crew-show #cfd-cat-rail-wrap { opacity: 0; visibility: hidden; }
 .crew-show #cfd-mobile-dock { max-width: none; }

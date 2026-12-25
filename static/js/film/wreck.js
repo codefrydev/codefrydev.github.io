@@ -56,6 +56,8 @@ export function createWreck(stage, world) {
       let item = broken.find((b) => b.el === el);
       if (item) return item;
       const r = el.getBoundingClientRect();
+      const kind = el.classList.contains('ladybug-h1-word') ? 'word' : 'card';
+      if (!whole) world.sound.crack(kind, x);
       const hx = clamp(x - r.left, 0, r.width);
       const hy = clamp(y - r.top, 0, r.height);
       const word = el.classList.contains('ladybug-h1-word');
@@ -69,7 +71,7 @@ export function createWreck(stage, world) {
         for (let i = 0; i < 4; i++) points.push([clamp(hx + rnd(-42, 42), 1, r.width - 1), clamp(hy + rnd(-30, 30), 1, r.height - 1)]);
       }
       const look = getComputedStyle(el);
-      item = { el, whole, was: el.style.visibility, loose: false, floor: 0, roof: 0, pieces: [] };
+      item = { el, kind, wide: r.width, whole, was: el.style.visibility, loose: false, floor: 0, roof: 0, pieces: [] };
       cut(r.width, r.height, points).forEach((shape) => {
         if (shape.length < 3) return;
         const cx = shape.reduce((sum, p) => sum + p[0], 0) / shape.length;
@@ -119,6 +121,7 @@ export function createWreck(stage, world) {
       } else item = wreck.crack(el, x, y);
       if (item.loose) return;
       wreck.let(item);
+      world.sound.shatter(item.kind, item.wide, force, x);
       item.pieces.forEach((p) => {
         const dx = p.cx + p.x - stage.scroll.x - x;
         const dy = p.cy + p.y - stage.scroll.y - y;
@@ -164,6 +167,7 @@ export function createWreck(stage, world) {
      * glow: the colour of its edge, for the kind that leads somewhere.
      */
     hole(x, y, r, shape, glow) {
+      world.sound.hole(r, x, glow);
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       const id = `film-hole-${holes.length}-${stage.now}`;
       const edge = Array.from({ length: 23 }, (_, i) => {
@@ -218,6 +222,7 @@ export function createWreck(stage, world) {
           }
           if (p.y > low) {
             p.y = low;
+            world.sound.piece(item.kind, p.hw, p.vy, p.cx + p.x - stage.scroll.x);
             p.vy *= -0.3;
             p.vx *= 0.72;
             const tilt = Math.sin(2 * p.a) * (p.hw > p.hh ? 1 : -1);

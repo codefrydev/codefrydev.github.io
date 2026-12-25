@@ -414,6 +414,12 @@ export function createMinds(stage) {
 
   // ---------- The film ----------
 
+  /** Down to the floor from wherever it is. It may still be in the picture, as big as it was drawn there. */
+  function* down(me) {
+    if (me.air && me.air.kind === 'still') me.jump(stage.floor, clamp(me.x, 40, stage.w - 110), 40);
+    while (me.air) yield;
+  }
+
   /** In the seats at the side, until it is over. */
   function* audience(me, seat) {
     me.free = false;
@@ -426,7 +432,7 @@ export function createMinds(stage) {
     if (me.kind === 'robot') {
       yield* me.soar({ x: seat.off < stage.w / 2 ? 46 : stage.w - 46, y: stage.sky + (stage.floor.box.top - stage.sky) * 0.45 }, 5, 6);
     } else {
-      while (me.air) yield;
+      yield* down(me);
       yield* me.go(seat, me.pace.run);
     }
     me.gaze = look;
@@ -453,7 +459,7 @@ export function createMinds(stage) {
   function* artist(me, x, seat, there) {
     me.free = false;
     me.goal = null;
-    while (me.air) yield;
+    yield* down(me);
     yield* me.go({ ledge: stage.floor, off: x }, me.pace.run);
     if (me.ledge === stage.floor) there();
     me.dir = 1;
@@ -585,7 +591,7 @@ export function createMinds(stage) {
     *leave(me, bye) {
       me.free = false;
       me.gaze = null;
-      while (me.air && me.air.kind !== 'fly') yield;
+      if (me.kind !== 'robot') yield* down(me);
       if (bye) yield* me.act({ person: 'wave', dog: 'happy', robot: 'wave' }[me.kind], 50);
       const s = me.x < stage.w / 2 ? -1 : 1;
       if (me.kind === 'robot') {

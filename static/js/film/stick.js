@@ -80,13 +80,20 @@ export function createStick(world, look, scale) {
   const me = {
     look, points, x: 0, y: 0, dir: 1, size: 1, phase: 0, run: 0, roll: 0,
     limp: false, grip: 1, // how strong the muscles are
+    pitch: 1, // of the voice, compared with others who look the same
     away: true, drawn: 1, air: null, tied: 0, bag: false, words: null,
   };
   let turn = 1;
+  let thud = 0; // when it last hit the floor
+  let foot = 0;
   const px = () => scale * me.size;
   poseOf.be('stand', 1, 0);
-  me.be = (pose, ticks = 7) => poseOf.be(pose, ticks, world.now);
+  me.be = (pose, ticks = 7) => {
+    if (pose !== poseOf.name) world.sound.pose(me, pose);
+    poseOf.be(pose, ticks, world.now);
+  };
   me.again = (pose, ticks = 4) => {
+    world.sound.pose(me, pose);
     poseOf.be('stand', 1, world.now);
     poseOf.be(pose, ticks, world.now);
   };
@@ -127,6 +134,7 @@ export function createStick(world, look, scale) {
   /** Puts it somewhere at once, in its pose. */
   me.put = (x, y, dir = me.dir, roll = 0) => {
     Object.assign(me, { x, y, dir, roll, limp: false, grip: 1, away: false, lastX: x, lastY: y });
+    world.sound.enter(me);
     turn = dir;
     goals().forEach((q, i) => Object.assign(points[i], { x: q.x, y: q.y, ox: q.x, oy: q.y, dx: q.x, dy: q.y }));
     cape.forEach((c) => Object.assign(c, { x: points[NECK].x, y: points[NECK].y, ox: points[NECK].x, oy: points[NECK].y, dx: points[NECK].x, dy: points[NECK].y }));
@@ -144,6 +152,7 @@ export function createStick(world, look, scale) {
 
   /** Something hit it: it is off its feet, with this speed. spin: how much faster the head goes than the feet. */
   me.hit = (vx, vy, spin = 0.5) => {
+    world.sound.hit(me, vx, vy);
     me.limp = true;
     me.air = null;
     me.grip = 0;
@@ -165,7 +174,10 @@ export function createStick(world, look, scale) {
     me.be('crouch', 1);
   };
 
-  me.say = (text, ticks = 100) => (me.words = { text, until: world.now + ticks, from: world.now });
+  me.say = (text, ticks = 100) => {
+    me.words = { text, until: world.now + ticks, from: world.now };
+    world.sound.say(me, text);
+  };
 
   function fall() {
     const ground = world.floor();
@@ -189,7 +201,12 @@ export function createStick(world, look, scale) {
       points.forEach((p, i) => {
         const low = ground - (i === HEAD ? ROUND * s : 1);
         if (p.y > low) {
-          if (k === 0 && p.y - p.oy > 5) world.dust(p.x, ground, 1);
+          if (k === 0 && p.y - p.oy > 5) {
+            world.dust(p.x, ground, 1);
+            // One thud for a body, not eleven
+            if (world.now - thud > 7) world.sound.land(me, p.y - p.oy, p.x);
+            thud = world.now;
+          }
           p.y = low;
           p.ox += (p.x - p.ox) * 0.22;
           p.oy = p.y + (p.y - p.oy) * 0.28;
@@ -212,6 +229,10 @@ export function createStick(world, look, scale) {
   me.tick = () => {
     if (me.away) return;
     turn = toward(turn, me.dir, 0.25);
+    // A foot comes down twice in every round of steps
+    const down = Math.floor(me.phase * 2);
+    if (down !== foot && poseOf.name === 'walk' && !me.limp) world.sound.step(me);
+    foot = down;
     points.forEach((p) => {
       p.dx = p.x;
       p.dy = p.y;

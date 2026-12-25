@@ -212,7 +212,49 @@ const PLAY = '<path d="M7 4.6 C7 3.4 8.3 2.7 9.3 3.3 L19.6 9.8 C20.6 10.4 20.6 1
 const STOP = '<path d="M6 6 L17 17 M17 6 L6 17" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>';
 const ROUND = 'M29 2 H38 A18 18 0 0 1 56 20 V38 A18 18 0 0 1 38 56 H20 A18 18 0 0 1 2 38 V20 A18 18 0 0 1 20 2 Z';
 
+const VOICE = '<path d="M4 9 H7.5 L12.5 5 V19 L7.5 15 H4 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>';
+const HEARD = `${VOICE}<path d="M16 9 C17.6 10.6 17.6 13.4 16 15 M18.6 6.4 C21.8 9.6 21.8 14.4 18.6 17.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
+const MUTED = `${VOICE}<path d="M16.4 9.4 L21.6 14.6 M21.6 9.4 L16.4 14.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
+const QUIET = 'cfd-films-muted';
+
+let audio = null;
+let muted = false;
+try {
+  muted = localStorage.getItem(QUIET) === '1';
+} catch (e) { /* then it is heard */ }
+
+/**
+ * Gets the sound ready. This has to happen in the click itself, before the film has been fetched, or a phone stays
+ * silent. The sound goes along with what somebody already listens to, and follows the mute switch of an iPhone.
+ */
+function wake() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (muted || !Audio) return;
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'ambient';
+    if (!audio) audio = new Audio();
+    if (audio.state !== 'running') audio.resume();
+    const nothing = audio.createBufferSource();
+    nothing.buffer = audio.createBuffer(1, 1, audio.sampleRate);
+    nothing.connect(audio.destination);
+    nothing.start();
+  } catch (e) {
+    audio = null; // the film is fine without it
+  }
+}
+
+/** The sound card may sleep: while a menu is open, in a hidden tab, and when the film is over. */
+function hold(on) {
+  if (!audio || audio.state === 'closed') return;
+  if (on) audio.suspend();
+  else if (!muted) audio.resume();
+}
+document.addEventListener('visibilitychange', () => {
+  if (stage && stage.show) hold(document.hidden);
+});
+
 let strip = null; // the line for the captions
+let speaker = null;
 let dusk = null; // the light over the page
 let button = null;
 let seen = false; // the film has been on since the page was opened
@@ -224,16 +266,30 @@ function createCinema() {
     document.body.appendChild(el);
     return el;
   };
-  strip = add('p', 'crew-strip');
+  strip = add('div', 'crew-strip');
+  strip.innerHTML = '<span aria-hidden="true"></span><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>';
+  speaker = strip.lastChild;
+  speaker.addEventListener('click', () => {
+    muted = !muted;
+    try {
+      localStorage.setItem(QUIET, muted ? '1' : '0');
+    } catch (e) { /* only for this visit, then */ }
+    wake();
+    window.cfdFilm.hear(!muted, audio);
+    label();
+  });
   dusk = add('div', 'crew-dusk');
-  strip.setAttribute('aria-hidden', 'true');
   button = add('button', 'crew-play');
   button.type = 'button';
   button.innerHTML = `<svg class="crew-play__line" viewBox="0 0 58 58" preserveAspectRatio="none" aria-hidden="true"><path d="${ROUND}" fill="none" stroke="#ffc83d" stroke-width="3" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"></svg><span></span>`;
   button.addEventListener('click', () => {
     button.classList.remove('is-new');
-    if (stage.show) window.cfdFilm.stop();
-    else startFilm();
+    if (stage.show) {
+      window.cfdFilm.stop();
+      return;
+    }
+    wake();
+    startFilm();
   });
   const chat = document.querySelector('#cfd-mobile-dock [data-chat-open]');
   if (chat && stage.bar) chat.after(button);
@@ -247,8 +303,9 @@ function label() {
   button.lastChild.textContent = on ? 'Skip' : seen ? 'Next' : 'Film';
   button.setAttribute('aria-label', on ? 'Skip the film' : seen ? 'Play another short film' : 'Play a short film');
   button.title = on ? '' : 'Play a short film';
-  progress(0);
-  if (!on) strip.textContent = '';
+  speaker.firstChild.innerHTML = muted ? MUTED : HEARD;
+  speaker.setAttribute('aria-label', muted ? 'Turn the sound on' : 'Turn the sound off');
+  if (!on) strip.firstChild.textContent = '';
   stage.scan();
 }
 
@@ -318,6 +375,7 @@ function roll() {
     one.mind = minds.audience(one, seat[name]);
   });
   label();
+  progress(0);
   const find = (name) => stage.cast.find((one) => one.name === name && !one.away && !one.leaving);
   window.cfdFilm.play(
     {
@@ -325,7 +383,9 @@ function roll() {
       small,
       wings,
       progress,
-      caption: (text) => (strip.textContent = text),
+      audio: muted ? null : audio,
+      hold,
+      caption: (text) => (strip.firstChild.textContent = text),
       watch: (at) => (stage.show.at = at),
       say: (name, text, ticks) => find(name) && find(name).say(text, ticks),
       react(big) {
@@ -345,11 +405,17 @@ function roll() {
     () => {
       if (!stage) return;
       stage.show = null;
+      // The hall rings on for a moment
+      setTimeout(() => {
+        if (!stage || !stage.show) hold(true);
+      }, 1600);
       if (window.cfdLadybug) window.cfdLadybug.fast(false);
       label();
     },
     next
   );
+  // Those in the seats are heard as well
+  if (stage.show) stage.show.heard = (name, text, x) => window.cfdFilm.seat(name, text, x);
   next = undefined;
 }
 
@@ -413,6 +479,8 @@ function finish() {
   window.removeEventListener('pointercancel', onUp);
   [strip, dusk, button].forEach((el) => el.remove());
   stage.remove();
+  if (audio) audio.close();
+  audio = null;
   stage = null;
   going = false;
   announce(false);
@@ -493,6 +561,7 @@ window.cfdCrew = {
   go,
   film(name) {
     next = name;
+    wake();
     startFilm();
   },
 };
