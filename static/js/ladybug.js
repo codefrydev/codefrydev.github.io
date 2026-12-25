@@ -1,3 +1,15 @@
+/**
+ * The ladybug on the home page: what she does, and where she goes. How she looks and moves her legs and wings is
+ * in ladybug-rig.js.
+ *
+ * She comes out when Beta is clicked. She strolls, stops to look about, cleans her feelers and flies off. She
+ * gets hungry and eats the title, sits on the logo and on tool cards, and sleeps in the header when the page is
+ * dark. A cursor that comes close makes her play dead or run. One that keeps on makes her angry, and she eats it.
+ *
+ * Times are in ticks, sixty to a second on every screen. Speeds are in pixels for each tick.
+ */
+import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
+
 (function () {
     'use strict';
 
@@ -6,66 +18,67 @@
 
     var pill = document.getElementById('ladybug-message');
     var particlesHost = document.getElementById('ladybug-particles-host');
+    var rig = createRig(bug);
 
-    // Position state
+    var TICK_MS = 1000 / 60;
+    var MARGIN = 34; // how near the edge of the window she turns
+    var NOBODY = -1000; // where the mouse is when it is not on the page
+
+    // The middle of her body. An angle of 0 faces up, and grows clockwise.
     var x = window.innerWidth / 2;
     var y = window.innerHeight / 2;
+    var angle = 0;
 
-    // Angle in radians. 0 = facing UP in the SVG.
-    // dx = sin(angle), dy = -cos(angle)
-    var angle = Math.random() * Math.PI * 2;
+    var pace = 0; // on foot
+    var turn = 0; // on foot, radians a tick
+    var stroll = 1.3; // the pace she likes on this walk
+    var vx = 0; // in the air
+    var vy = 0;
+    var spot = { x: 0, y: 0 }; // where this flight ends
+    var perch = null; // where the thing she stands on was on the last tick
+    var want = {}; // what her body should do on this tick: see tick() in ladybug-rig.js
 
-    var speed = 2.5;
-    var currentSpeed = 0;
-    var currentTurnRate = 0;
-    var state = 'moving';   // 'moving' | 'stopped' | 'flying' | 'angry' | 'logo' | 'h1feast' | 'tooltile' | 'hibernate'
+    var state = 'moving'; // 'moving' | 'stopped' | 'playdead' | 'flying' | 'angry' | 'logo' | 'h1feast' | 'tooltile' | 'hibernate'
     var stateTimer = 0;
-    var logoSub = 'approach'; // 'approach' | 'sit' | 'scratch' (only when state === 'logo')
-    var hibernateSub = 'approach'; // 'approach' | 'sleep' (only when state === 'hibernate')
-    var logoCooldown = 1200; // frames after load / after a visit before next chance
-    var h1Sub = 'approach'; // 'approach' | 'biting' (state === 'h1feast')
-    var h1BiteJitter = 0;
-    var h1BitesTotal = 0;
-    var h1FeastFrames = 0;
-    var h1FeastCooldown = 0; // after a title feast, wait before hunger can trigger again
-    var hunger = 0; // rises while wandering; when high, she heads for the h1 title
-    var h1RestoreGeneration = 0; // invalidates pending title restore if a new feast ends
-
-    var toolSub = 'approach'; // 'approach' | 'sit' | 'play' (state === 'tooltile')
-    var toolTileEl = null; // .neumorphic-button she landed on
-    var toolTileCooldown = 1000; // like logo — wait before next card visit
-    var toolPlayMotesDone = false;
-    var toolJokeIndex = 0;
-
-    var bugSize = 40;
-    var currentScale = 1;
-    var currentLift = 0;
     var ambientTime = 0;
+    var grooming = false;
+    var startled = false; // this flight is an escape
+    var playDeadCooldown = 0;
+    var angryTicks = 0;
+
+    var logoSub = 'approach'; // 'approach' | 'sit' | 'scratch'
+    var logoCooldown = 1200; // ticks before the next visit
+
+    var hibernateSub = 'approach'; // 'approach' | 'sleep'
     var hibernateSleepPillUntil = 0;
     var hibernateSleepSlot = 0;
     var hibernateRelocateCooldown = 0;
+    var awake = 0; // ticks she still has on a dark page before bed
+
+    var h1Sub = 'approach'; // 'approach' | 'biting'
+    var h1Letter = null; // the letter she is eating
+    var h1Bites = 0; // taken out of that letter
+    var h1Holes = []; // the masks that show them
+    var h1ChewTicks = 0;
+    var h1BitesTotal = 0; // letters eaten in this feast
+    var h1FeastFrames = 0;
+    var h1FeastCooldown = 0;
+    var hunger = 0; // grows as she wanders. At 68 she heads for the title.
+    var h1RestoreGeneration = 0; // a new feast cancels the last one's pending repair of the title
+
+    var toolSub = 'approach'; // 'approach' | 'sit' | 'play'
+    var toolTileEl = null;
+    var toolTileCooldown = 1000;
+    var toolPlayMotesDone = false;
+    var toolJokeIndex = 0;
 
     var annoyance = 0;
     var isCursorDestroyed = false;
+    var mouseX = NOBODY;
+    var mouseY = NOBODY;
 
-    var mouseX = -1000;
-    var mouseY = -1000;
-
-    // Document scroll: move bug opposite delta so it stays “on” the page; clamping can annoy it (like the reference).
     var lastScrollX = 0;
     var lastScrollY = 0;
-
-    var stateClasses = [
-        'ladybug-state-moving',
-        'ladybug-state-stopped',
-        'ladybug-state-flying',
-        'ladybug-state-angry',
-        'ladybug-state-scared',
-        'ladybug-state-logo',
-        'ladybug-state-h1feast',
-        'ladybug-state-tooltile',
-        'ladybug-state-hibernate'
-    ];
 
     var toolJokeLines = [
         'Certified click inspector: “{{n}}” gets a gold star. ⭐',
@@ -89,15 +102,157 @@
         return out;
     }
 
-    function steerToward(targetAngle, maxTurn, damping) {
-        var diff = normalizeAngle(targetAngle - angle);
-        angle += clamp(diff, -maxTurn, maxTurn) * damping;
-        currentTurnRate = currentTurnRate * 0.85 + diff * 0.02;
-    }
-
     function isDarkTheme() {
         return document.documentElement.getAttribute('data-theme') === 'dark';
     }
+
+    function isLadybugGateHidden() {
+        return bug.classList.contains('ladybug-gate-hidden');
+    }
+
+    /** She is about her own business, on her feet. */
+    function isIdle() {
+        return state === 'moving' || state === 'stopped';
+    }
+
+    function onScreen(r) {
+        return r.width > 1 && r.height > 0.5 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+    }
+
+    // ---------- Getting about ----------
+
+    /** One step on foot. With a heading she turns to it, slowing down for it; without one she goes as she was going. */
+    function walk(goalPace, heading, sharpest) {
+        if (typeof heading === 'number') {
+            var off = normalizeAngle(heading - angle);
+            var most = sharpest || 0.07;
+            turn += (clamp(off * 0.14, -most, most) - turn) * 0.3;
+            goalPace *= Math.max(0.2, 1 - Math.abs(off) * 0.55);
+        }
+        pace += (goalPace - pace) * 0.12;
+        angle += turn;
+        x += Math.sin(angle) * pace;
+        y -= Math.cos(angle) * pace;
+    }
+
+    function standStill(heading) {
+        if (typeof heading !== 'number') turn *= 0.8;
+        walk(0, heading);
+    }
+
+    /** The heading bent to run along the edge of the window when it would lead out of it, or null if it does not. */
+    function alongEdge(heading) {
+        var dx = Math.sin(heading);
+        var dy = -Math.cos(heading);
+        var inX = x < MARGIN ? 1 : x > window.innerWidth - MARGIN ? -1 : 0;
+        var inY = y < MARGIN ? 1 : y > window.innerHeight - MARGIN ? -1 : 0;
+        var outX = inX && dx * inX < 0.05;
+        var outY = inY && dy * inY < 0.05;
+        if (!outX && !outY) return null;
+        if (outX) dx = inX * (outY ? 1 : 0.15);
+        if (outY) dy = inY * (outX ? 1 : 0.15);
+        return Math.atan2(dx, -dy);
+    }
+
+    /**
+     * One step of a flight. Nothing moves until her wings are out. With land, she slows down, comes down, and the
+     * answer is true once she stands there.
+     */
+    function fly(tx, ty, top, land) {
+        perch = null;
+        want.wings = true;
+        want.hurry = startled || state === 'angry';
+        if (!rig.ready) {
+            standStill();
+            vx = vy = 0;
+            return false;
+        }
+        var dx = tx - x;
+        var dy = ty - y;
+        var d = Math.sqrt(dx * dx + dy * dy) || 0.001;
+        want.height = land ? clamp(d / 90, 0, 1) : 1;
+        if (land && d < 2.5 && rig.now.height < 0.07) {
+            vx = vy = pace = turn = 0;
+            startled = false;
+            want.wings = false;
+            return true;
+        }
+
+        var speed = land ? Math.min(top, 0.7 + d * 0.065) : Math.min(top, 5 + d * 0.08);
+        speed *= clamp(0.15 + rig.now.height * 2, 0, 1);
+        // Beetles do not fly straight: she swings a little to each side of the way
+        var weave = Math.sin(ambientTime * 0.085) * 0.32 * clamp(d / 160, 0, 1);
+        var gx = (dx * Math.cos(weave) - dy * Math.sin(weave)) / d * speed - vx;
+        var gy = (dx * Math.sin(weave) + dy * Math.cos(weave)) / d * speed - vy;
+        var push = Math.sqrt(gx * gx + gy * gy);
+        var most = state === 'angry' ? 1.5 : startled ? 0.7 : 0.4;
+        var share = push > most ? most / push : 1;
+        vx += gx * share;
+        vy += gy * share;
+        x += vx;
+        y += vy;
+        if (vx * vx + vy * vy > 0.5) {
+            angle += clamp(normalizeAngle(Math.atan2(vx, -vy) - angle) * 0.18, -0.16, 0.16);
+        }
+        pace = turn = 0;
+        return false;
+    }
+
+    /** Somewhere a fair flight away, not in the direction of what startled her and not under the mouse. */
+    function pickFlightSpot(fromX, fromY) {
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        var ideal = Math.min(460, Math.max(w, h) * 0.45);
+        var best = null;
+        var bestScore = -Infinity;
+        for (var i = 0; i < 16; i++) {
+            var px = 60 + Math.random() * Math.max(1, w - 120);
+            var py = 110 + Math.random() * Math.max(1, h - 170);
+            var dx = px - x;
+            var dy = py - y;
+            var d = Math.sqrt(dx * dx + dy * dy) || 1;
+            var score = -Math.abs(d - ideal);
+            if (typeof fromX === 'number') {
+                var ax = x - fromX;
+                var ay = y - fromY;
+                score += 260 * ((dx * ax + dy * ay) / (d * (Math.sqrt(ax * ax + ay * ay) || 1)));
+            }
+            if (Math.abs(px - mouseX) < 200 && Math.abs(py - mouseY) < 200) score -= 500;
+            if (score > bestScore) {
+                bestScore = score;
+                best = { x: px, y: py };
+            }
+        }
+        return best;
+    }
+
+    function takeOff(fromX, fromY) {
+        state = 'flying';
+        startled = typeof fromX === 'number';
+        spot = pickFlightSpot(fromX, fromY);
+        bug.classList.remove('ladybug-angry');
+    }
+
+    function carryBy(dx, dy) {
+        x += dx;
+        y += dy;
+        rig.carry(dx, dy);
+    }
+
+    /** She stands on something that can move. It was at this point a tick ago, and she goes where it goes. */
+    function holdOn(px, py) {
+        if (perch) carryBy(px - perch.x, py - perch.y);
+        perch = { x: px, y: py };
+    }
+
+    /** Settles her on a point, facing one way, with her feet where they are. */
+    function settle(px, py, heading) {
+        standStill(heading);
+        x += (px - x) * 0.18;
+        y += (py - y) * 0.18;
+    }
+
+    // ---------- Header: logo and sleep ----------
 
     function getLogoAnchor() {
         return document.getElementById('ladybug-logo-anchor');
@@ -107,50 +262,20 @@
         return document.getElementById('theme-toggle');
     }
 
-    /** Sleep roosts (header): Home, About, first H1 char, theme toggle, sup script char — then fallback #theme-toggle. */
+    /** Where she can sleep: the logo, a link in the menu, or the theme button. */
     function getHibernateSleepTargetBySlot(slot) {
-        var n = slot % 5;
-        var el = null;
-        if (n === 0) {
-            el = document.querySelector('header.nav-shell a[href="/"]') ||
-                document.querySelector('.main-navigation .nav-list a.nav-link[href="/"]');
-        } else if (n === 1) {
-            el = document.querySelector('header.nav-shell a[href="/about-us/"]') ||
-                document.querySelector('header.nav-shell a[href="/about-us"]') ||
-                document.querySelector('.main-navigation .nav-list a.nav-link[href="/about-us"]');
-        } else if (n === 2) {
-            var h = getH1BiteTarget();
-            el = h ? h.querySelector('.ladybug-h1-char:not(.ladybug-h1-char-sup)') : null;
-        } else if (n === 3) {
-            el = getThemeToggle();
-        } else if (n === 4) {
-            var h2 = getH1BiteTarget();
-            if (h2) {
-                var sups = h2.querySelectorAll('sup .ladybug-h1-char-sup');
-                if (sups.length) {
-                    el = sups[Math.min(4, sups.length - 1)];
-                }
-            }
-        }
-        if (el) {
-            var r = el.getBoundingClientRect();
-            if (r.width > 1 && r.height > 0.5) {
-                return el;
-            }
-        }
-        var fb = getThemeToggle();
-        if (fb && fb.getBoundingClientRect().width > 1) {
-            return fb;
-        }
-        return null;
+        var places = Array.prototype.filter.call(
+            document.querySelectorAll('#ladybug-logo-anchor, header.nav-shell nav > ul > li > a, #theme-toggle'),
+            function (el) { return onScreen(el.getBoundingClientRect()); }
+        );
+        // Not the next one along, or she would only shuffle
+        return places.length ? places[(slot * 4) % places.length] : null;
     }
 
+    /** The top right corner, so that the words on it can still be read. */
     function hibernatePerchForElement(el) {
         var r = el.getBoundingClientRect();
-        return {
-            px: r.left + r.width * 0.5 - bugSize * 0.5,
-            py: r.top - bugSize * 0.26
-        };
+        return { px: r.right - 5, py: r.top + 5 };
     }
 
     function setHibernateThemeSnoozeClass(on) {
@@ -170,7 +295,6 @@
         state = 'moving';
         hibernateSub = 'approach';
         stateTimer = 100;
-        bug.classList.remove('ladybug-flying', 'ladybug-scratching', 'ladybug-sleeping', 'ladybug-angry');
         setHibernateThemeSnoozeClass(false);
     }
 
@@ -182,20 +306,13 @@
         if (state === 'tooltile') endToolTileVisit();
         if (state === 'h1feast') endH1Feast(true);
         if (state === 'logo') endLogoVisit();
-        if (state === 'angry') {
-            bug.classList.remove('ladybug-flying', 'ladybug-angry');
-            annoyance = 0;
-        }
-
-        bug.classList.remove('ladybug-flying', 'ladybug-scratching', 'ladybug-sleeping', 'ladybug-angry');
+        if (state === 'angry') annoyance = 0;
         clearLogoAnchorClasses();
-
-        currentSpeed = 0;
-        currentTurnRate = 0;
 
         hibernateSleepPillUntil = 0;
         hibernateSleepSlot = 0;
         hibernateRelocateCooldown = 0;
+        awake = 0;
 
         state = 'hibernate';
         hibernateSub = 'approach';
@@ -207,7 +324,6 @@
         if (a) {
             a.classList.remove('ladybug-logo-perched', 'ladybug-logo-imbalance');
         }
-        bug.classList.remove('ladybug-scratching');
     }
 
     function endLogoVisit() {
@@ -216,9 +332,17 @@
         logoSub = 'approach';
         stateTimer = 100;
         logoCooldown = 2000 + Math.floor(Math.random() * 900);
-        bug.classList.remove('ladybug-flying', 'ladybug-scratching', 'ladybug-sleeping');
         clearLogoAnchorClasses();
     }
+
+    function visitLogo() {
+        var a = getLogoAnchor();
+        if (!a || !onScreen(a.getBoundingClientRect())) return;
+        state = 'logo';
+        logoSub = 'approach';
+    }
+
+    // ---------- The title ----------
 
     function getH1BiteTarget() {
         return document.getElementById('ladybug-h1-bite-target');
@@ -304,9 +428,10 @@
         if (state !== 'h1feast') return;
         h1BitesTotal = 0;
         h1FeastFrames = 0;
-        h1BiteJitter = 0;
+        h1Letter = null;
         h1Sub = 'approach';
-        state = 'moving';
+        state = 'stopped';
+        grooming = !immediateRestore; // she cleans up after a meal
         stateTimer = 120;
         h1FeastCooldown = 3200;
         hunger = 0;
@@ -321,13 +446,113 @@
                 }
             }, 4000);
         }
-        bug.classList.remove('ladybug-flying');
     }
 
     function getUneatenH1Chars() {
         var h1 = getH1BiteTarget();
         if (!h1) return [];
         return h1.querySelectorAll('.ladybug-h1-char:not(.ladybug-h1-char-eaten)');
+    }
+
+    /** The letter that takes the least walking and turning from where she stands. */
+    function pickLetter() {
+        var letters = getUneatenH1Chars();
+        var best = null;
+        var least = Infinity;
+        for (var i = 0; i < letters.length; i++) {
+            var r = letters[i].getBoundingClientRect();
+            if (!onScreen(r)) continue;
+            var dx = r.left + r.width / 2 - x;
+            var dy = r.top + r.height / 2 - y;
+            var d = Math.sqrt(dx * dx + dy * dy);
+            var cost = Math.abs(d - MOUTH) + 16 * Math.abs(normalizeAngle(Math.atan2(dx, -dy) - angle));
+            if (cost < least) {
+                least = cost;
+                best = letters[i];
+            }
+        }
+        return best;
+    }
+
+    /** Takes a piece out of the letter where her mouth is. */
+    function biteLetter(letter, r, mx, my) {
+        var size = clamp(r.height * 0.19, 4, 13);
+        for (var i = 0; i < 2; i++) {
+            var hx = mx - r.left + (Math.random() - 0.5) * size;
+            var hy = my - r.top + (Math.random() - 0.5) * size;
+            h1Holes.push('radial-gradient(circle ' + (size * (1 - i * 0.3)).toFixed(1) + 'px at ' + hx.toFixed(1) + 'px ' + hy.toFixed(1) + 'px, transparent 94%, #000)');
+        }
+        letter.style.webkitMaskImage = letter.style.maskImage = h1Holes.join(',');
+        letter.style.webkitMaskComposite = 'source-in';
+        letter.style.maskComposite = 'intersect';
+        spawnLeafBiteCrumbs(mx, my);
+    }
+
+    var BITE_PLACES = [[0.5, 0.36], [0.36, 0.6], [0.66, 0.68]];
+
+    function feast() {
+        h1FeastFrames++;
+        var h1El = getH1BiteTarget();
+        var rH1 = h1El ? h1El.getBoundingClientRect() : null;
+        if (!rH1 || rH1.width < 4 || !onScreen(rH1)) {
+            endH1Feast(false);
+            takeOff();
+            return;
+        }
+
+        if (!h1Letter || !h1Letter.isConnected || h1Letter.classList.contains('ladybug-h1-char-eaten')) {
+            h1Letter = pickLetter();
+            h1Bites = 0;
+            h1Holes = [];
+            h1ChewTicks = 0;
+            if (!h1Letter) {
+                standStill();
+                if (!getUneatenH1Chars().length) endH1Feast(false);
+                return;
+            }
+        }
+
+        var r = h1Letter.getBoundingClientRect();
+        var ax = r.left + r.width * BITE_PLACES[h1Bites][0];
+        var ay = r.top + r.height * BITE_PLACES[h1Bites][1];
+        var dx = ax - x;
+        var dy = ay - y;
+        var d = Math.sqrt(dx * dx + dy * dy);
+
+        if (h1Sub === 'approach') {
+            if (d < 170 && !want.wings && rig.now.height === 0 && !rig.ready) {
+                h1Sub = 'biting';
+            } else if (fly(ax, ay + MOUTH, 5.4, true)) {
+                h1Sub = 'biting';
+            } else {
+                return;
+            }
+        }
+
+        holdOn(rH1.left, rH1.top);
+        var heading = Math.atan2(dx, -dy);
+        var gap = d - MOUTH;
+        if (Math.abs(gap) > 3 || Math.abs(normalizeAngle(heading - angle)) > 0.14) {
+            walk(clamp(gap * 0.12, -0.8, 1.7), heading, 0.085);
+            return;
+        }
+
+        standStill(heading);
+        want.chew = true;
+        h1ChewTicks++;
+        if (h1ChewTicks < 12) return;
+        h1ChewTicks = 0;
+        biteLetter(h1Letter, r, x + Math.sin(angle) * MOUTH, y - Math.cos(angle) * MOUTH);
+        h1Bites++;
+        if (h1Bites < BITE_PLACES.length) return;
+
+        h1Letter.classList.add('ladybug-h1-char-eaten');
+        h1Letter = null;
+        h1BitesTotal++;
+        hunger = Math.max(0, hunger - 5);
+        if (hunger < 5 || h1FeastFrames > 900 || h1BitesTotal > 48) {
+            endH1Feast(false);
+        }
     }
 
     function spawnLeafBiteCrumbs(cx, cy) {
@@ -353,25 +578,19 @@
         }
     }
 
+    // ---------- Tool cards ----------
+
     function getToolName(el) {
-        if (!el) return 'this tool';
-        var sp = el.querySelector('span');
-        if (sp && sp.textContent) return sp.textContent.replace(/\s+/g, ' ').trim();
-        var al = el.getAttribute('aria-label') || '';
-        var parts = al.split(' - ');
-        if (parts[0]) return parts[0].trim();
-        return 'this tool';
+        return (el && el.getAttribute('data-cfd-tool')) || 'this tool';
     }
 
     function pickRandomToolButton() {
-        var nodes = document.querySelectorAll(
-            'main#main-content .button-grid a.neumorphic-button, main.home-sections a[data-cfd-tool]'
-        );
+        var nodes = document.querySelectorAll('main.home-sections [data-cfd-tool]');
         var list = [];
         var i;
         for (i = 0; i < nodes.length; i++) {
             var r = nodes[i].getBoundingClientRect();
-            if (r.width > 24 && r.height > 24) {
+            if (r.width > 24 && r.height > 24 && r.top > 90 && r.bottom < window.innerHeight) {
                 list.push(nodes[i]);
             }
         }
@@ -399,6 +618,14 @@
         }
     }
 
+    function visitTool() {
+        var tile = pickRandomToolButton();
+        if (!tile) return;
+        toolTileEl = tile;
+        state = 'tooltile';
+        toolSub = 'approach';
+    }
+
     function endToolTileVisit() {
         if (toolTileEl) {
             toolTileEl.classList.remove('ladybug-sat-tile', 'ladybug-tile-boogie');
@@ -411,30 +638,6 @@
             stateTimer = 100;
         }
         toolTileCooldown = 2000 + Math.floor(Math.random() * 1000);
-        bug.classList.remove('ladybug-flying', 'ladybug-scratching');
-    }
-
-    function setVisualStateClasses(activeState, scared) {
-        bug.classList.remove.apply(bug.classList, stateClasses);
-        bug.classList.remove('ladybug-scratching', 'ladybug-sleeping');
-        if (activeState === 'logo') {
-            bug.classList.add('ladybug-state-logo');
-            if (logoSub === 'scratch') {
-                bug.classList.add('ladybug-scratching');
-            }
-        } else if (activeState === 'hibernate') {
-            bug.classList.add('ladybug-state-hibernate');
-            if (hibernateSub === 'sleep') {
-                bug.classList.add('ladybug-sleeping');
-            }
-        } else if (activeState === 'h1feast') {
-            bug.classList.add('ladybug-state-h1feast');
-        } else if (activeState === 'tooltile') {
-            bug.classList.add('ladybug-state-tooltile');
-        } else {
-            bug.classList.add('ladybug-state-' + activeState);
-        }
-        if (scared) bug.classList.add('ladybug-state-scared');
     }
 
     var chompColors = ['#dc2626', '#991b1b', '#1e293b', '#0f172a', '#f87171', '#cbd5e1'];
@@ -523,12 +726,47 @@
         pill.classList.remove('is-visible', 'is-warning', 'is-danger');
     }
 
-    /** Home gate: visible only after “Alpha”. While hidden, skip all simulation so clicks/scroll/theme do not affect state. */
-    function isLadybugGateHidden() {
-        return bug.classList.contains('ladybug-gate-hidden');
+
+    function updateMessage(isScared) {
+        if (isCursorDestroyed) {
+            showMessage('Cursor eaten! Recovering... 🪲', 'danger');
+        } else if (state === 'angry') {
+            showMessage("IT'S ANGRY! RUN! 😡", 'danger');
+        } else if (state === 'hibernate' && hibernateSub === 'sleep' && ambientTime < hibernateSleepPillUntil) {
+            showMessage('Zzz… 🌙', 'normal');
+        } else if (state === 'playdead') {
+            showMessage('Playing dead... 🤫', 'warning');
+        } else if (annoyance > 100) {
+            showMessage('It\'s getting very annoyed... 😠', 'warning');
+        } else if (annoyance > 40) {
+            showMessage('You\'re bothering it...', 'warning');
+        } else if (isScared) {
+            showMessage('You scared it! 💨', 'warning');
+        } else if (state === 'flying') {
+            showMessage('Taking flight! 🪽', 'normal');
+        } else if (state === 'tooltile' && toolTileEl) {
+            var toolName = getToolName(toolTileEl);
+            if (toolSub === 'approach') {
+                showMessage('Diving toward a tool card... 🛬', 'normal');
+            } else if (toolSub === 'play') {
+                showMessage('Word confetti @ ' + toolName + ' — *yeet* 🎊', 'normal');
+            } else {
+                showMessage(toolJokeLines[toolJokeIndex].split('{{n}}').join(toolName), 'normal');
+            }
+        } else if (state === 'h1feast') {
+            if (h1Sub === 'biting') {
+                showMessage('Chomp! Hungry for letters... 🌿', 'warning');
+            } else {
+                showMessage('So hungry... heading for the title! 🥬', 'warning');
+            }
+        } else if (hunger > 38 && isIdle()) {
+            showMessage('Getting hungry...', 'warning');
+        } else {
+            hideMessage();
+        }
     }
 
-    // ---------- Mouse / click listeners ----------
+    // ---------- Mouse, clicks, scrolling and theme ----------
 
     window.addEventListener('mousemove', function (e) {
         if (isLadybugGateHidden()) return;
@@ -538,22 +776,16 @@
 
     document.addEventListener('mouseleave', function () {
         if (isLadybugGateHidden()) return;
-        mouseX = -1000;
-        mouseY = -1000;
+        mouseX = NOBODY;
+        mouseY = NOBODY;
     });
 
     window.addEventListener('click', function (e) {
         if (isLadybugGateHidden()) return;
         if (e.target && e.target.closest && e.target.closest('#ladybug-reveal-alpha, #ladybug-reveal-beta, [data-search-open], #search-palette, .search-palette')) return;
-        if (state === 'h1feast') {
-            endH1Feast(true);
-        }
-        if (state === 'tooltile') {
-            endToolTileVisit();
-        }
-        if (state === 'logo') {
-            endLogoVisit();
-        }
+        if (state === 'h1feast') endH1Feast(true);
+        if (state === 'tooltile') endToolTileVisit();
+        if (state === 'logo') endLogoVisit();
         if (state === 'hibernate') {
             if (!isDarkTheme()) {
                 var onThemeToggle = e.target && e.target.closest && e.target.closest('#theme-toggle');
@@ -563,78 +795,44 @@
             }
             return;
         }
-
-        var clickX = e.clientX || mouseX;
-        var clickY = e.clientY || mouseY;
-
-        state = 'flying';
-        bug.classList.add('ladybug-flying');
-        stateTimer = 180;
-
-        var bugCenterX = x + bugSize / 2;
-        var bugCenterY = y + bugSize / 2;
-        var dxClick = bugCenterX - clickX;
-        var dyClick = bugCenterY - clickY;
-
-        if (dxClick === 0 && dyClick === 0) {
-            angle = Math.random() * Math.PI * 2;
-        } else {
-            angle = Math.atan2(dxClick, -dyClick);
-        }
+        if (state === 'angry') return;
+        takeOff(e.clientX || mouseX, e.clientY || mouseY);
     });
 
+    /** On her feet she is part of the page, and moves with it. */
     function onScrollDrag() {
         if (isLadybugGateHidden()) return;
         var cx = window.scrollX || window.pageXOffset || 0;
         var cy = window.scrollY || window.pageYOffset || 0;
         var deltaX = cx - lastScrollX;
         var deltaY = cy - lastScrollY;
-
         lastScrollX = cx;
         lastScrollY = cy;
+        if (deltaX === 0 && deltaY === 0) return;
 
-        if (deltaX === 0 && deltaY === 0) {
+        // Where she sits on something, holdOn() takes her along. In the air the page moves without her.
+        if (isIdle() || state === 'playdead') {
+            carryBy(-deltaX, -deltaY);
+            var half = SIZE / 2;
+            if (x > half && x < window.innerWidth - half && y > half && y < window.innerHeight - half) return;
+            // Carried off the screen: she flies back
+            takeOff(x, y + deltaY);
+        } else if (state !== 'flying') {
             return;
         }
 
-        // Perch / feast / tile: position is driven from layout each frame — skip scroll carry.
-        if (state === 'logo' || state === 'h1feast' || state === 'tooltile' || state === 'hibernate') {
-            return;
-        }
-
-        x -= deltaX;
-        y -= deltaY;
-
-        var forcedToEdge = false;
-        var maxX = window.innerWidth - bugSize;
-        var maxY = window.innerHeight - bugSize;
-
-        if (x < 0) {
-            x = 0;
-            forcedToEdge = true;
-        } else if (x > maxX) {
-            x = maxX;
-            forcedToEdge = true;
-        }
-
-        if (y < 0) {
-            y = 0;
-            forcedToEdge = true;
-        } else if (y > maxY) {
-            y = maxY;
-            forcedToEdge = true;
-        }
-
-        if (forcedToEdge && state !== 'angry' && !isCursorDestroyed) {
-            annoyance += (Math.abs(deltaX) + Math.abs(deltaY)) * 0.1;
-            if (annoyance > 150) {
-                state = 'angry';
-                bug.classList.add('ladybug-flying', 'ladybug-angry');
-            }
+        if (!isCursorDestroyed) {
+            annoyance += (Math.abs(deltaX) + Math.abs(deltaY)) * 0.04;
+            if (annoyance > 150) getAngry();
         }
     }
 
     window.addEventListener('scroll', onScrollDrag, { passive: true });
+
+    window.addEventListener('resize', function () {
+        spot.x = clamp(spot.x, 30, window.innerWidth - 30);
+        spot.y = clamp(spot.y, 30, window.innerHeight - 30);
+    });
 
     if (typeof MutationObserver !== 'undefined') {
         (new MutationObserver(function () {
@@ -650,671 +848,376 @@
         })).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
 
-    // ---------- Animation loop ----------
+    // ---------- One tick ----------
 
-    function animateLoop() {
-        if (isLadybugGateHidden()) {
-            requestAnimationFrame(animateLoop);
+    function getAngry() {
+        state = 'angry';
+        angryTicks = 0;
+        bug.classList.add('ladybug-angry');
+    }
+
+    function calmDown() {
+        annoyance = 0;
+        takeOff();
+    }
+
+    function attack(distanceToMouse) {
+        angryTicks++;
+        if (mouseX === NOBODY) {
+            // Nobody to chase, as on a phone: she storms about, and gets over it
+            if (angryTicks > 170) return calmDown();
+            fly(
+                window.innerWidth * (0.5 + Math.cos(ambientTime * 0.07) * 0.32),
+                window.innerHeight * (0.5 + Math.sin(ambientTime * 0.11) * 0.26),
+                11, false
+            );
             return;
         }
-        ambientTime += 1;
-        if (hibernateRelocateCooldown > 0) {
-            hibernateRelocateCooldown--;
+        if (angryTicks > 720) return calmDown();
+        fly(mouseX, mouseY, 12, false);
+        if (distanceToMouse > 25 || isCursorDestroyed) return;
+
+        spawnEatParticles(mouseX, mouseY);
+        isCursorDestroyed = true;
+        document.body.classList.add('ladybug-no-cursor');
+        calmDown();
+        setTimeout(function () {
+            isCursorDestroyed = false;
+            document.body.classList.remove('ladybug-no-cursor');
+            mouseX = NOBODY;
+            mouseY = NOBODY;
+        }, 5000);
+    }
+
+    /** Away from the mouse, along the edges, and into the air from a corner. */
+    function flee(dxMouse, dyMouse) {
+        state = 'moving';
+        stateTimer = 50;
+        want.hurry = true;
+        var away = Math.atan2(dxMouse, -dyMouse);
+        var edge = alongEdge(away);
+        if (edge !== null && Math.cos(edge - away) < 0.1) {
+            takeOff(mouseX, mouseY);
+            return;
+        }
+        walk(4, edge === null ? away : edge, 0.15);
+    }
+
+    function wander() {
+        stateTimer--;
+        if (state === 'stopped') {
+            standStill();
+            want.groom = grooming && rig.now.length < 0.1 && stateTimer > 18;
+            if (stateTimer > 0) return;
+            grooming = false;
+            state = 'moving';
+            stateTimer = 90 + Math.floor(Math.random() * 230);
+            stroll = 0.8 + Math.random() * 0.9;
+            if (logoCooldown <= 0 && Math.random() < 0.07) visitLogo();
+            else if (toolTileCooldown <= 0 && hunger < 50 && Math.random() < 0.055) visitTool();
+            return;
         }
 
-        var bugCenterX = x + bugSize / 2;
-        var bugCenterY = y + bugSize / 2;
-        var dxMouse = bugCenterX - mouseX;
-        var dyMouse = bugCenterY - mouseY;
-        var distanceToMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+        var edge = alongEdge(angle);
+        if (edge !== null) {
+            walk(stroll, edge, 0.055);
+        } else {
+            // Long, loose curves, and a liking for the way up
+            turn += (Math.random() - 0.5) * 0.008 - turn * 0.025 - Math.sin(angle) * 0.0003;
+            walk(stroll * (0.85 + Math.sin(ambientTime * 0.031) * 0.25));
+        }
 
-        // Annoyance accumulation
-        if (!isCursorDestroyed && state !== 'angry' && state !== 'logo' && state !== 'h1feast' && state !== 'tooltile' && state !== 'hibernate') {
-            if (distanceToMouse < 150) {
-                annoyance += 1.5;
-            } else if (annoyance > 0) {
-                annoyance -= 0.5;
+        if (stateTimer <= 0) {
+            // From a high point a ladybird would sooner fly than walk back down
+            if (Math.random() < (y < 120 ? 0.6 : 0.15)) {
+                takeOff();
+            } else {
+                state = 'stopped';
+                grooming = Math.random() < 0.4;
+                stateTimer = (grooming ? 130 : 35) + Math.floor(Math.random() * 70);
             }
-            if (annoyance > 150) {
-                state = 'angry';
-                bug.classList.add('ladybug-flying', 'ladybug-angry');
-            }
+        } else if (logoCooldown <= 0 && Math.random() < 0.00022) {
+            visitLogo();
+        } else if (toolTileCooldown <= 0 && hunger < 52 && Math.random() < 0.00028) {
+            visitTool();
         }
+    }
 
-        var isScared = distanceToMouse < 120 &&
-                       state !== 'flying' &&
-                       state !== 'angry' &&
-                       state !== 'logo' &&
-                       state !== 'h1feast' &&
-                       state !== 'tooltile' &&
-                       state !== 'hibernate' &&
-                       !isCursorDestroyed;
-
-        if (state === 'h1feast' && distanceToMouse < 75) {
-            endH1Feast(true);
-        }
-
-        if (state === 'logo' && distanceToMouse < 80) {
+    function sitOnLogo() {
+        var anchor = getLogoAnchor();
+        var r = anchor ? anchor.getBoundingClientRect() : null;
+        if (!r || r.width < 8) {
             endLogoVisit();
+            return;
+        }
+        var px = r.left + r.width * 0.5;
+        var py = r.top + SIZE * 0.3;
+
+        if (logoSub === 'approach') {
+            if (!fly(px, py, 5.4, true)) return;
+            logoSub = 'sit';
+            stateTimer = 130 + Math.floor(Math.random() * 90);
+            anchor.classList.add('ladybug-logo-perched');
+            return;
         }
 
-        if (state === 'hibernate' && distanceToMouse < 72 && !isDarkTheme()) {
+        holdOn(px, py);
+        stateTimer--;
+        if (logoSub === 'sit') {
+            settle(px, py, Math.PI);
+            if (stateTimer > 0) return;
+            if (Math.random() < 0.5) {
+                logoSub = 'scratch';
+                stateTimer = 110 + Math.floor(Math.random() * 100);
+                anchor.classList.remove('ladybug-logo-perched');
+                anchor.classList.add('ladybug-logo-imbalance');
+            } else {
+                endLogoVisit();
+            }
+        } else {
+            // Beating her wings while she holds on
+            want.wings = true;
+            settle(px + Math.sin(ambientTime * 0.3) * 3, py, Math.PI + Math.sin(ambientTime * 0.21) * 0.35);
+            if (stateTimer <= 0) endLogoVisit();
+        }
+    }
+
+    function sitOnTool() {
+        var r = toolTileEl && toolTileEl.isConnected ? toolTileEl.getBoundingClientRect() : null;
+        if (!r || r.width < 6 || !onScreen(r)) {
+            endToolTileVisit();
+            if (r) takeOff();
+            return;
+        }
+        var px = r.left + r.width * 0.5;
+        var py = r.top + SIZE * 0.39;
+
+        if (toolSub === 'approach') {
+            if (!fly(px, py, 5.2, true)) return;
+            toolSub = 'sit';
+            stateTimer = 110 + Math.floor(Math.random() * 55);
+            toolPlayMotesDone = false;
+            toolJokeIndex = Math.floor(Math.random() * toolJokeLines.length);
+            toolTileEl.classList.add('ladybug-sat-tile');
+            return;
+        }
+
+        holdOn(px, py);
+        stateTimer--;
+        if (toolSub === 'sit') {
+            settle(px, py, Math.PI);
+            if (stateTimer <= 0) {
+                toolSub = 'play';
+                stateTimer = 78 + Math.floor(Math.random() * 50);
+            }
+        } else {
+            if (!toolPlayMotesDone) {
+                toolPlayMotesDone = true;
+                spawnToolTextMotes(x, y - SIZE * 0.15);
+            }
+            want.wings = true;
+            toolTileEl.classList.add('ladybug-tile-boogie');
+            settle(px + Math.sin(ambientTime * 0.4) * 2.4, py, Math.PI + Math.sin(ambientTime * 0.27) * 0.24);
+            if (stateTimer <= 0) endToolTileVisit();
+        }
+    }
+
+    function hibernate(distanceToMouse) {
+        if (hibernateRelocateCooldown > 0) hibernateRelocateCooldown--;
+        if (!isDarkTheme()) {
             endHibernateVisit();
+            return;
         }
-
-        if (isDarkTheme() && state === 'hibernate' && hibernateSub === 'sleep' && distanceToMouse < 76 && hibernateRelocateCooldown <= 0) {
-            hibernateSleepSlot = (hibernateSleepSlot + 1) % 5;
+        if (hibernateSub === 'sleep' && distanceToMouse < 76 && hibernateRelocateCooldown <= 0) {
+            hibernateSleepSlot++;
             hibernateSub = 'approach';
             hibernateRelocateCooldown = 52;
             setHibernateThemeSnoozeClass(false);
         }
+        var bed = getHibernateSleepTargetBySlot(hibernateSleepSlot);
+        if (!bed) {
+            endHibernateVisit();
+            return;
+        }
+        var at = hibernatePerchForElement(bed);
 
-        if (state === 'tooltile' && distanceToMouse < 72) {
-            endToolTileVisit();
+        if (hibernateSub === 'approach') {
+            if (!fly(at.px, at.py, 5.4, true)) return;
+            hibernateSub = 'sleep';
+            hibernateSleepPillUntil = ambientTime + 150;
+            setHibernateThemeSnoozeClass(bed === getThemeToggle());
+            return;
+        }
+        if (perch && Math.abs(at.px - perch.x) + Math.abs(at.py - perch.y) > 60) {
+            // The header has changed under her
+            hibernateSub = 'approach';
+            return;
+        }
+        holdOn(at.px, at.py);
+        settle(at.px, at.py, -0.6);
+        // First the wings are packed away, then the legs and feelers
+        want.tuck = rig.now.length < 0.05 ? 0.85 : 0;
+    }
+
+    function tick() {
+        ambientTime++;
+        want = {};
+        if (logoCooldown > 0) logoCooldown--;
+        if (toolTileCooldown > 0) toolTileCooldown--;
+        if (h1FeastCooldown > 0) h1FeastCooldown--;
+        if (playDeadCooldown > 0) playDeadCooldown--;
+
+        var dxMouse = x - mouseX;
+        var dyMouse = y - mouseY;
+        var distanceToMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+        var busy = state === 'logo' || state === 'h1feast' || state === 'tooltile' || state === 'hibernate';
+
+        if (!isCursorDestroyed && state !== 'angry' && !busy) {
+            if (distanceToMouse < 150) {
+                annoyance += state === 'playdead' ? 0.4 : 1.5;
+            } else if (annoyance > 0) {
+                annoyance -= 0.5;
+            }
+            if (annoyance > 150) getAngry();
         }
 
-        if (state !== 'h1feast' && state !== 'logo' && state !== 'angry' && state !== 'tooltile' && state !== 'hibernate' && !isCursorDestroyed) {
+        if (state === 'h1feast' && distanceToMouse < 75) endH1Feast(true);
+        if (state === 'logo' && distanceToMouse < 80) endLogoVisit();
+        if (state === 'tooltile' && distanceToMouse < 72) endToolTileVisit();
+
+        var isScared = isIdle() && distanceToMouse < 120 && !isCursorDestroyed;
+
+        if (isIdle() || state === 'flying') {
             hunger = Math.min(100, hunger + 0.014);
         }
-        if (h1FeastCooldown > 0) {
-            h1FeastCooldown--;
-        }
-
-        if ((state === 'moving' || state === 'stopped') && state !== 'tooltile') {
-            if (hunger >= 68 && h1FeastCooldown <= 0) {
+        if (isIdle() && !isScared && hunger >= 68 && h1FeastCooldown <= 0) {
+            var h1 = getH1BiteTarget();
+            if (h1 && onScreen(h1.getBoundingClientRect())) {
                 initH1BiteTarget();
                 if (getUneatenH1Chars().length > 0) {
                     state = 'h1feast';
                     h1Sub = 'approach';
-                    h1BiteJitter = 0;
+                    h1Letter = null;
                     h1FeastFrames = 0;
+                    perch = null;
                 } else {
                     restoreH1AndRewrap();
                     hunger = 0;
                 }
             }
         }
-
-        // Message pill
-        if (isCursorDestroyed) {
-            showMessage('Cursor eaten! Recovering... 🪲', 'danger');
-        } else if (state === 'angry') {
-            showMessage("IT'S ANGRY! RUN! 😡", 'danger');
-        } else if (state === 'hibernate' && hibernateSub === 'sleep' && ambientTime < hibernateSleepPillUntil) {
-            showMessage('Zzz… 🌙', 'normal');
-        } else if (annoyance > 100) {
-            showMessage('It\'s getting very annoyed... 😠', 'warning');
-        } else if (annoyance > 40) {
-            showMessage('You\'re bothering it...', 'warning');
-        } else if (isScared) {
-            showMessage('You scared it! 💨', 'warning');
-        } else if (state === 'flying') {
-            showMessage('Taking flight! 🪽', 'normal');
-        } else if (state === 'tooltile' && toolTileEl) {
-            var pillName2 = getToolName(toolTileEl);
-            if (toolSub === 'approach') {
-                showMessage('Diving toward a tool card... 🛬', 'normal');
-            } else if (toolSub === 'play') {
-                showMessage('Word confetti @ ' + pillName2 + ' — *yeet* 🎊', 'normal');
-            } else {
-                showMessage(toolJokeLines[toolJokeIndex].split('{{n}}').join(pillName2), 'normal');
-            }
-        } else if (state === 'h1feast') {
-            if (h1Sub === 'biting') {
-                showMessage('Chomp! Hungry for letters... 🌿', 'warning');
-            } else {
-                showMessage('So hungry... heading for the title! 🥬', 'warning');
-            }
-        } else if (hunger > 38 && state !== 'angry' && state !== 'h1feast' && state !== 'logo' && state !== 'tooltile' && state !== 'hibernate') {
-            showMessage('Getting hungry...', 'warning');
-        } else {
-            hideMessage();
+        if (isDarkTheme() && isIdle() && !isScared) {
+            if (awake > 0) awake--;
+            else beginHibernateFromTheme();
         }
 
-        // --- State behaviour ---
+        updateMessage(isScared);
 
+        if (isIdle()) perch = null;
         if (state === 'h1feast') {
-            h1FeastFrames++;
-            var h1El = getH1BiteTarget();
-            var rH1 = h1El ? h1El.getBoundingClientRect() : null;
-            if (!rH1 || rH1.width < 4) {
-                endH1Feast(true);
-            } else {
-                var perchH1X = rH1.left + rH1.width * 0.36 - bugSize * 0.5;
-                var perchH1Y = rH1.top - bugSize * 0.16;
-
-                if (h1Sub === 'approach') {
-                    var hdx = perchH1X - x;
-                    var hdy = perchH1Y - y;
-                    var h1dist = Math.sqrt(hdx * hdx + hdy * hdy);
-                    if (h1dist < 5) {
-                        x = perchH1X;
-                        y = perchH1Y;
-                        angle = Math.PI;
-                        currentSpeed = 0;
-                        speed = 0;
-                        h1Sub = 'biting';
-                        h1BiteJitter = 4;
-                        bug.classList.add('ladybug-flying');
-                    } else {
-                        bug.classList.add('ladybug-flying');
-                        speed = 4.4;
-                        var hGoal = Math.atan2(hdx, -hdy);
-                        var hDiff = normalizeAngle(hGoal - angle);
-                        angle += clamp(hDiff, -0.2, 0.2) * 0.92;
-                        currentSpeed += (speed - currentSpeed) * 0.15;
-                        x += Math.sin(angle) * currentSpeed;
-                        y += -Math.cos(angle) * currentSpeed;
-                    }
-                } else if (h1Sub === 'biting') {
-                    x = perchH1X + Math.sin(ambientTime * 0.52) * 2.6;
-                    y = perchH1Y + Math.sin(ambientTime * 0.38) * 0.45;
-                    angle = Math.PI + Math.sin(ambientTime * 0.35) * 0.3;
-                    currentSpeed = 0;
-                    speed = 0;
-                    bug.classList.add('ladybug-flying');
-                    h1BiteJitter -= 1;
-                    if (h1BiteJitter <= 0) {
-                        h1BiteJitter = 9 + Math.floor(Math.random() * 12);
-                        var chList = getUneatenH1Chars();
-                        if (chList.length === 0) {
-                            endH1Feast(false);
-                        } else {
-                            var pick = chList[Math.floor(Math.random() * chList.length)];
-                            pick.classList.add('ladybug-h1-char-eaten');
-                            var br = pick.getBoundingClientRect();
-                            spawnLeafBiteCrumbs(br.left + br.width * 0.5, br.top + br.height * 0.5);
-                            hunger = Math.max(0, hunger - 5);
-                            h1BitesTotal++;
-                            if (hunger < 5 || h1FeastFrames > 720 || h1BitesTotal > 48) {
-                                endH1Feast(false);
-                            }
-                        }
-                    }
-                }
-            }
+            feast();
         } else if (state === 'tooltile') {
-            if (!toolTileEl || !document.body.contains(toolTileEl)) {
-                endToolTileVisit();
-            } else {
-                var rTf = toolTileEl.getBoundingClientRect();
-                if (rTf.width < 6) {
-                    endToolTileVisit();
-                } else {
-                    var tpX = rTf.left + rTf.width * 0.5 - bugSize * 0.5;
-                    var tpY = rTf.top - bugSize * 0.11;
-
-                    if (toolSub === 'approach') {
-                        bug.classList.add('ladybug-flying');
-                        var tdx = tpX - x;
-                        var tdy = tpY - y;
-                        var td0 = Math.sqrt(tdx * tdx + tdy * tdy);
-                        if (td0 < 5) {
-                            x = tpX;
-                            y = tpY;
-                            angle = Math.PI;
-                            currentSpeed = 0;
-                            speed = 0;
-                            toolSub = 'sit';
-                            stateTimer = 85 + Math.floor(Math.random() * 55);
-                            toolPlayMotesDone = false;
-                            toolJokeIndex = Math.floor(Math.random() * toolJokeLines.length);
-                            if (toolTileEl) {
-                                toolTileEl.classList.add('ladybug-sat-tile');
-                            }
-                        } else {
-                            speed = 4.3;
-                            var tga = Math.atan2(tdx, -tdy);
-                            var tdf = normalizeAngle(tga - angle);
-                            angle += clamp(tdf, -0.2, 0.2) * 0.92;
-                            currentSpeed += (speed - currentSpeed) * 0.15;
-                            x += Math.sin(angle) * currentSpeed;
-                            y += -Math.cos(angle) * currentSpeed;
-                        }
-                    } else if (toolSub === 'sit') {
-                        x = tpX + Math.sin(ambientTime * 0.35) * 1.2;
-                        y = tpY;
-                        angle = Math.PI;
-                        currentSpeed = 0;
-                        speed = 0;
-                        bug.classList.remove('ladybug-scratching');
-                        stateTimer--;
-                        if (stateTimer <= 0) {
-                            toolSub = 'play';
-                            stateTimer = 78 + Math.floor(Math.random() * 50);
-                            toolPlayMotesDone = false;
-                        }
-                    } else if (toolSub === 'play') {
-                        if (!toolPlayMotesDone) {
-                            toolPlayMotesDone = true;
-                            spawnToolTextMotes(x + bugSize * 0.5, y + bugSize * 0.35);
-                        }
-                        x = tpX + Math.sin(ambientTime * 0.65) * 2.4;
-                        y = tpY + Math.sin(ambientTime * 0.5) * 0.7;
-                        angle = Math.PI + Math.sin(ambientTime * 0.4) * 0.24;
-                        currentSpeed = 0;
-                        speed = 0;
-                        bug.classList.add('ladybug-flying', 'ladybug-scratching');
-                        if (toolTileEl) {
-                            toolTileEl.classList.add('ladybug-tile-boogie');
-                        }
-                        stateTimer--;
-                        if (stateTimer <= 0) {
-                            endToolTileVisit();
-                        }
-                    }
-                }
-            }
+            sitOnTool();
         } else if (state === 'logo') {
-            var anchorL = getLogoAnchor();
-            var rectL = anchorL ? anchorL.getBoundingClientRect() : null;
-            if (!rectL || rectL.width < 8) {
-                endLogoVisit();
-            } else {
-                var perchX = rectL.left + rectL.width * 0.5 - bugSize * 0.5;
-                var perchY = rectL.top - bugSize * 0.2;
-
-                if (logoSub === 'approach') {
-                    var adx = perchX - x;
-                    var ady = perchY - y;
-                    var aDist = Math.sqrt(adx * adx + ady * ady);
-                    if (aDist < 4) {
-                        x = perchX;
-                        y = perchY;
-                        angle = Math.PI;
-                        currentSpeed = 0;
-                        speed = 0;
-                        bug.classList.remove('ladybug-flying');
-                        logoSub = 'sit';
-                        stateTimer = 100 + Math.floor(Math.random() * 90);
-                        if (anchorL) anchorL.classList.add('ladybug-logo-perched');
-                    } else {
-                        bug.classList.add('ladybug-flying');
-                        speed = 4.6;
-                        var goalAng = Math.atan2(adx, -ady);
-                        var tdiff = normalizeAngle(goalAng - angle);
-                        angle += clamp(tdiff, -0.2, 0.2) * 0.92;
-                        currentSpeed += (speed - currentSpeed) * 0.15;
-                        x += Math.sin(angle) * currentSpeed;
-                        y += -Math.cos(angle) * currentSpeed;
-                    }
-                } else if (logoSub === 'sit') {
-                    x = perchX;
-                    y = perchY;
-                    angle = Math.PI;
-                    currentSpeed = 0;
-                    speed = 0;
-                    bug.classList.remove('ladybug-flying', 'ladybug-scratching');
-                    stateTimer--;
-                    if (stateTimer <= 0) {
-                        if (Math.random() < 0.5) {
-                            logoSub = 'scratch';
-                            stateTimer = 110 + Math.floor(Math.random() * 100);
-                            if (anchorL) {
-                                anchorL.classList.remove('ladybug-logo-perched');
-                                anchorL.classList.add('ladybug-logo-imbalance');
-                            }
-                        } else {
-                            endLogoVisit();
-                        }
-                    }
-                } else if (logoSub === 'scratch') {
-                    x = perchX + Math.sin(ambientTime * 0.5) * 3.2;
-                    y = perchY + Math.sin(ambientTime * 0.62) * 0.5;
-                    angle = Math.PI + Math.sin(ambientTime * 0.36) * 0.38;
-                    currentSpeed = 0;
-                    speed = 0;
-                    bug.classList.add('ladybug-flying');
-                    stateTimer--;
-                    if (stateTimer <= 0) {
-                        endLogoVisit();
-                    }
-                }
-            }
+            sitOnLogo();
         } else if (state === 'hibernate') {
-            var sleepEl = getHibernateSleepTargetBySlot(hibernateSleepSlot);
-            if (!sleepEl) {
-                endHibernateVisit();
-            } else {
-                var rectH = sleepEl.getBoundingClientRect();
-                if (rectH.width < 2 || rectH.height < 0.5) {
-                    endHibernateVisit();
-                } else {
-                var perchCoords = hibernatePerchForElement(sleepEl);
-                var perchHx = perchCoords.px;
-                var perchHy = perchCoords.py;
-
-                if (hibernateSub === 'approach') {
-                    var hdx = perchHx - x;
-                    var hdy = perchHy - y;
-                    var hDist = Math.sqrt(hdx * hdx + hdy * hdy);
-                    if (hDist < 5) {
-                        x = perchHx;
-                        y = perchHy;
-                        angle = Math.PI;
-                        currentSpeed = 0;
-                        speed = 0;
-                        bug.classList.remove('ladybug-flying');
-                        hibernateSub = 'sleep';
-                        stateTimer = 1100 + Math.floor(Math.random() * 650);
-                        hibernateSleepPillUntil = ambientTime + 72;
-                        setHibernateThemeSnoozeClass(hibernateSleepSlot % 5 === 3);
-                    } else {
-                        bug.classList.add('ladybug-flying');
-                        speed = 4.6;
-                        var hGoal = Math.atan2(hdx, -hdy);
-                        var hDiff = normalizeAngle(hGoal - angle);
-                        angle += clamp(hDiff, -0.2, 0.2) * 0.92;
-                        currentSpeed += (speed - currentSpeed) * 0.15;
-                        x += Math.sin(angle) * currentSpeed;
-                        y += -Math.cos(angle) * currentSpeed;
-                    }
-                } else if (hibernateSub === 'sleep') {
-                    if (!isDarkTheme()) {
-                        endHibernateVisit();
-                    } else {
-                        x = perchHx + Math.sin(ambientTime * 0.085) * 0.38;
-                        y = perchHy + Math.sin(ambientTime * 0.055) * 0.26;
-                        angle = Math.PI + Math.sin(ambientTime * 0.064) * 0.07;
-                        currentSpeed = 0;
-                        speed = 0;
-                        bug.classList.remove('ladybug-flying', 'ladybug-scratching');
-                        stateTimer--;
-                        if (stateTimer <= 0) {
-                            stateTimer = 880 + Math.floor(Math.random() * 580);
-                        }
-                    }
-                }
-                }
-            }
+            hibernate(distanceToMouse);
         } else if (state === 'angry') {
-            speed = 13;
-
-            var attackDx = mouseX - bugCenterX;
-            var attackDy = mouseY - bugCenterY;
-            var targetAngle = Math.atan2(attackDx, -attackDy);
-            var attackArcNoise = Math.sin(ambientTime * 0.06) * 0.07;
-            steerToward(targetAngle + attackArcNoise, 0.24, 1);
-
-            // Caught the cursor
-            if (distanceToMouse < 25 && !isCursorDestroyed) {
-                spawnEatParticles(mouseX, mouseY);
-                isCursorDestroyed = true;
-                document.body.classList.add('ladybug-no-cursor');
-
+            attack(distanceToMouse);
+        } else if (state === 'playdead') {
+            standStill();
+            want.tuck = 1;
+            want.hurry = true;
+            stateTimer--;
+            if (stateTimer <= 0) {
                 state = 'moving';
-                annoyance = 0;
-                bug.classList.remove('ladybug-flying', 'ladybug-angry');
                 stateTimer = 60;
-
-                setTimeout(function () {
-                    isCursorDestroyed = false;
-                    document.body.classList.remove('ladybug-no-cursor');
-                    mouseX = -1000;
-                    mouseY = -1000;
-                }, 5000);
             }
-
-        } else if (isScared) {
-            state = 'moving';
-            stateTimer = 50;
-            speed = 7;
-
-            var fleeAngle = Math.atan2(dxMouse, -dyMouse);
-            steerToward(fleeAngle, 0.16, 0.85);
-
         } else if (state === 'flying') {
-            speed = 10;
-            var drift = Math.sin(ambientTime * 0.05) * 0.04;
-            var breeze = (Math.random() - 0.5) * 0.015;
-            angle += drift + breeze;
-
-            stateTimer--;
-            if (stateTimer <= 0) {
-                state = 'moving';
-                bug.classList.remove('ladybug-flying');
-                stateTimer = 50;
+            if (fly(spot.x, spot.y, startled ? 9 : 6.5, true)) {
+                state = 'stopped';
+                stateTimer = 90 + Math.floor(Math.random() * 60);
             }
-
+        } else if (isScared && distanceToMouse < 48 && playDeadCooldown <= 0 && rig.now.cases < 0.05) {
+            state = 'playdead';
+            stateTimer = 75;
+            playDeadCooldown = 1200;
+        } else if (isScared) {
+            flee(dxMouse, dyMouse);
         } else {
-            speed = 2.5;
-
-            stateTimer--;
-            if (stateTimer <= 0) {
-                if (state === 'moving') {
-                    if (Math.random() < 0.15) {
-                        state = 'flying';
-                        bug.classList.add('ladybug-flying');
-                        stateTimer = Math.floor(Math.random() * 120) + 80;
-                    } else {
-                        state = 'stopped';
-                        stateTimer = Math.floor(Math.random() * 70) + 30;
-                    }
-                } else {
-                    state = 'moving';
-                    stateTimer = Math.floor(Math.random() * 190) + 60;
-                    angle += (Math.random() - 0.5) * (Math.PI / 3);
-                    if (logoCooldown <= 0 && Math.random() < 0.07) {
-                        if (getLogoAnchor() && getLogoAnchor().getBoundingClientRect().width > 8) {
-                            state = 'logo';
-                            logoSub = 'approach';
-                        }
-                    } else if (toolTileCooldown <= 0 && hunger < 50 && Math.random() < 0.055) {
-                        var tB = pickRandomToolButton();
-                        if (tB) {
-                            toolTileEl = tB;
-                            state = 'tooltile';
-                            toolSub = 'approach';
-                        }
-                    }
-                }
-            }
+            wander();
         }
 
-        if (state === 'moving' && logoCooldown <= 0 && !isScared) {
-            if (Math.random() < 0.00022) {
-                if (getLogoAnchor() && getLogoAnchor().getBoundingClientRect().width > 8) {
-                    state = 'logo';
-                    logoSub = 'approach';
-                }
-            }
-        }
-        if (logoCooldown > 0) {
-            logoCooldown--;
-        }
-        if (toolTileCooldown > 0) {
-            toolTileCooldown--;
-        }
-        if (state === 'moving' && !isScared && toolTileCooldown <= 0 && hunger < 52) {
-            if (Math.random() < 0.00028) {
-                var tPick = pickRandomToolButton();
-                if (tPick) {
-                    toolTileEl = tPick;
-                    state = 'tooltile';
-                    toolSub = 'approach';
-                }
-            }
+        if (isIdle()) {
+            x = clamp(x, SIZE * 0.4, window.innerWidth - SIZE * 0.4);
+            y = clamp(y, SIZE * 0.4, window.innerHeight - SIZE * 0.4);
         }
 
-        setVisualStateClasses(state, isScared);
+        bug.classList.toggle('ladybug-angry', state === 'angry');
+        bug.classList.toggle('ladybug-sleeping', state === 'hibernate' && hibernateSub === 'sleep');
+        rig.tick(x, y, angle, want);
+    }
 
-        if (state !== 'stopped' && state !== 'logo' && state !== 'h1feast' && state !== 'tooltile' && state !== 'hibernate') {
-            var wiggle = (state === 'flying' || state === 'angry') ? 0.01 : (isScared ? 0.03 : 0.055);
-            var wanderDrift = (state === 'moving' && !isScared) ? Math.sin(ambientTime * 0.018) * 0.02 : 0;
-            angle += (Math.random() - 0.5) * wiggle + wanderDrift + currentTurnRate * 0.04;
+    // ---------- The clock ----------
 
-            var accel = 0.12;
-            if (state === 'flying') accel = 0.08;
-            if (state === 'angry') accel = 0.16;
-            if (isScared) accel = 0.14;
-            currentSpeed += (speed - currentSpeed) * accel;
+    var running = false;
+    var lastFrame = 0;
+    var owed = 0; // ticks not yet played
 
-            var dx = Math.sin(angle) * currentSpeed;
-            var dy = -Math.cos(angle) * currentSpeed;
-            x += dx;
-            y += dy;
+    function frame(at) {
+        if (isLadybugGateHidden() && !teasing) {
+            running = false;
+            return;
+        }
+        // After a pause, such as a hidden tab, she goes on from where she was
+        owed = Math.min(owed + (at - lastFrame) / TICK_MS, 5);
+        lastFrame = at;
+        while (owed >= 1) {
+            if (teasing) teaserTick();
+            else tick();
+            owed--;
+        }
+        rig.draw(owed);
+        requestAnimationFrame(frame);
+    }
 
-            var hitWall = false;
-
-            if (x < 0) {
-                x = 0;
-                angle = -angle + (Math.random() - 0.5) * 0.15;
-                hitWall = true;
-            } else if (x > window.innerWidth - bugSize) {
-                x = window.innerWidth - bugSize;
-                angle = -angle + (Math.random() - 0.5) * 0.15;
-                hitWall = true;
-            }
-
-            if (y < 0) {
-                y = 0;
-                angle = Math.PI - angle + (Math.random() - 0.5) * 0.15;
-                hitWall = true;
-            } else if (y > window.innerHeight - bugSize) {
-                y = window.innerHeight - bugSize;
-                angle = Math.PI - angle + (Math.random() - 0.5) * 0.15;
-                hitWall = true;
-            }
-
-            if (hitWall) {
-                currentSpeed *= 0.85;
-            }
-        } else if (state === 'logo') {
-            if (logoSub === 'approach' || logoSub === 'scratch') {
-                var wallLogo = false;
-                if (x < 0) { x = 0; wallLogo = true; }
-                else if (x > window.innerWidth - bugSize) { x = window.innerWidth - bugSize; wallLogo = true; }
-                if (y < 0) { y = 0; wallLogo = true; }
-                else if (y > window.innerHeight - bugSize) { y = window.innerHeight - bugSize; wallLogo = true; }
-                if (wallLogo) {
-                    endLogoVisit();
-                }
-            }
-        } else if (state === 'hibernate' && hibernateSub === 'approach') {
-            var wallHib = false;
-            if (x < 0) { x = 0; wallHib = true; }
-            else if (x > window.innerWidth - bugSize) { x = window.innerWidth - bugSize; wallHib = true; }
-            if (y < 0) { y = 0; wallHib = true; }
-            else if (y > window.innerHeight - bugSize) { y = window.innerHeight - bugSize; wallHib = true; }
-            if (wallHib) {
-                endHibernateVisit();
-            }
-        } else if (state === 'h1feast' && h1Sub === 'approach') {
-            var wallH1 = false;
-            if (x < 0) { x = 0; wallH1 = true; }
-            else if (x > window.innerWidth - bugSize) { x = window.innerWidth - bugSize; wallH1 = true; }
-            if (y < 0) { y = 0; wallH1 = true; }
-            else if (y > window.innerHeight - bugSize) { y = window.innerHeight - bugSize; wallH1 = true; }
-            if (wallH1) {
-                endH1Feast(true);
-            }
-        } else if (state === 'tooltile' && toolSub === 'approach') {
-            var wTt = false;
-            if (x < 0) { x = 0; wTt = true; }
-            else if (x > window.innerWidth - bugSize) { x = window.innerWidth - bugSize; wTt = true; }
-            if (y < 0) { y = 0; wTt = true; }
-            else if (y > window.innerHeight - bugSize) { y = window.innerHeight - bugSize; wTt = true; }
-            if (wTt) {
-                endToolTileVisit();
-            }
-        } else {
-            currentSpeed *= 0.82;
-        }
-
-        var degrees = angle * (180 / Math.PI);
-
-        var targetScale = (state === 'flying' || state === 'angry') ? 1.4 : 1;
-        if (state === 'hibernate' && hibernateSub === 'sleep') {
-            targetScale = 0.93 + 0.06 * (0.5 + 0.5 * Math.sin(ambientTime * 0.048));
-        }
-        if (state === 'logo' && logoSub === 'scratch') {
-            targetScale = 1.08;
-        }
-        if (state === 'h1feast' && h1Sub === 'biting') {
-            targetScale = 1.06;
-        }
-        if (state === 'tooltile' && toolSub === 'approach') {
-            targetScale = 1.2;
-        }
-        if (state === 'tooltile' && toolSub === 'play') {
-            targetScale = 1.07;
-        }
-        currentScale += (targetScale - currentScale) * 0.1;
-        var targetLift = (state === 'flying' || state === 'angry' || (state === 'logo' && logoSub === 'approach') || (state === 'hibernate' && hibernateSub === 'approach') || (state === 'h1feast' && h1Sub === 'approach') || (state === 'tooltile' && toolSub === 'approach')) ? 6 : 0;
-        if (state === 'logo' && (logoSub === 'sit' || logoSub === 'scratch')) {
-            targetLift = 0;
-        }
-        if (state === 'hibernate' && hibernateSub === 'sleep') {
-            targetLift = 0;
-        }
-        if (state === 'h1feast' && h1Sub === 'biting') {
-            targetLift = 0;
-        }
-        if (state === 'tooltile' && (toolSub === 'sit' || toolSub === 'play')) {
-            targetLift = 0;
-        }
-        currentLift += (targetLift - currentLift) * 0.1;
-        var bob;
-        if (state === 'stopped' || (state === 'logo' && logoSub === 'sit')) {
-            bob = 0.3 * Math.sin(ambientTime * 0.1);
-        } else if (state === 'hibernate' && hibernateSub === 'sleep') {
-            bob = 0.16 * Math.sin(ambientTime * 0.062);
-        } else if (state === 'logo' && logoSub === 'scratch') {
-            bob = 0.5 * Math.sin(ambientTime * 0.4);
-        } else if (state === 'logo' && logoSub === 'approach') {
-            bob = Math.sin(ambientTime * 0.2) * 0.6;
-        } else if (state === 'hibernate' && hibernateSub === 'approach') {
-            bob = Math.sin(ambientTime * 0.2) * 0.55;
-        } else if (state === 'logo') {
-            bob = 0;
-        } else if (state === 'h1feast' && h1Sub === 'approach') {
-            bob = Math.sin(ambientTime * 0.2) * 0.55;
-        } else if (state === 'h1feast' && h1Sub === 'biting') {
-            bob = 0.4 * Math.sin(ambientTime * 0.42);
-        } else if (state === 'tooltile' && toolSub === 'approach') {
-            bob = Math.sin(ambientTime * 0.2) * 0.55;
-        } else if (state === 'tooltile' && toolSub === 'sit') {
-            bob = 0.25 * Math.sin(ambientTime * 0.12);
-        } else if (state === 'tooltile' && toolSub === 'play') {
-            bob = 0.45 * Math.sin(ambientTime * 0.5);
-        } else {
-            bob = Math.sin(ambientTime * (state === 'flying' || state === 'angry' ? 0.23 : 0.12)) * (state === 'flying' || state === 'angry' ? 1.5 : 0.8);
-        }
-
-        /* Night = no day-wandering: any stray moving/stopped/flying/angry in dark snaps back to hibernate. */
-        if (isDarkTheme() && (state === 'moving' || state === 'stopped' || state === 'flying' || state === 'angry')) {
-            beginHibernateFromTheme();
-        }
-
-        bug.style.transform = 'translate3d(' + x + 'px, ' + (y - currentLift + bob) + 'px, 0) rotate(' + degrees + 'deg) scale(' + currentScale + ')';
-
-        requestAnimationFrame(animateLoop);
+    function run() {
+        if (running) return;
+        running = true;
+        requestAnimationFrame(function (at) {
+            lastFrame = at;
+            frame(at);
+        });
     }
 
     // ---------- Reveal gate (home: hidden until “Beta” is clicked) ----------
 
     var BETA_TEASER_INTERVAL_MS = 120000; /* 2 minutes between peeks */
-    var BETA_TEASER_VISIBLE_MS = 1100;
+    var BETA_TEASER_VISIBLE_MS = 1500;
     var betaTeaserIntervalTimer = null;
     var betaTeaserHideTimer = null;
+    var teasing = false;
 
     function getBetaRevealButton() {
         return document.getElementById('ladybug-reveal-beta');
     }
 
-    function positionBugForBetaTeaser(betaEl) {
-        var r = betaEl.getBoundingClientRect();
-        if (r.width < 2 || r.height < 2) return false;
-        var tx = r.right - bugSize * 0.42;
-        var ty = r.top - bugSize * 0.12;
-        tx = clamp(tx, 4, window.innerWidth - bugSize - 4);
-        ty = clamp(ty, 4, window.innerHeight - bugSize - 4);
-        bug.style.setProperty('--ladybug-teaser-x', tx + 'px');
-        bug.style.setProperty('--ladybug-teaser-y', ty + 'px');
-        bug.style.transform = 'translate3d(' + tx + 'px, ' + ty + 'px, 0) rotate(180deg) scale(0.9)';
-        x = tx;
-        y = ty;
+    /** Beside the Beta tag, where she peeks out and where she starts. */
+    function goToBetaTag() {
+        var betaBtn = getBetaRevealButton();
+        var r = betaBtn ? betaBtn.getBoundingClientRect() : null;
+        if (!r || r.width < 2 || r.height < 2) return false;
+        x = clamp(r.right + SIZE * 0.1, SIZE / 2, window.innerWidth - SIZE / 2);
+        y = clamp(r.top + SIZE * 0.4, SIZE / 2, window.innerHeight - SIZE / 2);
+        angle = Math.PI * 0.75;
+        rig.place(x, y, angle);
         return true;
+    }
+
+    /** A look round, and a flutter of the wings. */
+    function teaserTick() {
+        ambientTime++;
+        rig.tick(x, y, angle + Math.sin(ambientTime * 0.12) * 0.12, { wings: true, hurry: true });
     }
 
     function stopBetaTeaserLoop() {
@@ -1324,25 +1227,11 @@
         }
     }
 
-    function cancelBetaTeaser() {
-        stopBetaTeaserLoop();
-        if (betaTeaserHideTimer) {
-            clearTimeout(betaTeaserHideTimer);
-            betaTeaserHideTimer = null;
-        }
-        bug.classList.remove('ladybug-gate-teaser', 'ladybug-beta-teaser-animate', 'ladybug-flying');
-        bug.style.removeProperty('--ladybug-teaser-x');
-        bug.style.removeProperty('--ladybug-teaser-y');
-        var betaBtn = getBetaRevealButton();
-        if (betaBtn) {
-            betaBtn.classList.remove('site-beta-tag--teaser-hint');
-        }
-    }
-
     function endBetaTeaser() {
+        if (betaTeaserHideTimer) clearTimeout(betaTeaserHideTimer);
         betaTeaserHideTimer = null;
-        if (!isLadybugGateHidden()) return;
-        bug.classList.remove('ladybug-gate-teaser', 'ladybug-beta-teaser-animate', 'ladybug-flying');
+        teasing = false;
+        bug.classList.remove('ladybug-gate-teaser');
         var betaBtn = getBetaRevealButton();
         if (betaBtn) {
             betaBtn.classList.remove('site-beta-tag--teaser-hint');
@@ -1350,15 +1239,12 @@
     }
 
     function runBetaTeaser() {
-        if (!isLadybugGateHidden()) return;
-        if (bug.classList.contains('ladybug-gate-teaser')) return;
-        var betaBtn = getBetaRevealButton();
-        if (!betaBtn) return;
-        if (!positionBugForBetaTeaser(betaBtn)) return;
-
-        bug.classList.add('ladybug-gate-teaser', 'ladybug-beta-teaser-animate', 'ladybug-flying');
-        betaBtn.classList.add('site-beta-tag--teaser-hint');
-
+        if (!isLadybugGateHidden() || teasing) return;
+        if (!goToBetaTag()) return;
+        teasing = true;
+        bug.classList.add('ladybug-gate-teaser');
+        getBetaRevealButton().classList.add('site-beta-tag--teaser-hint');
+        run();
         betaTeaserHideTimer = setTimeout(endBetaTeaser, BETA_TEASER_VISIBLE_MS);
     }
 
@@ -1377,20 +1263,23 @@
     }
 
     function revealLadybugEasterEgg() {
-        cancelBetaTeaser();
-        if (!bug.classList.contains('ladybug-gate-hidden')) return;
-        if (particlesHost) particlesHost.classList.remove('ladybug-gate-hidden');
-        if (pill) pill.classList.remove('ladybug-gate-hidden');
-        bug.classList.remove('ladybug-gate-hidden');
-        bug.setAttribute('aria-hidden', 'false');
+        if (!isLadybugGateHidden()) return;
+        stopBetaTeaserLoop();
+        endBetaTeaser();
+        [bug, particlesHost, pill].forEach(function (el) {
+            if (el) el.classList.remove('ladybug-gate-hidden');
+        });
         document.querySelectorAll('#ladybug-reveal-alpha, #ladybug-reveal-beta').forEach(function (btn) {
             btn.setAttribute('aria-pressed', 'true');
         });
-        setTimeout(function () {
-            if (isDarkTheme()) {
-                beginHibernateFromTheme();
-            }
-        }, 0);
+
+        // She comes out of the tag, and flies off to have a look at the page
+        if (!goToBetaTag()) rig.place(x, y, angle);
+        lastScrollX = window.scrollX || window.pageXOffset || 0;
+        lastScrollY = window.scrollY || window.pageYOffset || 0;
+        takeOff();
+        awake = 1500; // on a dark page she is up for a while before she sleeps
+        run();
     }
 
     function bindLadybugRevealControl() {
@@ -1405,31 +1294,12 @@
 
     // ---------- Boot ----------
 
-    function start() {
-        x = Math.random() * (window.innerWidth - bugSize);
-        y = Math.random() * (window.innerHeight - bugSize);
-        lastScrollX = window.scrollX || window.pageXOffset || 0;
-        lastScrollY = window.scrollY || window.pageYOffset || 0;
-        initH1BiteTarget();
-        bindLadybugRevealControl();
-        startBetaTeaserLoop();
-        requestAnimationFrame(animateLoop);
-        setTimeout(function () {
-            if (!isLadybugGateHidden() && isDarkTheme()) {
-                beginHibernateFromTheme();
-            }
-        }, 0);
-    }
-
-    if (document.readyState === 'loading') {
-        window.addEventListener('load', start);
-    } else {
-        start();
-    }
-
-    window.addEventListener('resize', function () {
-        if (x > window.innerWidth  - bugSize) x = window.innerWidth  - bugSize;
-        if (y > window.innerHeight - bugSize) y = window.innerHeight - bugSize;
+    [bug, particlesHost, pill].forEach(function (el) {
+        if (el) el.hidden = false;
     });
-
+    initH1BiteTarget();
+    bindLadybugRevealControl();
+    startBetaTeaserLoop();
+    // The click that loaded this file may have been on Beta itself (layouts/index.html)
+    if (window.cfdLadybugAsked) revealLadybugEasterEgg();
 }());

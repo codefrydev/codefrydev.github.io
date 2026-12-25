@@ -53,6 +53,7 @@ const BUNDLES = [
   {
     out: 'ladybug.min.js',
     files: ['ladybug.js'],
+    modules: true,
   },
   {
     out: 'search-palette.min.js',
