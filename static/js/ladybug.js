@@ -2,7 +2,10 @@
  * The ladybug on the home page: what she does, and where she goes. How she looks and moves her legs and wings is
  * in ladybug-rig.js.
  *
- * She comes out when Beta is clicked. She strolls, stops to look about, cleans her feelers and flies off. She
+ * She comes out when Beta is clicked, and goes when it is clicked again. The seven from the picture come and go with
+ * her: they are in js/crew/, a file of their own that is not fetched before that click.
+ *
+ * She strolls, stops to look about, cleans her feelers and flies off. She
  * gets hungry and eats the title, sits on the logo and on tool cards, and sleeps in the header when the page is
  * dark. A cursor that comes close makes her play dead or run. One that keeps on makes her angry, and she eats it.
  *
@@ -848,6 +851,43 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         })).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
 
+    // ---------- The seven from the picture ----------
+
+    /** What they know of her: where she is, while she is up, and how to make her fly off. */
+    window.cfdLadybug = {
+        at: function () {
+            return isLadybugGateHidden() || state === 'hibernate' ? null : { x: x, y: y };
+        },
+        startle: function (fromX, fromY, far) {
+            var dx = x - fromX;
+            var dy = y - fromY;
+            if (!isLadybugGateHidden() && isIdle() && Math.sqrt(dx * dx + dy * dy) < far) takeOff(fromX, fromY);
+        }
+    };
+
+    var crewAsked = false;
+
+    function callCrew() {
+        if (window.cfdCrew) {
+            window.cfdCrew.come();
+            return;
+        }
+        var src = bug.getAttribute('data-crew');
+        if (!src || crewAsked) return;
+        crewAsked = true;
+        var s = document.createElement('script');
+        s.src = src;
+        s.onload = function () {
+            // She may have been sent home in the meantime
+            if (window.cfdCrew && !isLadybugGateHidden()) window.cfdCrew.come();
+        };
+        s.onerror = function () {
+            crewAsked = false; // the next click tries again
+            s.remove();
+        };
+        document.body.appendChild(s);
+    }
+
     // ---------- One tick ----------
 
     function getAngry() {
@@ -1280,6 +1320,23 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         takeOff();
         awake = 1500; // on a dark page she is up for a while before she sleeps
         run();
+        callCrew();
+    }
+
+    function sendLadybugHome() {
+        if (state === 'h1feast') endH1Feast(true);
+        if (state === 'tooltile') endToolTileVisit();
+        if (state === 'logo') endLogoVisit();
+        if (state === 'hibernate') endHibernateVisit();
+        annoyance = 0;
+        hideMessage();
+        [bug, particlesHost, pill].forEach(function (el) {
+            if (el) el.classList.add('ladybug-gate-hidden');
+        });
+        document.querySelectorAll('#ladybug-reveal-alpha, #ladybug-reveal-beta').forEach(function (btn) {
+            btn.setAttribute('aria-pressed', 'false');
+        });
+        if (window.cfdCrew) window.cfdCrew.go();
     }
 
     function bindLadybugRevealControl() {
@@ -1287,7 +1344,8 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
             revealBtn.addEventListener('click', function (e) {
                 e.preventDefault();
                 e.stopPropagation();
-                revealLadybugEasterEgg();
+                if (isLadybugGateHidden()) revealLadybugEasterEgg();
+                else sendLadybugHome();
             });
         });
     }

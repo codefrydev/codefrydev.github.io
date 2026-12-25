@@ -53,6 +53,7 @@ window.cfdTitleLetters = function (el, text) {
     var activeLayer = 1;
     var autoplayTimer = null;
     var transitionTimer = null;
+    var resting = false;
 
     var bgLayer1 = heroSection.querySelector('[data-hero-bg-layer="1"]');
     var bgLayer2 = heroSection.querySelector('[data-hero-bg-layer="2"]');
@@ -227,7 +228,7 @@ window.cfdTitleLetters = function (el, text) {
     }
 
     function resetAutoplay() {
-      if (!autoplayMs || heroSlides.length <= 1) return;
+      if (resting || !autoplayMs || heroSlides.length <= 1) return;
       if (autoplayTimer) clearInterval(autoplayTimer);
       autoplayTimer = setInterval(nextSlide, autoplayMs);
     }
@@ -262,6 +263,14 @@ window.cfdTitleLetters = function (el, text) {
       });
       resetAutoplay();
     }
+
+    // The people in the picture are out on the page (js/crew/), and the picture is hidden: it stays as it is until they
+    // are home again
+    document.addEventListener('cfd:crew', function (e) {
+      resting = e.detail.out;
+      if (resting) stopAutoplay();
+      else resetAutoplay();
+    });
 
     document.addEventListener('cfd:hero-title-dom-replaced', function () {
       if (heroSection.contains(getH1BiteTarget())) {

@@ -1,0 +1,319 @@
+/**
+ * The seven from the first picture on the home page. They come out when Beta is clicked, together with the ladybug:
+ * ladybug.js fetches this file then, and not before. It asks them in with cfdCrew.come(), and home with cfdCrew.go().
+ *
+ * They step out of the picture, and it fades behind them. It comes back when the last of them has gone home. The
+ * carousel (hero-carousel.js) waits for that: a cfd:crew event tells it.
+ */
+import { createActor } from './actor.js';
+import { createDog, stride as dogStride } from './dog.js';
+import { createMinds } from './minds.js';
+import { createPerson, stride as personStride } from './people.js';
+import { between, clamp } from './puppet.js';
+import { createBuddy, createRobot } from './robot.js';
+import { createStage } from './stage.js';
+
+const TICK_MS = 1000 / 60;
+
+/**
+ * Where they are in the first picture, which is 1600 by 1067: the ground under them, how many pixels a unit of their
+ * drawing is, their pose and the way they face.
+ */
+const PICTURE = {
+  w: 1600,
+  h: 1067,
+  // Which part of it shows where it does not fit, as in home-sections.css
+  wide: [0.5, 0.5],
+  phone: [0.47, 1],
+  bun: { x: 392, y: 378, big: 1.85, pose: 'dangle', dir: 1 },
+  robot: { x: 238, y: 556, big: 1.45, pose: 'fly', dir: 1 },
+  glasses: { x: 330, y: 942, big: 2, pose: 'lotus', dir: 1 },
+  red: { x: 740, y: 958, big: 2, pose: 'prone', dir: -1 },
+  blue: { x: 1215, y: 930, big: 2.2, pose: 'stand', dir: -1 },
+  beanie: { x: 1440, y: 880, big: 1.9, pose: 'dangle', dir: -1 },
+  dog: { x: 1218, y: 1020, big: 1.7, pose: 'sit', dir: 1 },
+};
+const ORDER = ['blue', 'red', 'bun', 'dog', 'glasses', 'robot', 'beanie'];
+
+let stage = null;
+let minds = null;
+let buddy = null;
+let going = false;
+let running = false;
+
+function cast(small) {
+  const person = (name) => createActor(stage, { name, kind: 'person', make: (g) => createPerson(g, name), size: small ? 0.4 : 0.5, grip: 122, wide: 44, stride: personStride, jumps: { up: 560, down: 2000 }, pace: { walk: small ? 0.75 : 0.95, run: small ? 2.1 : 2.7 } });
+  return ORDER.map((name) => {
+    if (name === 'dog') return createActor(stage, { name, kind: 'dog', make: createDog, size: small ? 0.4 : 0.5, grip: 60, wide: 40, stride: dogStride, jumps: { up: 220, down: 420 }, pace: { walk: small ? 0.9 : 1.1, run: small ? 2.7 : 3.4 } });
+    if (name === 'robot') return createActor(stage, { name, kind: 'robot', make: createRobot, size: small ? 0.42 : 0.52, grip: 60, wide: 40, stride: () => 60, jumps: { up: 2000, down: 2000 }, pace: { walk: 1, run: 2 } });
+    const one = person(name);
+    one.likes = minds.likes[name];
+    return one;
+  });
+}
+
+// ---------- The small one behind the girl in the hat ----------
+
+/** It hops along the way she went, and stops a little behind her. */
+function createFollower(owner) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'crew-one is-out');
+  svg.innerHTML = '<g></g>';
+  const g = svg.firstChild;
+  const body = createBuddy(g);
+  const me = { layer: '', x: 0, y: 0, ledge: null, off: 0, hop: 0, hurt: 0, trail: [], svg };
+  const place = (layer, x, y) => {
+    if (me.layer !== layer) stage.layer[layer].appendChild(svg);
+    Object.assign(me, { layer, x, y });
+  };
+  const inLayer = (who) => ({ layer: who.layer, x: who.x + (who.layer === 'page' ? stage.scroll.x : 0), y: who.y + (who.layer === 'page' ? stage.scroll.y : 0), ledge: who.ledge, off: who.off });
+
+  me.tick = () => {
+    svg.classList.toggle('is-out', owner.away || owner.grow > 1.3);
+    if (owner.away || owner.grow > 1.3) {
+      me.trail = [];
+      me.ledge = null;
+      return;
+    }
+    me.hurt *= 0.9;
+    if (owner.ledge && owner.ledge === me.ledge && stage.look(me.ledge)) {
+      me.trail = [];
+      const wide = me.ledge.box.right - me.ledge.box.left;
+      let goal = owner.off - owner.dir * 34;
+      if (me.ledge.el && (goal < 14 || goal > wide - 14)) goal = owner.off + owner.dir * 40;
+      const d = goal - me.off;
+      const v = Math.abs(d) > 10 || me.hop > 0 ? clamp(d * 0.09, -2.6, 2.6) : 0;
+      me.off += v;
+      me.hop = v || me.hop > 0 ? (me.hop + 0.06) % 1 : 0;
+      if (!v && me.hop < 0.07) me.hop = 0;
+      place(me.ledge.el ? 'page' : 'screen', me.ledge.box.left + me.off + (me.ledge.el ? stage.scroll.x : 0), me.ledge.box.top + (me.ledge.el ? stage.scroll.y : 0));
+      return;
+    }
+    me.trail.push(inLayer(owner));
+    if (me.trail.length < 16) return;
+    for (let i = 0; i < (me.trail.length > 40 ? 3 : 1); i++) {
+      const at = me.trail.shift();
+      place(at.layer, at.x, at.y);
+      if (at.ledge && at.ledge === owner.ledge) {
+        me.ledge = at.ledge;
+        me.off = at.off;
+        break;
+      }
+      me.ledge = null;
+    }
+  };
+  me.draw = (part) => {
+    svg.style.transform = `translate3d(${me.x.toFixed(1)}px, ${me.y.toFixed(1)}px, 0)`;
+    g.setAttribute('transform', `scale(${(owner.size * 0.92).toFixed(2)})`);
+    body.draw(stage.now + part, Math.sin(me.hop * Math.PI), me.hurt);
+  };
+  svg.addEventListener('click', () => {
+    me.hurt = 1;
+    me.hop = 0.05;
+    stage.bit(me.x - (me.layer === 'page' ? stage.scroll.x : 0), me.y - 50 * owner.size - (me.layer === 'page' ? stage.scroll.y : 0), { text: '♥', colour: '#a98cf2' });
+  });
+  stage.layer.screen.appendChild(svg);
+  return me;
+}
+
+// ---------- The mouse ----------
+
+function onMove(e) {
+  if (!stage) return;
+  if (e.pointerType !== 'touch') Object.assign(stage.mouse, { x: e.clientX, y: e.clientY, since: 0 });
+  const one = stage.cast.find((who) => who.grab);
+  if (!one) return;
+  const { grab } = one;
+  if (!one.held && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) > 6) {
+    one.into('screen');
+    one.ledge = null;
+    one.air = null;
+    one.mind = null;
+    one.goal = null;
+    one.gaze = null;
+    one.free = false;
+    one.leaving = false;
+    one.grow = 1;
+    one.held = {};
+    one.be('held', 8);
+    one.svg.classList.add('is-held');
+  }
+  if (one.held) {
+    Object.assign(one.held, { x: e.clientX, y: e.clientY });
+    grab.path.push([stage.now, e.clientX, e.clientY]);
+    if (grab.path.length > 6) grab.path.shift();
+  }
+}
+
+function onUp() {
+  const one = stage && stage.cast.find((who) => who.grab);
+  if (!one) return;
+  const { path } = one.grab;
+  one.grab = null;
+  if (!one.held) return;
+  one.held = null;
+  one.dropped = performance.now();
+  one.svg.classList.remove('is-held');
+  const [a, b] = [path[0], path[path.length - 1]];
+  const ticks = Math.max(1, stage.now - a[0]);
+  one.fall(clamp((b[1] - a[1]) / ticks, -14, 14), clamp((b[2] - a[2]) / ticks, -14, 8));
+  one.mind = minds.dropped(one);
+}
+
+function listen(one) {
+  const body = one.svg.querySelector('[data-p="all"]');
+  body.addEventListener('pointerdown', (e) => {
+    // A finger on it may be on its way to scroll the page
+    if (e.pointerType === 'touch' || e.button || going || one.grow > 1) return;
+    e.preventDefault();
+    one.grab = { x: e.clientX, y: e.clientY, path: [[stage.now, e.clientX, e.clientY]] };
+  });
+  body.addEventListener('click', () => {
+    if (going || one.leaving || one.held || one.grow > 1 || performance.now() - (one.dropped || 0) < 250) return;
+    if (one.air && one.air.kind !== 'fly') return;
+    one.mind = minds.poked(one);
+  });
+}
+
+// ---------- Who is on the page ----------
+
+/** A small window has room for some of them at a time. The others wait outside, and take turns. */
+function takeTurns() {
+  const room = stage.w < 640 ? 4 : stage.w < 1000 ? 5 : 7;
+  const here = stage.cast.filter((who) => !who.away && !who.leaving);
+  const out = stage.cast.filter((who) => who.away && !who.leaving).sort((a, b) => (a.since || 0) - (b.since || 0));
+  const quiet = here.filter((who) => who.ledge && !who.held).sort((a, b) => (a.since || 0) - (b.since || 0));
+  if (here.length > room || (out.length && here.length === room && stage.now - (quiet[0] ? quiet[0].since || 0 : 0) > 1500)) {
+    const one = quiet[0];
+    if (!one) return;
+    one.since = stage.now;
+    one.leaving = true;
+    one.mind = (function* () {
+      yield* minds.leave(one, true);
+      one.leaving = false;
+      one.since = stage.now;
+    })();
+  } else if (here.length < room && out.length) {
+    out[0].since = stage.now;
+    out[0].mind = minds.enter(out[0]);
+  }
+}
+
+function tick() {
+  stage.tick();
+  stage.cast.forEach((one) => {
+    if (!one.mind && !going && !one.away) {
+      one.mind = one.air && one.air.kind !== 'fly' ? minds.dropped(one) : minds.live(one);
+    }
+    if (one.lost > one.patience && stage.scroll.still > 20 && !going) {
+      one.lost = 0;
+      one.leaving = false;
+      one.patience = between(20, 170);
+      one.mind = minds.back(one);
+    }
+    one.tick();
+  });
+  buddy.tick();
+  if (!going && stage.now > 420 && stage.now % 120 === 0) takeTurns();
+}
+
+let last = 0;
+let owed = 0;
+function frame(at) {
+  if (!stage) {
+    running = false;
+    return;
+  }
+  owed = Math.min(owed + (at - last) / TICK_MS, 5);
+  last = at;
+  while (owed >= 1 && stage) {
+    tick();
+    owed -= 1;
+    if (going && (stage.cast.every((one) => one.away) || stage.now > going)) finish();
+  }
+  if (stage) {
+    stage.cast.forEach((one) => {
+      if (!one.away || !one.drawnAway) one.draw(owed);
+      one.drawnAway = one.away;
+    });
+    buddy.draw(owed);
+  }
+  requestAnimationFrame(frame);
+}
+
+function finish() {
+  window.removeEventListener('pointermove', onMove);
+  window.removeEventListener('pointerup', onUp);
+  window.removeEventListener('pointercancel', onUp);
+  stage.remove();
+  stage = null;
+  going = false;
+  announce(false);
+}
+
+/** Hides the picture, or brings it back. */
+function announce(out) {
+  document.documentElement.classList.toggle('crew-out', out);
+  document.dispatchEvent(new CustomEvent('cfd:crew', { detail: { out } }));
+}
+
+/** Where the left top corner of the first picture is, and its scale, or null if the pictures are out of view. */
+function picture() {
+  const img = document.querySelector('#hero .home-hero__bg-layer.opacity-100 img');
+  if (!img) return null;
+  const r = img.getBoundingClientRect();
+  if (r.bottom < stage.h * 0.45 || r.height < 100) return null;
+  const scale = Math.max(r.width / PICTURE.w, r.height / PICTURE.h);
+  const [px, py] = stage.w < 640 ? PICTURE.phone : PICTURE.wide;
+  return { x: r.left + (r.width - PICTURE.w * scale) * px, y: r.top + (r.height - PICTURE.h * scale) * py, scale };
+}
+
+function come() {
+  if (stage) return;
+  stage = createStage();
+  minds = createMinds(stage);
+  stage.cast = cast(stage.w < 640);
+  buddy = createFollower(stage.cast.find((one) => one.name === 'beanie'));
+  const from = picture();
+  announce(true);
+  let late = 8;
+  stage.cast.forEach((one) => {
+    one.patience = between(20, 170);
+    listen(one);
+    const at = PICTURE[one.name];
+    const x = from && from.x + at.x * from.scale;
+    if (from && x > 20 && x < stage.w - 20) {
+      one.mind = minds.emerge(one, { ...at, x, y: from.y + at.y * from.scale, big: at.big * from.scale }, late);
+      late += 17;
+    } else {
+      const slow = late;
+      one.mind = (function* () {
+        for (let i = 0; i < slow; i++) yield;
+        yield* minds.enter(one);
+      })();
+      late += 26;
+    }
+  });
+  window.addEventListener('pointermove', onMove, { passive: true });
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+  if (running) return;
+  running = true;
+  requestAnimationFrame((at) => {
+    last = at;
+    frame(at);
+  });
+}
+
+function go() {
+  if (!stage || going) return;
+  going = stage.now + 720;
+  stage.cast.forEach((one) => {
+    one.held = null;
+    one.grab = null;
+    if (one.away) one.mind = null;
+    else one.mind = minds.leave(one, true);
+  });
+}
+
+window.cfdCrew = { come, go };

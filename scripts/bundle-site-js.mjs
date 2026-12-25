@@ -5,6 +5,7 @@
  *   site.min.js           — theme, a11y, nav, cookie consent, analytics, footer
  *   home.min.js           — hero carousel, scroll, colour picker, tool picker (homepage only)
  *   ladybug.min.js        — ladybug easter egg (homepage only, lazy-loaded)
+ *   crew.min.js           — the seven from the hero picture (homepage only, fetched when Beta is clicked)
  *   search-palette.min.js — search palette (after inline window.CFD_SEARCH)
  *   cfddc.min.js          — CFDDC year pages only
  *   history.min.js        — filters, search and chart labels on the history page
@@ -53,6 +54,11 @@ const BUNDLES = [
   {
     out: 'ladybug.min.js',
     files: ['ladybug.js'],
+    modules: true,
+  },
+  {
+    out: 'crew.min.js',
+    files: ['crew/index.js'],
     modules: true,
   },
   {
