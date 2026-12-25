@@ -1,0 +1,343 @@
+/**
+ * Plays the short film (story.js) on the page, over the cards and the title. The crew (js/crew/) fetches this file when
+ * the film begins, and sits and watches it. Everything it breaks is put back at the end, or at once when somebody
+ * presses Skip.
+ */
+import { clamp, mix, ramp, TAU } from '../crew/puppet.js';
+import { createStick } from './stick.js';
+import { CAST, story } from './story.js';
+import { createWreck } from './wreck.js';
+
+const TICK_MS = 1000 / 60;
+const FONT = 'ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif';
+
+let film = null;
+
+function play(crew, done) {
+  if (film) return;
+  const { stage } = crew;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'crew-film';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const g = canvas.getContext('2d');
+  const dark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+
+  const chips = []; // small things that fly about
+  const words = []; // POW
+  const rings = [];
+  let later = [];
+  const dim = { now: 0, goal: 0 };
+  let speed = 1;
+  let shaking = 0;
+  let rewinding = false;
+
+  /** What the figures and the story know of the world. */
+  const world = {
+    now: 0,
+    floor: () => stage.floor.box.top,
+    // Not into the seats
+    walls: () => (stage.w < 640 ? [10, stage.w - 10] : [stage.w * 0.18, stage.w * 0.82]),
+    dust(x, y, n) {
+      for (let i = 0; i < n; i++) chips.push({ x, y, vx: (Math.random() - 0.5) * 5, vy: -Math.random() * 1.6, r: 3 + Math.random() * 4, life: 26 + Math.random() * 14, t: 0, dust: true });
+    },
+    burst(x, y, n) {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * TAU;
+        const v = 2 + Math.random() * 6;
+        chips.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, r: 2 + Math.random() * 4, a, life: 40 + Math.random() * 30, t: 0 });
+      }
+    },
+    pow: (x, y, text) => words.push({ x: clamp(x, 50, stage.w - 50), y: Math.max(stage.sky + 30, y), text, t: 0, a: (Math.random() - 0.5) * 0.4 }),
+    ring: (x, y) => rings.push({ x, y, t: 0 }),
+  };
+
+  const scale = stage.w < 640 ? 0.72 : 0.98;
+  const sticks = {};
+  Object.keys(CAST).forEach((name) => (sticks[name] = createStick(world, CAST[name], scale)));
+
+  film = {
+    stage, crew, world, sticks, scale,
+    wreck: createWreck(stage),
+    caption: crew.caption,
+    dim: (much) => (dim.goal = much),
+    speed: (much) => (speed = much),
+    later: (ticks, what) => later.push({ at: world.now + ticks, what }),
+    rewind: (on) => (rewinding = on),
+    shake(much) {
+      shaking = 14 * much;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // The sections, not all of the page: what is fixed to the window would lose its place
+      document.querySelectorAll('main > section').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > stage.h || !el.animate) return;
+        const d = 7 * much;
+        el.animate([{ translate: '0 0' }, { translate: `${d}px ${-d}px` }, { translate: `${-d}px ${d}px` }, { translate: `${d / 2}px ${d / 2}px` }, { translate: '0 0' }], { duration: 340 });
+      });
+    },
+    stop() {
+      film.over = true;
+      film.wreck.clear();
+      crew.caption('');
+      canvas.remove();
+      film = null;
+      done();
+    },
+  };
+  const me = film;
+  const script = story(film);
+
+  function tick() {
+    world.now += 1;
+    const due = later.filter((l) => l.at <= world.now);
+    later = later.filter((l) => l.at > world.now);
+    due.forEach((l) => l.what());
+    const end = script.next().done;
+    Object.values(sticks).forEach((who) => who.tick());
+    me.wreck.tick();
+    dim.now += (dim.goal - dim.now) * 0.08;
+    shaking = Math.max(0, shaking - 1);
+    [chips, words, rings].forEach((list) => {
+      list.forEach((c) => (c.t += 1));
+    });
+    chips.forEach((c) => {
+      c.vy += c.dust ? -0.02 : 0.3;
+      c.vx *= 0.97;
+      c.x += c.vx;
+      c.y += c.vy;
+      if (!c.dust && c.y > world.floor()) {
+        c.y = world.floor();
+        c.vy *= -0.4;
+      }
+    });
+    keep(chips, (c) => c.t < c.life);
+    keep(words, (w) => w.t < 44);
+    keep(rings, (r) => r.t < 40);
+    if (end) me.stop();
+  }
+
+  // ---------- The picture ----------
+
+  let ratio = 0;
+  function draw(part) {
+    const want = Math.min(2, window.devicePixelRatio || 1);
+    const w = stage.w;
+    const h = stage.h;
+    if (canvas.width !== Math.round(w * want) || canvas.height !== Math.round(h * want) || ratio !== want) {
+      ratio = want;
+      canvas.width = Math.round(w * want);
+      canvas.height = Math.round(h * want);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+    }
+    const night = dark();
+    g.setTransform(ratio, 0, 0, ratio, 0, 0);
+    g.clearRect(0, 0, w, h);
+    if (dim.now > 0.01) {
+      g.fillStyle = `rgba(6, 9, 24, ${dim.now.toFixed(3)})`;
+      g.fillRect(0, 0, w, h);
+    }
+    if (shaking > 0) g.translate((Math.random() - 0.5) * shaking, (Math.random() - 0.5) * shaking);
+
+    rings.forEach((r) => {
+      const t = (r.t + part) / 40;
+      g.strokeStyle = `rgba(255, 205, 90, ${(1 - t).toFixed(2)})`;
+      g.lineWidth = 16 * (1 - t) + 1;
+      g.beginPath();
+      g.arc(r.x, r.y, t * Math.max(w, h) * 0.8, 0, TAU);
+      g.stroke();
+    });
+
+    if (me.rope) {
+      const p = me.rope.who.at(6);
+      line(me.rope.x, me.rope.y, mix(p.dx, p.x, part), mix(p.dy, p.y, part), night);
+    }
+    if (me.thread) {
+      const p = me.thread.from.at(6);
+      const q = me.thread.to.middle();
+      line(p.x, p.y, q.x, q.y, night);
+    }
+
+    Object.values(sticks).forEach((who) => who.draw(g, part, night));
+    if (sticks.doodle.drawn < 1 && sticks.doodle.pen) pencil(sticks.doodle.pen);
+
+    chips.forEach((c) => {
+      const left = 1 - c.t / c.life;
+      g.globalAlpha = c.dust ? left * 0.6 : Math.min(1, left * 2);
+      g.fillStyle = c.dust ? '#aeb8cd' : night ? '#cbd5f5' : '#5b6785';
+      g.beginPath();
+      if (c.dust) g.arc(c.x, c.y, c.r * (1.6 - left * 0.6), 0, TAU);
+      else {
+        const a = c.a + c.t * 0.2;
+        [0, 2.1, 4.2].forEach((k, i) => (i ? g.lineTo : g.moveTo).call(g, c.x + Math.cos(a + k) * c.r, c.y + Math.sin(a + k) * c.r));
+      }
+      g.fill();
+    });
+    g.globalAlpha = 1;
+
+    if (me.bat) {
+      g.save();
+      g.translate(me.bat.x, me.bat.y);
+      g.rotate(me.bat.a);
+      g.fillStyle = night ? '#a9b4d6' : '#2b3040';
+      g.beginPath();
+      g.moveTo(-13, -3);
+      g.quadraticCurveTo(-5, 1, 0, -5);
+      g.quadraticCurveTo(5, 1, 13, -3);
+      g.quadraticCurveTo(6, 7, 0, 4);
+      g.quadraticCurveTo(-6, 7, -13, -3);
+      g.fill();
+      g.restore();
+    }
+    if (me.frame) handles(me.frame, night);
+
+    words.forEach((k) => {
+      const t = k.t + part;
+      const s = ramp(t, -2, 5) * (1 + 0.25 * (1 - ramp(t, 3, 10)));
+      g.save();
+      g.globalAlpha = 1 - ramp(t, 30, 44);
+      g.translate(k.x, k.y - t * 0.3);
+      g.rotate(k.a);
+      g.scale(s, s);
+      text(k.text.toUpperCase(), 0, 0, `900 ${stage.w < 640 ? 22 : 30}px ${FONT}`, '#ffd23f', '#1b2036', 7);
+      g.restore();
+    });
+    Object.values(sticks).forEach((who) => speech(who, part));
+    if (rewinding) {
+      g.fillStyle = 'rgba(120, 170, 255, .1)';
+      for (let y = (world.now * 7) % 26; y < h; y += 26) g.fillRect(0, y, w, 9);
+      text('◀◀', w / 2, (stage.sky + world.floor()) / 2, `900 64px ${FONT}`, '#ffffff', '#1b2036', 9);
+    }
+  }
+
+  function line(x, y, x2, y2, night) {
+    [[night ? '#0f172a' : '#8fa0c0', 3.6], ['#ffffff', 2]].forEach(([colour, width]) => {
+      g.strokeStyle = colour;
+      g.lineWidth = width;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x2, y2);
+      g.stroke();
+    });
+  }
+
+  function pencil({ x, y }) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(0.6 + Math.sin(world.now * 0.9) * 0.05);
+    [['#f2b632', -4, -40, 8, 30], ['#e98a8a', -4, -46, 8, 6]].forEach(([colour, ...box]) => {
+      g.fillStyle = colour;
+      g.fillRect(...box);
+    });
+    g.fillStyle = '#f7dcb4';
+    g.beginPath();
+    g.moveTo(-4, -10);
+    g.lineTo(4, -10);
+    g.lineTo(0, 0);
+    g.fill();
+    g.strokeStyle = '#1b2036';
+    g.lineWidth = 1.5;
+    g.strokeRect(-4, -46, 8, 36);
+    g.restore();
+  }
+
+  function text(words2, x, y, font, colour, edge, wide) {
+    g.font = font;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineJoin = 'round';
+    g.strokeStyle = edge;
+    g.lineWidth = wide;
+    g.strokeText(words2, x, y);
+    g.fillStyle = colour;
+    g.fillText(words2, x, y);
+  }
+
+  function speech(who, part) {
+    const say = who.words;
+    if (!say || who.away || world.now > say.until) return;
+    const t = world.now + part;
+    const s = Math.min(ramp(t, say.from - 1, say.from + 6), 1 - ramp(t, say.until - 6, say.until));
+    if (s <= 0) return;
+    g.font = `700 ${stage.w < 640 ? 13 : 15}px ${FONT}`;
+    const w = g.measureText(say.text).width + 22;
+    const head = who.at(0);
+    const x = clamp(head.x, w / 2 + 8, stage.w - w / 2 - 8);
+    const y = Math.max(stage.sky + 46, head.y - (22 * who.tall()) / 95 - 10);
+    g.save();
+    g.translate(clamp(head.x, 14, stage.w - 14), y);
+    g.scale(s, s);
+    g.translate(x - clamp(head.x, 14, stage.w - 14), 0);
+    g.beginPath();
+    g.roundRect(-w / 2, -28, w, 28, 9);
+    const tail = clamp(head.x - x, -w / 2 + 14, w / 2 - 14);
+    g.moveTo(tail - 5, -1);
+    g.lineTo(tail, 8);
+    g.lineTo(tail + 6, -1);
+    g.fillStyle = '#ffffff';
+    g.strokeStyle = '#1b2036';
+    g.lineWidth = 2;
+    g.stroke();
+    g.fill();
+    g.fillStyle = '#1b2036';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(say.text, 0, -13.5);
+    g.restore();
+  }
+
+  /** The box around something that is selected, and the arrow that pulls its corner. */
+  function handles({ who }, night) {
+    const xs = who.points.map((p) => p.x);
+    const ys = who.points.map((p) => p.y);
+    const pad = 14 * who.size * scale;
+    const [l, r, t, b] = [Math.min(...xs) - pad, Math.max(...xs) + pad, Math.min(...ys) - pad * 1.2, Math.max(...ys) + 3];
+    g.strokeStyle = '#2f8bff';
+    g.lineWidth = 1.6;
+    g.setLineDash([6, 4]);
+    g.strokeRect(l, t, r - l, b - t);
+    g.setLineDash([]);
+    [[l, t], [(l + r) / 2, t], [r, t], [l, (t + b) / 2], [r, (t + b) / 2], [l, b], [(l + r) / 2, b], [r, b]].forEach(([x, y]) => {
+      g.fillStyle = '#ffffff';
+      g.fillRect(x - 4, y - 4, 8, 8);
+      g.strokeRect(x - 4, y - 4, 8, 8);
+    });
+    g.save();
+    g.translate(r + 2, t + 2);
+    g.beginPath();
+    [[0, 0], [0, 17], [4.4, 13], [7.4, 19.6], [10.4, 18.2], [7.4, 12], [13, 11.6]].forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.closePath();
+    g.fillStyle = night ? '#ffffff' : '#111827';
+    g.strokeStyle = night ? '#111827' : '#ffffff';
+    g.lineWidth = 1.6;
+    g.fill();
+    g.stroke();
+    g.restore();
+  }
+
+  let last = 0;
+  let owed = 0;
+  function frame(at) {
+    if (me.over) return;
+    owed = Math.min(owed + ((at - last) / TICK_MS) * speed, 5);
+    last = at;
+    while (owed >= 1 && !me.over) {
+      tick();
+      owed -= 1;
+    }
+    if (me.over) return;
+    draw(owed);
+    me.wreck.draw(owed);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame((at) => {
+    last = at;
+    frame(at);
+  });
+}
+
+function keep(list, test) {
+  for (let i = list.length - 1; i >= 0; i--) if (!test(list[i])) list.splice(i, 1);
+}
+
+window.cfdFilm = { play, stop: () => film && film.stop() };

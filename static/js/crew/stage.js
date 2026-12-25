@@ -8,7 +8,7 @@
 import { between, clamp } from './puppet.js';
 
 const CARDS = 'main.home-sections [data-cfd-tool]';
-const PLACES = `#hero .search-trigger, #ladybug-h1-bite-target, ${CARDS}, .hs-label, .hs-card, .hs-post__media, .hs-coffee`;
+const PLACES = `#hero .search-trigger, #ladybug-h1-bite-target, ${CARDS}, main .hs-label, main .hs-card, main .hs-post__media, main .hs-coffee`;
 const CORNER = 12; // the corners of a card are round
 
 const STYLE = `
@@ -23,6 +23,16 @@ const STYLE = `
 .crew-one text { font: 700 25px/1 ui-monospace, Menlo, Consolas, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", monospace; text-anchor: middle; }
 .crew-bit { position: absolute; left: 0; top: 0; font: 700 15px/1 system-ui, sans-serif; will-change: transform, opacity; }
 .crew-bit--dust { width: 9px; height: 9px; border-radius: 50%; background: #c3cbdc; }
+
+/* The film: its canvas, and one line under the header for the captions and the button */
+.crew-film { position: fixed; left: 0; top: 0; z-index: 31; pointer-events: none; }
+.crew-strip { position: fixed; left: 0; right: 0; z-index: 32; min-height: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 6px 12px; pointer-events: none; }
+.crew-strip.is-on { background: rgba(8, 11, 24, .92); }
+.crew-strip p { flex: 1; margin: 0 0 0 76px; text-align: center; color: #fff; font: 600 15px/1.3 system-ui, sans-serif; }
+.crew-strip button { flex: none; min-width: 66px; min-height: 32px; padding: 0 13px; border: 0; border-radius: 999px; background: #1b2036; color: #fff; font: 600 13px/1 system-ui, sans-serif; cursor: pointer; pointer-events: auto; box-shadow: 0 0 0 1px rgba(255, 255, 255, .28); }
+.crew-strip.is-on button { background: rgba(255, 255, 255, .16); }
+.crew-strip button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+@media (max-width: 639.98px) { .crew-strip p { margin-left: 0; text-align: left; font-size: 14px; } }
 
 /* While they are out, the picture they came from is gone, and so is what turns the pictures over */
 #hero .home-hero__bg { transition: opacity 1.3s ease .3s; }
@@ -61,6 +71,7 @@ export function createStage() {
     mouse: { x: 0, y: 0, since: 1e6 }, // ticks since it last moved
     ledges: [], // those in view
     cast: [],
+    show: null, // while the film is on: { at: what to look at, cheers: how often there was something to cheer }
     floor: { el: null, box: { left: 0, right: 0, top: 0 }, floor: true },
 
     /** Once in every tick, before anybody moves. */
@@ -194,12 +205,12 @@ export function createStage() {
 }
 
 function measure(el) {
-  if (!el.isConnected) return null;
+  if (!el.isConnected || el.style.visibility === 'hidden') return null; // broken in the film
   let r = el.getBoundingClientRect();
   if (r.width < 40 || r.height < 8) return null;
   if (el.id !== 'ladybug-h1-bite-target') return { left: r.left, right: r.right, top: r.top + 1, bottom: r.bottom };
   // The title: they stand on the letters of its first line
-  const words = [...el.querySelectorAll('.ladybug-h1-word')].map((word) => word.getBoundingClientRect()).filter((w) => w.width);
+  const words = [...el.querySelectorAll('.ladybug-h1-word')].filter((word) => word.style.visibility !== 'hidden').map((word) => word.getBoundingClientRect()).filter((w) => w.width);
   if (!words.length) return null;
   const line = words.filter((w) => Math.abs(w.top - words[0].top) < 6);
   r = words[0];

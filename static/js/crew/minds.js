@@ -412,6 +412,58 @@ export function createMinds(stage) {
     }
   }
 
+  // ---------- The film ----------
+
+  /** In the seats at the side, until it is over. */
+  function* audience(me, x) {
+    me.free = false;
+    me.goal = null;
+    const look = () => (stage.show ? stage.show.at() : null);
+    const face = () => {
+      const at = look();
+      if (at) me.dir = at.x > me.x ? 1 : -1;
+    };
+    if (me.kind === 'robot') {
+      yield* me.soar({ x: x < stage.w / 2 ? 46 : stage.w - 46, y: stage.sky + (stage.floor.box.top - stage.sky) * 0.45 }, 5, 6);
+    } else {
+      while (me.air) yield;
+      yield* me.go({ ledge: stage.floor, off: x }, me.pace.run);
+    }
+    me.gaze = look;
+    let seen = stage.show ? stage.show.cheers : 0;
+    while (stage.show) {
+      face();
+      if (stage.show.cheers !== seen) {
+        seen = stage.show.cheers;
+        yield* wait(Math.floor(between(4, 22)));
+        if (stage.show && (stage.show.big || Math.random() < 0.6)) {
+          if (Math.random() < 0.6) me.say(oneOf({ person: ['wow!', 'ouch', 'ha ha', 'again!', '👏'], dog: ['woof!', '?!'], robot: ['bip!', '10/10', 'error?'] }[me.kind]), 70);
+          me.cheer();
+          yield* me.act({ person: 'cheer', dog: 'bark', robot: 'love' }[me.kind], 56);
+        }
+      }
+      me.be({ person: 'popcorn', dog: 'sit', robot: 'fly' }[me.kind]);
+      yield;
+    }
+    me.gaze = null;
+    yield* me.act({ person: 'cheer', dog: 'happy', robot: 'love' }[me.kind], 60);
+  }
+
+  /** The red-haired girl draws the hero of it. there: called when she lies in her place. */
+  function* artist(me, x, seat, there) {
+    me.free = false;
+    me.goal = null;
+    while (me.air) yield;
+    yield* me.go({ ledge: stage.floor, off: x }, me.pace.run);
+    if (me.ledge === stage.floor) there();
+    me.dir = 1;
+    me.gaze = null;
+    me.be('prone');
+    while (stage.show && stage.show.drawing) yield;
+    yield* me.act('stand', 20);
+    if (stage.show) yield* audience(me, seat);
+  }
+
   // ---------- For all of them ----------
 
   const life = { person, dog, robot };
@@ -419,6 +471,8 @@ export function createMinds(stage) {
     likes: LIKES,
     things,
     live: (me) => life[me.kind](me),
+    audience,
+    artist,
 
     /** Somebody clicked it. */
     *poked(me) {

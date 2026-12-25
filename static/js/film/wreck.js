@@ -1,0 +1,211 @@
+/**
+ * Breaking the page, and putting it back. Nothing real is broken: a thing that shatters is hidden, and copies of it,
+ * each cut to one piece, fall in its place. A hole is a picture that lies on the page. undo() plays all of it backwards.
+ *
+ * Places are given as they are in the window; pieces and holes then stay where they are on the page when it scrolls.
+ */
+import { clamp, mix, smooth } from '../crew/puppet.js';
+
+const THINGS = 'main.home-sections [data-cfd-tool], #hero .search-trigger, #ladybug-h1-bite-target .ladybug-h1-word, #hero .cfd-lucky-btn, main .hs-card, main .hs-post__media, main .hs-coffee';
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/** What one sees through a hole. */
+const BEHIND = ['<div>', '<div class="card">', '  <div>', '    <div>', '      <div>', '        <!-- help -->', '      </div>', '  </div>', '.card { z-index: 9999; }', '/* do not touch */', 'if (works) { leave(); }', '<div style="color:red">', '// TODO: fix on Monday', '<div><div><div>', 'margin-top: -1px;', '</div>'];
+
+/** Cuts a rectangle into pieces: every place in it belongs to the nearest of some points. */
+function cut(w, h, points) {
+  return points.map(([ax, ay], i) => {
+    let shape = [[0, 0], [w, 0], [w, h], [0, h]];
+    points.forEach(([bx, by], j) => {
+      if (i === j) return;
+      const nx = bx - ax;
+      const ny = by - ay;
+      const limit = (bx * bx + by * by - ax * ax - ay * ay) / 2;
+      const side = ([x, y]) => x * nx + y * ny - limit;
+      const next = [];
+      shape.forEach((p, k) => {
+        const q = shape[(k + 1) % shape.length];
+        const a = side(p);
+        const b = side(q);
+        if (a <= 0) next.push(p);
+        if (a < 0 !== b < 0) next.push([p[0] + ((q[0] - p[0]) * a) / (a - b), p[1] + ((q[1] - p[1]) * a) / (a - b)]);
+      });
+      shape = next;
+    });
+    return shape;
+  });
+}
+
+export function createWreck(stage) {
+  const broken = [];
+  const holes = [];
+  let back = -1; // ticks since undo() began
+
+  const wreck = {
+    /** What can be broken, and is in view. */
+    things() {
+      return [...document.querySelectorAll(THINGS)].filter((el) => {
+        if (el.style.visibility === 'hidden') return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 30 && r.height > 18 && r.left > -5 && r.right < stage.w + 5 && r.top > stage.sky + 4 && r.bottom < stage.floor.box.top;
+      });
+    },
+
+    /** Cracks a thing where it was struck. It stays up until it is let go. */
+    crack(el, x, y) {
+      let item = broken.find((b) => b.el === el);
+      if (item) return item;
+      const r = el.getBoundingClientRect();
+      const hx = clamp(x - r.left, 0, r.width);
+      const hy = clamp(y - r.top, 0, r.height);
+      const word = el.classList.contains('ladybug-h1-word');
+      const points = [];
+      if (word) points.push([r.width / 2, r.height / 2]);
+      else {
+        const cols = clamp(Math.round(r.width / 95), 2, 5);
+        const rows = r.height > 90 ? 2 : 1;
+        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) points.push([((i + rnd(0.15, 0.85)) * r.width) / cols, ((j + rnd(0.15, 0.85)) * r.height) / rows]);
+        // Smaller pieces where it was hit
+        for (let i = 0; i < 4; i++) points.push([clamp(hx + rnd(-42, 42), 1, r.width - 1), clamp(hy + rnd(-30, 30), 1, r.height - 1)]);
+      }
+      const look = getComputedStyle(el);
+      item = { el, was: el.style.visibility, loose: false, floor: 0, pieces: [] };
+      cut(r.width, r.height, points).forEach((shape) => {
+        if (shape.length < 3) return;
+        const cx = shape.reduce((sum, p) => sum + p[0], 0) / shape.length;
+        const cy = shape.reduce((sum, p) => sum + p[1], 0) / shape.length;
+        const box = document.createElement('div');
+        // One moves, one has the shadow and one is cut to shape. With the shadow on the one that moves, it would be
+        // worked out again in every frame.
+        const edge = document.createElement('div');
+        const skin = document.createElement('div');
+        const copy = el.cloneNode(true);
+        [copy, ...copy.querySelectorAll('*')].forEach((node) => {
+          [...node.attributes].forEach(({ name }) => /^(id|data-|aria-|tabindex|href)/.test(name) && node.removeAttribute(name));
+          if (node.tagName === 'IMG') node.loading = 'eager';
+        });
+        Object.assign(copy.style, { margin: 0, width: '100%', height: '100%', maxWidth: 'none', transition: 'none', visibility: 'visible' });
+        Object.assign(box.style, {
+          position: 'absolute', left: `${r.left + stage.scroll.x}px`, top: `${r.top + stage.scroll.y}px`, width: `${r.width}px`, height: `${r.height}px`,
+          font: look.font, color: look.color, letterSpacing: look.letterSpacing, textShadow: look.textShadow, textAlign: look.textAlign,
+          transformOrigin: `${cx}px ${cy}px`, willChange: 'transform', whiteSpace: look.whiteSpace,
+        });
+        edge.style.cssText = skin.style.cssText = 'width:100%;height:100%';
+        if (!word) edge.style.filter = 'drop-shadow(0 0 1px rgba(30,41,70,.75))';
+        if (!word) skin.style.clipPath = `polygon(${shape.map(([a, b]) => `${a.toFixed(1)}px ${b.toFixed(1)}px`).join(',')})`;
+        skin.appendChild(copy);
+        edge.appendChild(skin);
+        box.appendChild(edge);
+        const half = (k, c) => Math.max(...shape.map((p) => Math.abs(p[k] - c)));
+        stage.layer.page.prepend(box);
+        item.pieces.push({ box, cx: r.left + stage.scroll.x + cx, cy: r.top + stage.scroll.y + cy, hw: half(0, cx) * 0.92, hh: half(1, cy) * (word ? 0.62 : 0.86), x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, px: 0, py: 0, pa: 0, gap: rnd(0.955, 0.985) });
+      });
+      el.style.visibility = 'hidden';
+      broken.push(item);
+      return item;
+    },
+
+    /** Lets it fall to pieces. x, y: where the blow came from. */
+    shatter(el, x, y, force = 7) {
+      const item = wreck.crack(el, x, y);
+      if (item.loose) return;
+      item.loose = true;
+      item.floor = stage.floor.box.top + stage.scroll.y;
+      item.pieces.forEach((p) => {
+        const dx = p.cx - stage.scroll.x - x;
+        const dy = p.cy - stage.scroll.y - y;
+        const d = Math.hypot(dx, dy) + 30;
+        p.vx = (dx / d) * force * rnd(0.6, 1.3);
+        p.vy = (dy / d) * force * rnd(0.5, 1.1) - rnd(0.5, 3);
+        p.va = rnd(-0.11, 0.11);
+      });
+    },
+
+    /** Opens a hole. shape: white SVG around 0,0 for a hole of that form; without it, a torn round one. */
+    hole(x, y, r, shape) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const id = `film-hole-${holes.length}-${stage.now}`;
+      const edge = Array.from({ length: 23 }, (_, i) => {
+        const a = ((i + rnd(-0.3, 0.3)) / 23) * Math.PI * 2;
+        const far = r * (i % 3 === 1 ? rnd(0.72, 0.82) : rnd(0.86, 1.04));
+        return `${(Math.cos(a) * far).toFixed(1)} ${(Math.sin(a) * far).toFixed(1)}`;
+      });
+      const torn = `M${edge.join('L')}Z`;
+      const start = Math.floor(rnd(0, BEHIND.length));
+      const rows = Math.ceil((r * 2) / 17) + 1;
+      const code = Array.from({ length: rows }, (_, i) => {
+        const words = Array.from({ length: Math.ceil(r / 90) }, (_2, k) => BEHIND[(start + i * 3 + k * 5) % BEHIND.length].trim().padEnd(24));
+        const text = words.join('').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        return `<text x="${(-r + 8 + (i % 3) * 12).toFixed(0)}" y="${(-r + 16 + i * 17).toFixed(0)}" xml:space="preserve" fill="${['#7dd3fc', '#86efac', '#fda4af', '#c4b5fd'][i % 4]}">${text}</text>`;
+      }).join('');
+      const cracks = shape ? '' : Array.from({ length: 7 }, () => {
+        const a = rnd(0, Math.PI * 2);
+        const at = (far, off) => `${(Math.cos(a + off) * r * far).toFixed(1)} ${(Math.sin(a + off) * r * far).toFixed(1)}`;
+        return `M${at(0.9, 0)}L${at(1.15, rnd(-0.12, 0.12))}L${at(rnd(1.3, 1.6), rnd(-0.1, 0.1))}`;
+      }).join('');
+      svg.setAttribute('class', 'film-hole');
+      svg.innerHTML = `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="${-r * 1.2}" y="${-r * 1.2}" width="${r * 2.4}" height="${r * 2.4}">${shape || `<path d="${torn}" fill="#fff"/>`}</mask></defs>
+        <path d="${cracks}" fill="none" stroke="#7b87a6" stroke-width="1.6" stroke-linejoin="round"/>
+        <g transform="translate(-2 -3)"><rect x="${-r * 1.2}" y="${-r * 1.2}" width="${r * 2.4}" height="${r * 2.4}" fill="#f8fafc" mask="url(#${id})"/></g>
+        <g mask="url(#${id})"><rect x="${-r * 1.2}" y="${-r * 1.2}" width="${r * 2.4}" height="${r * 2.4}" fill="#0a0f1f"/><g font-family="ui-monospace, Menlo, monospace" font-size="12.5" opacity=".9">${code}</g></g>`;
+      Object.assign(svg.style, { position: 'absolute', left: `${x + stage.scroll.x}px`, top: `${y + stage.scroll.y}px`, width: '1px', height: '1px', overflow: 'visible' });
+      stage.layer.page.prepend(svg);
+      holes.push({ svg, size: 0.3 });
+    },
+
+    tick() {
+      if (back >= 0) back += 1;
+      holes.forEach((h) => (h.size = back >= 0 ? 1 - smooth(clamp(back / 60, 0, 1)) : h.size + (1 - h.size) * 0.34));
+      broken.forEach((item) => {
+        if (!item.loose || back >= 0) return;
+        item.pieces.forEach((p) => {
+          Object.assign(p, { px: p.x, py: p.y, pa: p.a });
+          if (p.still) return;
+          p.vy += 0.42;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.a += p.va;
+          // How far it reaches down depends on how it is turned. On the floor it tips over until it lies flat.
+          const low = item.floor - p.cy - Math.abs(Math.sin(p.a)) * p.hw - Math.abs(Math.cos(p.a)) * p.hh;
+          if (p.y > low) {
+            p.y = low;
+            p.vy *= -0.3;
+            p.vx *= 0.72;
+            const tilt = Math.sin(2 * p.a) * (p.hw > p.hh ? 1 : -1);
+            p.va = p.va * 0.7 - tilt * 0.022;
+            p.still = Math.abs(p.vy) < 0.8 && Math.abs(p.vx) < 0.2 && Math.abs(p.va) < 0.006 && Math.abs(tilt) < 0.12;
+          }
+        });
+      });
+    },
+
+    draw(part) {
+      const left = back < 0 ? 1 : 1 - smooth(clamp(back / 80, 0, 1));
+      broken.forEach((item) => {
+        item.pieces.forEach((p) => {
+          const x = mix(p.px, p.x, part) * left;
+          const y = mix(p.py, p.y, part) * left;
+          p.box.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(mix(p.pa, p.a, part) * left).toFixed(3)}rad) scale(${mix(1, p.gap, item.loose ? left : 1).toFixed(3)})`;
+        });
+      });
+      holes.forEach((h) => (h.svg.style.transform = `scale(${h.size.toFixed(3)})`));
+    },
+
+    /** Everything back to where it was. It takes 80 ticks. */
+    undo() {
+      back = 0;
+    },
+
+    /** The page as it was, at once. */
+    clear() {
+      broken.forEach((item) => {
+        item.el.style.visibility = item.was;
+        item.pieces.forEach((p) => p.box.remove());
+      });
+      holes.forEach((h) => h.svg.remove());
+      broken.length = holes.length = 0;
+      back = -1;
+    },
+  };
+  return wreck;
+}

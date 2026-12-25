@@ -2,6 +2,9 @@
  * The seven from the first picture on the home page. They come out when Beta is clicked, together with the ladybug:
  * ladybug.js fetches this file then, and not before. It asks them in with cfdCrew.come(), and home with cfdCrew.go().
  *
+ * After a while, or when the button under the header is pressed, they sit down and a short film plays on the page. It is
+ * in ../film/, in a file of its own that is fetched when it begins.
+ *
  * They step out of the picture, and it fades behind them. It comes back when the last of them has gone home. The
  * carousel (hero-carousel.js) waits for that: a cfd:crew event tells it.
  */
@@ -177,6 +180,16 @@ function listen(one) {
 
 // ---------- Who is on the page ----------
 
+function sendOff(one) {
+  one.since = stage.now;
+  one.leaving = true;
+  one.mind = (function* () {
+    yield* minds.leave(one, true);
+    one.leaving = false;
+    one.since = stage.now;
+  })();
+}
+
 /** A small window has room for some of them at a time. The others wait outside, and take turns. */
 function takeTurns() {
   const room = stage.w < 640 ? 4 : stage.w < 1000 ? 5 : 7;
@@ -186,24 +199,114 @@ function takeTurns() {
   if (here.length > room || (out.length && here.length === room && stage.now - (quiet[0] ? quiet[0].since || 0 : 0) > 1500)) {
     const one = quiet[0];
     if (!one) return;
-    one.since = stage.now;
-    one.leaving = true;
-    one.mind = (function* () {
-      yield* minds.leave(one, true);
-      one.leaving = false;
-      one.since = stage.now;
-    })();
+    sendOff(one);
   } else if (here.length < room && out.length) {
     out[0].since = stage.now;
     out[0].mind = minds.enter(out[0]);
   }
 }
 
+// ---------- The film ----------
+
+let strip = null; // the line under the header: a caption and one button
+let shown = false; // the film has been on since the page was opened
+
+function createStrip() {
+  strip = document.createElement('div');
+  strip.className = 'crew-strip';
+  strip.innerHTML = '<p></p><button type="button"></button>';
+  strip.lastChild.addEventListener('click', () => (stage.show ? window.cfdFilm.stop() : startFilm()));
+  document.body.appendChild(strip);
+  label();
+}
+
+function label() {
+  strip.classList.toggle('is-on', !!stage.show);
+  strip.lastChild.textContent = stage.show ? 'Skip' : shown ? '▶ Watch again' : '▶ Short film';
+  if (!stage.show) strip.firstChild.textContent = '';
+}
+
+let fetching = false;
+function startFilm() {
+  if (window.cfdFilm) {
+    if (stage && !going && !stage.show) roll();
+    return;
+  }
+  const src = document.getElementById('ladybug-container').getAttribute('data-film');
+  if (!src || fetching) return;
+  fetching = true;
+  const s = document.createElement('script');
+  s.src = src;
+  s.onload = () => {
+    fetching = false;
+    startFilm();
+  };
+  s.onerror = () => {
+    fetching = false;
+    s.remove();
+  };
+  document.body.appendChild(s);
+}
+
+/** Everybody to their seats, at both sides of the window. A small one has only two seats, and the others go for a walk. */
+function roll() {
+  const here = stage.cast.filter((one) => !one.away || one.leaving);
+  const small = stage.w < 640;
+  const seats = [0.03, 0.97, 0.085, 0.915, 0.14, 0.86, 0.11].map((part) => part * stage.w);
+  const seat = {};
+  shown = true;
+  stage.show = { at: () => null, cheers: 0, big: false, drawing: false };
+  if (window.cfdLadybug) window.cfdLadybug.fast(true);
+  let taken = 0;
+  ['glasses', 'red', 'bun', 'beanie', 'blue', 'dog', 'robot'].forEach((name) => {
+    const one = here.find((who) => who.name === name);
+    if (!one || one.held) return;
+    if (small && !['glasses', 'red'].includes(name)) {
+      if (!one.leaving) sendOff(one);
+      return;
+    }
+    one.leaving = false;
+    seat[name] = clamp(seats[taken++], 24, stage.w - 24);
+    one.mind = minds.audience(one, seat[name]);
+  });
+  label();
+  const find = (name) => stage.cast.find((one) => one.name === name && !one.away && !one.leaving);
+  window.cfdFilm.play(
+    {
+      stage,
+      caption: (text) => (strip.firstChild.textContent = text),
+      watch: (at) => (stage.show.at = at),
+      say: (name, text, ticks) => find(name) && find(name).say(text, ticks),
+      react(big) {
+        stage.show.cheers += 1;
+        stage.show.big = !!big;
+      },
+      /** The red-haired girl goes to draw at x, or stops. The answer tells whether she is there. */
+      draw(x) {
+        const red = find('red');
+        stage.show.drawing = x !== null;
+        if (x === null || !red) return () => true;
+        let there = false;
+        red.mind = minds.artist(red, x, seat.red || 30, () => (there = true));
+        return () => there;
+      },
+    },
+    () => {
+      if (!stage) return;
+      stage.show = null;
+      if (window.cfdLadybug) window.cfdLadybug.fast(false);
+      label();
+    }
+  );
+}
+
 function tick() {
   stage.tick();
+  strip.style.top = `${stage.sky}px`;
   stage.cast.forEach((one) => {
     if (!one.mind && !going && !one.away) {
-      one.mind = one.air && one.air.kind !== 'fly' ? minds.dropped(one) : minds.live(one);
+      if (one.air && one.air.kind !== 'fly') one.mind = minds.dropped(one);
+      else one.mind = stage.show ? minds.audience(one, clamp(one.x < stage.w / 2 ? stage.w * 0.05 : stage.w * 0.95, 24, stage.w - 24)) : minds.live(one);
     }
     if (one.lost > one.patience && stage.scroll.still > 20 && !going) {
       one.lost = 0;
@@ -214,7 +317,13 @@ function tick() {
     one.tick();
   });
   buddy.tick();
-  if (!going && stage.now > 420 && stage.now % 120 === 0) takeTurns();
+  if (going || stage.show) return;
+  if (stage.now > 420 && stage.now % 120 === 0) takeTurns();
+  // Once by itself, when they have settled and nobody is scrolling
+  if (!shown && stage.now > 840 && stage.scroll.still > 90 && !stage.cast.some((one) => one.held) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    shown = true;
+    startFilm();
+  }
 }
 
 let last = 0;
@@ -245,6 +354,7 @@ function finish() {
   window.removeEventListener('pointermove', onMove);
   window.removeEventListener('pointerup', onUp);
   window.removeEventListener('pointercancel', onUp);
+  strip.remove();
   stage.remove();
   stage = null;
   going = false;
@@ -273,6 +383,7 @@ function come() {
   stage = createStage();
   minds = createMinds(stage);
   stage.cast = cast(stage.w < 640);
+  createStrip();
   buddy = createFollower(stage.cast.find((one) => one.name === 'beanie'));
   const from = picture();
   announce(true);
@@ -307,6 +418,8 @@ function come() {
 
 function go() {
   if (!stage || going) return;
+  if (stage.show) window.cfdFilm.stop();
+  strip.hidden = true;
   going = stage.now + 720;
   stage.cast.forEach((one) => {
     one.held = null;

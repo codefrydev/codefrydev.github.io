@@ -66,6 +66,7 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
     var h1BitesTotal = 0; // letters eaten in this feast
     var h1FeastFrames = 0;
     var h1FeastCooldown = 0;
+    var fasting = false;
     var hunger = 0; // grows as she wanders. At 68 she heads for the title.
     var h1RestoreGeneration = 0; // a new feast cancels the last one's pending repair of the title
 
@@ -731,7 +732,9 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
 
 
     function updateMessage(isScared) {
-        if (isCursorDestroyed) {
+        if (fasting) {
+            hideMessage(); // nobody talks during the film
+        } else if (isCursorDestroyed) {
             showMessage('Cursor eaten! Recovering... 🪲', 'danger');
         } else if (state === 'angry') {
             showMessage("IT'S ANGRY! RUN! 😡", 'danger');
@@ -862,6 +865,17 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
             var dx = x - fromX;
             var dy = y - fromY;
             if (!isLadybugGateHidden() && isIdle() && Math.sqrt(dx * dx + dy * dy) < far) takeOff(fromX, fromY);
+        },
+        /** The film needs the letters of the title: she does not eat them while it is on. */
+        fast: function (on) {
+            fasting = on;
+            var h1 = getH1BiteTarget();
+            if (!on || !h1) return;
+            if (state === 'h1feast') endH1Feast(true);
+            else if (h1.querySelector('.ladybug-h1-char-eaten')) {
+                h1RestoreGeneration += 1;
+                restoreH1AndRewrap();
+            }
         }
     };
 
@@ -1130,7 +1144,7 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         if (isIdle() || state === 'flying') {
             hunger = Math.min(100, hunger + 0.014);
         }
-        if (isIdle() && !isScared && hunger >= 68 && h1FeastCooldown <= 0) {
+        if (isIdle() && !isScared && !fasting && hunger >= 68 && h1FeastCooldown <= 0) {
             var h1 = getH1BiteTarget();
             if (h1 && onScreen(h1.getBoundingClientRect())) {
                 initH1BiteTarget();

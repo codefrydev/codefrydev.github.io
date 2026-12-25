@@ -182,7 +182,9 @@ const limb = (name, inner = '') => `<g data-p="${name}">
 const PROPS = (c) => `
   <g data-p="laptop"><path ${line} fill="#8a8fae" d="M-15 -1 L12 -1 L12 3 L-13 3 C-15 3 -15.6 1 -15 -1 Z"/>
     <path ${line} fill="${c.laptop}" d="M9 3 C7.4 3 6.8 2 7.2 0.6 L14 -24 C14.4 -25.4 15.4 -26 16.6 -26 L42 -24.6 C43.6 -24.4 44.2 -23.4 43.8 -22 L36.4 1.4 C36 2.6 35.2 3 34 3 Z"/>
-    <path ${thin} stroke="#fff" stroke-opacity=".28" stroke-width="1.6" d="M17 -23.4 L40.6 -22"/>${c.logo}</g>`;
+    <path ${thin} stroke="#fff" stroke-opacity=".28" stroke-width="1.6" d="M17 -23.4 L40.6 -22"/>${c.logo}</g>
+  <g data-p="corn"><path ${line} fill="#fff4d0" d="M-9 -20 C-13 -27 -5 -31 -2 -27 C0 -33 9 -32 9 -26 C15 -28 17 -21 13 -19 Z"/>
+    <path ${line} fill="#fff" d="M-11 -20 L15 -20 L11 6 L-7 6 Z"/><path fill="#e2474b" d="M-7 -19 L-2 -19 L-1.4 5 L-4.6 5 Z M3 -19 L8 -19 L6.6 5 L3 5 Z"/></g>`;
 
 const HELD = {
   mug: `<g transform="translate(5 9) rotate(4)"><path fill="none" stroke="var(--ink)" stroke-width="6" d="M8 -4 C16 -5 16 6 8 5"/><path fill="none" stroke="#2f62c9" stroke-width="2.6" d="M8 -4 C16 -5 16 6 8 5"/>
@@ -203,7 +205,7 @@ const STAND = {
   hx: 0, hy: -TALL, lean: 0.02, head: 0, n1: 0.06, n2: 0.22, f1: -0.02, f2: 0.26,
   nx: -7, ny: -ANKLE, nt: 0, fx: 9, fy: -ANKLE, ft: 0,
   nkx: 0, nky: 0, nkw: 0, fkx: 0, fky: 0, fkw: 0, // knees that are placed rather than worked out
-  front: 0, brow: 0, bend: 0, laptop: 0, tablet: 0, lx: 0, ly: 0, tip: 0,
+  front: 0, brow: 0, bend: 0, laptop: 0, tablet: 0, corn: 0, lx: 0, ly: 0, tip: 0,
   mouth: 'smile', eyes: '', handN: 'mitt', handF: 'mitt', prop: '',
 };
 
@@ -300,6 +302,13 @@ const POSES = {
     p.f1 = 1.95 + wave(t, 0.13, 0.05);
     p.f2 = 0.12;
     return p;
+  },
+  /** Watching the film. The hand goes from the box to the mouth. */
+  popcorn(t) {
+    const up = ramp(Math.sin(t * 0.055), 0.2, 0.8);
+    const p = { ...POSES.lotus(t), laptop: 0, corn: 1, head: -0.06, ly: -0.2, lx: 0.4, brow: 0.7, mouth: up > 0.6 ? 'oh' : 'smile' };
+    put(p, 'n', mix(17, 13, up), mix(-38, -80, up));
+    return put(p, 'f', 24, -27);
   },
   asleep(t) {
     const p = { ...POSES.lotus(t), laptop: 0, lean: 0.2 + wave(t, 0.03, 0.02), head: 0.42 + wave(t, 0.03, 0.04), eyes: 'asleep', mouth: 'flat', brow: 0, lx: 0, ly: 0.3 };
@@ -542,6 +551,8 @@ export function createPerson(svg, who) {
 
       show('laptop', p.laptop > 0.04);
       if (p.laptop > 0.04) set('laptop', 'transform', `translate(${n1(p.hx + 19)} ${n1(p.hy - 8.5)}) scale(${p.laptop.toFixed(2)})`);
+      show('corn', p.corn > 0.04);
+      if (p.corn > 0.04) set('corn', 'transform', `translate(${n1(p.hx + 22)} ${n1(p.hy - 8)}) scale(${p.corn.toFixed(2)})`);
       show('tablet', p.tablet > 0.04);
       if (p.tablet > 0.04) set('tablet', 'transform', `translate(66 0) scale(${p.tablet.toFixed(2)}) translate(-66 -6)`);
       ['mug', 'pad', 'pen'].forEach((name) => show(name, p.prop === name));
