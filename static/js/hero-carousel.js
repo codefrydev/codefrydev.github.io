@@ -123,6 +123,7 @@ window.cfdTitleLetters = function (el, text) {
       dot.setAttribute('aria-label', 'Go to slide ' + (index + 1) + ': ' + (slide.title || ''));
       dot.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
       dot.addEventListener('click', function () {
+        byHand = true;
         goToSlide(index);
         resetAutoplay();
       });
@@ -168,6 +169,7 @@ window.cfdTitleLetters = function (el, text) {
       }
     }
 
+    var byHand = false; // the slides also change by themselves, and that says nothing about anybody
     function goToSlide(index) {
       if (index === currentSlide) return;
       if (index < 0) index = heroSlides.length - 1;
@@ -194,7 +196,7 @@ window.cfdTitleLetters = function (el, text) {
         currentLayerEl.classList.add('opacity-0');
         activeLayer = activeLayer === 1 ? 2 : 1;
         updateIndicators(currentSlide);
-        trackSlide();
+        if (byHand) trackSlide();
         return;
       }
 
@@ -215,7 +217,7 @@ window.cfdTitleLetters = function (el, text) {
 
         activeLayer = activeLayer === 1 ? 2 : 1;
         updateIndicators(currentSlide);
-        trackSlide();
+        if (byHand) trackSlide();
       }, fadeMs);
     }
 
@@ -230,7 +232,10 @@ window.cfdTitleLetters = function (el, text) {
     function resetAutoplay() {
       if (resting || !autoplayMs || heroSlides.length <= 1) return;
       if (autoplayTimer) clearInterval(autoplayTimer);
-      autoplayTimer = setInterval(nextSlide, autoplayMs);
+      autoplayTimer = setInterval(function () {
+        byHand = false;
+        nextSlide();
+      }, autoplayMs);
     }
 
     function stopAutoplay() {
@@ -242,6 +247,7 @@ window.cfdTitleLetters = function (el, text) {
 
     if (prevBtn) {
       prevBtn.addEventListener('click', function () {
+        byHand = true;
         prevSlide();
         resetAutoplay();
       });
@@ -249,6 +255,7 @@ window.cfdTitleLetters = function (el, text) {
 
     if (nextBtn) {
       nextBtn.addEventListener('click', function () {
+        byHand = true;
         nextSlide();
         resetAutoplay();
       });

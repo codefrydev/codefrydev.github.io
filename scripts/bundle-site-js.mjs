@@ -4,6 +4,7 @@
  * Outputs:
  *   site.min.js           — theme, a11y, nav, cookie consent, analytics, footer
  *   home.min.js           — hero carousel, scroll, colour picker, tool picker (homepage only)
+ *   measure.min.js        — analytics for the tools and games that are sites of their own (see measure.js)
  *   ladybug.min.js        — ladybug easter egg (homepage only, lazy-loaded)
  *   crew.min.js           — the seven from the hero picture (homepage only, fetched when Beta is clicked)
  *   film.min.js           — the stick-figure films they watch (homepage only, fetched when one is played)
@@ -39,6 +40,7 @@ const BUNDLES = [
       'a11y.js',
       'home-nav.js',
       'cookie-consent.js',
+      'speed.js',
       'analytics.js',
       'site-footer.js',
       'engagement.js',
@@ -47,6 +49,10 @@ const BUNDLES = [
   {
     out: 'home.min.js',
     files: ['hero-carousel.js', 'home-scroll.js', 'home-sections.js'],
+  },
+  {
+    out: 'measure.min.js',
+    files: ['speed.js', 'measure.js'],
   },
   {
     out: 'hero-carousel.min.js',

@@ -121,6 +121,8 @@
     });
   }
 
+  let justAccepted = false;
+
   // Load Google Analytics (GA4 + Consent Mode v2)
   function loadGoogleAnalytics() {
     const gaMeasurementId = getGAMeasurementId();
@@ -153,6 +155,8 @@
       cookie_flags: 'SameSite=None;Secure',
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
+      content_group: typeof window.cfdPageType === 'function' ? window.cfdPageType() : 'content',
+      ...(localStorage.getItem('cfd_me') === '1' ? { traffic_type: 'internal' } : {}), // your own visits, see measure.js
     });
     gtag('consent', 'update', grantedSignals());
 
@@ -169,7 +173,7 @@
     if (typeof window.cfdApplyAnalyticsConfig === 'function') {
       window.cfdApplyAnalyticsConfig();
     }
-    if (typeof window.cfdTrack === 'function') {
+    if (justAccepted && typeof window.cfdTrack === 'function') {
       window.cfdTrack('cookie_consent', {
         consent_status: 'accepted',
         event_category: 'privacy',
@@ -187,6 +191,7 @@
 
   // Handle accept button click
   function handleAccept() {
+    justAccepted = true;
     setConsentStatus(COOKIE_CONSENT_ACCEPTED);
     localStorage.setItem(ADS_CONSENT_KEY, COOKIE_CONSENT_ACCEPTED);
     hideCookieBanner();
@@ -230,6 +235,8 @@
 
   // Initialize on DOM ready
   function init() {
+    const me = /[?&]cfd_me=([01])/.exec(location.search);
+    if (me) me[1] === '1' ? localStorage.setItem('cfd_me', '1') : localStorage.removeItem('cfd_me');
     initConsentDefaults();
     const consentStatus = getConsentStatus();
 

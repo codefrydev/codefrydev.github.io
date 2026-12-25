@@ -1,9 +1,10 @@
 /**
  * CodeFryDev analytics — GA4 events + user properties (requires cookie consent).
  *
- * Register these as custom dimensions / user properties in GA4 Admin when ready:
- *   page_type, hub_name, theme, device_class, consent_status, visit_number
- *   tool_name, tool_category, content_group, search_id, section_id, cta_name
+ * A parameter only shows up in reports once it is registered: Admin > Data display > Custom definitions.
+ * Google counts by itself: page views, 90 % scrolls, clicks on links to other sites, file downloads, forms, sessions and
+ * time. Sending those from here as well would count them twice, and "session_start" and "user_engagement" are names
+ * that belong to Google. Tools and games with a page of their own use measure.js.
  */
 (function () {
   'use strict';
@@ -11,7 +12,6 @@
   var CONSENT_KEY = 'cookie-consent';
   var CONSENT_ACCEPTED = 'accepted';
   var SESSION_KEY = 'cfd_session_started';
-  var SESSION_START_KEY = 'cfd_session_start_tracked';
   var VISIT_COUNT_KEY = 'cfd_visit_count';
   var eventQueue = [];
   var scrollMarks = {};
@@ -58,6 +58,8 @@
     if (path.indexOf('/history') === 0) return 'history';
     if (path.indexOf('/press') === 0) return 'press';
     if (/^\/(games|ai|designlab|store)\/?/.test(path)) return 'hub';
+    var part = path.match(/^\/(?:(?:ja|fr|hi)\/)?(blog|projects|shorts)\//);
+    if (part) return part[1];
     return 'content';
   }
 
@@ -143,18 +145,9 @@
   function onAnalyticsReady() {
     applyUserProperties();
     flushQueue();
-    try {
-      if (!sessionStorage.getItem(SESSION_START_KEY)) {
-        sessionStorage.setItem(SESSION_START_KEY, '1');
-        track('session_start', {
-          event_category: 'engagement',
-        });
-      }
-    } catch (e) {
-      track('session_start', { event_category: 'engagement' });
-    }
   }
 
+  window.cfdPageType = inferPageType;
   window.cfdTrack = track;
   window.cfdApplyAnalyticsConfig = applyUserProperties;
 
@@ -171,17 +164,9 @@
           tool_category: card.dataset.cfdCategory || '',
           link_url: card.getAttribute('href') || '',
           link_domain: card.dataset.cfdExternal === 'true' ? 'external' : 'internal',
-          content_group: card.dataset.cfdSource || 'unknown',
+          tool_source: card.dataset.cfdSource || 'unknown',
           event_category: 'engagement',
         });
-        if (card.dataset.cfdExternal === 'true') {
-          track('click', {
-            event_category: 'outbound',
-            link_url: card.getAttribute('href') || '',
-            tool_name: card.dataset.cfdTool || '',
-            outbound: true,
-          });
-        }
       },
       true
     );
@@ -326,7 +311,7 @@
   }
 
   function initScrollDepth() {
-    var marks = [25, 50, 75, 90];
+    var marks = [25, 50, 75];
     function onScroll() {
       var doc = document.documentElement;
       var scrollTop = window.scrollY || doc.scrollTop;
@@ -355,7 +340,7 @@
       var seconds = Math.round((Date.now() - engagementStart) / 1000);
       if (seconds < 3) return;
       engagementSent = true;
-      track('user_engagement', {
+      track('page_read', {
         engagement_time_sec: seconds,
         max_scroll_percent: maxScrollPct,
         event_category: 'engagement',
@@ -367,27 +352,11 @@
     window.addEventListener('pagehide', sendEngagement);
   }
 
-  function initOutboundLinks() {
-    document.body.addEventListener(
-      'click',
-      function (e) {
-        var a = e.target.closest('a[href^="http"]');
-        if (!a || a.closest('[data-cfd-tool]')) return;
-        try {
-          var host = new URL(a.href).hostname;
-          if (host === window.location.hostname) return;
-        } catch (err) {
-          return;
-        }
-        track('click', {
-          event_category: 'outbound',
-          link_url: a.href,
-          link_text: (a.textContent || '').trim().slice(0, 80),
-          outbound: true,
-        });
-      },
-      true
-    );
+  function initSpeed() {
+    if (!window.cfdSpeed) return;
+    window.cfdSpeed(function (speed) {
+      track('page_speed', speed);
+    });
   }
 
   function init() {
@@ -399,7 +368,7 @@
     initSectionVisibility();
     initScrollDepth();
     initEngagementTime();
-    initOutboundLinks();
+    initSpeed();
     if (hasConsent() && typeof window.gtag === 'function') {
       onAnalyticsReady();
     }
