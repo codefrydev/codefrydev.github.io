@@ -79,7 +79,7 @@ function createFollower(owner) {
       return;
     }
     me.hurt *= 0.9;
-    if (owner.ledge && owner.ledge === me.ledge && stage.look(me.ledge)) {
+    if (owner.ledge && owner.ledge === me.ledge && stage.look(me.ledge) && stage.holds(me.ledge, me.ledge.box.left + me.off)) {
       me.trail = [];
       const wide = me.ledge.box.right - me.ledge.box.left;
       let goal = owner.off - owner.dir * 34;
@@ -89,7 +89,7 @@ function createFollower(owner) {
       me.off += v;
       me.hop = v || me.hop > 0 ? (me.hop + 0.06) % 1 : 0;
       if (!v && me.hop < 0.07) me.hop = 0;
-      place(me.ledge.el ? 'page' : 'screen', me.ledge.box.left + me.off + (me.ledge.el ? stage.scroll.x : 0), me.ledge.box.top + (me.ledge.el ? stage.scroll.y : 0));
+      place(me.ledge.el ? 'page' : 'screen', me.ledge.box.left + me.off + (me.ledge.el ? stage.scroll.x : 0), me.ledge.box.top - owner.lift * 1.7 + (me.ledge.el ? stage.scroll.y : 0));
       return;
     }
     me.trail.push(inLayer(owner));
@@ -135,6 +135,7 @@ function onMove(e) {
     one.goal = null;
     one.gaze = null;
     one.free = false;
+    one.strapped = false;
     one.leaving = false;
     one.grow = 1;
     one.held = {};
@@ -382,6 +383,8 @@ function roll() {
       stage,
       small,
       wings,
+      /** Everybody is in a seat, or off the stage. Until then the film waits. */
+      seated: () => stage.cast.every((one) => one.away || one.strapped || (one.leaving && !one.air && !(one.ledge && one.ledge.el))),
       progress,
       audio: muted ? null : audio,
       hold,
@@ -415,7 +418,10 @@ function roll() {
     next
   );
   // Those in the seats are heard as well
-  if (stage.show) stage.show.heard = (name, text, x) => window.cfdFilm.seat(name, text, x);
+  if (stage.show) {
+    stage.show.heard = (name, text, x) => window.cfdFilm.seat(name, text, x);
+    stage.show.landed = (x, speed) => window.cfdFilm.thump(x, speed);
+  }
   next = undefined;
 }
 

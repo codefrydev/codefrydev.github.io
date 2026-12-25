@@ -38,7 +38,7 @@ export function* play(film, go) {
   if (perch) {
     const x = clamp(X(0.42), perch.r.left + 34, perch.r.right - 34);
     yield* walk(doodle, clamp(x - 60 * S, 24, stage.w - 24), 2.6);
-    yield* leap(doodle, x, perch.r.top, 40);
+    yield* leap(doodle, x, perch, 40);
     yield* wait(14);
     doodle.again('stomp');
     yield* wait(15);
@@ -53,7 +53,7 @@ export function* play(film, go) {
     yield* wait(40);
     say(doodle, 'he he', 46);
     yield* wait(38);
-    yield* together(leap(doodle, x, perch.r.top, 34), (function* () {
+    yield* together(leap(doodle, x, perch, 34), (function* () {
       yield* wait(33);
       wreck.shatter(perch.el, x, perch.r.top, 4);
       doodle.hit(0.6, 2, 1.4);

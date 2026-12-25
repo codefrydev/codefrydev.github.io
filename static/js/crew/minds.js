@@ -433,16 +433,23 @@ export function createMinds(stage) {
       yield* me.soar({ x: seat.off < stage.w / 2 ? 46 : stage.w - 46, y: stage.sky + (stage.floor.box.top - stage.sky) * 0.45 }, 5, 6);
     } else {
       yield* down(me);
-      yield* me.go(seat, me.pace.run);
+      yield* me.go(seat, me.pace.run * 1.7);
     }
     me.gaze = look;
+    me.strapped = true;
+    me.ouch = false;
     let seen = stage.show ? stage.show.cheers : 0;
     while (stage.show) {
       face();
+      if (me.ouch) {
+        me.say(oneOf(me.kind === 'dog' ? ['?!', 'arf!'] : ['ow!', 'hey!', 'my popcorn!', 'watch it!']), 70);
+        yield* me.act(me.kind === 'dog' ? 'crouch' : 'duck', 54);
+        me.ouch = false;
+      }
       if (stage.show.cheers !== seen) {
         seen = stage.show.cheers;
         yield* wait(Math.floor(between(4, 22)));
-        if (stage.show && (stage.show.big || Math.random() < 0.6)) {
+        if (stage.show && me.lift < 2 && (stage.show.big || Math.random() < 0.6)) {
           if (Math.random() < 0.6) me.say(oneOf({ person: ['wow!', 'ouch', 'ha ha', 'again!', '👏'], dog: ['woof!', '?!'], robot: ['bip!', '10/10', 'error?'] }[me.kind]), 70);
           me.cheer();
           yield* me.act({ person: 'cheer', dog: 'bark', robot: 'love' }[me.kind], 56);
@@ -452,6 +459,7 @@ export function createMinds(stage) {
       yield;
     }
     me.gaze = null;
+    me.strapped = false;
     yield* me.act({ person: 'cheer', dog: 'happy', robot: 'love' }[me.kind], 60);
   }
 
@@ -462,6 +470,7 @@ export function createMinds(stage) {
     yield* down(me);
     yield* me.go({ ledge: stage.floor, off: x }, me.pace.run);
     if (me.ledge === stage.floor) there();
+    me.strapped = false;
     me.dir = 1;
     me.gaze = null;
     me.be('prone');
@@ -495,6 +504,7 @@ export function createMinds(stage) {
     /** Somebody clicked it. */
     *poked(me) {
       me.free = false;
+      me.strapped = false;
       heart(me.x, me.top(), 3);
       me.cheer();
       if (me.kind === 'robot') {
@@ -523,6 +533,15 @@ export function createMinds(stage) {
       while (me.air) yield;
       me.be('land', 4);
       yield* wait(16);
+      if (me.tumbled) {
+        // That hurt. It takes a moment to find out which way is up.
+        me.tumbled = false;
+        me.say(oneOf(me.kind === 'dog' ? ['?!'] : ['ouch', 'ow.', 'who did that?', 'my back…']), 80);
+        yield* me.act(me.kind === 'dog' ? 'lie' : 'duck', 76, (t) => {
+          if (t % 14 === 0) stage.bit(me.x + Math.cos(t) * 16, me.y - 116 * me.size, { text: '✶', colour: '#f2b632', dx: Math.cos(t) * 16, dy: -12, life: 700 });
+        });
+        return;
+      }
       if (me.kind === 'dog') yield* me.act('happy', 50);
       else yield* me.act(Math.random() < 0.5 ? 'cheer' : 'wave', 70);
     },
@@ -590,6 +609,7 @@ export function createMinds(stage) {
     /** Off the page. */
     *leave(me, bye) {
       me.free = false;
+      me.strapped = false;
       me.gaze = null;
       if (me.kind !== 'robot') yield* down(me);
       if (bye) yield* me.act({ person: 'wave', dog: 'happy', robot: 'wave' }[me.kind], 50);

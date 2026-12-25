@@ -99,6 +99,7 @@ export function createStage() {
     mouse: { x: 0, y: 0, since: 1e6 }, // ticks since it last moved
     ledges: [], // those in view
     cast: [],
+    gone: new Set(), // things that have fallen to pieces in the film: nobody can stand on them
     show: null, // while the film is on: { at: what to look at, cheers: how often there was something to cheer }
     floor: { el: null, box: { left: 0, right: 0, top: 0 }, floor: true },
     ground: 0, // where the floor is on its way to
@@ -156,10 +157,15 @@ export function createStage() {
 
     /** Where a ledge is now, or null if there is nothing left to stand on. */
     look(ledge) {
-      if (!ledge.el || ledge.seen === stage.now) return ledge.box;
-      ledge.seen = stage.now;
-      ledge.box = measure(ledge.el);
-      return ledge.box;
+      if (!ledge.el) return ledge.box;
+      if (ledge.seen !== stage.now) {
+        ledge.seen = stage.now;
+        const box = measure(ledge.el, stage.gone);
+        ledge.here = !!box;
+        // Whoever was about to use it still finds where it was
+        if (box) ledge.box = box;
+      }
+      return ledge.here ? ledge.box : null;
     },
 
     /** On the floor, but behind the bar or a button, where nobody would see them. */
@@ -167,6 +173,9 @@ export function createStage() {
       if (stage.bar && !stage.bar.wide && !stage.show) return x > stage.bar.left - 16 && x < stage.bar.right + 16;
       return !stage.bar && x > stage.w - 100;
     },
+
+    /** Is there anything under this place? A line of words has holes in it when some of them are gone. */
+    holds: (ledge, x) => !!stage.look(ledge) && !(ledge.box.missing || []).some(([l, r]) => x > l && x < r),
 
     /** There is room to stand on it below the header, and it is above the floor. */
     inView({ box }) {
@@ -176,7 +185,7 @@ export function createStage() {
     /** The first thing a fall from here would end on. */
     below(x, y) {
       return stage.ledges
-        .filter((l) => stage.look(l) && l.box.top > y && x > l.box.left + 6 && x < l.box.right - 6)
+        .filter((l) => stage.holds(l, x) && l.box.top > y && x > l.box.left + 6 && x < l.box.right - 6)
         .reduce((best, l) => (l.box.top < best.box.top ? l : best), stage.floor);
     },
 
@@ -255,17 +264,20 @@ export function createStage() {
   return stage;
 }
 
-function measure(el) {
-  if (!el.isConnected || el.style.visibility === 'hidden') return null; // broken in the film
-  let r = el.getBoundingClientRect();
+function measure(el, gone) {
+  // Something that is only cracked still holds
+  if (!el.isConnected || gone.has(el)) return null;
+  const r = el.getBoundingClientRect();
   if (r.width < 40 || r.height < 8) return null;
   if (el.id !== 'ladybug-h1-bite-target') return { left: r.left, right: r.right, top: r.top + 1, bottom: r.bottom };
   // The title: they stand on the letters of its first line
-  const words = [...el.querySelectorAll('.ladybug-h1-word')].filter((word) => word.style.visibility !== 'hidden').map((word) => word.getBoundingClientRect()).filter((w) => w.width);
+  const words = [...el.querySelectorAll('.ladybug-h1-word')].map((word) => ({ word, r: word.getBoundingClientRect() })).filter((w) => w.r.width);
   if (!words.length) return null;
-  const line = words.filter((w) => Math.abs(w.top - words[0].top) < 6);
-  r = words[0];
-  return { left: Math.min(...line.map((w) => w.left)) - 4, right: Math.max(...line.map((w) => w.right)) + 4, top: r.top + r.height * 0.14, bottom: r.bottom };
+  const first = words[0].r;
+  const line = words.filter((w) => Math.abs(w.r.top - first.top) < 6);
+  const missing = line.filter((w) => gone.has(w.word)).map((w) => [w.r.left - 5, w.r.right + 5]);
+  if (missing.length === line.length) return null;
+  return { left: Math.min(...line.map((w) => w.r.left)) - 4, right: Math.max(...line.map((w) => w.r.right)) + 4, top: first.top + first.height * 0.14, bottom: first.bottom, missing };
 }
 
 /** What is fixed to the window is in the layer that stays still, and so is whoever stands on it. */

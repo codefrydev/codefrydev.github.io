@@ -4,7 +4,7 @@
  *
  * A mind is a generator that is asked for one step in every tick, so "walk there, then jump" is written just so.
  */
-import { clamp, mix, toward, TAU } from './puppet.js';
+import { clamp, mix, oneOf, toward, TAU } from './puppet.js';
 import { inside, layerOf } from './stage.js';
 
 const GRAVITY = 0.32; // pixels, in a tick, in a tick
@@ -22,9 +22,11 @@ export function* wait(ticks) {
 export function createActor(stage, { name, kind, make, size, grip, wide, stride, jumps, pace }) {
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'crew-one is-out');
-  svg.innerHTML = `<g data-a="flip"></g><g data-a="say" visibility="hidden"><path fill="#fff" stroke="#1b2036" stroke-width="2"/><text fill="#1b2036" y="-8"></text></g>`;
+  svg.innerHTML = `<g data-a="flip"></g><path data-a="belt" fill="none" stroke="#e2474b" stroke-width="3.4" stroke-linecap="round"/><g data-a="say" visibility="hidden"><path fill="#fff" stroke="#1b2036" stroke-width="2"/><text fill="#1b2036" y="-8"></text></g>`;
   const flip = svg.querySelector('[data-a="flip"]');
   const bubble = svg.querySelector('[data-a="say"]');
+  const belt = svg.querySelector('[data-a="belt"]');
+  let belted = false;
   const body = make(flip);
 
   const me = {
@@ -40,7 +42,13 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
     phase: 0, run: 0, turn: 1, spin: 0, grow: 1, rise: 0,
     gaze: null, // a function that says what it looks at
     lost: 0,
+    strapped: false, // in a seat of the cinema
+    lift: 0, drop: 0, // how far the belt lets it rise, and how fast it comes down
+    tumbled: false, // it has just fallen hard
+    ouch: false,
   };
+  let lastPull = 1;
+  let bumped = -100;
   const eyes = { x: 0, y: 0, w: 0 };
   const was = { x: 0, y: 0, phase: 0, turn: 1, spin: 0, grow: 1, vx: 0, vy: 0 };
   let said = 0;
@@ -118,14 +126,17 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
     me.be(vy < 0 ? 'air' : 'umbrella', 8);
   };
 
-  me.fall = (vx = 0, vy = 0) => {
+  /** hard: what it stood on broke. Then there is no time for an umbrella. */
+  me.fall = (vx = 0, vy = 0, hard = false) => {
     me.ledge = null;
+    me.strapped = false;
     if (kind === 'robot') {
       me.into('screen');
       me.air = { kind: 'fly' };
       return;
     }
-    me.air = { kind: 'fall', vx, vy };
+    me.air = { kind: 'fall', vx, vy, hard };
+    if (hard) me.say(oneOf(kind === 'dog' ? ['?!'] : ['aaah!', 'whoa!', 'oh no!']), 60);
     me.be('air', 8);
   };
 
@@ -178,9 +189,10 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
     }
     if (air.kind !== 'fall') return;
 
-    // Let go, or with the ground gone from under it
+    // Let go, or with the ground gone from under it. In the film there may be no gravity, or too much of it.
     const from = me.y;
-    air.vy = Math.min(17, air.vy + GRAVITY * 1.3);
+    const pull = pulled();
+    air.vy = clamp(air.vy + GRAVITY * 1.3 * pull, -17, 17);
     air.vx *= 0.99;
     me.x += air.vx;
     me.y += air.vy;
@@ -189,10 +201,65 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
       me.x = clamp(me.x, 16, stage.w - 16);
       air.vx *= -0.5;
     }
+    if (pull <= 0) {
+      me.be('held', 10);
+      const top = stage.sky + grip * 1.6 * size;
+      if (me.y < top) {
+        me.y = top;
+        air.vy *= pull ? 0 : -0.6;
+      }
+      if (me.y > stage.floor.box.top) {
+        me.y = stage.floor.box.top;
+        air.vy = -Math.abs(air.vy) * 0.6 - 0.4;
+      }
+      return;
+    }
+    me.be('air', 8);
     const under = stage.below(me.x, from - 2);
-    if (air.vy > 0 && me.y >= under.box.top) land(under, me.x - under.box.left, true);
-    else if (kind === 'person' && air.vy > 7 && under.box.top - me.y > 170) me.sail(under, me.x - under.box.left, 3);
+    if (air.vy > 0 && me.y >= under.box.top) {
+      land(under, me.x - under.box.left, true);
+      me.tumbled = !!air.hard || air.vy > 11;
+      if (stage.show && stage.show.landed) stage.show.landed(me.x, air.vy);
+    } else if (kind === 'person' && !air.hard && air.vy > 7 && under.box.top - me.y > 170) me.sail(under, me.x - under.box.left, 3);
   }
+
+  const pulled = () => (stage.show && stage.show.pull !== undefined ? stage.show.pull : 1);
+
+  /**
+   * In a seat there is a belt. When gravity goes, it holds whoever sits there just above the seat, and when gravity
+   * comes back they sit down with a bump.
+   */
+  function float() {
+    const pull = me.strapped && kind !== 'robot' ? pulled() : 1; // the robot flies anyway
+    const goal = pull < 0 ? 34 : pull === 0 ? 20 + Math.sin(stage.now * 0.05 + me.off) * 7 : 0;
+    if (pull < 1) me.lift += (goal - me.lift) * 0.07;
+    else if (me.lift > 0) {
+      me.lift -= me.drop;
+      me.drop += 0.5;
+      if (me.lift <= 0) {
+        me.lift = 0;
+        if (me.drop > 2.5) {
+          stage.bit(me.x, me.y, { dx: 18, dy: -6, life: 480 });
+          stage.bit(me.x, me.y, { dx: -18, dy: -6, life: 480 });
+        }
+      }
+    }
+    if (pull < 1) me.drop = 0;
+    if (me.lift > 1) me.spin = Math.sin(stage.now * 0.045 + me.off) * 0.14 * Math.min(1, me.lift / 20);
+    // The popcorn has no belt
+    if (pull < 1 && lastPull === 1 && kind === 'person') {
+      for (let i = 0; i < 7; i++) stage.bit(me.x + me.dir * 12 + i * 2, me.y - 44 * size, { text: '●', colour: i % 2 ? '#f6e2a6' : '#fff4d0', dx: (i - 3) * 9, dy: -150 - i * 18, life: 2400, late: i * 70, size: 0.75, turn: 200 });
+    }
+    lastPull = pull;
+  }
+
+  /** Something fell on its head. */
+  me.bump = () => {
+    if (stage.now - bumped < 80) return false;
+    bumped = stage.now;
+    me.ouch = true;
+    return true;
+  };
 
   function hang() {
     const { x, y } = me.held;
@@ -218,8 +285,9 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
     }
     if (me.ledge && !me.held) {
       const box = stage.look(me.ledge);
-      if (!box || me.off < -80 || (me.ledge.el && me.off > box.right - box.left + 2)) {
-        me.fall();
+      const broke = !box || !stage.holds(me.ledge, box.left + me.off);
+      if (broke || me.off < -80 || (me.ledge.el && me.off > box.right - box.left + 2)) {
+        me.fall(0, 0, broke && !!stage.show);
         me.mind = null;
       } else {
         me.x = box.left + me.off;
@@ -229,12 +297,13 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
       }
     }
 
-    if (!me.air || me.air.kind === 'arc') me.spin += (0 - me.spin) * 0.2;
+    float();
+    if (me.lift <= 1 && (!me.air || me.air.kind === 'arc')) me.spin += (0 - me.spin) * 0.2;
     if (me.held) me.spin += (clamp((was.vx || 0) * 0.035, -0.7, 0.7) - me.spin) * 0.12;
     me.turn = toward(me.turn, me.dir, 0.24);
     const vx = me.x + (me.layer === 'page' ? stage.scroll.x : 0) - was.x;
     const vy = me.y + (me.layer === 'page' ? stage.scroll.y : 0) - was.y;
-    body.tick(((vx - was.vx) * me.dir) / size, (vy - was.vy) / size);
+    body.tick(((vx - was.vx) * me.dir) / size, (vy - was.vy) / size - (me.lift > 4 ? 5 : 0));
     was.vx = vx;
     was.vy = vy;
     watch();
@@ -265,7 +334,14 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
     let turn = mix(was.turn, me.turn, part);
     if (Math.abs(turn) < 0.3) turn = turn < 0 ? -0.3 : 0.3; // never as thin as paper
     const spin = mix(was.spin, me.spin, part);
-    svg.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    svg.style.transform = `translate3d(${x.toFixed(2)}px, ${(y - me.lift).toFixed(2)}px, 0)`;
+    if (me.lift > 1 || belted) {
+      // From one side of the seat over the lap to the other
+      belted = me.lift > 1;
+      const w = (kind === 'dog' ? 17 : 21) * size;
+      const lap = -(kind === 'dog' ? 26 : 24) * size;
+      belt.setAttribute('d', belted ? `M-4 ${me.lift.toFixed(1)}Q${-w * 1.5} ${me.lift * 0.4} ${-w} ${lap}Q0 ${lap + 6} ${w} ${lap}Q${w * 1.5} ${me.lift * 0.4} 4 ${me.lift.toFixed(1)}` : '');
+    }
     flip.setAttribute('transform', `scale(${(s * turn).toFixed(3)} ${s.toFixed(3)})${Math.abs(spin) > 0.002 ? ` rotate(${((spin * me.dir * 180) / Math.PI).toFixed(1)} 0 ${-grip})` : ''}`);
     const pose = body.draw(stage.now + part, { phase: mix(was.phase, me.phase, part), run: me.run, rise: me.rise }, eyes.w > 0 ? eyes : null);
 
@@ -307,7 +383,8 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
     yield* wait(9);
     if (!stage.look(ledge)) return;
     const box = ledge.box;
-    if (kind === 'person' && (box.top - me.y > 300 || me.y - box.top > 210)) me.sail(ledge, off, -4);
+    // The umbrella is for a quiet day. When a film is about to begin they just jump.
+    if (kind === 'person' && ((box.top - me.y > 300 && !stage.show) || me.y - box.top > 210)) me.sail(ledge, off, -4);
     else me.jump(ledge, off, clear);
     while (me.air) yield;
     me.be('land', 4);
@@ -328,10 +405,10 @@ export function createActor(stage, { name, kind, make, size, grip, wide, stride,
       // Straight up or down looks odd: it starts a little to one side
       let from = clamp(x - here.left, 14, wide - 14);
       if (Math.abs(here.left + from - x) < 30) from = from > wide / 2 ? from - 46 : from + 46;
-      yield* me.walk(clamp(from, 14, wide - 14), Math.abs(from - me.off) > 220 ? me.pace.run : pace);
+      yield* me.walk(clamp(from, 14, wide - 14), Math.abs(from - me.off) > 220 ? Math.max(me.pace.run, pace || 0) : pace);
       if (me.ledge && stage.look(spot.ledge) && (layerOf(spot.ledge) === 'screen' || stage.inView(spot.ledge))) yield* me.leap(spot.ledge, spot.off);
     } else {
-      yield* me.walk(spot.off, Math.abs(spot.off - me.off) > 320 ? me.pace.run : pace);
+      yield* me.walk(spot.off, Math.abs(spot.off - me.off) > 320 ? Math.max(me.pace.run, pace || 0) : pace);
     }
     me.goal = null;
     return me.ledge === spot.ledge;

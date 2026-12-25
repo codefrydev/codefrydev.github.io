@@ -766,6 +766,10 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         fast: function (on) {
             fasting = on;
             var h1 = getH1BiteTarget();
+            if (on && state === 'tooltile') {
+                endToolTileVisit(); // the card may not be there much longer
+                takeOff();
+            }
             if (!on || !h1) return;
             if (state === 'h1feast') endH1Feast(true);
             else if (h1.querySelector('.ladybug-h1-char-eaten')) {

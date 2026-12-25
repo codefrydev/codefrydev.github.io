@@ -115,7 +115,7 @@ export function* play(film, go) {
     yield* inTurn(5, all.map((one) => (function* () {
       const x = mix(Math.max(r.left, X(0)) + 20, Math.min(r.right, X(1)) - 20, Math.random());
       yield* walk(one, clamp(x + (one.x < x ? -40 : 40) * S, 20, stage.w - 20), 3.4);
-      yield* leap(one, x, r.top, 40);
+      yield* leap(one, x, target, 40);
     })()));
     wreck.crack(el, (r.left + r.right) / 2, r.top);
     world.pow((r.left + r.right) / 2, r.top - 10, 'creak');

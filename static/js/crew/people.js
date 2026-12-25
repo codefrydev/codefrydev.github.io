@@ -310,6 +310,12 @@ const POSES = {
     put(p, 'n', mix(17, 13, up), mix(-38, -80, up));
     return put(p, 'f', 24, -27);
   },
+  /** Something is coming down. */
+  duck(t) {
+    const p = { ...POSES.lotus(t), laptop: 0, lean: 0.36, head: 0.3, eyes: 'asleep', mouth: 'oh', brow: -0.6 };
+    put(p, 'n', 27, -92 + wave(t, 0.5, 1));
+    return put(p, 'f', 36, -84 - wave(t, 0.5, 1));
+  },
   asleep(t) {
     const p = { ...POSES.lotus(t), laptop: 0, lean: 0.2 + wave(t, 0.03, 0.02), head: 0.42 + wave(t, 0.03, 0.04), eyes: 'asleep', mouth: 'flat', brow: 0, lx: 0, ly: 0.3 };
     put(p, 'n', 10, -22);

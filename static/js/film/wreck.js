@@ -41,6 +41,24 @@ export function createWreck(stage, world) {
   const holes = [];
   let back = -1; // ticks since undo() began
 
+  /** Off the head of somebody in the seats. */
+  function bounce(p) {
+    const x = p.cx + p.x - stage.scroll.x;
+    const y = p.cy + p.y - stage.scroll.y;
+    stage.cast.forEach((who) => {
+      if (!who.strapped || who.away || who.kind === 'robot') return;
+      const r = 26 * who.size;
+      const head = who.y - (who.kind === 'dog' ? 58 : 104) * who.size;
+      const wide = Math.abs(Math.cos(p.a)) * p.hw + Math.abs(Math.sin(p.a)) * p.hh;
+      if (Math.abs(x - who.x) > wide + r * 0.7 || y + p.hh < head - r || y - p.hh > head) return;
+      if (!who.bump()) return;
+      world.sound.piece('word', p.hw, p.vy, x);
+      p.vy *= -0.38;
+      p.vx += (x < who.x ? -1 : 1) * rnd(1.4, 3.2);
+      p.va += rnd(-0.08, 0.08);
+    });
+  }
+
   const wreck = {
     /** What can be broken, and is in view. */
     things() {
@@ -132,8 +150,19 @@ export function createWreck(stage, world) {
       });
     },
 
+    /** The thing whose upper edge is at this place. */
+    under(x, y) {
+      const el = wreck.things().concat(broken.filter((b) => !b.loose).map((b) => b.el)).find((one) => {
+        const r = one.getBoundingClientRect();
+        return Math.abs(r.top - y) < 9 && x > r.left - 4 && x < r.right + 4;
+      });
+      const r = el && el.getBoundingClientRect();
+      return el ? { el, left: r.left, top: r.top } : null;
+    },
+
     let(item) {
       item.loose = true;
+      stage.gone.add(item.el);
       item.floor = stage.floor.box.top + stage.scroll.y;
       item.roof = stage.sky + stage.scroll.y;
     },
@@ -220,6 +249,7 @@ export function createWreck(stage, world) {
             p.vx *= world.pull ? 0.72 : 1;
             if (world.pull) p.va = p.va * 0.7 - Math.sin(2 * p.a) * (p.hw > p.hh ? 0.022 : -0.022);
           }
+          if (world.pull > 0 && p.vy > 4) bounce(p);
           if (p.y > low) {
             p.y = low;
             world.sound.piece(item.kind, p.hw, p.vy, p.cx + p.x - stage.scroll.x);
@@ -254,6 +284,7 @@ export function createWreck(stage, world) {
     clear() {
       broken.forEach((item) => {
         item.el.style.visibility = item.was;
+        stage.gone.delete(item.el);
         item.pieces.forEach((p) => p.box.remove());
       });
       holes.forEach((h) => h.svg.remove());

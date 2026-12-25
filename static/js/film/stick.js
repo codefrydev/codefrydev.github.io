@@ -81,11 +81,13 @@ export function createStick(world, look, scale) {
     look, points, x: 0, y: 0, dir: 1, size: 1, phase: 0, run: 0, roll: 0,
     limp: false, grip: 1, // how strong the muscles are
     pitch: 1, // of the voice, compared with others who look the same
+    on: null, // the thing on the page it stands on, if it is not the floor: { el, left, top }
     away: true, drawn: 1, air: null, tied: 0, bag: false, words: null,
   };
   let turn = 1;
   let thud = 0; // when it last hit the floor
   let foot = 0;
+  let upAt = 0; // when it gets up by itself, after a fall that was not in the story
   const px = () => scale * me.size;
   poseOf.be('stand', 1, 0);
   me.be = (pose, ticks = 7) => {
@@ -133,7 +135,7 @@ export function createStick(world, look, scale) {
 
   /** Puts it somewhere at once, in its pose. */
   me.put = (x, y, dir = me.dir, roll = 0) => {
-    Object.assign(me, { x, y, dir, roll, limp: false, grip: 1, away: false, lastX: x, lastY: y });
+    Object.assign(me, { x, y, dir, roll, on: null, limp: false, grip: 1, away: false, lastX: x, lastY: y });
     world.sound.enter(me);
     turn = dir;
     goals().forEach((q, i) => Object.assign(points[i], { x: q.x, y: q.y, ox: q.x, oy: q.y, dx: q.x, dy: q.y }));
@@ -154,6 +156,8 @@ export function createStick(world, look, scale) {
   me.hit = (vx, vy, spin = 0.5) => {
     world.sound.hit(me, vx, vy);
     me.limp = true;
+    me.on = null;
+    upAt = 0;
     me.air = null;
     me.grip = 0;
     const top = points[HEAD].y;
@@ -168,6 +172,7 @@ export function createStick(world, look, scale) {
   me.rise = () => {
     if (!me.limp) return;
     me.limp = false;
+    upAt = 0;
     me.x = points[HIP].x;
     me.y = world.floor();
     me.grip = 0.02;
@@ -226,8 +231,37 @@ export function createStick(world, look, scale) {
     }
   }
 
+  /** There is nothing under it. It falls, and gets up again by itself. */
+  me.slip = () => {
+    me.hit((Math.random() - 0.5) * 2, 0.6, Math.random() - 0.5);
+    upAt = world.now + 100;
+  };
+
+  /** Whatever it stands on takes it along, and when that breaks it falls. */
+  function footing() {
+    if (upAt && world.now > upAt) {
+      if (me.limp) {
+        me.rise();
+        upAt = world.now + 44;
+      } else {
+        upAt = 0;
+        me.be('stand', 10);
+      }
+    }
+    if (!me.on || me.limp) return;
+    const r = world.holds(me.on.el);
+    if (!r || me.x < r.left - 3 || me.x > r.right + 3) {
+      me.slip();
+      return;
+    }
+    if (r.left !== me.on.left || r.top !== me.on.top) me.shift(r.left - me.on.left, r.top - me.on.top);
+    me.on.left = r.left;
+    me.on.top = r.top;
+  }
+
   me.tick = () => {
     if (me.away) return;
+    footing();
     turn = toward(turn, me.dir, 0.25);
     // A foot comes down twice in every round of steps
     const down = Math.floor(me.phase * 2);

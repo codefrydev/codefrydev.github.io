@@ -74,6 +74,8 @@ function play(crew, done, name) {
     pull: 1, // gravity: 1 is down, -1 is up, and 0 is none
     floor: () => stage.floor.box.top,
     roof: () => stage.sky,
+    /** Where a thing on the page is, or null when it is in pieces. */
+    holds: (el) => (stage.gone.has(el) || !el.isConnected ? null : el.getBoundingClientRect()),
     // Not into the seats
     walls: () => [crew.wings[0] - 18, crew.wings[1] + 18],
     dust(x, y, n) {
@@ -167,11 +169,15 @@ function play(crew, done, name) {
       return one ? one.middle() : null;
     });
     yield* wait(70);
+    // It does not begin while somebody is still on the stage
+    if (!crew.seated()) film.caption('Please take your seats.');
+    for (let t = 0; t < 330 && !crew.seated(); t++) yield;
     yield* show.play(me, createMoves(me));
   })();
 
   function tick() {
     world.now += 1;
+    if (stage.show) stage.show.pull = world.pull; // those in the seats feel it too
     if (world.now % 6 === 0) crew.progress(Math.min(0.99, world.now / show.length));
     const due = later.filter((l) => l.at <= world.now);
     later = later.filter((l) => l.at > world.now);
@@ -410,4 +416,4 @@ function keep(list, test) {
   for (let i = list.length - 1; i >= 0; i--) if (!test(list[i])) list.splice(i, 1);
 }
 
-window.cfdFilm = { play, films: Object.keys(FILMS), stop: () => film && film.stop(), hear: (on, audio) => film && film.hear(on, audio), seat: (...who) => film && film.world.sound.seat(...who) };
+window.cfdFilm = { play, films: Object.keys(FILMS), stop: () => film && film.stop(), hear: (on, audio) => film && film.hear(on, audio), seat: (...who) => film && film.world.sound.seat(...who), thump: (x, speed) => film && film.world.sound.land({ size: 1 }, speed, x) };

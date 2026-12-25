@@ -74,8 +74,14 @@ export function createMoves(film) {
       if (!who.limp) who.be('stand', 7);
     },
 
-    /** A jump to a place, and down on the feet. */
-    *leap(who, x, y = floor(), high = 50) {
+    /**
+     * A jump to a place, and down on the feet. to: how high that is, or a thing from props(). It may move while somebody
+     * is in the air, and whoever lands where nothing is any more falls.
+     */
+    *leap(who, x, to = floor(), high = 50) {
+      const level = () => (to.el ? to.r.top : to);
+      const y = level();
+      who.on = null;
       who.be('crouch', 5);
       yield* wait(8);
       const from = { x: who.x, y: who.y };
@@ -89,13 +95,20 @@ export function createMoves(film) {
         if (who.limp) return;
         const u = t / lasts;
         who.x = mix(from.x, x, u);
-        who.y = mix(from.y, y, u) - 4 * b * u * (1 - u);
+        who.y = mix(from.y, level(), u) - 4 * b * u * (1 - u);
         yield;
       }
       who.x = x;
-      who.y = y;
+      who.y = level();
+      if (who.y < floor() - 4) {
+        who.on = wreck.under(x, who.y);
+        if (!who.on) {
+          who.slip();
+          return;
+        }
+      }
       who.be('crouch', 3);
-      world.dust(x, y, 3);
+      world.dust(x, who.y, 3);
       yield* wait(7);
       if (!who.limp) who.be('stand', 6);
     },
@@ -227,7 +240,13 @@ export function createMoves(film) {
     },
 
     /** Things on the page that can be broken, and are in view. */
-    props: () => wreck.things().map((el) => ({ el, r: el.getBoundingClientRect() })),
+    props: () => wreck.things().map((el) => ({
+      el,
+      /** Where it is at this moment: the page may have been scrolled. */
+      get r() {
+        return el.getBoundingClientRect();
+      },
+    })),
     middle: (r) => ({ x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }),
     big: (list) => [...list].sort((a, b) => b.r.width * b.r.height - a.r.width * a.r.height)[0],
 
