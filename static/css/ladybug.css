@@ -4,8 +4,7 @@
 
 /* Gated: hidden until user clicks “Beta” (home) */
 #ladybug-container.ladybug-gate-hidden,
-#ladybug-particles-host.ladybug-gate-hidden,
-#ladybug-message.ladybug-gate-hidden {
+#ladybug-particles-host.ladybug-gate-hidden {
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
@@ -151,44 +150,6 @@ body.ladybug-no-cursor * {
 }
 
 /* ============================================================
-   Message Pill
-   ============================================================ */
-#ladybug-message {
-    position: fixed;
-    bottom: 1.5rem;
-    right: 1.5rem;
-    padding: 0.625rem 1.25rem;
-    border-radius: 9999px;
-    font-weight: 700;
-    font-size: 0.875rem;
-    letter-spacing: 0.025em;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-                0 4px 6px -4px rgba(0, 0, 0, 0.1);
-    opacity: 0;
-    transform: translateY(1rem);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    pointer-events: none;
-    z-index: 50;
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-}
-
-#ladybug-message.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-#ladybug-message.is-warning {
-    background: #fbbf24;
-    color: #451a03;
-}
-
-#ladybug-message.is-danger {
-    background: #dc2626;
-    color: #ffffff;
-}
-
-/* ============================================================
    Cursor "eaten" particle burst (namespaced)
    ============================================================ */
 #ladybug-particles-host {
@@ -308,32 +269,4 @@ main.home-sections [data-cfd-tool].ladybug-tile-boogie {
 @keyframes ladybug-tile-boogie {
     0%, 100% { transform: scale(0.97) rotate(-1.4deg); }
     50% { transform: scale(0.99) rotate(1.3deg); }
-}
-
-.ladybug-tool-mote {
-    position: fixed;
-    z-index: 9997;
-    pointer-events: none;
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    color: var(--text-secondary, #64748b);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-    animation: ladybug-mote-float 0.95s ease-out forwards;
-}
-
-@keyframes ladybug-mote-float {
-    0% {
-        opacity: 1;
-        transform: translate(0, 0) rotate(0deg) scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: translate(var(--lb-tmx), var(--lb-tmy)) rotate(16deg) scale(0.85);
-    }
-}
-
-[data-theme="dark"] .ladybug-tool-mote {
-    color: #fca5a5;
-    text-shadow: 0 0 8px rgba(220, 38, 38, 0.4);
 }

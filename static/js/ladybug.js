@@ -19,7 +19,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
     var bug = document.getElementById('ladybug-container');
     if (!bug) return; // Only run on pages that include the ladybug partial
 
-    var pill = document.getElementById('ladybug-message');
     var particlesHost = document.getElementById('ladybug-particles-host');
     var rig = createRig(bug);
 
@@ -53,7 +52,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
     var logoCooldown = 1200; // ticks before the next visit
 
     var hibernateSub = 'approach'; // 'approach' | 'sleep'
-    var hibernateSleepPillUntil = 0;
     var hibernateSleepSlot = 0;
     var hibernateRelocateCooldown = 0;
     var awake = 0; // ticks she still has on a dark page before bed
@@ -73,8 +71,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
     var toolSub = 'approach'; // 'approach' | 'sit' | 'play'
     var toolTileEl = null;
     var toolTileCooldown = 1000;
-    var toolPlayMotesDone = false;
-    var toolJokeIndex = 0;
 
     var annoyance = 0;
     var isCursorDestroyed = false;
@@ -83,17 +79,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
 
     var lastScrollX = 0;
     var lastScrollY = 0;
-
-    var toolJokeLines = [
-        'Certified click inspector: “{{n}}” gets a gold star. ⭐',
-        'Bug-tested: {{n}}. Shipping confidence +7%.',
-        'She’s naming her band “{{n}} & The Spots.”',
-        'Hot take: {{n}} pairs well with this exact ladybug.',
-        'Quality assurance is just a wing-flap for “{{n}}.”',
-        'Throwing some hype at “{{n}}” — *yeet!*',
-        'She read the label. {{n}} still scares the cursor. OK.',
-        'Micro-endorsement: “{{n}} & chill.”'
-    ];
 
     function clamp(value, min, max) {
         return Math.max(min, Math.min(max, value));
@@ -294,7 +279,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
 
     function endHibernateVisit() {
         if (state !== 'hibernate') return;
-        hibernateSleepPillUntil = 0;
         hibernateRelocateCooldown = 0;
         state = 'moving';
         hibernateSub = 'approach';
@@ -313,7 +297,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         if (state === 'angry') annoyance = 0;
         clearLogoAnchorClasses();
 
-        hibernateSleepPillUntil = 0;
         hibernateSleepSlot = 0;
         hibernateRelocateCooldown = 0;
         awake = 0;
@@ -584,10 +567,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
 
     // ---------- Tool cards ----------
 
-    function getToolName(el) {
-        return (el && el.getAttribute('data-cfd-tool')) || 'this tool';
-    }
-
     function pickRandomToolButton() {
         var nodes = document.querySelectorAll('main.home-sections [data-cfd-tool]');
         var list = [];
@@ -600,26 +579,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         }
         if (list.length === 0) return null;
         return list[Math.floor(Math.random() * list.length)];
-    }
-
-    function spawnToolTextMotes(cx, cy) {
-        if (!particlesHost) return;
-        var words = ['nice!', 'haha', 'click!', '+1', 'ok??', 'yeet', 'hehe', 'wow', 'A+', 'beep', 'lfg'];
-        var k;
-        for (k = 0; k < 6; k++) {
-            var w = document.createElement('div');
-            w.className = 'ladybug-tool-mote';
-            w.textContent = words[Math.floor(Math.random() * words.length)];
-            w.style.left = (cx + (Math.random() - 0.5) * 36) + 'px';
-            w.style.top = (cy + (Math.random() - 0.5) * 18) + 'px';
-            w.style.setProperty('--lb-tmx', (Math.random() * 44 - 22) + 'px');
-            w.style.setProperty('--lb-tmy', (-45 - Math.random() * 35) + 'px');
-            w.style.animationDelay = (k * 0.06) + 's';
-            particlesHost.appendChild(w);
-            (function (el) {
-                setTimeout(function () { if (el.parentNode) el.remove(); }, 1200);
-            })(w);
-        }
     }
 
     function visitTool() {
@@ -636,7 +595,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         }
         toolTileEl = null;
         toolSub = 'approach';
-        toolPlayMotesDone = false;
         if (state === 'tooltile') {
             state = 'moving';
             stateTimer = 100;
@@ -708,68 +666,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         setTimeout(function () {
             if (ring.parentNode) ring.parentNode.removeChild(ring);
         }, 500);
-    }
-
-    // ---------- Message pill helpers ----------
-
-    var currentMessage = '';
-
-    function showMessage(msg, type) {
-        if (currentMessage === msg) return;
-        currentMessage = msg;
-        pill.textContent = msg;
-        pill.classList.remove('is-warning', 'is-danger');
-        if (type === 'danger')  pill.classList.add('is-danger');
-        if (type === 'warning') pill.classList.add('is-warning');
-        pill.classList.add('is-visible');
-    }
-
-    function hideMessage() {
-        if (currentMessage === '') return;
-        currentMessage = '';
-        pill.classList.remove('is-visible', 'is-warning', 'is-danger');
-    }
-
-
-    function updateMessage(isScared) {
-        if (fasting) {
-            hideMessage(); // nobody talks during the film
-        } else if (isCursorDestroyed) {
-            showMessage('Cursor eaten! Recovering... 🪲', 'danger');
-        } else if (state === 'angry') {
-            showMessage("IT'S ANGRY! RUN! 😡", 'danger');
-        } else if (state === 'hibernate' && hibernateSub === 'sleep' && ambientTime < hibernateSleepPillUntil) {
-            showMessage('Zzz… 🌙', 'normal');
-        } else if (state === 'playdead') {
-            showMessage('Playing dead... 🤫', 'warning');
-        } else if (annoyance > 100) {
-            showMessage('It\'s getting very annoyed... 😠', 'warning');
-        } else if (annoyance > 40) {
-            showMessage('You\'re bothering it...', 'warning');
-        } else if (isScared) {
-            showMessage('You scared it! 💨', 'warning');
-        } else if (state === 'flying') {
-            showMessage('Taking flight! 🪽', 'normal');
-        } else if (state === 'tooltile' && toolTileEl) {
-            var toolName = getToolName(toolTileEl);
-            if (toolSub === 'approach') {
-                showMessage('Diving toward a tool card... 🛬', 'normal');
-            } else if (toolSub === 'play') {
-                showMessage('Word confetti @ ' + toolName + ' — *yeet* 🎊', 'normal');
-            } else {
-                showMessage(toolJokeLines[toolJokeIndex].split('{{n}}').join(toolName), 'normal');
-            }
-        } else if (state === 'h1feast') {
-            if (h1Sub === 'biting') {
-                showMessage('Chomp! Hungry for letters... 🌿', 'warning');
-            } else {
-                showMessage('So hungry... heading for the title! 🥬', 'warning');
-            }
-        } else if (hunger > 38 && isIdle()) {
-            showMessage('Getting hungry...', 'warning');
-        } else {
-            hideMessage();
-        }
     }
 
     // ---------- Mouse, clicks, scrolling and theme ----------
@@ -1050,8 +946,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
             if (!fly(px, py, 5.2, true)) return;
             toolSub = 'sit';
             stateTimer = 110 + Math.floor(Math.random() * 55);
-            toolPlayMotesDone = false;
-            toolJokeIndex = Math.floor(Math.random() * toolJokeLines.length);
             toolTileEl.classList.add('ladybug-sat-tile');
             return;
         }
@@ -1065,10 +959,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
                 stateTimer = 78 + Math.floor(Math.random() * 50);
             }
         } else {
-            if (!toolPlayMotesDone) {
-                toolPlayMotesDone = true;
-                spawnToolTextMotes(x, y - SIZE * 0.15);
-            }
             want.wings = true;
             toolTileEl.classList.add('ladybug-tile-boogie');
             settle(px + Math.sin(ambientTime * 0.4) * 2.4, py, Math.PI + Math.sin(ambientTime * 0.27) * 0.24);
@@ -1098,7 +988,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         if (hibernateSub === 'approach') {
             if (!fly(at.px, at.py, 5.4, true)) return;
             hibernateSub = 'sleep';
-            hibernateSleepPillUntil = ambientTime + 150;
             setHibernateThemeSnoozeClass(bed === getThemeToggle());
             return;
         }
@@ -1164,8 +1053,6 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
             if (awake > 0) awake--;
             else beginHibernateFromTheme();
         }
-
-        updateMessage(isScared);
 
         if (isIdle()) perch = null;
         if (state === 'h1feast') {
@@ -1320,7 +1207,7 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         if (!isLadybugGateHidden()) return;
         stopBetaTeaserLoop();
         endBetaTeaser();
-        [bug, particlesHost, pill].forEach(function (el) {
+        [bug, particlesHost].forEach(function (el) {
             if (el) el.classList.remove('ladybug-gate-hidden');
         });
         document.querySelectorAll('#ladybug-reveal-alpha, #ladybug-reveal-beta').forEach(function (btn) {
@@ -1343,8 +1230,7 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
         if (state === 'logo') endLogoVisit();
         if (state === 'hibernate') endHibernateVisit();
         annoyance = 0;
-        hideMessage();
-        [bug, particlesHost, pill].forEach(function (el) {
+        [bug, particlesHost].forEach(function (el) {
             if (el) el.classList.add('ladybug-gate-hidden');
         });
         document.querySelectorAll('#ladybug-reveal-alpha, #ladybug-reveal-beta').forEach(function (btn) {
@@ -1366,7 +1252,7 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
 
     // ---------- Boot ----------
 
-    [bug, particlesHost, pill].forEach(function (el) {
+    [bug, particlesHost].forEach(function (el) {
         if (el) el.hidden = false;
     });
     initH1BiteTarget();
