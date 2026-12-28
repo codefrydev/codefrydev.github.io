@@ -57,6 +57,14 @@
     "width": 2000,
     "height": 764
   },
+  "drawing-a-different-film-every-show-with-seed-numbers": {
+    "ground": "#14122e",
+    "sky": "#14122e",
+    "accent": "#ffda4b",
+    "scene": true,
+    "width": 2000,
+    "height": 1125
+  },
   "getting-started-with-frypdf-desktop-studio": {
     "ground": "#bb3d29",
     "sky": "#bb3d29",
@@ -70,6 +78,14 @@
     "accent": "#a51f56",
     "width": 2000,
     "height": 1525
+  },
+  "how-five-easter-egg-shorts-became-codefrydev-cinema": {
+    "ground": "#fff9ec",
+    "sky": "#fff9ec",
+    "accent": "#fc5156",
+    "scene": true,
+    "width": 2000,
+    "height": 1125
   },
   "how-many-bricks-do-i-need-for-a-wall": {
     "ground": "#e9d6c3",

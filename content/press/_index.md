@@ -31,6 +31,7 @@ You are welcome to use either as it stands.
 - [What 100,000 test games say about a popular strategy](/blog/chain-reaction-winning-strategies-corners-edges-and-cascades/)
 - [Why a computer can't place an atom on a picture of the Earth](/blog/how-far-can-you-zoom-before-numbers-run-out/), and how to make it
 - [Why a black box doesn't hide text in a PDF](/blog/getting-started-with-frypdf-desktop-studio/)
+- [How five easter-egg shorts became CodeFryDev Cinema](/blog/how-five-easter-egg-shorts-became-codefrydev-cinema/), plus [how its live voices and show numbers work](/blog/drawing-a-different-film-every-show-with-seed-numbers/)
 
 ## Logos & Media Assets
 

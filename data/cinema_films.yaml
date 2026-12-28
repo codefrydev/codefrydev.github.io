@@ -1,0 +1,22 @@
+# Featured halls in the Cinema spotlight on the homepage (layouts/partials/home/cinema.html).
+# slug matches https://film.codefrydev.in/films/<slug>/ and static/images/cinema-stills/<slug>.webp.
+- slug: hi-hungry
+  hall: "New · 1:15"
+  title: "Hi, Hungry"
+  tagline: "Gran offers a free lunch to anyone who can make Tabby laugh. Then Baron Blackout steals the punchline."
+- slug: one-line
+  hall: "Hall 1 · 1:30"
+  title: "One Line"
+  tagline: "It only wanted to see what was behind the wall."
+- slug: copy-paste
+  hall: "Hall 2 · 1:30"
+  title: "Copy, Paste"
+  tagline: "He was alone. Then he found two keys."
+- slug: the-title-fight
+  hall: "VS · 1:15"
+  title: "The Title Fight"
+  tagline: "Two will enter. Seven in the front rows judge."
+- slug: do-not-touch
+  hall: "Hall 10 · 1:30"
+  title: "Do Not Touch"
+  tagline: "Somebody touched it. Your seat is part of the film."

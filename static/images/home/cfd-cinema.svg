@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="26" fill="#fffaec"/>
+  <rect x="3" y="3" width="114" height="114" rx="23" stroke="#211d33" stroke-opacity="0.1" stroke-width="2"/>
+  <!-- Adapted from the updated popcorn bucket icon on film.codefrydev.in/icon.svg -->
+  <g transform="translate(18 16) scale(1.3125)" stroke="#211d33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#ffda55" d="M8 30Q-3 16 10 15Q10 5 21 8C24-1 38 1 39 7Q51 2 52 14Q65 15 56 30"/>
+    <path fill="#fff5c7" stroke-width="2" d="M13 30Q0 19 15 19Q16 10 26 16C26 6 39 6 42 16Q55 13 55 28"/>
+    <path fill="#ff5153" d="M7 25Q32 21 57 25L51 57Q33 63 14 57Z"/>
+    <path fill="#fff8e6" stroke="none" d="M15 26L21 26L25 58L20 57ZM28 26H36L35 59H30ZM43 26H49L45 57L40 58Z"/>
+    <path fill="#fff9ea" d="M5 23Q32 18 59 23L58 30Q32 27 6 30Z"/>
+    <g fill="#211d33" stroke="none">
+      <ellipse cx="23" cy="41" rx="3.6" ry="4.8"/>
+      <ellipse cx="42" cy="41" rx="3.6" ry="4.8"/>
+    </g>
+    <path d="M29 45Q32 50 36 45" fill="none"/>
+  </g>
+</svg>

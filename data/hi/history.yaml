@@ -1,5 +1,14 @@
 history:
   - date: '2026-12-25'
+    title: CodeFryDev Cinema
+    description: "पाँच स्टिक-फ़िगर शॉर्ट फ़िल्मों को अपना सिनेमा मिला: ग्यारह लाइव-ड्रॉ फ़िल्में, दोहराने योग्य शो नंबर, कॉमिक कहानियाँ, लाइव चैनल और 44 किरदार। अंग्रेज़ी में।"
+    link: "https://film.codefrydev.in/"
+  - date: '2026-12-25'
+    title: "होमपेज क्रू और स्टिक-फ़िगर सिनेमा"
+    description: "होमपेज पर Beta दबाते ही सात किरदार तस्वीर से बाहर निकल आते हैं, सीटें ले लेते हैं, और पाँच छोटी फ़िल्मों में से एक देखते हैं जो पेज को तोड़कर वापस जोड़ती है।"
+    link: "/"
+    glyph: sparkle
+  - date: '2026-12-25'
     title: Shorts for Android
     description: "CodeFryDev Shorts के पोस्टर अब ऐप में। स्वाइप करके देखें, किसी को विजेट या वॉलपेपर बनाएँ, या अपना पोस्टर लिखें। Google Play पर, अंग्रेज़ी में।"
     link: "https://play.google.com/store/apps/details?id=in.codefrydev.shorts"

@@ -3,7 +3,7 @@ categories:
   slug: creative-assets
   subtitle: Art, assets et apprentissage
   seeAllUrl: "/browse/creative-assets/"
-  previewCount: 12
+  previewCount: 14
   phosphorIcon: palette
   items:
   - name: Muraly
@@ -113,6 +113,25 @@ categories:
     - did you know
     - one idea to a screen
     - codefrydev shorts
+  - name: CodeFryDev Cinema
+    icon: cfd-cinema
+    url: https://film.codefrydev.in/
+    description: "Un petit cinéma pour des films très courts. Les personnages sont dessinés en direct, le son est généré sur le moment et chaque séance est différente. En anglais."
+    date: '2026-12-25'
+    phosphorIcon: sparkle
+    featured: true
+    external: true
+    aliases:
+    - cinema
+    - film
+    - films
+    - movies
+    - stick figure
+    - animation
+    - codefrydev cinema
+    - one line
+    - copy paste
+    - title fight
   - name: SVG Engine
     icon: cfd-svgengine
     url: "/svgengine/"

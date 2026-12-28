@@ -1,5 +1,14 @@
 history:
   - date: '2026-12-25'
+    title: CodeFryDev Cinema
+    description: "5本の棒人間ショートが独立した映画館になりました。ライブ描画の11作品、番号での再上映、コミックストーリー、ライブTV、44人の出演者（英語）。"
+    link: "https://film.codefrydev.in/"
+  - date: '2026-12-25'
+    title: "トップページの仲間と棒人間シネマ"
+    description: "トップページの Beta を押すと7人が絵から飛び出し、席に着いて、ページを壊して元に戻す5本の棒人間映画を観賞します。"
+    link: "/"
+    glyph: sparkle
+  - date: '2026-12-25'
     title: Shorts for Android
     description: "CodeFryDev Shorts のポスターがアプリになりました。スワイプで読み、ウィジェットや壁紙にしたり、自分の言葉で作ったりできます。Google Play で公開中（英語）。"
     link: "https://play.google.com/store/apps/details?id=in.codefrydev.shorts"

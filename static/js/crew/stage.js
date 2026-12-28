@@ -8,7 +8,7 @@
 import { between, clamp } from './puppet.js';
 
 const CARDS = 'main.home-sections [data-cfd-tool]';
-const PLACES = `#hero .search-trigger, #ladybug-h1-bite-target, ${CARDS}, main .hs-label, main .hs-card, main .hs-post__media, main .hs-coffee`;
+const PLACES = `#hero .search-trigger, #ladybug-h1-bite-target, ${CARDS}, main .hs-label, main .hs-marquee, main .hs-card, main .hs-post__media, main .hs-coffee`;
 const CORNER = 12; // the corners of a card are round
 
 const STYLE = `
@@ -53,6 +53,14 @@ body > .crew-play { position: fixed; right: 20px; bottom: 20px; z-index: 33; hei
 .crew-strip button { position: absolute; right: 4px; top: 50%; width: 44px; height: 44px; margin-top: -22px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .crew-strip button:focus-visible { outline: 2px solid #38bdf8; outline-offset: -8px; border-radius: 14px; }
 .crew-strip svg { width: 20px; height: 20px; }
+.crew-more { position: fixed; left: 50%; z-index: 32; display: inline-flex; align-items: center; gap: 6px; max-width: calc(100vw - 24px); margin-top: 10px; padding: 6px 8px 6px 14px; border: 1px solid #d99a2b; border-radius: 999px; background: #14122e; color: #fbeed3; font: 600 13px/1.2 system-ui, sans-serif; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .55); transform: translateX(-50%); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s ease, visibility .3s; }
+.crew-more.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+.crew-more a { color: #ffc857; text-decoration: none; white-space: nowrap; }
+.crew-more a:hover { color: #fbeed3; text-decoration: underline; text-underline-offset: 3px; }
+.crew-more button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: #fbeed3; font: 700 16px/1 system-ui, sans-serif; cursor: pointer; }
+.crew-more button:hover { background: rgba(255, 200, 87, .16); }
+.crew-more :is(a, button):focus-visible { outline: 2px solid #ffc857; outline-offset: 2px; }
+@media (max-width: 639.98px) { .crew-more { font-size: 12px; } .crew-more a { white-space: normal; text-align: center; } }
 #cfd-mobile-dock .cfd-mobile-dock__inner { transition: opacity .35s ease, transform .35s ease, visibility .35s; }
 .crew-show #cfd-cat-rail-wrap { opacity: 0; visibility: hidden; }
 .crew-show #cfd-mobile-dock { max-width: none; }

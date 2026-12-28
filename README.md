@@ -125,6 +125,10 @@ Single shorts are kept out of search results and the sitemap, because a page wit
 
 The red label with five posters leads to [shorts.codefrydev.in](https://shorts.codefrydev.in), a site of its own (repository `PrashantUnity/CFDPoster`). It isn't the `/shorts/` section of this site. To show other posters, change the list in `data/shorts_posters.yaml` and run `npm run build:posters`, which draws them with that site's own preview page. The words are `shorts` in the four `homepage.yaml` files, and the layout is `layouts/partials/home/shorts.html`. If a post in the list is deleted there, its link says "Gone", so replace it here too.
 
+## The Cinema marquee on the homepage
+
+The midnight-and-gold marquee below Shorts leads to [film.codefrydev.in](https://film.codefrydev.in/), a standalone site descended from the five stick-figure films in `static/js/film/` (the homepage `Beta` crew easter egg). To swap the five featured halls, edit `data/cinema_films.yaml` and update the matching 640 × 360 stills in `static/images/cinema-stills/`. The words are `cinema` in the four `homepage.yaml` files, and the layout is `layouts/partials/home/cinema.html`.
+
 ## Adding to the history page
 
 Put the new entry at the top of `data/history.yaml`, and its translation at the top of the same file in `data/hi`, `data/ja` and `data/fr`. The timeline, the counts, the filters and the "busiest month" flag follow from it.

@@ -1,5 +1,14 @@
 history:
   - date: "25 December 2026"
+    title: "CodeFryDev Cinema"
+    description: "The five stick-figure shorts got a cinema of their own: eleven live-drawn films, replayable show numbers, comic stories, a live channel and a cast of 44."
+    link: "https://film.codefrydev.in/"
+  - date: "25 December 2026"
+    title: "Homepage crew & stick-figure cinema"
+    description: "Click Beta on the homepage and the seven characters step out of the hero picture, take seats, and watch one of five stick-figure films wreck and rebuild the page."
+    link: "/"
+    glyph: sparkle
+  - date: "25 December 2026"
     title: "Shorts for Android"
     description: "The posters of CodeFryDev Shorts as an app. Swipe through them, put one on a widget or a wallpaper, or write your own. On Google Play."
     link: "https://play.google.com/store/apps/details?id=in.codefrydev.shorts"

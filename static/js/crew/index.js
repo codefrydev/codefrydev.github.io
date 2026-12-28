@@ -256,9 +256,28 @@ document.addEventListener('visibilitychange', () => {
 
 let strip = null; // the line for the captions
 let speaker = null;
+let more = null; // link to film.codefrydev.in after a show ends
+let moreTimer = null;
 let dusk = null; // the light over the page
 let button = null;
 let seen = false; // the film has been on since the page was opened
+
+function hideMore() {
+  clearTimeout(moreTimer);
+  moreTimer = null;
+  if (more) more.classList.remove('is-open');
+}
+
+function showMore() {
+  if (!more) return;
+  clearTimeout(moreTimer);
+  more.style.top = `${headerBottom()}px`;
+  more.classList.add('is-open');
+  moreTimer = setTimeout(() => {
+    if (more && (more.matches(':hover') || more.contains(document.activeElement))) return;
+    hideMore();
+  }, 10000);
+}
 
 function createCinema() {
   const add = (tag, name) => {
@@ -279,6 +298,14 @@ function createCinema() {
     window.cfdFilm.hear(!muted, audio);
     label();
   });
+  more = add('div', 'crew-more');
+  more.setAttribute('role', 'status');
+  more.innerHTML = '<a href="https://film.codefrydev.in/" target="_blank" rel="noopener noreferrer">6 more films, Live TV &amp; cast → CodeFryDev Cinema</a><button type="button" aria-label="Close">×</button>';
+  more.lastChild.addEventListener('click', hideMore);
+  more.addEventListener('mouseleave', () => {
+    if (more.classList.contains('is-open')) moreTimer = setTimeout(hideMore, 3500);
+  });
+  more.addEventListener('mouseenter', () => clearTimeout(moreTimer));
   dusk = add('div', 'crew-dusk');
   button = add('button', 'crew-play');
   button.type = 'button';
@@ -353,6 +380,7 @@ function roll() {
   const right = stage.w - 112;
   const wings = small ? [40, stage.w - 90] : [left + step * 2.8, right - step * 2.8];
   const seat = {};
+  hideMore();
   seen = true;
   stage.show = { at: () => null, cheers: 0, big: false, drawing: false };
   if (window.cfdLadybug) window.cfdLadybug.fast(true);
@@ -414,6 +442,7 @@ function roll() {
       }, 1600);
       if (window.cfdLadybug) window.cfdLadybug.fast(false);
       label();
+      showMore();
     },
     next
   );
@@ -483,7 +512,8 @@ function finish() {
   window.removeEventListener('pointermove', onMove);
   window.removeEventListener('pointerup', onUp);
   window.removeEventListener('pointercancel', onUp);
-  [strip, dusk, button].forEach((el) => el.remove());
+  hideMore();
+  [strip, more, dusk, button].forEach((el) => el.remove());
   stage.remove();
   if (audio) audio.close();
   audio = null;

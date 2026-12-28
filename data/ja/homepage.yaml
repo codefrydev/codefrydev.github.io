@@ -275,6 +275,16 @@ shorts:
   text: "数字、写真、クイズ。気になるポスターをタップするか、スワイプで順にどうぞ（英語）。"
   link: "Shorts を開く"
 
+cinema:
+  eyebrow: "上映中 · 全11作品"
+  title: "とても短い映画、毎回ちがう上映"
+  text: "登場人物はその場で描かれ、音声は任意で、各上映には再上映できる番号が付きます（英語）。"
+  link: "Cinema を開く"
+  stories: "ストーリー"
+  live: "ライブTV"
+  kernel: "The Daily Honk"
+  stars: "44人のスター"
+
 pick:
   title: "迷ったら、おまかせで。"
   text: "ボタンひとつで、{n}個の中からひとつ選びます。"

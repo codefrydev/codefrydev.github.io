@@ -1,0 +1,43 @@
+{{- /* A marquee band linking to film.codefrydev.in. Featured halls live in data/cinema_films.yaml, copy in `cinema` in homepage.yaml. */ -}}
+{{- $t := (partial "get-data.html" .).homepage.cinema -}}
+{{- $site := "https://film.codefrydev.in/" -}}
+{{- with $t }}
+<section id="cinema" data-section-label="Cinema" class="hs hs-cinema" aria-labelledby="cinema-heading">
+  <div class="hs__inner">
+    <div class="hs-marquee">
+      <div class="hs-marquee__text">
+        <p class="hs-marquee__eyebrow">{{ .eyebrow }}</p>
+        <h2 id="cinema-heading">{{ .title }}</h2>
+        <p class="hs-marquee__copy">{{ .text }}</p>
+        <div class="hs-marquee__actions">
+          <a href="{{ $site }}" class="hs-marquee__open" target="_blank" rel="noopener" hreflang="en" data-cfd-cta="home_cinema">{{ .link }}<span class="sr-only"> {{ i18n "tool_opens_new_tab" }}</span></a>
+          <ul class="hs-marquee__links" role="list">
+            <li><a href="{{ $site }}stories/" target="_blank" rel="noopener" hreflang="en" data-cfd-cta="home_cinema_stories">{{ .stories }}<span class="sr-only"> {{ i18n "tool_opens_new_tab" }}</span></a></li>
+            <li><a href="{{ $site }}live/" target="_blank" rel="noopener" hreflang="en" data-cfd-cta="home_cinema_live">{{ .live }}<span class="sr-only"> {{ i18n "tool_opens_new_tab" }}</span></a></li>
+            <li><a href="{{ $site }}kernel/" target="_blank" rel="noopener" hreflang="en" data-cfd-cta="home_cinema_kernel">{{ .kernel }}<span class="sr-only"> {{ i18n "tool_opens_new_tab" }}</span></a></li>
+            <li><a href="{{ $site }}stars/" target="_blank" rel="noopener" hreflang="en" data-cfd-cta="home_cinema_stars">{{ .stars }}<span class="sr-only"> {{ i18n "tool_opens_new_tab" }}</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="hs-marquee__shelf">
+        <ul class="hs-reels" aria-label="Featured films">
+          {{- range hugo.Data.cinema_films }}
+          <li>
+            <a class="hs-reel" href="{{ $site }}films/{{ .slug }}/" target="_blank" rel="noopener" hreflang="en" data-cfd-cta="home_cinema_film">
+              <span class="hs-reel__frame">
+                <img src="/images/cinema-stills/{{ .slug }}.webp" width="640" height="360" alt="{{ .title }} — {{ .tagline }}" lang="en" loading="lazy" decoding="async">
+              </span>
+              <span class="hs-reel__meta">
+                <span class="hs-reel__hall">{{ .hall }}</span>
+                <strong lang="en">{{ .title }}</strong>
+                <span class="sr-only"> {{ i18n "tool_opens_new_tab" }}</span>
+              </span>
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}

@@ -332,6 +332,16 @@ shorts:
   text: "A number, a photo, a question. Tap a poster, or swipe through them all."
   link: "Open Shorts"
 
+cinema:
+  eyebrow: "Now showing · 11 films"
+  title: "Very short films, different in every show"
+  text: "The figures are drawn while you watch, sound is optional, and every show has a number you can replay."
+  link: "Open Cinema"
+  stories: "Stories"
+  live: "Live TV"
+  kernel: "The Daily Honk"
+  stars: "Meet the 44 stars"
+
 pick:
   title: "Can't decide? Let us pick."
   text: "One press, one of {n} tools and games."

@@ -275,6 +275,16 @@ shorts:
   text: "Un nombre, une photo, une question. Touchez une affiche, ou faites-les toutes défiler. En anglais."
   link: "Ouvrir Shorts"
 
+cinema:
+  eyebrow: "À l’affiche · 11 films"
+  title: "Des films très courts, différents à chaque séance"
+  text: "Les personnages se dessinent sous vos yeux, le son est facultatif, et chaque séance garde son numéro. En anglais."
+  link: "Ouvrir Cinema"
+  stories: "Histoires"
+  live: "TV en direct"
+  kernel: "The Daily Honk"
+  stars: "Les 44 vedettes"
+
 pick:
   title: "Vous hésitez ? On choisit pour vous."
   text: "Un clic, un outil ou un jeu parmi {n}."

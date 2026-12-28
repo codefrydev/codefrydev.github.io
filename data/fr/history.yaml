@@ -1,5 +1,14 @@
 history:
   - date: '2026-12-25'
+    title: CodeFryDev Cinema
+    description: "Les cinq courts-métrages en bonhommes bâtons ont désormais leur propre cinéma : onze films dessinés en direct, numéros de séance rejouables, histoires illustrées, chaîne live et 44 personnages. En anglais."
+    link: "https://film.codefrydev.in/"
+  - date: '2026-12-25'
+    title: "Équipe de l’accueil & cinéma bâton"
+    description: "Cliquez sur Beta sur l’accueil : les sept personnages sortent de l’image, s’assoient et regardent l’un des cinq courts-métrages démonter puis réparer la page."
+    link: "/"
+    glyph: sparkle
+  - date: '2026-12-25'
     title: Shorts pour Android
     description: "Les affiches de CodeFryDev Shorts dans une application. Faites-les défiler, gardez-en une en widget ou en fond d’écran, ou écrivez la vôtre. Sur Google Play, en anglais."
     link: "https://play.google.com/store/apps/details?id=in.codefrydev.shorts"

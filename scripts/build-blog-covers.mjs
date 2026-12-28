@@ -429,6 +429,141 @@ const covers = {
     const hop = [0, 1, 2].map((i) => { const [x0, y0] = spot(i); const [x1, y1] = spot(i + 1); return path(`M${x0} ${y0 - 36 * shrink ** i}Q${(x0 + x1) / 2} ${Math.min(y0, y1) - 130 * shrink ** (i * 0.7)} ${x1} ${y1 - 34 * shrink ** (i + 1)}`, { stroke: '#b4235f', strokeWidth: 9 * 0.8 ** i, strokeDasharray: `1 ${17 * 0.8 ** i}`, strokeLinecap: 'round' }); }).join('');
     return page('#ffffff', slide(0) + hop);
   },
+  'how-five-easter-egg-shorts-became-codefrydev-cinema'() {
+    // Editorial 5 -> 11 diagram on film.codefrydev.in's updated paper/ink/sun/cherry palette.
+    // Essential story sits in y=48..356 so the 1200x630 OG preview never crops the main graphic.
+    const bg = '#fff9ec';
+    const pen = '#201e33';
+    const sun = '#ffda4b';
+    const cherry = '#fc5156';
+    const inkSoft = '#4f4a69';
+    // Subtle paper dot grid on the background
+    const dots = Array.from({ length: 13 }, (_, row) =>
+      Array.from({ length: 24 }, (_, col) => disc(30 + col * 50, 26 + row * 52, 2, pen, { opacity: 0.06 })).join('')
+    ).join('');
+    // Left card: homepage Beta easter egg with 5 film strips
+    const browser = g(
+      rect(76, 86, 360, 256, '#ffffff', 18, { stroke: pen, strokeWidth: 5 })
+      + rect(76, 86, 360, 48, pen, 18)
+      + rect(76, 114, 360, 20, pen)
+      + disc(108, 110, 7, cherry)
+      + disc(130, 110, 7, sun)
+      + disc(152, 110, 7, '#67d1a6')
+      + rect(326, 97, 86, 26, sun, 13)
+      + text('BETA', 369, 115, 16, pen, { textAnchor: 'middle', letterSpacing: '1' })
+      + text('5', 110, 232, 92, pen, { letterSpacing: '-3' })
+      + text('EASTER EGG', 182, 188, 22, inkSoft, { letterSpacing: '1' })
+      + text('SHORTS', 182, 214, 22, inkSoft, { letterSpacing: '1' })
+      + Array.from({ length: 5 }, (_, i) => rect(110 + i * 58, 266, 48, 46, i % 2 ? '#e9e4f5' : '#ffe89a', 8, { stroke: pen, strokeWidth: 3.5 })).join('')
+    );
+    // Dashed cherry arc connector
+    const arrow = path('M456 214Q508 164 554 214', { stroke: cherry, strokeWidth: 6, strokeDasharray: '10 12', strokeLinecap: 'round' })
+      + path('M541 198L560 219L533 223', { stroke: cherry, strokeWidth: 6, strokeLinecap: 'round', strokeLinejoin: 'round' });
+    // Right card: Cinema marquee with 11 film tiles + updated popcorn bucket mark
+    const tiles = Array.from({ length: 11 }, (_, i) => {
+      const col = i % 4;
+      const row = Math.floor(i / 4);
+      const tx = 610 + col * 84;
+      const ty = 152 + row * 54;
+      const fill = i < 5 ? '#353054' : i < 10 ? sun : cherry;
+      const numFill = i < 5 ? '#fff9ec' : i < 10 ? pen : '#ffffff';
+      return rect(tx, ty, 72, 42, fill, 9, { stroke: i === 10 ? '#ffffff' : 'none', strokeWidth: i === 10 ? 2.5 : 0 })
+        + text(String(i + 1).padStart(2, '0'), tx + 36, ty + 28, 22, numFill, { textAnchor: 'middle' });
+    }).join('');
+    // Updated smiling popcorn bucket mark from film.codefrydev.in/icon.svg
+    const popcorn = g(
+      '<path fill="#ffda55" stroke="#211d33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M8 30Q-3 16 10 15Q10 5 21 8C24-1 38 1 39 7Q51 2 52 14Q65 15 56 30"/>'
+      + '<path fill="#fff5c7" stroke="#211d33" stroke-width="2" stroke-linejoin="round" d="M13 30Q0 19 15 19Q16 10 26 16C26 6 39 6 42 16Q55 13 55 28"/>'
+      + '<path fill="#ff5153" stroke="#211d33" stroke-width="3" stroke-linejoin="round" d="M7 25Q32 21 57 25L51 57Q33 63 14 57Z"/>'
+      + '<path fill="#fff8e6" d="M15 26L21 26L25 58L20 57ZM28 26H36L35 59H30ZM43 26H49L45 57L40 58Z"/>'
+      + '<path fill="#fff9ea" stroke="#211d33" stroke-width="3" stroke-linejoin="round" d="M5 23Q32 18 59 23L58 30Q32 27 6 30Z"/>'
+      + '<ellipse cx="23" cy="41" rx="3.6" ry="4.8" fill="#211d33"/>'
+      + '<ellipse cx="42" cy="41" rx="3.6" ry="4.8" fill="#211d33"/>'
+      + '<path fill="none" stroke="#211d33" stroke-width="3" stroke-linecap="round" d="M29 45Q32 50 36 45"/>',
+      { transform: 'translate(960 152) scale(2.15)' }
+    );
+    const cinema = g(
+      rect(578, 72, 548, 282, '#14122e', 20, { stroke: pen, strokeWidth: 5 })
+      + rect(594, 88, 516, 250, 'none', 12, { stroke: '#d99a2b', strokeWidth: 2, strokeDasharray: '2 14', strokeLinecap: 'round' })
+      + text('11 LIVE FILMS', 612, 130, 30, sun, { letterSpacing: '1' })
+      + text('NEW: HI, HUNGRY', 964, 128, 15, '#fbeed3', { textAnchor: 'middle', letterSpacing: '0.8' })
+      + tiles
+      + rect(862, 260, 72, 42, 'none', 9, { stroke: '#5d5784', strokeWidth: 2.5, strokeDasharray: '6 5' })
+      + text('+3', 898, 288, 21, '#9d97c4', { textAnchor: 'middle' })
+      + popcorn
+    );
+    // Lower filmstrip & release timeline (visible in full 1200x675 cover and Shorts poster)
+    const sprocket = (y) => Array.from({ length: 22 }, (_, i) => rect(24 + i * 54, y, 28, 16, '#fff9ec', 4)).join('');
+    const strip = rect(0, 420, W, 200, pen)
+      + sprocket(436)
+      + sprocket(588)
+      + rect(76, 476, 178, 92, '#353054', 10) + text('01–05', 165, 518, 30, '#fff9ec', { textAnchor: 'middle' }) + text('Homepage', 165, 548, 18, '#c9c4e3', { textAnchor: 'middle' })
+      + rect(278, 476, 224, 92, sun, 10) + text('06–10', 390, 518, 30, pen, { textAnchor: 'middle' }) + text('New cinema halls', 390, 548, 18, pen, { textAnchor: 'middle' })
+      + rect(526, 476, 200, 92, cherry, 10) + text('11', 626, 518, 30, '#ffffff', { textAnchor: 'middle' }) + text('Hi, Hungry', 626, 548, 18, '#fff9ec', { textAnchor: 'middle' })
+      + rect(750, 476, 374, 92, '#241c4a', 10, { stroke: '#d99a2b', strokeWidth: 2 }) + text('44 STARS', 937, 518, 32, sun, { textAnchor: 'middle', letterSpacing: '1.5' }) + text('Stories · Live TV · Kernel', 937, 548, 19, '#fbeed3', { textAnchor: 'middle' });
+    return page(bg, dots + browser + arrow + cinema + strip);
+  },
+  'drawing-a-different-film-every-show-with-seed-numbers'() {
+    // Real formant frequencies (F1, F2, F3 in Hz) from static/js/film/sound/voice.js
+    // plus harmonic rolloff 1 / n ** tilt comparison in the lower band.
+    const bg = '#14122e';
+    const sun = '#ffda4b';
+    const cherry = '#fc5156';
+    const cream = '#fbeed3';
+    const muted = '#7f84b0';
+    const vowels = [
+      ['a', [760, 1180, 2500]],
+      ['e', [520, 1850, 2550]],
+      ['i', [300, 2250, 3000]],
+      ['o', [540, 880, 2450]],
+      ['u', [330, 900, 2300]],
+      ['y', [310, 2100, 2900]],
+    ];
+    const x0 = 152;
+    const x1 = 1106;
+    const mapHz = (hz) => x0 + ((x1 - x0) * hz) / 3200;
+    // Header inside upper safe zone
+    const head = rect(78, 52, 192, 48, sun, 24)
+      + text('SEED #44', 174, 84, 26, bg, { textAnchor: 'middle', letterSpacing: '1.2' })
+      + text('Vowel formants from voice.js (Hz)', 302, 85, 27, cream, { opacity: 0.92 })
+      + disc(872, 76, 9, cherry) + text('F1', 892, 84, 22, cream)
+      + disc(960, 76, 9, sun) + text('F2', 980, 84, 22, cream)
+      + disc(1048, 76, 9, cream) + text('F3', 1068, 84, 22, cream);
+    // Vertical Hz gridlines
+    const grid = [0, 800, 1600, 2400, 3200].map((hz) => {
+      const gx = mapHz(hz);
+      return line(gx, 126, gx, 354, muted, 1.5, { opacity: 0.28, strokeDasharray: hz ? '4 8' : '0' })
+        + text(hz === 0 ? '0 Hz' : `${hz}`, gx, 376, 17, muted, { textAnchor: 'middle' });
+    }).join('');
+    // Formant tracks per vowel
+    const rows = vowels.map(([ch, [f1, f2, f3]], idx) => {
+      const ry = 148 + idx * 38;
+      const [px1, px2, px3] = [mapHz(f1), mapHz(f2), mapHz(f3)];
+      return text(ch, 114, ry + 8, 28, cream, { textAnchor: 'middle' })
+        + line(x0, ry, x1, ry, '#2b2856', 4)
+        + line(px1, ry, px3, ry, '#565a8e', 5, { opacity: 0.65 })
+        + disc(px1, ry, 12, cherry, { stroke: bg, strokeWidth: 3 })
+        + disc(px2, ry, 12, sun, { stroke: bg, strokeWidth: 3 })
+        + disc(px3, ry, 12, cream, { stroke: bg, strokeWidth: 3 });
+    }).join('');
+    // Lower band (visible in full 1200x675 cover and Shorts poster): 40-harmonic tilt comparison
+    const base = 594;
+    const hBars = Array.from({ length: 40 }, (_, i) => {
+      const n = i + 1;
+      const bx = 98 + i * 25.5;
+      const nightH = Math.round(146 / n ** 0.8);
+      const baldH = Math.round(146 / n ** 1.35);
+      return rect(bx, base - nightH, 10, nightH, '#7b86a8', 3, { opacity: 0.88 })
+        + rect(bx + 10, base - baldH, 10, baldH, sun, 3);
+    }).join('');
+    const lower = line(78, 412, 1122, 412, muted, 1.5, { opacity: 0.35 })
+      + text('40-harmonic buzz: 1 / n ** tilt', 98, 444, 21, cream, { opacity: 0.9 })
+      + rect(726, 427, 16, 16, '#7b86a8', 4) + text('Night Guy (0.80)', 752, 443, 19, muted)
+      + rect(940, 427, 16, 16, sun, 4) + text('Bald Guy (1.35)', 966, 443, 19, sun)
+      + hBars
+      + text('110 voice cap  ·  1.3 s noise reverb  ·  420 procedural claps', 600, 642, 20, muted, { textAnchor: 'middle', letterSpacing: '0.5' });
+    return page(bg, head + grid + rows + lower);
+  },
   default() {
     const steam = (x, h) => path(`M${x} 262q-26 -34 0 -68t0 -${h}`, { stroke: INK.cream, strokeWidth: 14, strokeLinecap: 'round' });
     return page(INK.navy, steam(540, 62) + steam(604, 92) + steam(668, 62) + el('path', { d: 'M386 330H814C814 470 728 548 600 548S386 470 386 330Z', fill: INK.cream }) + rect(520, 560, 160, 26, INK.cream, 13));
@@ -465,6 +600,8 @@ const posters = {
   'who-made-2048-history-threes-1024-and-a-weekend': { ground: FRYING.page, accent: '#f5c02a', view: [30, 34, 1130, 610] },
   'why-fog-cancels-flights-and-slows-trains': { ground: '#38424d', accent: '#ffe9a8', scene: true, fade: true },
   'top-10-robots-in-the-world': { ground: '#24575b', accent: '#ffb27d', scene: true },
+  'how-five-easter-egg-shorts-became-codefrydev-cinema': { ground: '#fff9ec', accent: '#fc5156', scene: true },
+  'drawing-a-different-film-every-show-with-seed-numbers': { ground: '#14122e', accent: '#ffda4b', scene: true },
 };
 
 /** A large pile of sand dropped on one square and left to settle: an exact picture, not an illustration. */
