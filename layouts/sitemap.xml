@@ -10,7 +10,7 @@
 {{- $data := partial "get-data.html" . -}}
 {{- $pages := slice .Site.Home -}}
 {{- range site.Pages -}}
-  {{- if and (in (slice "section" "page") .Kind) (ne .Section "search") .Permalink (not .Params.noindex) -}}
+  {{- if and (in (slice "section" "page") .Kind) (ne .Section "search") .Permalink (not .Params.noindex) (not (and .IsSection (eq .Section "about") (hasSuffix .RelPermalink "/about/"))) -}}
     {{- $pages = $pages | append . -}}
   {{- end -}}
 {{- end -}}
@@ -108,7 +108,7 @@
   {{- range $items -}}
     {{- if and .url (not .hidden) -}}
       {{- $url := partial "home/sitemap-url.html" (dict "url" .url "baseURL" $baseURL) -}}
-      {{- if and $url (hasPrefix $url $baseURL) (not (index ($seen.Get "urls") $url)) -}}
+      {{- if and $url (hasPrefix $url $baseURL) (not (index ($seen.Get "urls") $url)) (ne $url (print $baseURL "Mausam/")) -}}
         {{- $seen.SetInMap "urls" $url true }}
   <url>
     <loc>{{ $url }}</loc>
