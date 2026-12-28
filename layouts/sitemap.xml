@@ -5,7 +5,9 @@
 {{- $seen := newScratch -}}
 {{- $weights := dict "home" "1.0" "ai" "0.9" "games" "0.9" "blog" "0.9" "about-us" "0.8" "designlab" "0.8" "store" "0.8" }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{{- $data := partial "get-data.html" . -}}
 {{- $pages := slice .Site.Home -}}
 {{- range site.Pages -}}
   {{- if and (in (slice "section" "page") .Kind) (ne .Section "search") .Permalink (not .Params.noindex) -}}
@@ -14,6 +16,62 @@
 {{- end -}}
 {{- range $pages -}}
   {{- $seen.SetInMap "urls" .Permalink true }}
+  {{- $imgs := slice -}}
+  {{- if .IsHome -}}
+    {{- range $data.homepage.hero.slides -}}
+      {{- with .image -}}{{- $imgs = $imgs | append (. | absURL) -}}{{- end -}}
+    {{- end -}}
+    {{- range hugo.Data.shorts_posters -}}
+      {{- $poster := printf "images/shorts-posters/%s.webp" .id -}}
+      {{- if fileExists (printf "static/%s" $poster) -}}
+        {{- $imgs = $imgs | append (printf "/%s" $poster | absURL) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if fileExists "static/images/og-default.jpg" -}}
+      {{- $imgs = $imgs | append ("/images/og-default.jpg" | absURL) -}}
+    {{- end -}}
+    {{- if fileExists "static/images/logo-512.png" -}}
+      {{- $imgs = $imgs | append ("/images/logo-512.png" | absURL) -}}
+    {{- end -}}
+  {{- else if and .IsPage (eq .Section "blog") -}}
+    {{- $info := partialCached "blog/info.html" . .RelPermalink -}}
+    {{- if and $info.cover (ne $info.cover "/images/blog/default.webp") -}}
+      {{- $imgs = $imgs | append ($info.cover | absURL) -}}
+    {{- end -}}
+    {{- with $info.og -}}
+      {{- $imgs = $imgs | append (. | absURL) -}}
+    {{- end -}}
+    {{- range findRESubmatch `\{\{<\s*photo\s+[^>]*src="([^"]+)"` .RawContent -}}
+      {{- $p := printf "images/blog/%s" (index . 1) -}}
+      {{- if fileExists (printf "static/%s" $p) -}}
+        {{- $imgs = $imgs | append (printf "/%s" $p | absURL) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else if and .IsPage (eq .Section "projects") -}}
+    {{- $slug := path.Base .File.Dir -}}
+    {{- range (slice (printf "images/projects/%s/cover.webp" $slug) (printf "images/projects/%s/icon.webp" $slug) (printf "images/projects/%s/screenshot-1.webp" $slug) (printf "images/projects/%s/screenshot-2.webp" $slug) (printf "images/projects/%s/screenshot-3.webp" $slug)) -}}
+      {{- if fileExists (printf "static/%s" .) -}}
+        {{- $imgs = $imgs | append (printf "/%s" . | absURL) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else if and .IsSection (eq .Section "shorts") -}}
+    {{- range .RegularPages -}}
+      {{- $sinfo := partialCached "shorts/info.html" . .RelPermalink -}}
+      {{- with $sinfo.image -}}
+        {{- $imgs = $imgs | append (. | absURL) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else if eq .Section "press" -}}
+    {{- range (slice "/images/logo-512.png" "/images/og-default.jpg" "/images/play-store/google-play-dev-header-obsidian-4096x2304.jpg") -}}
+      {{- if fileExists (printf "static%s" .) -}}
+        {{- $imgs = $imgs | append (. | absURL) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else if and .IsSection (eq .Section "about-us") -}}
+    {{- range slice "/about/users/prashant/prashant.jpg" "/images/logo-512.png" -}}
+      {{- $imgs = $imgs | append (. | absURL) -}}
+    {{- end -}}
+  {{- end }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if gt (len .AllTranslations) 1 -}}
@@ -29,11 +87,19 @@
     <lastmod>{{ $changed.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
     {{- end }}
     <priority>{{ cond .IsHome "1.0" (index $weights .Section | default "0.6") }}</priority>
+    {{- $imgSeen := newScratch -}}
+    {{- range $imgs -}}
+      {{- if and . (not (index ($imgSeen.Get "u") .)) -}}
+        {{- $imgSeen.SetInMap "u" . true }}
+    <image:image>
+      <image:loc>{{ . }}</image:loc>
+    </image:image>
+      {{- end -}}
+    {{- end }}
   </url>
 {{- end -}}
 {{- /* The tools and games are sites of their own and exist once, so they are only in the English one */ -}}
 {{- if eq .Site.Language.Lang "en" -}}
-  {{- $data := partial "get-data.html" . -}}
   {{- $items := slice -}}
   {{- range $data.home.categories }}{{ $items = $items | append .items }}{{ end -}}
   {{- range slice "ai" "games" "designlab" "store" -}}

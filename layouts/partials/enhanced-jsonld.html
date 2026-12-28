@@ -14,17 +14,17 @@
       "url": "{{ .Site.BaseURL }}",
       "logo": {
         "@type": "ImageObject",
-        "url": "{{ .Site.BaseURL }}images/IconCodefrydev.svg",
-        "width": 96,
-        "height": 96,
-        "contentUrl": "{{ .Site.BaseURL }}images/IconCodefrydev.svg"
+        "url": "{{ .Site.BaseURL }}images/logo-512.png",
+        "width": 512,
+        "height": 512,
+        "contentUrl": "{{ .Site.BaseURL }}images/logo-512.png"
       },
       "image": {
         "@type": "ImageObject",
-        "url": "{{ .Site.BaseURL }}images/IconCodefrydev.svg",
-        "width": 96,
-        "height": 96,
-        "contentUrl": "{{ .Site.BaseURL }}images/IconCodefrydev.svg"
+        "url": "{{ .Site.BaseURL }}images/logo-512.png",
+        "width": 512,
+        "height": 512,
+        "contentUrl": "{{ .Site.BaseURL }}images/logo-512.png"
       },
       "description": "{{ .Site.Params.description }}",
       "foundingDate": "2024",
@@ -65,9 +65,9 @@
       "description": "{{ .Site.Params.description }}",
       "image": {
         "@type": "ImageObject",
-        "url": "{{ .Site.BaseURL }}images/IconCodefrydev.svg",
-        "width": 96,
-        "height": 96
+        "url": "{{ .Site.BaseURL }}images/logo-512.png",
+        "width": 512,
+        "height": 512
       },
       "publisher": {
         "@id": "{{ .Site.BaseURL }}#organization"
@@ -196,7 +196,7 @@
 
 {{- /* About-us page */ -}}
 {{- if eq .Section "about-us" -}}
-  {{- $aboutUs := dict "@type" "AboutPage" "name" .Title "description" (.Description | default .Site.Params.description) "url" .Permalink "image" (dict "@type" "ImageObject" "url" (print .Site.BaseURL "images/IconCodefrydev.svg") "width" 96 "height" 96) "mainEntity" (dict "@id" (print .Site.BaseURL "#organization")) "breadcrumb" (dict "@type" "BreadcrumbList" "itemListElement" (slice (dict "@type" "ListItem" "position" 1 "name" (i18n "nav_home") "item" ("/" | absLangURL)) (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink))) -}}
+  {{- $aboutUs := dict "@type" "AboutPage" "name" .Title "description" (.Description | default .Site.Params.description) "url" .Permalink "image" (dict "@type" "ImageObject" "url" (print .Site.BaseURL "images/logo-512.png") "width" 512 "height" 512) "mainEntity" (dict "@id" (print .Site.BaseURL "#organization")) "breadcrumb" (dict "@type" "BreadcrumbList" "itemListElement" (slice (dict "@type" "ListItem" "position" 1 "name" (i18n "nav_home") "item" ("/" | absLangURL)) (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink))) -}}
   {{- $pageSchema = $pageSchema | append $aboutUs -}}
 {{- end -}}
 
@@ -337,6 +337,28 @@
     {{- if fileExists (printf "static/images/blog/%s.webp" $slug) -}}
       {{- $info := partialCached "blog/info.html" . .RelPermalink -}}
       {{- $extra = merge $extra (dict "image" (slice ($info.cover | absURL) ($info.og | absURL))) -}}
+    {{- end -}}
+  {{- else if eq .Section "projects" -}}
+    {{- $slug := path.Base .File.Dir -}}
+    {{- $projImgs := slice -}}
+    {{- $ownCover := printf "images/projects/%s/cover.webp" $slug -}}
+    {{- if fileExists (printf "static/%s" $ownCover) -}}
+      {{- $projImgs = $projImgs | append (printf "/%s" $ownCover | absURL) -}}
+    {{- end -}}
+    {{- range $i := seq 1 3 -}}
+      {{- $shot := printf "images/projects/%s/screenshot-%d.webp" $slug $i -}}
+      {{- if fileExists (printf "static/%s" $shot) -}}
+        {{- $projImgs = $projImgs | append (printf "/%s" $shot | absURL) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and (eq (len $projImgs) 0) .Params.article -}}
+      {{- $artCover := printf "images/blog/%s-og.jpg" .Params.article -}}
+      {{- if fileExists (printf "static/%s" $artCover) -}}
+        {{- $projImgs = $projImgs | append (printf "/%s" $artCover | absURL) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if gt (len $projImgs) 0 -}}
+      {{- $extra = merge $extra (dict "image" $projImgs) -}}
     {{- end -}}
   {{- end -}}
   {{- $webPage := dict

@@ -30,6 +30,12 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: {{ .Site.BaseURL }}sitemap.xml
+Sitemap: {{ .Site.BaseURL }}Updates/sitemap.xml
+Sitemap: {{ .Site.BaseURL }}Reinforcement/sitemap.xml
+Sitemap: {{ .Site.BaseURL }}AnimateDatastructure/sitemap.xml
+Sitemap: {{ .Site.BaseURL }}WebsiteResolutionTester/sitemap.xml
+Sitemap: {{ .Site.BaseURL }}tncprivacy/sitemap.xml
+Sitemap: {{ .Site.BaseURL }}ChainReaction/sitemap.xml
 
 # LLM discovery (https://llmstxt.org)
 # LLMS: {{ .Site.BaseURL }}llms.txt

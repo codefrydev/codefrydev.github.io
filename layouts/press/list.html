@@ -10,6 +10,30 @@
       {{ .Content }}
     </div>
   </div>
+
+  <div class="browse-index__section max-w-5xl mx-auto w-full mt-10">
+    <h2 class="browse-index__section-title mb-4">Brand Gallery</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <figure class="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm m-0 flex flex-col">
+        <a href="/images/logo-512.png" class="flex items-center justify-center rounded-xl overflow-hidden bg-white border border-gray-100" style="aspect-ratio: 16 / 9;">
+          <img src="/images/logo-512.png" alt="CodeFryDev logo mark (512 × 512 PNG)" width="512" height="512" class="max-h-full w-auto object-contain p-3" loading="lazy" decoding="async">
+        </a>
+        <figcaption class="mt-3 text-sm text-slate-600">CodeFryDev Logo — 512 × 512 PNG</figcaption>
+      </figure>
+      <figure class="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm m-0 flex flex-col">
+        <a href="/images/og-default.jpg" class="block rounded-xl overflow-hidden border border-gray-100" style="aspect-ratio: 16 / 9;">
+          <img src="/images/og-default.jpg" alt="CodeFryDev social preview banner (1200 × 630 JPG)" width="1200" height="630" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </a>
+        <figcaption class="mt-3 text-sm text-slate-600">CodeFryDev Sharing Image — 1200 × 630 JPG</figcaption>
+      </figure>
+      <figure class="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm m-0 flex flex-col">
+        <a href="/images/play-store/google-play-dev-header-obsidian-4096x2304.jpg" class="block rounded-xl overflow-hidden border border-gray-100" style="aspect-ratio: 16 / 9;">
+          <img src="/images/play-store/google-play-dev-header-obsidian-4096x2304.jpg" alt="CodeFryDev Apps, Games &amp; Developer Tools header banner (4096 × 2304 JPG)" width="4096" height="2304" class="w-full h-full object-cover" loading="lazy" decoding="async">
+        </a>
+        <figcaption class="mt-3 text-sm text-slate-600">CodeFryDev Developer Banner — 4096 × 2304 JPG</figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 {{ partial "home/modern-page-end.html" (dict "page" .) }}

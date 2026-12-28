@@ -32,11 +32,13 @@ You are welcome to use either as it stands.
 - [Why a computer can't place an atom on a picture of the Earth](/blog/how-far-can-you-zoom-before-numbers-run-out/), and how to make it
 - [Why a black box doesn't hide text in a PDF](/blog/getting-started-with-frypdf-desktop-studio/)
 
-## Logos
+## Logos & Media Assets
 
 - [Logo, SVG](/images/IconCodefrydev.svg). Please leave some clear space around it.
+- [Logo, PNG, 512 × 512](/images/logo-512.png)
 - [App icon, PNG, 512 × 512](/android-chrome-512x512.png)
 - [Sharing image, JPG, 1200 × 630](/images/og-default.jpg)
+- [Developer banner, JPG, 4096 × 2304](/images/play-store/google-play-dev-header-obsidian-4096x2304.jpg)
 
 The name is one word with three capitals: **CodeFryDev**.
 

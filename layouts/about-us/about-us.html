@@ -28,7 +28,7 @@
         <ul class="ab__team">
           {{- range sort .Pages "Weight" }}
           <li class="hs-card">
-            <img src="{{ .Params.listProfile_image }}" alt="" width="72" height="72" loading="lazy">
+            <img src="{{ .Params.listProfile_image }}" alt="{{ .Title }} — CodeFryDev" width="72" height="72" loading="lazy">
             <div>
               <a href="{{ .RelPermalink }}">{{ .Title }}</a>
               {{- with .Params.subtitle }}

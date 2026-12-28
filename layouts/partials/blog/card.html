@@ -13,7 +13,7 @@
       src="{{ cond (eq $variant "lead") $info.cover $info.coverSmall }}"
       srcset="{{ $info.coverSmall }} 640w, {{ $info.cover }} 1200w"
       sizes="{{ cond (eq $variant "lead") "(min-width: 1000px) 640px, 94vw" "(min-width: 1000px) 370px, (min-width: 640px) 46vw, 94vw" }}"
-      width="640" height="360" alt="" decoding="async"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+      width="640" height="360" alt="{{ $page.Params.coverAlt | default $page.Title }}" decoding="async"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
     {{- with $page.Params.interactive }}
     <span class="b-card__flag">{{ . }}</span>
     {{- end }}

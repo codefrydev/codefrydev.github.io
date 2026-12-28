@@ -59,7 +59,7 @@
         <div class="hs-people__faces" aria-hidden="true">
           {{- range (slice "/about/users/prashant" "/about/users/abhijeet") }}
           {{- with site.GetPage . }}
-          <span>{{ substr .Title 0 1 }}<img src="{{ .Params.listProfile_image }}" alt="" width="56" height="56" loading="lazy" onerror="this.remove()"></span>
+          <span>{{ substr .Title 0 1 }}<img src="{{ .Params.listProfile_image }}" alt="{{ .Title }} — CodeFryDev" width="56" height="56" loading="lazy" onerror="this.remove()"></span>
           {{- end }}
           {{- end }}
         </div>
