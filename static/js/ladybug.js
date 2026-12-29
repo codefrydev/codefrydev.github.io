@@ -568,7 +568,7 @@ import { createRig, MOUTH, SIZE } from './ladybug-rig.js';
     // ---------- Tool cards ----------
 
     function pickRandomToolButton() {
-        var nodes = document.querySelectorAll('main.home-sections [data-cfd-tool]');
+        var nodes = document.querySelectorAll('main.home-sections [data-cfd-tool], main .hs-fan a, main .hs-reel');
         var list = [];
         var i;
         for (i = 0; i < nodes.length; i++) {

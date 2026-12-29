@@ -46,7 +46,7 @@ Pre-rendered video is easy to share and impossible to surprise you twice. When w
 
 Try rolling a **show number** below, then press **Hear this line** to hear how the letters of the dialogue turn straight into Web Audio sound.
 
-{{< demo kind="cinema-seed" title="Show-number lab" fallback="This interactive demo needs JavaScript. The voice and mixing specs are in the tables below." >}}Same show number, same cast, prop, pose and voice stretch. Press **Hear this line** to synthesise the line live in your browser.{{< /demo >}}
+{{< demo kind="cinema-seed" title="Show-number lab" fallback="This interactive demo needs JavaScript. The voice and mixing specs are in the tables below." >}}Same show number, same cast, prop, pose and voice stretch. Press “Hear this line” to synthesise the line live in your browser.{{< /demo >}}
 
 ## 1. Scripts written as 60 fps generators
 

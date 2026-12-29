@@ -7,7 +7,7 @@
  */
 import { between, clamp } from './puppet.js';
 
-const CARDS = 'main.home-sections [data-cfd-tool]';
+const CARDS = 'main.home-sections [data-cfd-tool], main .hs-fan a, main .hs-reel';
 const PLACES = `#hero .search-trigger, #ladybug-h1-bite-target, ${CARDS}, main .hs-label, main .hs-marquee, main .hs-card, main .hs-post__media, main .hs-coffee`;
 const CORNER = 12; // the corners of a card are round
 

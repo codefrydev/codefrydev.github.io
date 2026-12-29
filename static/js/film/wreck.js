@@ -6,7 +6,7 @@
  */
 import { clamp, mix, smooth } from '../crew/puppet.js';
 
-const THINGS = 'main.home-sections [data-cfd-tool], #hero .search-trigger, #ladybug-h1-bite-target .ladybug-h1-word, #hero .cfd-lucky-btn, main .hs-card, main .hs-post__media, main .hs-coffee';
+const THINGS = 'main.home-sections [data-cfd-tool], #hero .search-trigger, #ladybug-h1-bite-target .ladybug-h1-word, #hero .cfd-lucky-btn, main .hs-label__open, main .hs-marquee__open, main .hs-fan a, main .hs-reel, main .hs-card, main .hs-post__media, main .hs-coffee';
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 /** What one sees through a hole. */
@@ -74,23 +74,32 @@ export function createWreck(stage, world) {
       let item = broken.find((b) => b.el === el);
       if (item) return item;
       const r = el.getBoundingClientRect();
+      // Fanned Shorts posters sit inside a rotated <li>; keep their unrotated size and start at the same tilt angle.
+      const isPoster = el.matches('.hs-fan a');
+      const tilt = isPoster && el.parentElement ? getComputedStyle(el.parentElement).transform : 'none';
+      const m = tilt && tilt !== 'none' ? tilt.match(/matrix\(([^)]+)\)/) : null;
+      const baseAngle = m ? (() => { const [a, b] = m[1].split(',').map(Number); return Math.atan2(b, a); })() : 0;
+      const w = baseAngle ? el.offsetWidth : r.width;
+      const h = baseAngle ? el.offsetHeight : r.height;
+      const boxLeft = baseAngle ? r.left + r.width / 2 - w / 2 : r.left;
+      const boxTop = baseAngle ? r.top + r.height / 2 - h / 2 : r.top;
       const kind = el.classList.contains('ladybug-h1-word') ? 'word' : 'card';
       if (!whole) world.sound.crack(kind, x);
-      const hx = clamp(x - r.left, 0, r.width);
-      const hy = clamp(y - r.top, 0, r.height);
+      const hx = clamp(x - boxLeft, 0, w);
+      const hy = clamp(y - boxTop, 0, h);
       const word = el.classList.contains('ladybug-h1-word');
       const points = [];
-      if (word || whole) points.push([r.width / 2, r.height / 2]);
+      if (word || whole) points.push([w / 2, h / 2]);
       else {
-        const cols = clamp(Math.round(r.width / 95), 2, 5);
-        const rows = r.height > 90 ? 2 : 1;
-        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) points.push([((i + rnd(0.15, 0.85)) * r.width) / cols, ((j + rnd(0.15, 0.85)) * r.height) / rows]);
+        const cols = clamp(Math.round(w / 95), 2, 5);
+        const rows = h > 90 ? 2 : 1;
+        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) points.push([((i + rnd(0.15, 0.85)) * w) / cols, ((j + rnd(0.15, 0.85)) * h) / rows]);
         // Smaller pieces where it was hit
-        for (let i = 0; i < 4; i++) points.push([clamp(hx + rnd(-42, 42), 1, r.width - 1), clamp(hy + rnd(-30, 30), 1, r.height - 1)]);
+        for (let i = 0; i < 4; i++) points.push([clamp(hx + rnd(-42, 42), 1, w - 1), clamp(hy + rnd(-30, 30), 1, h - 1)]);
       }
       const look = getComputedStyle(el);
-      item = { el, kind, wide: r.width, whole, was: el.style.visibility, loose: false, floor: 0, roof: 0, pieces: [] };
-      cut(r.width, r.height, points).forEach((shape) => {
+      item = { el, kind, wide: w, whole, was: el.style.visibility, loose: false, floor: 0, roof: 0, pieces: [] };
+      cut(w, h, points).forEach((shape) => {
         if (shape.length < 3) return;
         const cx = shape.reduce((sum, p) => sum + p[0], 0) / shape.length;
         const cy = shape.reduce((sum, p) => sum + p[1], 0) / shape.length;
@@ -102,11 +111,15 @@ export function createWreck(stage, world) {
         const copy = el.cloneNode(true);
         [copy, ...copy.querySelectorAll('*')].forEach((node) => {
           [...node.attributes].forEach(({ name }) => /^(id|data-|aria-|tabindex|href)/.test(name) && node.removeAttribute(name));
-          if (node.tagName === 'IMG') node.loading = 'eager';
+          if (node.tagName === 'IMG') {
+            node.loading = 'eager';
+            if (isPoster) Object.assign(node.style, { borderRadius: '0.9rem', display: 'block', width: '100%', height: '100%', objectFit: 'cover' });
+          }
         });
         Object.assign(copy.style, { margin: 0, width: '100%', height: '100%', maxWidth: 'none', transition: 'none', visibility: 'visible' });
+        if (isPoster) Object.assign(copy.style, { display: 'block', borderRadius: '0.9rem', overflow: 'hidden' });
         Object.assign(box.style, {
-          position: 'absolute', left: `${r.left + stage.scroll.x}px`, top: `${r.top + stage.scroll.y}px`, width: `${r.width}px`, height: `${r.height}px`,
+          position: 'absolute', left: `${boxLeft + stage.scroll.x}px`, top: `${boxTop + stage.scroll.y}px`, width: `${w}px`, height: `${h}px`,
           font: look.font, color: look.color, letterSpacing: look.letterSpacing, textShadow: look.textShadow, textAlign: look.textAlign,
           transformOrigin: `${cx}px ${cy}px`, willChange: 'transform', whiteSpace: look.whiteSpace,
         });
@@ -117,8 +130,15 @@ export function createWreck(stage, world) {
         edge.appendChild(skin);
         box.appendChild(edge);
         const half = (k, c) => Math.max(...shape.map((p) => Math.abs(p[k] - c)));
+        // When a poster starts tilted, shift each piece's centroid around the poster center so seams align at rest.
+        const dx0 = cx - w / 2;
+        const dy0 = cy - h / 2;
+        const cos = Math.cos(baseAngle);
+        const sin = Math.sin(baseAngle);
+        const baseX = baseAngle ? dx0 * cos - dy0 * sin - dx0 : 0;
+        const baseY = baseAngle ? dx0 * sin + dy0 * cos - dy0 : 0;
         stage.layer.page.prepend(box);
-        item.pieces.push({ box, cx: r.left + stage.scroll.x + cx, cy: r.top + stage.scroll.y + cy, hw: half(0, cx) * 0.92, hh: half(1, cy) * (word ? 0.8 : 0.86), x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, px: 0, py: 0, pa: 0, gap: whole ? 1 : rnd(0.955, 0.985) });
+        item.pieces.push({ box, cx: boxLeft + stage.scroll.x + cx, cy: boxTop + stage.scroll.y + cy, hw: half(0, cx) * 0.92, hh: half(1, cy) * (word ? 0.8 : 0.86), x: baseX, y: baseY, a: baseAngle, baseX, baseY, base: baseAngle, vx: 0, vy: 0, va: 0, px: baseX, py: baseY, pa: baseAngle, gap: whole ? 1 : rnd(0.955, 0.985) });
       });
       el.style.visibility = 'hidden';
       broken.push(item);
@@ -267,9 +287,13 @@ export function createWreck(stage, world) {
       const left = back < 0 ? 1 : 1 - smooth(clamp(back / 80, 0, 1));
       broken.forEach((item) => {
         item.pieces.forEach((p) => {
-          const x = mix(p.px, p.x, part) * left;
-          const y = mix(p.py, p.y, part) * left;
-          p.box.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(mix(p.pa, p.a, part) * left).toFixed(3)}rad) scale(${mix(1, p.gap, item.loose ? left : 1).toFixed(3)})`;
+          const bx = p.baseX || 0;
+          const by = p.baseY || 0;
+          const base = p.base || 0;
+          const x = bx + (mix(p.px, p.x, part) - bx) * left;
+          const y = by + (mix(p.py, p.y, part) - by) * left;
+          const a = base + (mix(p.pa, p.a, part) - base) * left;
+          p.box.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${a.toFixed(3)}rad) scale(${mix(1, p.gap, item.loose ? left : 1).toFixed(3)})`;
         });
       });
       holes.forEach((h) => (h.svg.style.transform = `scale(${h.size.toFixed(3)})`));
