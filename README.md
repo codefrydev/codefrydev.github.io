@@ -127,7 +127,7 @@ The red label with five posters leads to [shorts.codefrydev.in](https://shorts.c
 
 ## The Cinema marquee on the homepage
 
-The midnight-and-gold marquee below Shorts leads to [film.codefrydev.in](https://film.codefrydev.in/), a standalone site descended from the five stick-figure films in `static/js/film/` (the homepage `Beta` crew easter egg). To swap the five featured halls, edit `data/cinema_films.yaml` and update the matching 640 × 360 stills in `static/images/cinema-stills/`. The words are `cinema` in the four `homepage.yaml` files, and the layout is `layouts/partials/home/cinema.html`.
+The midnight-and-gold marquee between Creative & Assets and Tools & Utilities leads to [film.codefrydev.in](https://film.codefrydev.in/), a standalone site descended from the five stick-figure films in `static/js/film/` (the homepage `Beta` crew easter egg). To swap the five featured halls, edit `data/cinema_films.yaml` and update the matching 640 × 360 stills in `static/images/cinema-stills/`. The words are `cinema` in the four `homepage.yaml` files, and the layout is `layouts/partials/home/cinema.html`.
 
 ## Adding to the history page
 

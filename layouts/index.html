@@ -26,10 +26,12 @@
     {{ partial "home/favorites-section.html" . }}
     {{ partial "home/popular-tools-section.html" . }}
     {{ partial "home/shorts.html" . }}
-    {{ partial "home/cinema.html" . }}
     {{- $data := partial "get-data.html" . -}}
     {{- range $data.home.categories -}}
       {{ partial "home/category-section.html" (dict "category" . "Site" $.Site) }}
+      {{- if eq .slug "creative-assets" }}
+        {{ partial "home/cinema.html" $ }}
+      {{- end }}
     {{- end -}}
     {{ partial "home/pick.html" . }}
     {{ partial "home/why.html" . }}

@@ -278,7 +278,7 @@
 
 /* ---------- Cinema: a marquee band with live-drawn film halls ----------
    Uses the colours of film.codefrydev.in so it stays the same in every theme. */
-.hs-cinema { padding-block: clamp(0.75rem, 0.5rem + 1vw, 1.5rem) clamp(1.5rem, 1rem + 2vw, 2.75rem); }
+.hs-cinema { padding-block: clamp(1.5rem, 1rem + 2vw, 2.75rem); }
 
 .hs-marquee {
   position: relative;
