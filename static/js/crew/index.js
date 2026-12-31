@@ -260,7 +260,33 @@ let more = null; // link to film.codefrydev.in after a show ends
 let moreTimer = null;
 let dusk = null; // the light over the page
 let button = null;
+let rogueFetching = false;
 let seen = false; // the film has been on since the page was opened
+
+function summonRogue() {
+  if (!stage || going) return;
+  if (window.cfdRogue) {
+    window.cfdRogue.come(stage);
+    return;
+  }
+  const host = document.getElementById('ladybug-container');
+  const src = host && host.getAttribute('data-rogue');
+  if (!src || rogueFetching) return;
+  rogueFetching = true;
+  const s = document.createElement('script');
+  s.src = src;
+  s.onload = () => {
+    rogueFetching = false;
+    if (stage && !going && window.cfdRogue) {
+      window.cfdRogue.come(stage);
+    }
+  };
+  s.onerror = () => {
+    rogueFetching = false;
+    s.remove();
+  };
+  document.body.appendChild(s);
+}
 
 function hideMore() {
   clearTimeout(moreTimer);
@@ -513,7 +539,8 @@ function finish() {
   window.removeEventListener('pointerup', onUp);
   window.removeEventListener('pointercancel', onUp);
   hideMore();
-  [strip, more, dusk, button].forEach((el) => el.remove());
+  if (window.cfdRogue && window.cfdRogue.isActive()) window.cfdRogue.go();
+  [strip, more, dusk, button].forEach((el) => el && el.remove());
   stage.remove();
   if (audio) audio.close();
   audio = null;
@@ -547,6 +574,7 @@ function come() {
   invited = seen;
   createCinema();
   buddy = createFollower(stage.cast.find((one) => one.name === 'beanie'));
+  summonRogue();
   const from = picture();
   announce(true);
   let late = 8;
@@ -581,6 +609,7 @@ function come() {
 function go() {
   if (!stage || going) return;
   if (stage.show) window.cfdFilm.stop();
+  if (window.cfdRogue && window.cfdRogue.isActive()) window.cfdRogue.go();
   button.hidden = true;
   button.style.display = 'none';
   going = stage.now + 720;

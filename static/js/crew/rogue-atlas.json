@@ -1,0 +1,190 @@
+{
+  "version": 2,
+  "generated": "2026-12-31",
+  "sheets": {
+    "boxer": {
+      "id": "boxer",
+      "label": "Bag Kick",
+      "src": "/images/rogue/boxer.webp",
+      "frames": 8,
+      "cellW": 290,
+      "cellH": 256,
+      "sheetW": 2320,
+      "sheetH": 256,
+      "fps": 3.8,
+      "loop": true,
+      "nativeFacing": "right",
+      "mode": "action",
+      "cruiseSequence": null,
+      "impactFrames": [
+        3
+      ],
+      "accent": "#e11d48",
+      "anchorY": 0.9766,
+      "description": "Stance, knee chamber, heavy side kick into punching bag, bag swing & reset.",
+      "bytes": 85212
+    },
+    "ladder-climb": {
+      "id": "ladder-climb",
+      "label": "Ladder Climb",
+      "src": "/images/rogue/ladder-climb.webp",
+      "frames": 8,
+      "cellW": 96,
+      "cellH": 256,
+      "sheetW": 768,
+      "sheetH": 256,
+      "fps": 4.2,
+      "loop": true,
+      "nativeFacing": "left",
+      "mode": "transition",
+      "cruiseSequence": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "impactFrames": [],
+      "accent": "#64748b",
+      "anchorY": 0.9766,
+      "description": "Side and rear ladder climbing cycle used when moving between card rows.",
+      "bytes": 60850
+    },
+    "biking": {
+      "id": "biking",
+      "label": "Bike Ride",
+      "src": "/images/rogue/biking.webp",
+      "frames": 8,
+      "cellW": 256,
+      "cellH": 256,
+      "sheetW": 2048,
+      "sheetH": 256,
+      "fps": 3.4,
+      "loop": true,
+      "nativeFacing": "right",
+      "mode": "cycle",
+      "cruiseSequence": [
+        0,
+        1
+      ],
+      "impactFrames": [],
+      "accent": "#0d9488",
+      "anchorY": 0.9766,
+      "description": "Side-profile cruising plus 3/4, front, back, sprint, and isometric angles.",
+      "bytes": 136316
+    },
+    "bike-dismount": {
+      "id": "bike-dismount",
+      "label": "Bike Dismount",
+      "src": "/images/rogue/bike-dismount.webp",
+      "frames": 8,
+      "cellW": 254,
+      "cellH": 256,
+      "sheetW": 2032,
+      "sheetH": 256,
+      "fps": 3.2,
+      "loop": false,
+      "nativeFacing": "right",
+      "mode": "transition",
+      "cruiseSequence": null,
+      "impactFrames": [
+        3
+      ],
+      "accent": "#0d9488",
+      "anchorY": 0.9766,
+      "description": "Stopping, stepping off, standing beside, and walking the bicycle.",
+      "bytes": 170008
+    },
+    "stone-throw": {
+      "id": "stone-throw",
+      "label": "Boulder Throw",
+      "src": "/images/rogue/stone-throw.webp",
+      "frames": 8,
+      "cellW": 278,
+      "cellH": 256,
+      "sheetW": 2224,
+      "sheetH": 256,
+      "fps": 3.6,
+      "loop": true,
+      "nativeFacing": "right",
+      "mode": "action",
+      "cruiseSequence": null,
+      "impactFrames": [
+        5,
+        6
+      ],
+      "accent": "#2563eb",
+      "anchorY": 0.9766,
+      "description": "Lift heavy boulder, wind up, launch it overhead, and recover.",
+      "bytes": 66906
+    },
+    "rifle-fire": {
+      "id": "rifle-fire",
+      "label": "Rifle Fire",
+      "src": "/images/rogue/rifle-fire.webp",
+      "frames": 8,
+      "cellW": 240,
+      "cellH": 256,
+      "sheetW": 1920,
+      "sheetH": 256,
+      "fps": 3.4,
+      "loop": true,
+      "nativeFacing": "right",
+      "mode": "action",
+      "cruiseSequence": null,
+      "impactFrames": [
+        4
+      ],
+      "accent": "#16a34a",
+      "anchorY": 0.9766,
+      "description": "Carry, kneel, aim, muzzle-flash shot, recoil smoke, and stand.",
+      "bytes": 67378
+    },
+    "hammer-slam": {
+      "id": "hammer-slam",
+      "label": "Hammer Slam",
+      "src": "/images/rogue/hammer-slam.webp",
+      "frames": 8,
+      "cellW": 248,
+      "cellH": 256,
+      "sheetW": 1984,
+      "sheetH": 256,
+      "fps": 3.8,
+      "loop": true,
+      "nativeFacing": "right",
+      "mode": "action",
+      "cruiseSequence": null,
+      "impactFrames": [
+        4,
+        5
+      ],
+      "accent": "#ea580c",
+      "anchorY": 0.9766,
+      "description": "Overhead sledgehammer slam onto a heavy tire with impact bounce.",
+      "bytes": 77730
+    },
+    "fight-footwork": {
+      "id": "fight-footwork",
+      "label": "Sparring Duo",
+      "src": "/images/rogue/fight-footwork.webp",
+      "frames": 8,
+      "cellW": 334,
+      "cellH": 256,
+      "sheetW": 2672,
+      "sheetH": 256,
+      "fps": 3.4,
+      "loop": true,
+      "nativeFacing": "left",
+      "mode": "duo",
+      "cruiseSequence": null,
+      "impactFrames": [
+        2,
+        3,
+        6
+      ],
+      "accent": "#7c3aed",
+      "anchorY": 0.9766,
+      "description": "Two-character sparring footwork: guard, circle, duck, counter, block.",
+      "bytes": 119966
+    }
+  }
+}

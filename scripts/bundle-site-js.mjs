@@ -69,6 +69,16 @@ const BUNDLES = [
     modules: true,
   },
   {
+    out: 'rogue.min.js',
+    files: ['crew/rogue-mind.js'],
+    modules: true,
+  },
+  {
+    out: 'rogue-lab.min.js',
+    files: ['rogue-lab.js'],
+    modules: true,
+  },
+  {
     out: 'film.min.js',
     files: ['film/index.js'],
     modules: true,

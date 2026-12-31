@@ -107,6 +107,7 @@ export function createStage() {
     mouse: { x: 0, y: 0, since: 1e6 }, // ticks since it last moved
     ledges: [], // those in view
     cast: [],
+    rogues: [], // active Rogue sprite actors so the SVG crew avoids standing on them
     gone: new Set(), // things that have fallen to pieces in the film: nobody can stand on them
     show: null, // while the film is on: { at: what to look at, cheers: how often there was something to cheer }
     floor: { el: null, box: { left: 0, right: 0, top: 0 }, floor: true },
@@ -225,12 +226,16 @@ export function createStage() {
         const off = between(edge, wide - edge);
         const x = ledge.box.left + off;
         if (x < 24 || x > stage.w - 24 || (ledge.floor && stage.behind(x))) continue;
-        const taken = stage.cast.some((who) => {
+        const takenByCrew = stage.cast.some((who) => {
           if (who === me || who.away) return false;
           const at = who.goal || who;
-          return at.ledge === ledge && Math.abs(at.off - off) < (width + who.wide) / 2;
+          return at.ledge === ledge && Math.abs(at.off - off) < (width + who.wide) / 2 + 12;
         });
-        if (!taken) return { ledge, off };
+        const takenByRogue = (stage.rogues || []).some((r) => {
+          if (ledge.floor && !r.ledge) return Math.abs(r.x - x) < width / 2 + r.halfW + 18;
+          return r.ledge === ledge && Math.abs(r.off - off) < width / 2 + r.halfW + 18;
+        });
+        if (!takenByCrew && !takenByRogue) return { ledge, off };
       }
       return null;
     },

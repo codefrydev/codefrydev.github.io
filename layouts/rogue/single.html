@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{{ .Title }} — CodeFryDev</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.25);
+      --accent: #e11d48;
+      --stage-light: #f1f5f9;
+      --stage-dark: #0b1220;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font: 500 14px/1.5 system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 24px 16px 64px;
+    }
+    .lab {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    header a { color: #38bdf8; text-decoration: none; font-size: 13px; }
+    header a:hover { text-decoration: underline; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .rogue-tab, .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font: 600 13px/1 system-ui, sans-serif;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+    }
+    .rogue-tab:hover, .ctrl-btn:hover { background: #334155; }
+    .rogue-tab:active, .ctrl-btn:active { transform: scale(0.97); }
+    .rogue-tab.is-active, .ctrl-btn.is-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+    .rogue-stage-wrap {
+      position: relative;
+      height: 360px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--stage-light);
+      display: grid;
+      place-items: end center;
+      padding-bottom: 42px;
+      overflow: hidden;
+      transition: background-color 0.25s ease;
+    }
+    .rogue-stage-wrap.is-dark {
+      background: var(--stage-dark);
+    }
+    .rogue-stage-wrap.show-guides::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 48px;
+      border-top: 1px dashed rgba(225, 29, 72, 0.8);
+      pointer-events: none;
+    }
+    .rogue-stage-wrap.show-guides .rogue-sprite {
+      outline: 1px dashed rgba(56, 189, 248, 0.75);
+    }
+    #rogue-impact {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font: 700 11px/1 system-ui, sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(15, 23, 42, 0.65);
+      color: #cbd5e1;
+      opacity: 0.35;
+      transition: opacity 0.1s ease, transform 0.1s ease, background-color 0.1s ease;
+    }
+    #rogue-impact.is-hit {
+      opacity: 1;
+      background: #f59e0b;
+      color: #0f172a;
+      transform: scale(1.08);
+    }
+    .controls {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .scrub-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    .meta {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .meta code {
+      background: rgba(148, 163, 184, 0.16);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .rogue-desc { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="lab">
+    <header>
+      <h1>Rogue Character Sprite Lab</h1>
+      <a href="/">← Back to homepage</a>
+    </header>
+
+    <div id="rogue-tabs" class="tabs" role="group" aria-label="Sprite animations"></div>
+
+    <div id="rogue-stage-wrap" class="rogue-stage-wrap is-dark show-guides">
+      <div id="rogue-impact">Impact</div>
+      <div id="rogue-stage"></div>
+    </div>
+
+    <div class="controls">
+      <div class="row">
+        <button id="rogue-play" type="button" class="ctrl-btn is-primary" aria-pressed="true">Pause</button>
+        <button id="rogue-prev" type="button" class="ctrl-btn">← Prev</button>
+        <button id="rogue-next" type="button" class="ctrl-btn">Next →</button>
+        <button id="rogue-flip" type="button" class="ctrl-btn">Facing: Right →</button>
+        <button id="rogue-cruise" type="button" class="ctrl-btn" hidden aria-pressed="false">Mode: All 8 Angles</button>
+        <button id="rogue-bg" type="button" class="ctrl-btn" aria-pressed="true">Stage: Dark</button>
+        <button id="rogue-guides" type="button" class="ctrl-btn" aria-pressed="true">Baseline</button>
+        <button id="rogue-summon" type="button" class="ctrl-btn" data-rogue="{{ partialCached "asset-url.html" "/js/rogue.min.js" "/js/rogue.min.js" }}">Test Roaming Actor</button>
+      </div>
+
+      <div class="scrub-row">
+        <label for="rogue-scrub">Frame</label>
+        <input id="rogue-scrub" type="range" min="0" max="7" step="1" value="0" />
+        <span id="rogue-frame-readout">1 / 8</span>
+      </div>
+
+      <div class="scrub-row">
+        <label for="rogue-speed">Speed</label>
+        <input id="rogue-speed" type="range" min="0.25" max="2.5" step="0.05" value="1" />
+        <span id="rogue-speed-val">1.00×</span>
+      </div>
+    </div>
+
+    <div id="rogue-meta" class="meta"></div>
+  </main>
+
+  <script src="{{ partialCached "asset-url.html" "/js/rogue-lab.min.js" "/js/rogue-lab.min.js" }}" defer></script>
+</body>
+</html>
