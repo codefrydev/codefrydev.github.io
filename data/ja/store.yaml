@@ -1,5 +1,15 @@
 # Apps that are installed rather than opened in a tab. Shown on /store/.
 data:
+  - name: "GPS Camera"
+    icon: /images/projects/gps-camera/icon.webp
+    imageRounded: true
+    url: "https://play.google.com/store/apps/details?id=in.codefrydev.gpscamera"
+    description: "写真や動画にGPS地図・日時・天気・オフラインPDFレポートを刻印。完全無料・広告なし。"
+    date: "2026-12-31"
+    phosphorIcon: camera
+    featured: true
+    external: true
+    aliases: ["android", "gps camera", "timestamp", "geotag", "map", "pdf report", "field work", "exif"]
   - name: "Shorts"
     icon: /images/projects/shorts/icon.webp
     imageRounded: true
